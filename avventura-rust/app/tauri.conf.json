@@ -14,7 +14,7 @@
   },
   "plugins": {
     "merenvale": { "repository": "maxeo/la-campana-di-merenvale" },
-    "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZCRTA5MDVBMDk5NTJFNjQKUldSa0xwVUpXcERnYTMxMGswUUNRTEExbkFoc3FrNHJLRDRFekRTYmVEejFpZGg5VzlZU293Q3AK", "requireSignedVersion": true, "windows": { "installMode": "passive" } }
+    "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEIzNTAyOTkwNDAxMEE3OTcKUldTWHB4QkFrQ2xRczYvbUVXdG1VOUlMNDlVemhmSE1xcFEvdXZlS2I5bHhHY0k5cnB3aUw1SmsK", "requireSignedVersion": true, "windows": { "installMode": "passive" } }
   },
   "bundle": {
     "active": true,
