@@ -4,7 +4,7 @@ name: Uscita
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v[0-9]*'] # non voci-001
 
 permissions:
   contents: read
