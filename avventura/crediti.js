@@ -1,0 +1,36 @@
+/** Fonti e licenze mostrate dal launcher, da CREDITI.md. Una riga è un testo, oppure [che cosa, di chi e con quale licenza]. */
+export const CREDITI = [
+  ['Regole', [
+    'Questo lavoro include materiale del System Reference Document 5.1 (“SRD 5.1”) di Wizards of the Coast LLC disponibile al sito https://dnd.wizards.com/it/resources/systems-reference-document. L’SRD 5.1 è concesso in licenza sotto l’Attribuzione 4.0 Internazionale di Creative Commons disponibile al sito https://creativecommons.org/licenses/by/4.0/legalcode.it.',
+    'Il materiale è stato adattato e modificato.',
+    'Nomi e personaggi di Wizards of the Coast appartengono a loro: il gioco è gratuito, non ufficiale e non approvato da loro, e quelle parti non sono coperte dalla nostra licenza.',
+  ]],
+  ['Voci', [
+    ['Modello Pocket TTS', 'di Kyutai, CC-BY-4.0. https://huggingface.co/kyutai/pocket-tts-without-voice-cloning'],
+    ['Renzo, Tea, Tessa, Kaelos, la bottonaia, il pellegrino, il buttafuori, il garzone, la pescivendola, Dino, Murena, Bice, Alba, Berto, Livia, Ada, Nella, Remo, Leda, Rina, Nuto, il viandante, la contadina, il vecchio, il ragazzo e il personaggio creato (femminile)', 'voci del corpus VCTK, CC-BY-4.0. https://huggingface.co/kyutai/tts-voices'],
+    ['Personaggio creato (maschile)', 'voce di Alba MacKenna, CC-BY-4.0. https://huggingface.co/kyutai/tts-voices'],
+    ['Narratore, Pizzik, Hilde, il ricettatore, il mercante, l’esattore, Ghigo, Baffo e il personaggio creato (neutro)', 'voci di Voice-Zero, CC0.'],
+    ['Fenwald, il pescatore, Giusto, Ugo, Ivo ed Elio', 'voci donate a Kyutai, CC0.'],
+    ['Sera e la bambina', 'voce di Kyutai, CC0.'],
+    ['Bastiano, la Voce, Mina e la figlia', 'voci di Common Voice; licenza CC0 solo dedotta dal nome del file, in verifica.'],
+    'Le voci sono state modificate nel tono e nella velocità.',
+  ]],
+  ['Immagini', ['Fatte per il gioco con strumenti di intelligenza artificiale.']],
+  ['Musica', ['Brani creati per il gioco con Gemini, uno strumento di intelligenza artificiale.']],
+  ['Suoni e ambienti', [
+    ['Voci del mercato', 'fatte con Pocket TTS: Kyutai, corpus VCTK, Voice-Zero, Common Voice, Alba MacKenna, CC-BY-4.0. https://huggingface.co/kyutai/tts-voices'],
+    ['80 CC0 RPG SFX, 100 CC0 metal and wood SFX, 100 CC0 SFX #2, 40 CC0 water / splash / slime SFX, 80 CC0 creature SFX', 'di rubberduck, CC0. https://opengameart.org'],
+    ['RPG Sound Pack, Swishes Sound Pack', 'di artisticdude, CC0. https://opengameart.org'],
+    ['Different steps on wood, stone, leaves, gravel and mud', 'di TinyWorlds, CC0. https://opengameart.org'],
+    ['Crickets ambient noise', 'di Wolfgang_, CC0. https://opengameart.org'],
+    ['Sea and river wave sounds (Vistola)', 'di RandomMind, CC0. https://opengameart.org'],
+    ['Soft Room Tone', 'di callmethefoo, CC0. https://freesound.org/s/744447/'],
+    ['distant cough', 'di TheWah, CC0. https://freesound.org/s/98676/'],
+    ['Man Coughing', 'di jpkweli, CC0. https://freesound.org/s/154766/'],
+    ['Chair Scoots (on wood floor)', 'di OverlookHotelRecords, CC0. https://freesound.org/s/784217/'],
+    ['Rustling bed sheets', 'di Froey_, CC0. https://freesound.org/s/644490/'],
+    ['rustling of bed comforter pillow', 'di buzzatsea, CC0. https://freesound.org/s/468073/'],
+    ['Fountain in toulouse', 'di aldor, pubblico dominio. https://commons.wikimedia.org/wiki/File:Fountain_in_toulouse.ogg'],
+    'Gli altri suoni sono fatti per il gioco.',
+  ]],
+];

@@ -1,0 +1,45 @@
+// Lo scaricamento di immagini e audio nell’app vera, da un GitHub finto: senza rete, interrotto, ripreso, giocando, finito, poi un programma con immagini nuove. Uso: node prove/contenuti.mjs [cartella delle schermate]
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { closeSync, mkdirSync, openSync, readdirSync, statSync, writeSync } from 'node:fs';
+import path from 'node:path';
+import { apri, pausa } from './finestra.mjs';
+import { cartella, elencoFinto, ELENCO, github, leggi, MB } from './finto.mjs';
+
+const dati = cartella('scarica'), FOTO = process.argv[2] || path.join(dati, 'schermate'), G = await github(), [immagini, suoni, voci] = leggi(ELENCO).gruppi.map((g) => g.archivi.reduce((n, a) => n + a.byte, 0)); mkdirSync(FOTO, { recursive: true });
+const PESO = `${Math.round(immagini / MB)} MB`, dice = (testo, x) => assert(testo.includes(x), `«${testo}» senza «${x}»`);
+const ambiente = { MERENVALE_APP_GITHUB: G.indirizzo }; let a, t;
+const apriLo = async (altro) => { a = await apri({ dati, ambiente: { ...ambiente, ...altro } }); await a.attendi(`document.querySelector('.launcher')`, 'launcher'); }, foto = (n) => a.foto(path.join(FOTO, n + '.png')), avviso = (x, ms) => a.attendi(`[...document.querySelectorAll('.avviso')].some(e=>e.textContent.includes(${JSON.stringify(x)}))`, 'avviso ' + x, ms);
+const stato = async () => Object.fromEntries((await a.js(`window.__TAURI__.core.invoke('launcher',{azione:'stato'})`)).contenuti.gruppi.map((g) => [g.nome, g])), grande = () => a.js(`(b=>[b.textContent,b.disabled,document.querySelector('.parti p').textContent])(document.querySelector('.gioca'))`), zitta = (q) => assert.deepEqual(a.errori, [], q), richiesti = () => G.richieste.filter((r) => /\.zip$/.test(r.url));
+const parziale = () => readdirSync(path.join(dati, 'contenuti/immagini')).filter((f) => f.endsWith('.part')).map((f) => statSync(path.join(dati, 'contenuti/immagini', f)).size)[0], telefono = async (n) => { await a.manda('Emulation.setDeviceMetricsOverride', { width: 360, height: 740, deviceScaleFactor: 2, mobile: true }); await pausa(300); assert.equal(await a.js(`[document.documentElement,...document.querySelectorAll('.launcher,.launcher *')].filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&!['INPUT','PROGRESS'].includes(e.tagName)).map(e=>e.tagName+'.'+e.className).join()`), '', 'niente esce a 360'); await foto(n); await a.manda('Emulation.clearDeviceMetricsOverride'); await pausa(200); };
+
+try {
+  // primo avvio, senza rete: non si gioca e si dice perché
+  await apriLo(); let g = await grande(); assert.deepEqual(g.slice(0, 2), ['Scarica e gioca', false]); dice(g[2], `Servono le immagini: ${PESO}. `); assert.equal(await a.js('document.activeElement.className'), 'pri gioca'); await foto('1-primo-avvio'); await telefono('1-primo-avvio-360');
+  await a.tasto('Enter'); await avviso('Controlla la connessione'); g = await grande(); dice(g[2], `Servono le immagini: ${PESO}. Non riesco a scaricare. Controlla la connessione`); assert(await a.js(`!!document.querySelector('.launcher')`)); await foto('2-senza-rete'); zitta('senza rete'); console.log('ok  senza rete');
+
+  // immagini a metà, annullate, riprese, poi il programma ucciso
+  await G.accendi(); G.passo = 25 * MB; await a.clicca('.scarichi button', 'Riprova'); await a.attendi(`document.querySelector('.scarichi progress').value>${30 * MB}`, 'la barra'); g = await grande(); assert.deepEqual(g.slice(0, 2), ['Gioca', true]); assert.match(g[2], /^Servono le immagini: \d+ MB di /); dice(g[2], ` di ${PESO}`);
+  await a.clicca('.scarichi button', 'Annulla'); await a.attendi(`document.querySelector('.gioca').textContent==='Scarica e gioca'`, 'annullato'); const fermo = parziale(); await pausa(500); assert.equal(parziale(), fermo, 'fermo davvero');
+  await a.clicca('.scarichi button', 'Riprendi'); await a.attendi(`document.querySelector('.scarichi progress').value>${immagini * .6}`, 'a metà'); G.passo = 10 * MB; await foto('3-immagini-a-meta'); await telefono('3-immagini-a-meta-360'); zitta('a metà'); await a.uccidi(); const prima = parziale(); await pausa(800); console.log('ok  immagini interrotte a metà');
+
+  // riaperto riprende da sé; con le sole immagini si gioca, e lo si dice
+  const quanti = richiesti().length; await apriLo(); await avviso('Scarico quello che manca'); await a.attendi(`!document.querySelector('.gioca').disabled`, 'si può giocare', 30000); assert.equal(richiesti()[quanti].da, prima, 'riparte da dov’era'); G.passo = 6 * MB; g = await grande(); assert.equal(g[0], 'Gioca'); assert.match(g[2], /^Musica, effetti e voci si stanno ancora scaricando: per ora niente musica, e legge la voce del dispositivo\.$/); await pausa(600); await foto('4-solo-immagini');
+  await a.clicca('.gioca'); await a.attendi(`document.querySelector('.voce')`, 'menu'); await a.js(`(localStorage['merenvale:preferenze']='{"guida":"vista"}',0)`); await a.clicca('.voce', 'Nuova partita'); await a.clicca('.eroe', 'Sera'); await a.clicca('.nuova button', 'Comincia'); await a.attendi(`document.querySelector('.scena')`, 'si gioca mentre scarica'); let s = await stato(); assert.equal(s.voci.stato, 'assenti'); assert.equal(a.rete.filter((u) => /\/voci\/.*\.ogg$/.test(u)).length, 0, 'nessuno chiede voci che non ci sono'); zitta('giocando'); await pausa(500); await foto('5-gioco-mentre-scarica'); console.log('ok  si gioca con le sole immagini');
+
+  // l’audio arriva a partita aperta e si usa subito
+  G.passo = 70 * MB; await avviso('Musica ed effetti: tutto scaricato', 20000); await a.attendi(`import('/avventura/suoni.js').then(m=>m.stato().campioni>0)`, 'gli effetti ci sono'); await avviso('Voci: tutto scaricato', 30000); for (let i = 0; i < 60 && !a.rete.some((u) => /\/voci\/\w+\.ogg/.test(u)); i++) { if (!await a.js(`(b=>(b?.click(),!!b))(document.querySelector('.scelte .prosegui,.scelta:not(.chiusa)'))`)) await a.tasto(' '); await pausa(400); } const ogg = a.rete.find((u) => /\/voci\/\w+\.ogg/.test(u)); assert(ogg, 'chiede una voce registrata senza riavviare'); assert.equal(await a.js(`fetch(${JSON.stringify(ogg)}).then(r=>r.arrayBuffer()).then(b=>new TextDecoder().decode(b.slice(0,4)))`), 'OggS'); zitta('audio arrivato'); await a.chiudi();
+  assert(G.mandati < immagini + suoni + voci + 25 * MB, `niente riscaricato: ${Math.round(G.mandati / MB)} MB`); console.log('ok  audio arrivato giocando');
+
+  // finito, senza rete
+  await G.spegni(); let n = G.richieste.length; t = Date.now(); await apriLo(); console.log(`avvio col launcher e tutti i contenuti: ${Date.now() - t} ms`); g = await grande(); assert.deepEqual(g, ['Gioca', false, '']); await pausa(600); await foto('6-tutto'); zitta('tutto');
+  await a.chiudi(); await G.accendi(); const guasto = path.join(dati, 'contenuti/suoni', readdirSync(path.join(dati, 'contenuti/suoni')).find((f) => f.endsWith('.zip'))), h = openSync(guasto, 'r+'); writeSync(h, Buffer.from([255]), 0, 1, 5000); closeSync(h);
+  await apriLo(); await a.clicca('.scarichi button', 'Controlla i file'); await avviso('Immagini: i file sono a posto', 20000); await avviso('c’erano file rovinati', 20000); await avviso('Voci: i file sono a posto', 30000); assert.equal((await grande())[0], 'Gioca'); n = richiesti().length; await a.clicca('.scarichi button', 'Scarica tutto'); await avviso('Musica ed effetti: tutto scaricato'); assert.deepEqual(richiesti().slice(n).map((r) => /suoni/.test(r.url)), [true], 'solo quello rovinato'); await a.chiudi(); await G.spegni(); console.log('ok  file rovinati trovati e ripresi');
+
+  // un programma nuovo, a cui serve un’immagine in più
+  const nuovo = elencoFinto({ 'img/prova-nuova.avif': randomBytes(4 * MB) }, { da: ELENCO, uscita: 'immagini-002' }), altro = { MERENVALE_APP_CONTENUTI: nuovo.elenco }; G.cartelle.unshift(nuovo.archivi);
+  await apriLo(altro); await avviso('Controlla la connessione'); g = await grande(); assert.equal(g[0], 'Scarica e gioca'); assert.match(g[2], /^Servono le immagini nuove: 4 MB\. Non riesco a scaricare/); await foto('7-immagini-nuove-senza-rete');
+  await G.accendi(); G.passo = 2 * MB; n = richiesti().length; await a.clicca('.gioca'); await a.attendi(`document.querySelector('.scarichi progress').value>${immagini + 1 * MB}`, 'la differenza'); await foto('8-immagini-nuove'); await a.attendi(`document.querySelector('.gioca').textContent==='Gioca'&&!document.querySelector('.gioca').disabled`, 'si gioca'); assert.deepEqual(richiesti().slice(n).map((r) => /immagini-002\/immagini-/.test(r.url)), [true], 'solo la differenza'); assert.equal(await a.js(`fetch('/avventura/img/prova-nuova.avif').then(r=>r.blob()).then(b=>b.type+b.size)`), 'image/avif' + 4 * MB); await pausa(300); zitta('aggiornamento'); await a.chiudi(); await G.spegni(); console.log('ok  immagini nuove');
+  console.log('Tutto bene. Dati:', dati, 'Schermate:', FOTO);
+} catch (e) { console.log(e, a?.errori, G.richieste.slice(-4).map((r) => [r.url.slice(-40), r.da])); await foto('errore').catch(() => {}); await a?.uccidi(); console.log('Dati:', dati, 'Schermate:', FOTO); process.exit(1); }
+process.exit(0);

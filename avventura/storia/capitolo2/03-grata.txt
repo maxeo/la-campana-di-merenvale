@@ -1,0 +1,172 @@
+== sp_spugna | luogo: molo | titolo: Il socio di sopra
+Il buttafuori finisce di incartare la spugna e passa un dito sulla carta per tirare bene la piega. Intanto, da sopra la spalla della cliente, esamina una faccia alla volta le persone in attesa davanti alla scala.
+[se protagonista=pizzik & soldi=debito] Buttafuori: «Cinquanta le ho segnate. Se ne hai altre centocinquanta oggi ti offro da bere io.»
+[se protagonista=pizzik & soldi!=debito] Buttafuori: «Duecento. Non dirmi che le hai tutte addosso perché sentirei il tintinnio da in fondo alla scala.»
+[se protagonista=pizzik & gilda=vanto] Buttafuori: «Ho raccontato del colpo dell’anno scorso. Adesso vogliono sapere come hai fatto a uscire.»
+[se protagonista=pizzik & gilda=promessa] Buttafuori: «Ho riferito quello che mi hai chiesto. Hanno detto che ti aspettano qui sotto.»
+[se protagonista!=pizzik & presente.pizzik] Pizzik: «Per la spugna passo domani.»
+[se protagonista!=pizzik & presente.pizzik] Buttafuori: «Per i soldi invece sei già qui. Guarda che bella cosa.»
+[se protagonista!=pizzik & !presente.pizzik & protagonista!=commilitone] Buttafuori: «Il banco del ghiaccio chiude tra poco. Avete il contrassegno?»
+[se protagonista=commilitone] Buttafuori: «Tu sei della compagnia di Lupo. Alla porta del magazzino stanotte c’era lui.»
+[se protagonista=kaelos & accanto=pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e preferirei farlo prima che si metta a contare i debiti di Pizzik.»
+? [eco] [animo legge] [se protagonista=kaelos & accanto=pizzik] «Prima le devo rendere questo. Era in deposito da me.» -> sp_soldo {sp_restituito=1}
+? [bivio] [se sp_turno=1] «Tocchi qui. Se aspettiamo ancora, il ghiaccio lo consegno in un bicchiere.» -> sp_scala {sp_via=amico}
+? [bivio] [se protagonista=pizzik | presente.pizzik] «Per pagare dobbiamo scendere a parlare con chi può darci lavoro.» -> sp_scala {sp_via=amico}
+? [bivio] [se protagonista=commilitone] «Lupo mi ha detto del ronzio. Vorrei scendere a vedere.» -> sp_scala {sp_via=amico}
+? [colore] «Mi sa che abbiamo sbagliato magazzino.» Mi allontano e scendo sotto il molo. -> sp_grata
+
+== sp_soldo | luogo: molo | titolo: L’interesse
+Il buttafuori si mette il soldo nel palmo. Lo gira dall’altra parte, poi apre un cassettino del banco e prende un secondo soldo. Li fa combaciare lungo il bordo.
+Buttafuori: «Sì, è il mio. Vede il taglietto? Li segno tutti da quella volta che ho dato due volte il resto alla stessa persona.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Mi pare che la seconda volta tu abbia insistito.»
+[se presente.pizzik & protagonista!=pizzik] Buttafuori: «Mi pare che la seconda volta avessi i baffi.»
+[se !presente.pizzik] Il buttafuori aspetta un momento, come se a quel punto della storia di solito intervenisse qualcun altro. Poi ripone il soldo nel cassetto.
+Buttafuori: «Quanto le devo per avermelo riportato?»
+Io: «Nulla. Mi basta che si ricordi chi glielo ha mandato.»
+Buttafuori: «Quello me lo ricordo bene.»
+Si toglie dal passaggio. Sotto il banco, dietro le spugne, c’è un campanello con il batacchio avvolto nella lana.
+? [colore] «Non lo suona?» -> resta
+  Buttafuori: «Oggi no. Oggi avete fatto una cosa che mi dispiacerebbe dover spiegare di sotto.»
+? [colore] Scendo prima che cambi idea. -> sp_scala {sp_via=amico}
+? [eco] «A nome di chi faccio segnare la restituzione?» -> sp_scala {sp_via=amico, sp_patto=1}
+  Buttafuori: «Segni quello che ha fatto la fatica di riportarlo. Se tocca sempre agli altri far bella figura, lei quando ci guadagna?»
+
+== sp_parola | luogo: banco_oste | titolo: Quello che bevono gli altri
+Sotto la tettoia del pesce Bastiano ha sistemato un banco di assi su due barili. Da un pezzo gli scaricatori seduti al tavolo vicino lo guardano tentare di cavare il tappo di una damigiana con i rebbi di una forchetta.
+Bastiano: «Se è per l’acqua calda deve aspettare che torni in piazza.»
+Io: «È per la scala dietro al magazzino.»
+La forchetta scivola. Il tappo cade nella damigiana.
+Bastiano: «Si può sapere perché quella scala vi interessa tanto?»
+[se guanti=scala] Io: «La bottonaia ha visto una donna con i guanti scendere dietro la cassa. Voglio sapere da che parte è uscita.»
+[se guanti!=scala] Io: «Cerchiamo chi ha portato la cassa a Sottoporto. Per scendere serve una parola d’ordine e mi hanno detto che qui da lei la conoscono tutti.»
+Bastiano: «Io la so. Ma se la dico a chiunque me la chieda, gli scaricatori vanno a bere da un altro.»
+Al tavolo vicino due scaricatori hanno posato i bicchieri. Uno porta al bavero un fazzoletto pieno di briciole.
+? [colore] «Perché gli scaricatori dovrebbero bere da un altro?» -> resta
+  Bastiano: «Perché da me chiedono il solito e io so cosa portare anche quando cambiano parola. C’è voluto un anno per farmi includere nel giro.»
+? [bivio] [animo caos] [prova persuasione 13] «Tea mi ha affidato una commissione per quelli di sotto. Vuole che lasci i malati e venga a chiederle la parola di persona?» -> sp_sete / sp_pedaggio
+? [colpa legge lieve] [bivio] [animo caos] [prova inganno 13] «Ce l’ha già detta quello delle spugne. Ci manda a vedere se la sa anche lei.» -> sp_sete / sp_pedaggio {ira_fatto=parola}
+? [colore] [se privilegio=gente_banco] Prendo l’ordinazione al tavolo vicino mentre Bastiano cerca un’altra forchetta. -> sp_sete
+? [colore] Rinuncio alla parola. Andiamo dalla grata. -> sp_grata
+
+== sp_sete | luogo: banco_oste | titolo: Un goccio di pioggia
+Lo scaricatore col fazzoletto al bavero batte la forchetta sul bicchiere e alza la voce per farsi sentire sopra il chiasso del mercato.
+«Per me una pioggia corta. E una lunga al collega.»
+Bastiano riempie due bicchieri dalla damigiana col tappo che galleggia. In uno versa un dito di sciroppo rosso, nell’altro lascia cadere una scorza d’arancia.
+Bastiano: «Mi fa il favore di servirli? Quella lunga è con la buccia. Passi da dietro, così non si mettono a fare domande.»
+I due alzano i bicchieri, annusano e bevono senza protestare.
+
+Io: «Adesso ho capito perché vengono da lei. Quale delle due devo chiedere alla scala?»
+Bastiano: «Prima chieda se ha smesso di piovere. Se dice di sì, pioggia corta. Se dice di no, lunga.»
+Io: «E se dice che non ha mai cominciato?»
+Bastiano: «Allora ha capito il trucco. A quel punto si arrangi.»
+? [colore] «Mi fa assaggiare quella corta?» -> resta
+  Io: «Con tutto quello sciroppo pensavo fosse una cosa da bambini. Adesso mi brucia il naso!»
+  Bastiano: «Ecco perché corta.»
+? [colore] Vado a chiedere del tempo all’uomo delle spugne. -> sp_scala {sp_via=scala}
+? [colore] [se protagonista=pizzik] Mi avvolgo un pezzo di grembiule intorno alla faccia prima di passargli davanti. -> sp_scala {sp_via=scala}
+  Bastiano: «Se chiede perché, gli dica che è in lutto. Per il grembiule.»
+
+== sp_pedaggio | luogo: banco_oste | titolo: Cinque a testa
+Bastiano: «Un momento. Quello col fazzoletto prima ci dava le spalle. Da quanto è che sta a sentire?»
+Lo scaricatore ha già scostato la sedia. Lascia sul tavolo il bicchiere ancora pieno e, appena fuori dalla tettoia, si mette a correre verso il vicolo dei bottai.
+Bastiano: «Va ad avvertire il buttafuori. Adesso per scendere toccherà pagare. Vengo anch’io, vediamo quanto vuole.»
+
+Alla scala il buttafuori ascolta la storia fin quasi alla fine, poi solleva una mano con le dita aperte.
+Buttafuori: «Cinque a testa. La parola ve la dico così domani entrate da soli. Se a qualcuno mancano i soldi, oggi paga l’oste.»
+Bastiano: «Io?»
+Buttafuori: «Puoi anche mandarmeli a spostare il ghiaccio. Quanto ci vorrà, un’ora?»
+Bastiano ha già la mano in tasca.
+Io: «Aspetti a tirar fuori i soldi. Magari ci mettiamo d’accordo.»
+! sp_allarme=1
+? [bivio] [animo legge] [costa 5 monete] «Pago la mia quota. Quelle degli altri le scalate dal prossimo lavoro che facciamo qui sotto.» -> sp_scala {sp_via=scala, sp_turno=1}
+  Buttafuori: «Va bene. Stasera vi presentate al carico prima di ritirare la paga.»
+? [eco] [animo bene] «La sua tasca la lasci stare, Bastiano. Ci mettiamo al lavoro tutti quanti.» -> sp_fatica {sp_turno=1, sp_via=scala}
+? [colore] «Per oggi rinuncio. Provo sotto il molo.» -> sp_grata
+
+== sp_fatica | luogo: molo | titolo: La stanza fredda
+La prima cassa di ghiaccio scivola appena si stacca dal mucchio. Il buttafuori la blocca col piede e strappa in due un sacco di iuta da avvolgere attorno alle maniglie.
+Buttafuori: «Se senti grattare lasciala a terra e chiamami.»
+[se presente.hilde] Hilde: «Avete tutto questo ghiaccio a due passi dall’ospizio?»
+[se presente.hilde] Buttafuori: «Dipende da chi lo compra.»
+[se presente.hilde] Hilde: «Segna il mio nome. Domani ne voglio due blocchi. E se vuoi ancora usare quel piede ti conviene levarlo da lì.»
+A metà del carico, da sotto un coperchio arriva un grattare leggero.
+Io: «Venga a sentire questa.»
+Il buttafuori accosta l’orecchio al legno e gratta a sua volta. Da dentro rispondono con due colpetti.
+Buttafuori: «Questo è sveglio. Mettilo in cima.»
+Io (tra sé): «Non sento più le dita. Per chiudere la sacca mi tocca tirare la cinghia coi denti.»
+! sp_perso=1
+? [colore] «Adesso me la dice la parola?» -> sp_scala
+  Buttafuori: «Pioggia lunga. Oggi se mi chiedono del tempo rispondo che viene giù a secchi.»
+? [colore] Scendo insieme al primo carrello. -> sp_scala
+
+== sp_scala | luogo: banchi | titolo: Le tre scale
+[se sp_via=scala & sp_allarme=0] Io: «Ha smesso di piovere?»
+[se sp_via=scala & sp_allarme=0] Buttafuori: «Magari.»
+[se sp_via=scala & sp_allarme=0] Io: «Allora una pioggia lunga.»
+[se sp_via=scala & sp_allarme=0] Il buttafuori alza il braccio quel tanto che basta per lasciar passare una persona alla volta a testa bassa.
+[se sp_via=amico & sp_restituito=0] Buttafuori: «Va bene. Se non vi vedo risalire prima del cambio, vengo giù e vi cerco io.»
+[se sp_restituito=1] In cima alla scala il buttafuori fa tintinnare il soldo contro il coperchio del cassetto prima di rimettersi al suo posto.
+La prima rampa scende in una cantina che sa di mele. Oltre le botti comincia la seconda, scavata in uno strato di conchiglie che si frantumano sotto le suole. Alla terza, dove dovrebbe esserci il muro di fondo, si apre il mare.
+I gradini girano attorno a una torre sommersa. Fra la scala e il mare c’è appena un velo d’acqua verticale, così limpido che a ogni passo un branco di acciughe scatta di lato per scansare le scarpe.
+[se presente.renzo] Renzo: «Uno alla volta. Se cede, provate a tornare verso il muro.»
+? [colore] Infilo la punta di un dito nella parete d’acqua. -> resta
+  Le acciughe scappano tutte insieme. Una sola torna indietro a mordicchiare la punta dell’unghia.
+? [colore] [se protagonista=kaelos] Controllo il palmo alla luce che arriva dal mare. -> resta
+  Io (tra sé): «Ho della sabbia rossa nelle pieghe della mano. Se la scuoto sui gradini… risale la scala.»
+? [colore] Mi affaccio oltre il parapetto. -> sp_arco
+? [colore] Tengo il passo di chi scende col carico. -> sp_arco
+
+== sp_grata | luogo: nove | titolo: La nona sbarra
+Sotto il pontile, dietro una cortina d’alghe, si apre un cunicolo così basso che per entrarci bisogna chinarsi. Bastano due passi perché il fracasso dei carri sulle assi del molo si perda del tutto. Resta solo il gocciolio dei vestiti.
+Io: «Conto nove sbarre. Quelle otto hanno tutte le cozze attaccate alla base. Perché l’ultima è pulita? E guardate da che parte cade l’ombra.»
+[se passivo.percezione>=12] Io (tra sé): «Anche se mi sposto, l’ombra rimane uguale. Sul muro accanto c’è una pennellata di ruggine ancora umida.»
+[se classe=ladro] Io (tra sé): «Ho visto un pittore alla fiera far sparire una porta così. Da dietro si vedeva benissimo dov’erano i cardini.»
+? [colore] Tocco la sbarra liscia. -> resta
+  Io: «Mi è rimasta la vernice sul dito. La sbarra è dipinta su un’anta di pietra. Basta una spinta per farla girare.»
+? [colore] Cerco una serratura nelle altre otto. -> resta
+  Fra le cozze spunta la coda di un pesciolino di stagno. Sul fianco è inciso «Per chi ha fretta». Alla prima tirata il pesciolino si stacca e le sbarre restano al loro posto.
+? [bivio] Spingo il muro di fianco all’ultima sbarra e passo di taglio. -> sp_melma {sp_via=grata}
+? [eco] [se sp_marea=0] Aspetto che l’acqua scenda e passo sotto la fila di cozze. -> sp_melma {sp_via=grata, sp_marea=1, sp_perso=1}
+
+== sp_melma | luogo: nove | titolo: Una pozzanghera in salita
+Oltre la grata il pavimento di pietra sale verso una scala. Diverse chiazze d’acqua grigia risalgono il pendio contro corrente, un dito alla volta. La prima raggiunge una fibbia mezza sepolta nel fango e le scorre sopra. Quando passa la seconda, della fibbia resta solo una polvere rossiccia.
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Melma grigia. Per favore le tolga da davanti tutto quello che ha di ferro. Anche se è un ferro a cui non tiene, mi farebbe questa cortesia?»
+[se sp_marea=1] L’acqua bassa ha lasciato scoperto un cornicione largo abbastanza per camminarci.
+[se sp_marea=0] Io (tra sé): «Dove l’acqua è bassa il passaggio è stretto. Se provo a passare lì, quelle cose mi arrivano agli stivali.»
+In cima alla scala un uomo legge il giornale mangiando una mela. A portata di mano ha il capo di una catena che pende dalla volta fino a sfiorare l’acqua.
+Io (tra sé): «Se riesco ad afferrarla e a farmi vedere, può tirarmi su.»
+? [bivio] [se sp_marea=1] [prova furtivita 12 con vantaggio] Seguo il cornicione tenendomi alla parete. -> sp_mela / sp_acido
+? [bivio] [se sp_marea=0] [prova furtivita 12] Passo nei punti in cui l’acqua è più scura. -> sp_mela / sp_acido
+? [bivio] [se presente.pizzik & protagonista!=pizzik] [prova furtivita 12 di pizzik] «Pizzik, fai salire la catena senza che tocchi per terra.» -> sp_mela / sp_acido
+? [colore] Lancio un sasso oltre la grata per attirare le melme. Rischio di farmi sentire anche di sopra. -> sp_acido
+? [colore] [se classe=mago | classe=stregone] Studio come si ritrae davanti alla corrente fredda. Apro il canaletto dell’acqua di mare. -> sp_mela
+
+== sp_acido | luogo: nove | titolo: Il rumore della catena
+La chiazza più vicina si gonfia. Per un momento sembra che stia per scivolare giù verso la grata, poi si appiattisce e comincia a risalire la parete. Dietro, le altre si allargano fino a coprire il passaggio.
+L’uomo con la mela butta il giornale e tira la catena. Dal muro si stacca una pioggia di scaglie di ruggine.
+«Via! Per di qua!»
+Al suo grido si spalancano gli sportelli di legno sulla volta della galleria. Una donna rovescia di sotto un secchio di gusci d’ostrica e le melme si raccolgono attorno ai gusci con uno sfrigolio.
+Io: «Ho preso la catena! Tirate!»
+In tre si mettono a tirare finché l’ultimo anello non arriva sul pavimento di una cucina piena di vapore.
+! sp_allarme=1
+! sp_perso=1
+? [colore] «Scusate il disturbo. Posso passare?» -> sp_arco
+  La cuoca indica la porta col mestolo, poi controlla che non manchi niente alla fila dei coltelli.
+? [colore] «Come fate a tenere le melme lontane dalle scale?» -> sp_arco
+  «Con gli scarti. Ultimamente dalle fogne della città vecchia scende tanta di quella roba che sono cresciute il doppio. E adesso abbiamo finito le ostriche.»
+
+== sp_mela | luogo: nove | titolo: Il lettore
+In cima alla rampa l’uomo con la mela tiene il giornale aperto sulle ginocchia. Volta pagina e sulle colonne fitte di caratteri vede un’ombra ferma accanto alla propria. Fa un salto tale che la sedia urta contro la ringhiera.
+[se visto.sp_fondo] «Sei tu! Per poco non mi è andata di traverso la mela, prima, quando ti ho visto sott’acqua. Ho visto la pertica di mia sorella Bice. La prossima volta bussa.»
+[se !visto.sp_fondo] «Non vi hanno insegnato a bussare?»
+Io: «Alla grata?»
+L’uomo indica la catena che pende sopra le melme.
+«No, a quella. Pianino, però.»
+Quando richiude il giornale, sul retro compare una pianta della piazza al piano di sotto. Accanto a una macchia di sugo c’è un banco cerchiato a matita.
+Io: «È lì che gli scaricatori vanno a riscuotere la paga?»
+«Sì, quando ce la danno.»
+? [colore] «È per quello che stai qui di guardia? Per essere il primo a riscuotere?» -> resta
+  «L’ultimo. Finché c’è qualcuno in fila la signora della cucina mi tiene da parte la cena. Se vado per primo mi fanno tornare di guardia.»
+? [eco] «Mi lasci la pianta del mercato? Bice mi ha detto che manca una paga.» -> sp_arco {sp_patto=1}
+  L’uomo strappa l’angolo col disegno e lo porge oltre la ringhiera. «Se fanno votare per i turni, conta anche il mio voto.»
+? [colore] «Ti lascio finire la mela.» -> sp_arco

@@ -1,0 +1,6 @@
+[build]
+jobs = 4
+
+# Le prove aprono già fino a 4 fili ciascuna: una alla volta, per non occupare tutto il processore.
+[env]
+RUST_TEST_THREADS = "1"

@@ -1,0 +1,26 @@
+/* Le scene da esplorare (esplora.js): la pianta riempie lo spazio, sotto resta una riga di testo. Tutto si misura in caselle (--u). */
+body:has(.esplora) #palcoscenico{display:none}
+body[data-vista] .scena.esplora{width:min(100% - 2rem,100vw);max-width:none;grid-template-rows:minmax(0,1fr) auto;gap:.6rem;padding:.6rem 0 .8rem}
+.cornice-campo{position:relative;min-height:0;container-type:size;display:grid;place-items:center}
+:where(.mappa) .campo{--l:min(100cqw,158.14cqh);--u:calc(var(--l)/27.2);position:relative;width:var(--l);aspect-ratio:27.2/17.2;border:2px solid #35271a;border-radius:10px;overflow:hidden;box-shadow:0 8px 34px #000b;cursor:pointer;animation:entra .35s}
+:where(.mappa) .campo .terra{position:absolute;inset:0;width:100%;height:100%}:where(.mappa) .campo .via{fill:none;stroke:#8a2f1d;stroke-width:.16;stroke-linecap:round;stroke-dasharray:.02 .42}
+:where(.mappa) .campo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(var(--u)*2) #6b451f66}
+.esplorabili{display:contents}.esplorabili li,.passante,.io-pedina,.bestia{position:absolute;translate:-50% -50%}.bestia{pointer-events:none;width:calc(var(--u)*var(--w));filter:drop-shadow(0 3px 3px #0006)}
+.carta .pedina,:where(.mappa) .campo .pedina{display:grid;justify-items:center;width:auto;padding:0;background:none;border:0;color:var(--ink);line-height:1.2;position:relative}
+:where(.mappa) .campo .faccia{width:100%;height:100%;border:0;font-size:calc(var(--u)*.9)}
+:where(.mappa) .campo .tondo{display:block;width:calc(var(--u)*2.05);height:calc(var(--u)*2.05);border-radius:50%;padding:calc(var(--u)*.1);background:#5a3a1a;border:2px solid #f0dfb4;box-shadow:0 calc(var(--u)*.16) calc(var(--u)*.3) #0009;transition:scale .15s,background .15s}
+.pedina:is(:hover,:focus-visible) .tondo,.meta .tondo{scale:1.12;background:var(--acc)}.pedina:focus-visible{outline:none}.pedina:focus-visible .tondo{outline:3px solid #8a2f1d;outline-offset:2px}
+.pedina .cosa{margin-top:calc(var(--u)*-.12);z-index:1;max-width:calc(var(--u)*4.4);padding:.08rem .55rem .12rem;border-radius:20px;background:#fff6dff2;border:1px solid #8b7048;font:600 clamp(.72rem,calc(var(--u)*.4),1rem)/1.2 Georgia,serif;text-align:center;text-wrap:balance}
+.pedina kbd{position:absolute;z-index:2;top:0;left:calc(50% - var(--u)*1.2);font-size:.75rem;background:#fff6df;color:#2a1f15}
+.pedina.luogo .goccia{width:calc(var(--u)*2.9);height:calc(var(--u)*2.9);border-radius:50%;border:3px solid #0000}.pedina.luogo:is(:hover,:focus-visible) .goccia{border-color:var(--acc);background:#fff6df40}.pedina.luogo .cosa{margin-top:calc(var(--u)*-.6)}.esplorabili li:has(>.luogo){translate:-50% calc(var(--u)*-1.45)}
+.io-pedina{pointer-events:none;z-index:3}.io-pedina .tondo{width:calc(var(--u)*2.25);height:calc(var(--u)*2.25);background:#2f7a4d;border-color:#fff}.io-pedina.cammina .tondo{animation:passetto .26s ease-in-out infinite alternate}
+.passante{pointer-events:none;width:calc(var(--u)*1.25);display:grid;justify-items:center}.passante .faccia{height:calc(var(--u)*1.25);border:2px solid #6d5a45;filter:saturate(.7);box-shadow:0 2px 5px #0007}.passante.mio{width:calc(var(--u)*1.6);z-index:2}.passante.mio .faccia{height:calc(var(--u)*1.6);border-color:#2f7a4d;filter:none}
+.passante.noto{width:calc(var(--u)*1.7)}.passante.noto .faccia{width:calc(var(--u)*1.7);height:calc(var(--u)*1.7)}.passante.noto span{margin-top:-.3rem;padding:0 .45rem;border-radius:20px;background:#dfcb9f;color:#4a3a28;font:.74rem/1.35 Georgia,serif}
+.salta .tondo{animation:saltello 2.6s ease-in-out infinite}.andato .esplorabili li:not(.meta){opacity:.45;transition:opacity .25s}
+@keyframes passetto{to{transform:translateY(-14%)}}@keyframes saltello{0%,72%,100%{transform:none}80%{transform:translateY(-12%)}88%{transform:none}94%{transform:translateY(-6%)}}
+body[data-vista] .esplora .carta{width:min(66rem,100%);margin:0 auto;min-height:0;height:auto;padding:.65rem 1.2rem .6rem}.esplora .testo{flex:none;font-size:1.05rem;line-height:1.4}
+.cosa-faccio{margin:.3rem 0 0;min-height:1.45rem;font:600 1rem/1.4 Georgia,serif;color:var(--rosso)}.cosa-faccio.vuota{color:var(--ink2);font-weight:400;font-style:italic}.esplora .altre{display:grid;gap:.35rem;margin-top:.4rem}
+.mappa{max-width:100%;max-height:100%}
+.cornice-campo>:not(.mappa){position:absolute;right:.6rem;top:.6rem;bottom:auto;height:auto;z-index:4}
+
+@media(max-width:700px){body[data-vista] .scena.esplora{width:100%;gap:0;padding:0}.cornice-campo{overflow:hidden}.mappa{width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}:where(.mappa) .campo{--l:max(100cqw,min(158.14cqh,54rem));border-radius:0;border-width:2px 0}.pedina kbd{display:none}.pedina .cosa{max-width:6.4rem;font-size:.72rem;line-height:1.15;padding:.05rem .4rem .1rem}.esplorabili li{z-index:1}.esplorabili li:has(>.luogo){z-index:0}body[data-vista] .esplora .carta{border-radius:0;border-width:2px 0 0}}

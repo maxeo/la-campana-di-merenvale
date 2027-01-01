@@ -1,0 +1,18 @@
+/* Il pannello «Audio», la frase che si sente e le opzioni della vista. I colori sono le variabili di gioco.css. */
+::highlight(voce){background:#ffe9a8;color:#1a1206}::highlight(voce-parola){background:#7a3f10;color:#fff6df}
+.voce-interruttore{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1rem;font-size:1rem}.voce-interruttore[aria-checked=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+/* pausa e riascolto: una linguetta sopra l’angolo destro del riquadro, così il testo non si sposta e non si copre */
+.voce-comandi{position:absolute;right:1rem;bottom:0;z-index:3;display:flex;gap:.35rem;padding:.35rem .5rem .3rem;background:linear-gradient(170deg,var(--carta),var(--carta2));border:2px solid #35271a;border-bottom:0;border-radius:10px 10px 0 0}.voce-comandi[hidden]{display:none}
+.voce-comandi button{display:flex;align-items:center;gap:.45rem;padding:.25rem .7rem;font-size:.92rem;color:var(--ink);background:#f6ebcf;border-color:#8b7048}.voce-comandi button:hover:not(:disabled){border-color:var(--rosso);background:#fff6df}.voce-comandi .voce-pausa{min-width:7.6rem;font-weight:600}.voce-comandi .voce-pausa.ferma,.voce-comandi .voce-pausa.ferma:hover:not(:disabled){background:#5a3a1a;color:#fff3d6;border-color:#3b2611}.voce-comandi kbd{margin-left:auto}
+.voce-pausa i{width:.7rem;height:.85rem;border:solid currentColor;border-width:0 .23rem}.voce-pausa.ferma i{border-width:.43rem 0 .43rem .7rem;border-color:#0000 currentColor;width:0;height:0}.da-capo{font:700 1.1rem/1 "Segoe UI",sans-serif}
+.epilogo .voce-comandi{position:sticky;top:-.5rem;bottom:auto;right:0;width:max-content;margin-left:auto;border-bottom:2px solid #35271a;border-radius:10px}
+#audio-veloce{position:fixed;inset:auto;margin:0;width:min(21rem,100vw - 1rem);padding:.8rem;gap:.7rem;background:var(--pan);color:var(--tx);border:1px solid var(--bor);border-radius:10px;box-shadow:0 10px 30px #000a}#audio-veloce:popover-open{display:grid}#audio-veloce label{display:flex;align-items:center;gap:.55rem}#audio-veloce .voce-interruttore{padding:.45rem .8rem}
+.voce-opzioni{display:grid;gap:.9rem}.voce-opzioni p{margin:0}.voce-opzioni fieldset{border:1px solid var(--bor);border-radius:8px;margin:0;padding:.5rem .9rem .7rem;display:grid;gap:.45rem;min-width:0}.voce-opzioni legend{color:var(--acc);font-weight:600;padding:0 .3rem}
+.voce-opzioni label{display:flex;align-items:center;gap:.55rem}.voce-opzioni details{display:grid;gap:.6rem}.voce-opzioni summary{cursor:pointer;font-weight:600;padding:.3rem 0}.voce-opzioni details fieldset{margin:.5rem 0}
+.voce-riga{display:flex;gap:.6rem}.voce-riga select,.voce-riga .voce-cursore{flex:1;min-width:0}.voce-cursore span{flex:0 0 5rem}.voce-cursore input{flex:1;min-width:0;padding:0}.voce-cursore output{flex:0 0 3.4rem;text-align:right}
+
+/* vista */
+.voce-vista{border:0;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}.voce-vista legend{font-weight:600;padding:0 0 .4rem}.voce-vista label{display:flex;align-items:center;gap:.5rem}
+:root[data-contrasto]{--bg:#000;--pan:#000;--pan2:#141414;--bor:#c9c2b6;--tx:#fff;--mut:#ece6da;--acc:#ffcf5e;--carta:#fff;--carta2:#fff;--ink:#000;--ink2:#1f1a14;--rosso:#7a1200}
+:root[data-spazio] :is(p,li,dd,.testo,.scelta,label){line-height:1.85;letter-spacing:.03em;word-spacing:.1em}
+:root[data-calmo] *,:root[data-calmo] ::before,:root[data-calmo] ::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

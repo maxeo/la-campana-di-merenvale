@@ -1,0 +1,84 @@
+name: Prove
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  storia:
+    name: Storia e pagina
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: La storia compilata è quella dei testi
+        shell: bash
+        run: |
+          node avventura/compila.mjs
+          git diff --exit-code --stat -- avventura/capitolo1.json
+      - run: node avventura/prove/regia.mjs
+      - run: node avventura/prove/regia-bambini.mjs
+      - run: node avventura/prove/regole.mjs
+      - run: node avventura/prove/dado.mjs
+
+  motore:
+    name: Motore (Rust)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: avventura-rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            avventura-rust/target
+          key: motore-${{ runner.os }}-${{ hashFiles('avventura-rust/Cargo.lock') }}
+      # le partite del vecchio motore, che quello in Rust deve rifare uguali
+      - run: node prove/tracce.mjs
+      - run: cargo test --locked
+
+  app:
+    name: App per Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: avventura-rust/app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            avventura-rust/app/target
+          key: app-${{ runner.os }}-${{ hashFiles('avventura-rust/app/Cargo.lock') }}
+      - run: cargo test --locked

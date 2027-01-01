@@ -1,0 +1,89 @@
+{
+  "versione": 2,
+  "gruppi": [
+    {
+      "nome": "immagini",
+      "obbligatorio": true,
+      "percorsi": [
+        "img/"
+      ],
+      "archivi": [
+        {
+          "nome": "immagini-a21deb70545fee557f71429f27a5777afc2f6cf2c1fd6f00ce970c36cd642792.zip",
+          "byte": 38165067,
+          "sha256": "a21deb70545fee557f71429f27a5777afc2f6cf2c1fd6f00ce970c36cd642792",
+          "file": 1017,
+          "uscita": "immagini-001"
+        },
+        {
+          "nome": "immagini-078e620f18f1e6cf977fa1418f23150b356c49fdc16142e80755135960c3175c.zip",
+          "byte": 38072261,
+          "sha256": "078e620f18f1e6cf977fa1418f23150b356c49fdc16142e80755135960c3175c",
+          "file": 446,
+          "uscita": "immagini-001"
+        }
+      ]
+    },
+    {
+      "nome": "suoni",
+      "obbligatorio": false,
+      "percorsi": [
+        "suoni/"
+      ],
+      "archivi": [
+        {
+          "nome": "suoni-cd1dc732a444bb5e225acb9ab35707b0ad79a5f323c1671b73b60cc593baa341.zip",
+          "byte": 13570716,
+          "sha256": "cd1dc732a444bb5e225acb9ab35707b0ad79a5f323c1671b73b60cc593baa341",
+          "file": 189,
+          "uscita": "suoni-001"
+        }
+      ]
+    },
+    {
+      "nome": "voci",
+      "obbligatorio": false,
+      "percorsi": [
+        "voci/",
+        "guida/voci/"
+      ],
+      "archivi": [
+        {
+          "nome": "voci-06937a7b0313437f99c87918635284b2af819a46daf7f9ad8f051a216174c45b.zip",
+          "byte": 62830083,
+          "sha256": "06937a7b0313437f99c87918635284b2af819a46daf7f9ad8f051a216174c45b",
+          "file": 2794,
+          "uscita": "voci-001"
+        },
+        {
+          "nome": "voci-9b6e5703d639328ebc7ffc54f0793808a8c179d56fb36a9770a86ab3f32d1147.zip",
+          "byte": 62830003,
+          "sha256": "9b6e5703d639328ebc7ffc54f0793808a8c179d56fb36a9770a86ab3f32d1147",
+          "file": 2788,
+          "uscita": "voci-001"
+        },
+        {
+          "nome": "voci-128f57d9abd95a8394f8f75581b5258bc7a026cc00599510f7db9f9ab8800a53.zip",
+          "byte": 62825438,
+          "sha256": "128f57d9abd95a8394f8f75581b5258bc7a026cc00599510f7db9f9ab8800a53",
+          "file": 2746,
+          "uscita": "voci-001"
+        },
+        {
+          "nome": "voci-b2baeb2dcedc359d51690362222db7a76d843af8c425715a5b3808d3a0905008.zip",
+          "byte": 62836513,
+          "sha256": "b2baeb2dcedc359d51690362222db7a76d843af8c425715a5b3808d3a0905008",
+          "file": 2830,
+          "uscita": "voci-001"
+        },
+        {
+          "nome": "voci-d25d893b17c04028d3566f3c09ea106310b0dbe8f9a63de64f12f28eae167676.zip",
+          "byte": 62753988,
+          "sha256": "d25d893b17c04028d3566f3c09ea106310b0dbe8f9a63de64f12f28eae167676",
+          "file": 2741,
+          "uscita": "voci-001"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,870 @@
+{
+ "tipi": {
+  "azione": "Azione",
+  "bonus": "Azione bonus",
+  "reazione": "Reazione",
+  "passivo": "Sempre attivo",
+  "fuori": "Fuori dal combattimento",
+  "libero": "Nel tuo turno, senza spendere azioni"
+ },
+ "classi": {
+  "barbaro": {
+   "in_breve": "Entra in ira, colpisce forte da vicino e regge più colpi di tutti.",
+   "per_chi": "Per chi vuole stare davanti e decidere in fretta.",
+   "difficolta": "facile",
+   "background": "gente_rete"
+  },
+  "bardo": {
+   "in_breve": "Incoraggia i compagni, distrae i nemici e se la cava in quasi ogni abilità.",
+   "per_chi": "Per chi vuole parlare, aiutare e lanciare qualche incantesimo.",
+   "difficolta": "media",
+   "background": "imbiancatetti"
+  },
+  "chierico": {
+   "in_breve": "Cura e protegge i compagni. Porta armatura pesante e scudo.",
+   "per_chi": "Per chi vuole tenere in piedi il gruppo senza restare indietro.",
+   "difficolta": "media",
+   "background": "accolito"
+  },
+  "druido": {
+   "in_breve": "Usa la magia della natura e dal secondo livello si trasforma in animale.",
+   "per_chi": "Per chi vuole tante soluzioni diverse e non ha fretta.",
+   "difficolta": "difficile",
+   "background": "mani_corsia"
+  },
+  "guerriero": {
+   "in_breve": "Sta in prima fila con spadone e armatura pesante, e regge i colpi.",
+   "per_chi": "Per chi gioca la prima volta o vuole combattere senza pensare agli incantesimi.",
+   "difficolta": "facile",
+   "background": "soldato"
+  },
+  "ladro": {
+   "in_breve": "Si nasconde, scassina e colpisce forte chi è distratto.",
+   "per_chi": "Per chi vuole muoversi molto, frugare e scegliere il momento giusto.",
+   "difficolta": "media",
+   "background": "criminale",
+   "maestria": 2
+  },
+  "mago": {
+   "in_breve": "Lancia da lontano gli incantesimi più vari, ma regge pochi colpi.",
+   "per_chi": "Per chi ama scegliere prima e trovare l’incantesimo giusto.",
+   "difficolta": "difficile",
+   "background": "sapiente"
+  },
+  "monaco": {
+   "in_breve": "Combatte senza armi e armatura, colpisce tante volte e dal secondo livello corre più degli altri.",
+   "per_chi": "Per chi vuole muoversi sempre e fare molti colpi piccoli.",
+   "difficolta": "media",
+   "background": "custode_soglia"
+  },
+  "paladino": {
+   "in_breve": "Sta in prima fila con l’armatura e cura con le mani.",
+   "per_chi": "Per chi vuole proteggere gli altri e colpire forte al momento giusto.",
+   "difficolta": "facile",
+   "background": "custode_soglia"
+  },
+  "ranger": {
+   "in_breve": "Colpisce bene da lontano, conosce il territorio e dal secondo livello usa un po’ di magia.",
+   "per_chi": "Per chi vuole esplorare e tenersi a distanza, con poca magia.",
+   "difficolta": "media",
+   "background": "minatore_pietragrigia"
+  },
+  "stregone": {
+   "in_breve": "Ha la magia nel sangue: conosce pochi incantesimi, ma dal secondo livello può lanciarli più spesso.",
+   "per_chi": "Per chi vuole pochi incantesimi preferiti e usarli fino in fondo.",
+   "difficolta": "difficile",
+   "background": "sapiente"
+  },
+  "warlock": {
+   "in_breve": "Ha stretto un patto: pochi incantesimi, ma tornano a ogni riposo breve.",
+   "per_chi": "Per chi vuole lanciare quasi sempre lo stesso colpo forte e scegliersi doti insolite.",
+   "difficolta": "media",
+   "background": "garante_carovane"
+  }
+ },
+ "poteri": {
+  "Imposizione delle mani": {
+   "tipo": "azione",
+   "risorsa": "mani",
+   "ricarica": "lungo",
+   "testo": "Tocchi qualcuno e gli ridai punti ferita dalla tua riserva: 5 punti per livello. Nella storia, con 5 punti puoi far passare una febbre."
+  },
+  "Percezione del divino": {
+   "nascosto": true
+  },
+  "Mani guaritrici degli aasimar": {
+   "nascosto": true
+  },
+  "Punizione divina": {
+   "tipo": "libero",
+   "usi": "1 slot"
+  },
+  "Dominio della Vita": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Dominio della Fornace": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Recupero arcano": {
+   "tipo": "fuori",
+   "risorsa": "recupero",
+   "ricarica": "lungo"
+  },
+  "Tradizione dell’Invocazione": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Tradizione della Divinazione": {
+   "tipo": "fuori",
+   "gruppo": "sottoclasse"
+  },
+  "Attacco furtivo": {
+   "tipo": "passivo",
+   "usi": "1 per turno"
+  },
+  "Azione scaltra": {
+   "tipo": "bonus"
+  },
+  "Recuperare energie": {
+   "tipo": "bonus",
+   "risorsa": "vento",
+   "ricarica": "breve"
+  },
+  "Azione impetuosa": {
+   "tipo": "libero",
+   "risorsa": "impeto",
+   "ricarica": "breve"
+  },
+  "Stile di difesa": {
+   "tipo": "passivo"
+  },
+  "Stile Difesa": {
+   "tipo": "passivo"
+  },
+  "Stile Duello": {
+   "tipo": "passivo"
+  },
+  "Versatile": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "versatile_*"
+  },
+  "Sensi acuti": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "testo": "Conosci l’abilità Percezione.",
+   "id": "sensi_acuti"
+  },
+  "Minaccioso": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "testo": "Conosci l’abilità Intimidire.",
+   "id": "minaccioso"
+  },
+  "Scurovisione 18 m.": {
+   "nome": "Scurovisione",
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "testo": "Al buio vedi fino a 18 metri.",
+   "id": "vista_*"
+  },
+  "Resilienza nanica": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "resilienza_nanica"
+  },
+  "Robustezza nanica": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "robustezza_nanica"
+  },
+  "Astuzia gnomesca": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "astuzia_gnomesca"
+  },
+  "Resistenza infernale": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "resistenza_infernale"
+  },
+  "Discendenza draconica del fuoco": {
+   "tipo": "passivo",
+   "gruppo": "razza"
+  },
+  "Resistenza celestiale": {
+   "tipo": "passivo",
+   "gruppo": "razza"
+  },
+  "Retaggio fatato": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "testo": "Nessuna magia può farti addormentare.",
+   "id": "retaggio_fatato_*"
+  },
+  "Fuga agile": {
+   "tipo": "bonus",
+   "gruppo": "razza",
+   "id": "fuga_agile"
+  },
+  "Furia dei piccoli": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "risorsa": "furia",
+   "ricarica": "breve",
+   "testo": "Il primo colpo contro chi è più grande di te fa 1 danno in più per livello."
+  },
+  "Una lingua in più.": {
+   "nascosto": true
+  },
+  "Trance": {
+   "nascosto": true
+  },
+  "Esperto minatore": {
+   "nascosto": true
+  },
+  "Fortuna": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "fortuna"
+  },
+  "Coraggio": {
+   "nascosto": true
+  },
+  "Inventore": {
+   "nascosto": true
+  },
+  "Tenacia": {
+   "nascosto": true
+  },
+  "Retaggio infernale": {
+   "nascosto": true
+  },
+  "Il respiro ti fuma, quando fa freddo.": {
+   "nascosto": true
+  },
+  "Portatore di luce": {
+   "nascosto": true
+  },
+  "Velocità 7,5 metri.": {
+   "nascosto": true
+  },
+  "Velocità 7,5 metri. L’armatura pesante non ti rallenta.": {
+   "nome": "Passo pesante",
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "testo": "L’armatura pesante non ti rallenta.",
+   "id": "passo_pesante"
+  },
+  "Un terzo slot di primo livello.": {
+   "nascosto": true
+  },
+  "Due slot di primo livello.": {
+   "nascosto": true
+  },
+  "L’armatura pesa troppo per la tua Forza: ti muovi di 3 metri in meno.": {
+   "nome": "Armatura troppo pesante",
+   "tipo": "passivo",
+   "testo": "La tua Forza non basta per la cotta di maglia: ti muovi di 3 metri in meno."
+  },
+  "Magia del patto": {
+   "tipo": "passivo",
+   "risorsa": "patto",
+   "ricarica": "breve"
+  },
+  "Un secondo slot del patto": {
+   "nascosto": true
+  },
+  "Benedizione dell’oscuro": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Conto aperto": {
+   "tipo": "reazione",
+   "risorsa": "conto",
+   "ricarica": "breve",
+   "gruppo": "sottoclasse"
+  },
+  "Voce nel pozzo": {
+   "tipo": "fuori",
+   "risorsa": "pozzo",
+   "ricarica": "lungo",
+   "gruppo": "sottoclasse",
+   "testo": "Tocchi un’acqua ferma e senti l’ultima frase detta lì vicino."
+  },
+  "Deflagrazione agonizzante": {
+   "tipo": "passivo",
+   "gruppo": "suppliche"
+  },
+  "Deflagrazione respingente": {
+   "tipo": "passivo",
+   "gruppo": "suppliche"
+  },
+  "Armatura delle ombre": {
+   "tipo": "azione",
+   "gruppo": "suppliche"
+  },
+  "Vigore immondo": {
+   "tipo": "azione",
+   "gruppo": "suppliche"
+  },
+  "Influenza seducente": {
+   "tipo": "passivo",
+   "gruppo": "suppliche"
+  },
+  "Vista dell’occulto": {
+   "tipo": "azione",
+   "gruppo": "suppliche"
+  },
+  "Patto della Lama": {
+   "tipo": "passivo"
+  },
+  "Patto del Tomo": {
+   "tipo": "passivo"
+  },
+  "Discendenza draconica": {
+   "tipo": "passivo",
+   "gruppo": "razza"
+  },
+  "Soffio": {
+   "nome": "Arma a soffio",
+   "tipo": "azione",
+   "risorsa": "soffio",
+   "ricarica": "breve",
+   "gruppo": "razza",
+   "id": "soffio"
+  },
+  "Sangue di drago rosso": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_rosso"
+  },
+  "Sangue di drago d’argento": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_argento"
+  },
+  "Sangue di drago bianco": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_bianco"
+  },
+  "Sangue di drago blu": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_blu"
+  },
+  "Sangue di drago di bronzo": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_bronzo"
+  },
+  "Sangue di drago nero": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_nero"
+  },
+  "Sangue di drago d’oro": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_oro"
+  },
+  "Sangue di drago d’ottone": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_ottone"
+  },
+  "Sangue di drago di rame": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_rame"
+  },
+  "Sangue di drago verde": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_verde"
+  },
+  "Ira": {
+   "tipo": "bonus",
+   "risorsa": "ira",
+   "ricarica": "lungo",
+   "testo": "Per un minuto fai 2 danni in più in mischia con la Forza, dimezzi i danni delle armi e hai vantaggio alle prove e ai tiri salvezza su Forza. Finisce prima se in un turno non attacchi e nessuno ti ferisce."
+  },
+  "Difesa senza armatura": {
+   "tipo": "passivo"
+  },
+  "Attacco irruento": {
+   "tipo": "libero",
+   "testo": "Prima di attaccare rinunci a difenderti: in quel turno colpisci in mischia con vantaggio, ma chi ti attacca ha vantaggio fino al tuo prossimo turno."
+  },
+  "Percezione del pericolo": {
+   "tipo": "passivo"
+  },
+  "Movimento veloce": {
+   "tipo": "passivo"
+  },
+  "Attacco extra": {
+   "tipo": "passivo"
+  },
+  "Frenesia": {
+   "tipo": "bonus",
+   "gruppo": "sottoclasse",
+   "testo": "Entri in ira con frenesia: dal turno dopo hai un attacco in mischia in più. Quando l’ira finisce hai svantaggio alle prove fino a un riposo lungo."
+  },
+  "Risacca": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse",
+   "usi": "1 per turno",
+   "testo": "In ira, chi colpisci in mischia arretra di 3 metri se non supera un tiro salvezza su Forza. Puoi spegnerla quando preferisci tenerlo vicino."
+  },
+  "Fiato lungo": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Esploratore nato": {
+   "tipo": "passivo",
+   "testo": "Nelle prove di Natura e Sopravvivenza, se le conosci, la competenza vale doppio."
+  },
+  "Due spade corte": {
+   "tipo": "bonus"
+  },
+  "Incantesimi": {
+   "tipo": "passivo"
+  },
+  "Tiro": {
+   "nome": "Stile Tiro",
+   "tipo": "passivo"
+  },
+  "Combattere con due armi": {
+   "nome": "Stile Due armi",
+   "tipo": "passivo"
+  },
+  "Difesa": {
+   "nome": "Stile Difesa",
+   "tipo": "passivo"
+  },
+  "Sterminatore di colossi": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse",
+   "usi": "1 per turno",
+   "testo": "Il tuo colpo fa 1d8 danni in più a chi è già ferito."
+  },
+  "Devastatore dell’orda": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse",
+   "usi": "1 per turno",
+   "testo": "Quando attacchi, colpisci anche un secondo nemico accanto al primo."
+  },
+  "Passo falso": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse",
+   "usi": "1 per turno",
+   "testo": "Chi colpisci subisce 1d4 danni in più e si muove di 3 metri in meno. Se era già rallentato o su terreno difficile, 1d8."
+  },
+  "Conosci il fondo": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Resilienza draconica": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Voce di bronzo": {
+   "tipo": "reazione",
+   "gruppo": "sottoclasse",
+   "risorsa": "bronzo",
+   "ricarica": "lungo",
+   "testo": "Quando un attacco ti colpisce togli al danno 1d6 più il Carisma."
+  },
+  "Rimbombo": {
+   "tipo": "bonus",
+   "gruppo": "sottoclasse",
+   "risorsa": "rimbombo",
+   "ricarica": "lungo",
+   "testo": "Accendilo prima di lanciare dardi o raggi con uno slot. Chi colpisci arretra di un metro e mezzo per ogni colpo, se non supera un tiro salvezza su Forza. Non vale per gli incantesimi ad area."
+  },
+  "Fonte di magia": {
+   "tipo": "bonus",
+   "risorsa": "stregoneria",
+   "ricarica": "lungo",
+   "testo": "Trasformi i punti stregoneria in uno slot, o uno slot in punti."
+  },
+  "Incantesimo rapido": {
+   "tipo": "bonus",
+   "usi": "2 punti stregoneria",
+   "testo": "Lanci con l’azione bonus un incantesimo da un’azione."
+  },
+  "Incantesimo potenziato": {
+   "tipo": "libero",
+   "usi": "1 punto stregoneria",
+   "testo": "Ritiri i dadi più bassi dei danni, al massimo quanti il tuo Carisma. Non vale per Dardo incantato."
+  },
+  "Incantesimo preciso": {
+   "tipo": "libero",
+   "usi": "1 punto stregoneria",
+   "testo": "I compagni presi in un tuo incantesimo ad area, al massimo quanti il tuo Carisma, superano il tiro salvezza."
+  },
+  "Incantesimo distante": {
+   "tipo": "libero",
+   "usi": "1 punto stregoneria",
+   "testo": "La gittata raddoppia; ciò che si lancia toccando arriva a 9 metri."
+  },
+  "Ispirazione bardica": {
+   "tipo": "bonus",
+   "risorsa": "ispirazione",
+   "ricarica": "lungo",
+   "testo": "Dai un d6 a un compagno entro 18 metri. Lo aggiunge a un attacco, a una prova o a un tiro salvezza, e si tira solo quando può cambiare l’esito."
+  },
+  "Factotum": {
+   "tipo": "passivo"
+  },
+  "Canto di riposo": {
+   "tipo": "passivo"
+  },
+  "Fonte di ispirazione": {
+   "tipo": "passivo"
+  },
+  "Competenze bonus": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Parole taglienti": {
+   "tipo": "reazione",
+   "gruppo": "sottoclasse",
+   "usi": "1 ispirazione",
+   "testo": "Quando un nemico entro 18 metri sta per colpire o per vincere una prova, togli il tuo dado al suo tiro. Vale anche per i danni di un colpo che butterebbe a terra un compagno."
+  },
+  "Orecchio di piazza": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Voce altrove": {
+   "tipo": "bonus",
+   "gruppo": "sottoclasse",
+   "usi": "1 ispirazione",
+   "testo": "Distrai un nemico entro 18 metri e quello più vicino a lui. Se non superano un tiro salvezza su Saggezza, fino al tuo prossimo turno non hanno reazioni e il loro primo attacco ha svantaggio."
+  },
+  "Arti marziali": {
+   "tipo": "bonus"
+  },
+  "Ki": {
+   "tipo": "passivo",
+   "risorsa": "ki",
+   "ricarica": "breve",
+   "testo": "I punti che spendi per le tue tecniche."
+  },
+  "Raffica di colpi": {
+   "tipo": "bonus",
+   "usi": "1 ki",
+   "testo": "Dopo aver attaccato dai due pugni."
+  },
+  "Difesa paziente": {
+   "tipo": "bonus",
+   "usi": "1 ki",
+   "testo": "Ti metti in guardia: chi ti attacca ha svantaggio."
+  },
+  "Passo del vento": {
+   "tipo": "bonus",
+   "usi": "1 ki",
+   "testo": "Scatti, o ti disimpegni. In quel turno salti il doppio."
+  },
+  "Movimento senza armatura": {
+   "tipo": "passivo"
+  },
+  "Colpo stordente": {
+   "tipo": "libero",
+   "usi": "1 ki",
+   "testo": "Quando colpisci in mischia, il nemico che non supera un tiro salvezza su Costituzione resta stordito fino alla fine del tuo prossimo turno."
+  },
+  "Tecnica della mano aperta": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Fiato condiviso": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse",
+   "usi": "1 per turno",
+   "testo": "Quando spendi ki, il compagno messo peggio entro 9 metri riceve punti ferita temporanei pari a 1 più la Saggezza, fino al tuo prossimo turno."
+  },
+  "Forma selvatica": {
+   "tipo": "azione",
+   "risorsa": "forma",
+   "ricarica": "breve",
+   "testo": "Diventi un lupo, un gatto o un topo gigante; dal quarto livello anche un coccodrillo. La bestia ha i suoi punti ferita: quando finiscono riprendi la tua forma. Da bestia non lanci incantesimi, ma quelli su cui ti concentri continuano."
+  },
+  "Trucchetto bonus": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Recupero naturale": {
+   "tipo": "fuori",
+   "gruppo": "sottoclasse",
+   "risorsa": "naturale",
+   "ricarica": "lungo",
+   "testo": "Durante un riposo breve recuperi slot per un totale di livelli pari a metà del tuo, per eccesso."
+  },
+  "Acqua sincera": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Polla": {
+   "tipo": "bonus",
+   "gruppo": "sottoclasse",
+   "usi": "1 trasformazione",
+   "testo": "Fai nascere una pozza larga 6 metri che dura un minuto. Rallenta i nemici, e la prima volta che un compagno ferito ci entra recupera 1d4 punti ferita."
+  },
+  "Fortuna: la sorte ti ha in simpatia.": {
+   "nascosto": true
+  },
+  "Vista nel buio profondo": {
+   "nome": "Scurovisione superiore",
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "vista_*"
+  },
+  "Agilità halfling": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "agilita_halfling"
+  },
+  "Resistenza implacabile": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "risorsa": "implacabile",
+   "ricarica": "lungo",
+   "id": "resistenza_implacabile"
+  },
+  "Presenza ultraterrena": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "presenza_ultraterrena"
+  },
+  "Lume": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "lume"
+  },
+  "Magia di casa": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "magia_elfi_alti"
+  },
+  "Passo dei boschi": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "passo_boschi"
+  },
+  "Voce del bosco": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "voce_bosco"
+  },
+  "Luci della città di sotto": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "luci_drow"
+  },
+  "Turni di guardia": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "addestramento_montagne"
+  },
+  "Furtività innata": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "furtivita_innata"
+  },
+  "Stomaco forte": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "stomaco_forte"
+  },
+  "Mani da bottega": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "mani_bottega"
+  },
+  "Passo da guado": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "passo_guado"
+  },
+  "Bagni d’inverno": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_freddo"
+  },
+  "Riflessi di strada": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "riflessi_strada"
+  },
+  "Attacchi selvaggi": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "attacchi_selvaggi"
+  },
+  "Schiena da cava": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "schiena_cava"
+  },
+  "Scarica di adrenalina": {
+   "tipo": "bonus",
+   "gruppo": "razza",
+   "risorsa": "adrenalina",
+   "ricarica": "breve",
+   "id": "scarica_adrenalina"
+  },
+  "Sangue abissale": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_abissale"
+  },
+  "Fiato velenoso": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "fiato_abissale"
+  },
+  "Sangue ctonio": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "sangue_ctonio"
+  },
+  "Mano fredda": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "mano_ctonia"
+  },
+  "Fuoco in mano": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "fuoco_infernale"
+  },
+  "Mano di luce": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "risorsa": "mano_luce",
+   "ricarica": "lungo",
+   "id": "mano_luce"
+  },
+  "Pelle dell’alba": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "pelle_alba"
+  },
+  "Fiamma del vespro": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "fiamma_vespro"
+  },
+  "Pelle del vespro": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "pelle_vespro"
+  },
+  "Passo sotto": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "risorsa": "sotto",
+   "ricarica": "breve",
+   "id": "passo_sotto"
+  },
+  "Passo da tetto": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "passo_tetti"
+  },
+  "Da un tetto all’altro": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "salto_tetti"
+  },
+  "Passo pesante": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "passo_pesante"
+  },
+  "Scurovisione superiore": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "vista_*"
+  },
+  "Illusionista nato": {
+   "tipo": "azione",
+   "gruppo": "razza",
+   "id": "inganno_foglie"
+  },
+  "Parlare con le piccole bestie": {
+   "tipo": "fuori",
+   "gruppo": "razza",
+   "id": "amici_piccoli",
+   "risorsa": "animali",
+   "ricarica": "lungo"
+  },
+  "Abilità in più": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "versatile_umano"
+  },
+  "Versatile umano": {
+   "nome": "Versatile",
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "umano_versatile"
+  },
+  "Ne hai viste tante": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "viste_tante"
+  },
+  "Ispirazione eroica": {
+   "tipo": "passivo",
+   "gruppo": "razza",
+   "id": "ispirazione_eroica",
+   "risorsa": "eroica",
+   "ricarica": "lungo"
+  },
+  "Tre slot di primo livello.": {
+   "nascosto": true
+  },
+  "Quattro slot di primo livello e due di secondo.": {
+   "nascosto": true
+  },
+  "Una terza ira al giorno.": {
+   "nascosto": true
+  },
+  "Tre punti stregoneria.": {
+   "nascosto": true
+  },
+  "I tuoi due slot del patto diventano di secondo livello.": {
+   "nascosto": true
+  },
+  "Critico migliorato": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Mani veloci": {
+   "tipo": "bonus",
+   "gruppo": "sottoclasse"
+  },
+  "Incanalare divinità": {
+   "tipo": "azione",
+   "gruppo": "sottoclasse",
+   "risorsa": "incanalare",
+   "ricarica": "breve"
+  },
+  "Incantesimi del giuramento": {
+   "tipo": "passivo",
+   "gruppo": "sottoclasse"
+  },
+  "Deviare proiettili": {
+   "tipo": "reazione"
+  },
+  "Patto della Catena": {
+   "tipo": "passivo"
+  }
+ }
+}

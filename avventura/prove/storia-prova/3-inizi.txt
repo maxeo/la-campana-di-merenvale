@@ -1,0 +1,51 @@
+// Gli inizi che ha solo chi si crea il personaggio.
+
+== inizio_campana | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da campana.»
+-> mercato
+
+== inizio_rete | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da rete.»
+-> mercato
+
+== inizio_corsia | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da corsia.»
+-> mercato
+
+== inizio_miniera | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da miniera.»
+-> mercato
+
+== inizio_tetti | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da tetti.»
+-> mercato
+
+== inizio_carico | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da carico.»
+-> mercato
+
+== inizio_commilitone | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da commilitone.»
+-> mercato
+
+== inizio_fede_buona | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da fede buona.»
+-> mercato
+
+== inizio_fede_neutra | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da fede neutra.»
+-> mercato
+
+== inizio_fede_malvagia | luogo: piazza
+! monete+6, entra fenwald
+Io: «Comincio da fede malvagia.»
+-> mercato

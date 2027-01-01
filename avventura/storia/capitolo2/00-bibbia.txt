@@ -1,0 +1,92 @@
+variabile alba: attesa, detto, taciuto, visita = attesa
+variabile sp_via: no, scala, grata, amico = no
+variabile sp_allarme: 0..1 = 0
+variabile sp_turno: 0..1 = 0
+variabile sp_pegno: no, copia, voce, privato = no
+variabile sp_favore: no, carte, libro, segreto, credito = no
+variabile sp_debito: 0..1 = 0
+variabile sp_grazia: 0..1 = 0
+variabile sp_ghigo: no, sospetta, sa, fiducia = no
+variabile sp_segreto: no, porta, lezione, borsa, patto, paura = no
+variabile sp_capo: murena, ghigo, guardie = murena
+variabile sp_banda: no, libera, presa, fuga = no
+variabile sp_dono: no, mantello, arnesi = no
+variabile sp_rifiuto: 0..1 = 0
+variabile sp_marea: 0..1 = 0
+variabile sp_rete: 0..1 = 0
+variabile sp_copia: 0..1 = 0
+variabile sp_prova: no, facchini, tallone, entrambi = no
+variabile sp_pane: no, avviso, vendita = no
+variabile sp_patto: 0..1 = 0
+oggetto sp_chiave: Chiave di bronzo | indizio | Trovata addosso a un annegato. Una tacca lunga sulla canna e due corte sul dente.
+oggetto sp_targa: Cartellino della cassa | indizio | Sotto il prezzo si legge ancora il numero della spedizione, diciassette.
+oggetto sp_quietanza: Quietanza del diciassette | indizio | Le due metà uniscono il fondo di Pietragrigia alla dispensa del palazzo ducale.
+oggetto sp_matrice: Tallone della spedizione | indizio | Carico diciassette. Addebito al turno di notte di Pietragrigia. Ricevuto a palazzo.
+oggetto sp_corvo: Soldo del passo | indizio | Un corvo impresso sopra la testa del Duca. Si cambia alla locanda di Alda Cinta.
+oggetto sp_mantello: Mantello elfico | Il cappuccio si chiude con un bottone di legno.
+oggetto sp_arnesi: Arnesi da scasso | Un rotolo di cuoio con le iniziali del fabbro cucite all’interno.
+variabile sp_viaggio: no, falesia, strada, guado = no
+variabile sp_fune: no, taglio, larga, volo = no
+// Come si è usciti dal no della barca: remo è con uno dei fratelli, argano senza insistere.
+variabile sp_accordo: no, remo, argano = no
+variabile sp_manovra: 0..1 = 0
+variabile sp_notte: 0..1 = 0
+variabile sp_perso: 0..1 = 0
+variabile sp_restituito: 0..1 = 0
+variabile sp_segno: 0..1 = 0
+variabile funerale: no, si = no
+variabile promessa: no, si = no
+parlante Alba: Madre Alba, custode del santuario di Santa Maren
+parlante Murena: La Murena, a capo della gilda di Sottoporto
+parlante Ghigo: Ghigo, suo nipote
+parlante Ivo: Ivo, esattore dei turni
+parlante Bice: Bice, scaricatrice di porto
+parlante Baffo: Un uomo con un baffo solo
+parlante Leda: Leda, lavandaia del Verno
+parlante Remo: Remo, battelliere della scogliera
+luogo scogliera: La salita a Santa Maren
+luogo teca: Il santuario di Santa Maren
+luogo brocche: Via delle Brocche
+luogo molo: Il molo delle reti
+luogo nove: Grata dei Nove
+luogo banchi: Il mercato nero di Sottoporto
+luogo tavolo: La sala della Murena
+luogo ponte: Il ponte delle paghe
+luogo pioggia: Il vicolo dei bottai
+luogo uscita: La porta di terra di Brel
+
+oggetto sp_lenzuolo: Il lenzuolo di Leda | indizio | Il Verno ha lasciato una fascia grigia sulla tela bianca.
+variabile sp_furto: 0..1 = 0
+
+tessera sp_brel | peso: 100 | titolo: Prima della partenza
+  [se soldi=argano] Appena fuori da Brel si sente ancora il cigolio dell’argano. Si ferma solo il tempo di sganciare un secchio e attaccare il successivo.
+  [se soldi=reparto & primo_letto=1] Sulla porta del nuovo reparto qualcuno ha scritto «Se cercate Tea, oggi si dorme». Sotto c’è il disegno di una brocca.
+  [se soldi=reparto] Dal porto è salito l’ultimo dei venti letti. Tea lo vuole sotto la finestra, per chi dovrà restarci a lungo.
+  [se soldi=meta] Nel magazzino le reti sono tutte da una parte. Gli altri dieci posti, per ora, sono segnati col gesso.
+  Tea ha rimesso in fila i venti letti. Fra il penultimo e il muro è riuscita a farci stare anche la cesta dei panni puliti.
+tessera sp_piazza | peso: 95 | titolo: Sotto la chiglia
+  [se sp_capo=ghigo] Il primo turno che Ghigo ha assegnato a Bice comincia dopo pranzo. Lei è scesa all’alba per controllare che non avesse fatto errori. Lui era già lì.
+  [se sp_capo=guardie] Le guardie hanno messo i sigilli sulle scale. Nell’acqua dietro la grata aspettano i pesci di rame, tutti con il muso rivolto verso il banco dei facchini.
+  La Murena ha fatto spostare la sedia accanto alla bilancia dei turni. Per reclamare una paga adesso basta attraversare la piazza.
+tessera sp_carte | peso: 90 | titolo: La partita
+  [se sp_grazia=1 & sp_ghigo=fiducia] Ghigo ha lasciato sul tavolo il foglio col punteggio. Il conto con la zia è chiuso, ma per la rivincita tiene pronta una seconda sedia.
+  [se sp_grazia=1] Al banco delle spugne il vecchio conto è stato cancellato. Ghigo racconta ancora come ha fatto a far sprecare un vento all’avversario.
+  [se visto.sp_aperte] Sul tavolo delle carte è rimasto un segno bianco. Da quando ha perso, Ghigo vuole imparare a mescolare con una mano sola.
+  [se visto.sp_scoperto] Ghigo ha chiesto la rivincita. Ha promesso di non guardare nel bicchiere e ha tolto i cucchiai dal tavolo.
+  [se sp_segreto!=no] La sera la Murena ha ricevuto un uomo che parte per il ballo. Per la prima volta da quando la conoscono, le hanno visto rifiutare una seconda fetta di pane.
+  Ghigo gioca con le spalle al banco della zia. Ogni tanto si gira a vedere se lei lo guarda.
+tessera sp_passaggio | peso: 85 | titolo: Chi aspetta al passo
+  [se fe_cintura] Sulla strada del passo il capo della banda tiene su i calzoni con una corda. La ragazza ha detto a Corvo di far pagare il passaggio anche a quelli di Brel.
+  [se sp_banda=libera] A Valdoro la ragazza della balestra è arrivata per prima. A Corvo consiglia di lasciar passare il gruppo di Brel dalla porta principale.
+  [se sp_banda=presa] Negli uffici della ronda c’è una testimonianza che il procuratore degli appalti avrebbe voluto comprare. Il capitano ha ordinato di farne una seconda copia.
+  Nel canale dei bottai i ragazzi di Brel pescano col cestino legato a una corda. Da quando sanno della borsa, in quel punto non si trova un posto libero.
+tessera sp_casa | peso: 80 | titolo: La luce in cucina
+  [se alba=detto] Madre Alba si è tolta dal turno di stanotte. Prima di coricarsi si è ricordata di alzare il chiavistello del cancello di sotto.
+  [se alba=taciuto] La finestra della cucina resta accesa. C’è ancora tempo, tornando a Brel, per bussare.
+  [se alba=visita] Al santuario hanno preparato due posti per cena. Il secondo è per chi viene a dare il cambio.
+  La nave delle candele si è fermata appena fuori dal porto. Alba ha avvicinato un’altra luce al bordo della teca.
+tessera sp_viatico | peso: 75 | titolo: La via di Pietragrigia
+  [se sp_debito=1] La gilda ha promesso di fornire aria per la discesa. Per la prima fiala c’è già un favore da restituire, per le altre ci sarà altro lavoro da fare.
+  [se sp_prova=entrambi] Il tallone del viaggio e la quietanza sono in due tasche diverse. Se a Pietragrigia qualcuno nega di aver pagato la consegna, una copia può restare alla miniera.
+  [se ha.sp_lenzuolo] Quando il lenzuolo di Leda si asciuga, la striscia di fango diventa dura come la corteccia. La stoffa si piega solo dove è rimasta bianca.
+  La miniera che tutti dicono chiusa ha pagato il viaggio della Lacrima fino al palazzo del Duca. A Pietragrigia qualcuno deve aver firmato quell’ordine.

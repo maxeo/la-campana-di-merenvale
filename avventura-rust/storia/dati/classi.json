@@ -1,0 +1,895 @@
+{
+ "paladino": {
+  "nome": "Paladino",
+  "nomi": {
+   "m": "Paladino",
+   "f": "Paladina",
+   "n": "Paladino"
+  },
+  "ruolo": "sera",
+  "dv": 10,
+  "ts": [
+   "sag",
+   "car"
+  ],
+  "quante": 2,
+  "abilita": [
+   "atletica",
+   "intimidire",
+   "intuizione",
+   "medicina",
+   "persuasione",
+   "religione"
+  ],
+  "priorita": [
+   "for",
+   "car",
+   "cos",
+   "sag",
+   "des",
+   "int"
+  ],
+  "armatura": "pesante",
+  "armi": [
+   "spada_lunga",
+   "giavellotto"
+  ],
+  "stile": "mischia",
+  "tratti": [
+   "Imposizione delle mani: 5 punti ferita al giorno da distribuire col tocco. Con 5 punti cura anche una malattia.",
+   "Percezione del divino: senti il sacro e il profano intorno a te."
+  ],
+  "quantiTrucchetti": 0,
+  "trucchetti": [],
+  "incantesimi": [
+   "benedizione",
+   "comando",
+   "cura_ferite",
+   "eroismo",
+   "favore_divino",
+   "individuazione_bene_male",
+   "protezione_bene_male",
+   "scudo_fede",
+   "individuazione_magico",
+   "individuazione_malattie_veleni",
+   "purificare_cibo_bevande"
+  ],
+  "aiuti": {
+   "for": "Colpire e fare male con la spada; con meno di 13 l’armatura ti rallenta.",
+   "des": "Agire prima ed evitare fiamme ed esplosioni. Con l’armatura pesante non alza la difesa.",
+   "cos": "Più punti ferita.",
+   "int": "Conoscere storia e religione, seguire gli indizi.",
+   "sag": "Accorgerti di chi mente e resistere agli incantesimi della mente.",
+   "car": "Convincere le persone e, più avanti, lanciare i tuoi incantesimi."
+  }
+ },
+ "chierico": {
+  "nome": "Chierico",
+  "nomi": {
+   "m": "Chierico",
+   "f": "Chierica",
+   "n": "Chierico"
+  },
+  "ruolo": "sera",
+  "dv": 8,
+  "ts": [
+   "sag",
+   "car"
+  ],
+  "quante": 2,
+  "abilita": [
+   "intuizione",
+   "medicina",
+   "persuasione",
+   "religione",
+   "storia"
+  ],
+  "priorita": [
+   "sag",
+   "for",
+   "cos",
+   "car",
+   "des",
+   "int"
+  ],
+  "armatura": "pesante",
+  "armi": [
+   "mazza"
+  ],
+  "stile": "cura",
+  "incCar": "sag",
+  "trucchetti": [
+   "fiamma_sacra",
+   "guida",
+   "luce",
+   "resistenza",
+   "salvare_morenti",
+   "riparare",
+   "taumaturgia"
+  ],
+  "incantesimi": [
+   "anatema",
+   "comando",
+   "dardo_tracciante",
+   "individuazione_bene_male",
+   "infliggi_ferite",
+   "parola_guaritrice",
+   "protezione_bene_male",
+   "santuario",
+   "scudo_fede",
+   "creare_distruggere_acqua",
+   "individuazione_magico",
+   "individuazione_malattie_veleni",
+   "purificare_cibo_bevande"
+  ],
+  "sempre": [
+   "benedizione",
+   "cura_ferite"
+  ],
+  "tratti": [
+   "Dominio della Vita: gli incantesimi di cura ridanno 2 punti ferita in più, più il livello dello slot: 3 al primo livello. Benedizione e Cura ferite sono sempre preparati."
+  ],
+  "quantiTrucchetti": 3,
+  "predefiniti": {
+   "trucchetti": [
+    "fiamma_sacra",
+    "guida",
+    "luce"
+   ],
+   "incantesimi": [
+    "parola_guaritrice",
+    "dardo_tracciante",
+    "scudo_fede",
+    "santuario",
+    "infliggi_ferite",
+    "anatema"
+   ]
+  },
+  "aiuti": {
+   "for": "Colpire con la mazza; con meno di 13 l’armatura ti rallenta.",
+   "des": "Agire prima ed evitare fiamme ed esplosioni. Con l’armatura pesante non alza la difesa.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "Conoscere storia e religione, seguire gli indizi.",
+   "sag": "La forza dei tuoi incantesimi: cure più grandi, più incantesimi preparati.",
+   "car": "Convincere le persone."
+  }
+ },
+ "mago": {
+  "nome": "Mago",
+  "nomi": {
+   "m": "Mago",
+   "f": "Maga",
+   "n": "Mago"
+  },
+  "ruolo": "fenwald",
+  "dv": 6,
+  "ts": [
+   "int",
+   "sag"
+  ],
+  "quante": 2,
+  "abilita": [
+   "arcano",
+   "indagare",
+   "intuizione",
+   "medicina",
+   "religione",
+   "storia"
+  ],
+  "priorita": [
+   "int",
+   "des",
+   "cos",
+   "sag",
+   "car",
+   "for"
+  ],
+  "armatura": "nessuna",
+  "armi": [
+   "pugnale"
+  ],
+  "stile": "distanza",
+  "incCar": "int",
+  "trucchetti": [
+   "colpo_accurato",
+   "dardo_fuoco",
+   "fiotto_acido",
+   "luce",
+   "luci_danzanti",
+   "mano_magica",
+   "raggio_gelo",
+   "spruzzo_velenoso",
+   "stretta_folgorante",
+   "tocco_gelido",
+   "illusione_minore",
+   "messaggio",
+   "prestidigitazione",
+   "riparare"
+  ],
+  "incantesimi": [
+   "armatura_magica",
+   "charme_persone",
+   "dardo_incantato",
+   "mani_brucianti",
+   "nube_nebbia",
+   "onda_tonante",
+   "passo_veloce",
+   "protezione_bene_male",
+   "risata_incontenibile",
+   "ritirata_rapida",
+   "scudo",
+   "sonno",
+   "spruzzo_colorato",
+   "unto",
+   "vita_falsata",
+   "allarme",
+   "caduta_morbida",
+   "camuffare_se_stesso",
+   "comprensione_linguaggi",
+   "disco_fluttuante",
+   "identificare",
+   "immagine_silenziosa",
+   "individuazione_magico",
+   "saltare",
+   "scritto_illusorio",
+   "servitore_inosservato",
+   "trova_famiglio"
+  ],
+  "sempre": [],
+  "tratti": [
+   "Recupero arcano: una volta al giorno, con un riposo breve, riprendi uno slot."
+  ],
+  "quantiTrucchetti": 3,
+  "predefiniti": {
+   "trucchetti": [
+    "raggio_gelo",
+    "dardo_fuoco",
+    "luce"
+   ],
+   "incantesimi": [
+    "dardo_incantato",
+    "armatura_magica",
+    "scudo",
+    "mani_brucianti",
+    "sonno",
+    "unto"
+   ]
+  },
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, liberarti da una rete.",
+   "des": "Farti colpire di meno, perché non porti armatura, e agire prima.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "La forza dei tuoi incantesimi: colpisci più spesso e ne prepari di più.",
+   "sag": "Accorgerti di trappole e bugie, resistere agli incantesimi della mente.",
+   "car": "Convincere le persone."
+  }
+ },
+ "ladro": {
+  "nome": "Ladro",
+  "nomi": {
+   "m": "Ladro",
+   "f": "Ladra",
+   "n": "Ladro"
+  },
+  "ruolo": "pizzik",
+  "dv": 8,
+  "ts": [
+   "des",
+   "int"
+  ],
+  "quante": 4,
+  "abilita": [
+   "acrobazia",
+   "atletica",
+   "furtivita",
+   "indagare",
+   "inganno",
+   "intimidire",
+   "intrattenere",
+   "intuizione",
+   "percezione",
+   "persuasione",
+   "rapidita"
+  ],
+  "priorita": [
+   "des",
+   "cos",
+   "car",
+   "int",
+   "sag",
+   "for"
+  ],
+  "armatura": "leggera",
+  "armi": [
+   "spada_corta",
+   "arco_corto"
+  ],
+  "stile": "distanza",
+  "tratti": [
+   "Attacco furtivo: 1d6 in più una volta per turno, con vantaggio o con un alleato accanto al bersaglio."
+  ],
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, arrampicarti.",
+   "des": "Quasi tutto: colpire, difenderti, nasconderti, scassinare, agire prima.",
+   "cos": "Più punti ferita.",
+   "int": "Cercare indizi e capire come funzionano le cose.",
+   "sag": "Accorgerti di trappole, agguati e bugie.",
+   "car": "Ingannare e convincere le persone."
+  }
+ },
+ "guerriero": {
+  "nome": "Guerriero",
+  "nomi": {
+   "m": "Guerriero",
+   "f": "Guerriera",
+   "n": "Guerriero"
+  },
+  "ruolo": "pizzik",
+  "dv": 10,
+  "ts": [
+   "for",
+   "cos"
+  ],
+  "quante": 2,
+  "abilita": [
+   "acrobazia",
+   "atletica",
+   "intimidire",
+   "intuizione",
+   "percezione",
+   "sopravvivenza",
+   "storia"
+  ],
+  "priorita": [
+   "for",
+   "cos",
+   "des",
+   "sag",
+   "car",
+   "int"
+  ],
+  "armatura": "due_mani",
+  "armi": [
+   "spada_due_mani",
+   "balestra"
+  ],
+  "stile": "mischia",
+  "tratti": [
+   "Recuperare energie: una volta per riposo, azione bonus, ridai a te stesso 1d10 + livello punti ferita.",
+   "Stile di difesa: +1 alla Classe Armatura."
+  ],
+  "aiuti": {
+   "for": "Colpire e fare male con lo spadone; con meno di 13 l’armatura ti rallenta.",
+   "des": "Tirare con la balestra e agire prima. Con l’armatura pesante non alza la difesa.",
+   "cos": "Più punti ferita: stai in prima fila.",
+   "int": "Conoscere la storia e seguire gli indizi.",
+   "sag": "Accorgerti dei pericoli e resistere agli incantesimi della mente.",
+   "car": "Intimidire e convincere le persone."
+  }
+ },
+ "barbaro": {
+  "nome": "Barbaro",
+  "nomi": {
+   "m": "Barbaro",
+   "f": "Barbara",
+   "n": "Barbaro"
+  },
+  "ruolo": "pizzik",
+  "dv": 12,
+  "ts": [
+   "for",
+   "cos"
+  ],
+  "quante": 2,
+  "abilita": [
+   "atletica",
+   "intimidire",
+   "natura",
+   "percezione",
+   "sopravvivenza"
+  ],
+  "priorita": [
+   "for",
+   "cos",
+   "des",
+   "sag",
+   "car",
+   "int"
+  ],
+  "armatura": "nessuna",
+  "armi": [
+   "ascia_bipenne",
+   "giavellotto"
+  ],
+  "stile": "mischia",
+  "tratti": [
+   "Ira: con l’azione bonus, due volte per riposo lungo. Per un minuto fai 2 danni in più in mischia con la Forza, dimezzi i danni delle armi e hai vantaggio alle prove e ai tiri salvezza su Forza. Finisce prima se in un turno non attacchi e nessuno ti ferisce.",
+   "Difesa senza armatura: la tua Classe Armatura è 10 più Destrezza e Costituzione."
+  ],
+  "aiuti": {
+   "for": "Colpire e fare male, spingere, liberarti da una presa.",
+   "des": "Farti colpire di meno e agire prima.",
+   "cos": "Più punti ferita e una difesa più alta: per te vale come un’armatura.",
+   "int": "Ti serve poco: cercare indizi, conoscere la storia.",
+   "sag": "Accorgerti dei pericoli e resistere agli incantesimi della mente.",
+   "car": "Intimidire e convincere le persone."
+  }
+ },
+ "bardo": {
+  "nome": "Bardo",
+  "nomi": {
+   "m": "Bardo",
+   "f": "Barda",
+   "n": "Bardo"
+  },
+  "quantiTrucchetti": 2,
+  "trucchetti": [
+   "beffa_crudele",
+   "colpo_accurato",
+   "luce",
+   "luci_danzanti",
+   "mano_magica",
+   "illusione_minore",
+   "messaggio",
+   "prestidigitazione",
+   "riparare"
+  ],
+  "incantesimi": [
+   "amicizia_animali",
+   "anatema",
+   "charme_persone",
+   "cura_ferite",
+   "eroismo",
+   "luminescenza",
+   "onda_tonante",
+   "parola_guaritrice",
+   "passo_veloce",
+   "risata_incontenibile",
+   "sonno",
+   "caduta_morbida",
+   "camuffare_se_stesso",
+   "comprensione_linguaggi",
+   "identificare",
+   "immagine_silenziosa",
+   "individuazione_magico",
+   "parlare_animali",
+   "scritto_illusorio",
+   "servitore_inosservato"
+  ],
+  "ruolo": "pizzik",
+  "dv": 8,
+  "ts": [
+   "des",
+   "car"
+  ],
+  "quante": 3,
+  "abilita": [
+   "acrobazia",
+   "arcano",
+   "atletica",
+   "furtivita",
+   "indagare",
+   "inganno",
+   "intimidire",
+   "intrattenere",
+   "intuizione",
+   "medicina",
+   "natura",
+   "percezione",
+   "persuasione",
+   "rapidita",
+   "religione",
+   "sopravvivenza",
+   "storia"
+  ],
+  "priorita": [
+   "car",
+   "des",
+   "cos",
+   "sag",
+   "int",
+   "for"
+  ],
+  "armatura": "leggera",
+  "armi": [
+   "stocco",
+   "pugnale"
+  ],
+  "stile": "distanza",
+  "incCar": "car",
+  "sempre": [],
+  "tratti": [
+   "Ispirazione bardica: con l’azione bonus dai a un compagno entro 18 metri un d6. Lo aggiunge a un attacco, a una prova o a un tiro salvezza, e si tira solo quando può cambiare l’esito. Puoi farlo tante volte quanto il tuo Carisma; tornano con un riposo lungo."
+  ],
+  "conosciuti": 4,
+  "predefiniti": {
+   "trucchetti": [
+    "beffa_crudele",
+    "mano_magica"
+   ],
+   "incantesimi": [
+    "cura_ferite",
+    "sonno",
+    "risata_incontenibile",
+    "charme_persone"
+   ]
+  },
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, liberarti da una rete.",
+   "des": "Colpire con stocco e pugnale, farti colpire di meno e agire prima.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "Cercare indizi e ricordare cose studiate.",
+   "sag": "Accorgerti di trappole e bugie, resistere agli incantesimi della mente.",
+   "car": "La forza dei tuoi incantesimi, quante ispirazioni puoi dare, e convincere le persone."
+  }
+ },
+ "druido": {
+  "nome": "Druido",
+  "nomi": {
+   "m": "Druido",
+   "f": "Druida",
+   "n": "Druido"
+  },
+  "quantiTrucchetti": 2,
+  "trucchetti": [
+   "guida",
+   "produrre_fiamma",
+   "randello_incantato",
+   "resistenza",
+   "spruzzo_velenoso",
+   "artificio_druidico",
+   "riparare"
+  ],
+  "incantesimi": [
+   "amicizia_animali",
+   "bacche_benefiche",
+   "charme_persone",
+   "cura_ferite",
+   "intralciare",
+   "luminescenza",
+   "nube_nebbia",
+   "onda_tonante",
+   "parola_guaritrice",
+   "passo_veloce",
+   "creare_distruggere_acqua",
+   "individuazione_magico",
+   "individuazione_malattie_veleni",
+   "parlare_animali",
+   "purificare_cibo_bevande",
+   "saltare"
+  ],
+  "ruolo": "sera",
+  "dv": 8,
+  "ts": [
+   "int",
+   "sag"
+  ],
+  "quante": 2,
+  "abilita": [
+   "arcano",
+   "intuizione",
+   "medicina",
+   "natura",
+   "percezione",
+   "religione",
+   "sopravvivenza"
+  ],
+  "priorita": [
+   "sag",
+   "cos",
+   "des",
+   "int",
+   "car",
+   "for"
+  ],
+  "armatura": "leggera_scudo",
+  "armi": [
+   "scimitarra"
+  ],
+  "stile": "mischia",
+  "incCar": "sag",
+  "sempre": [],
+  "tratti": [],
+  "predefiniti": {
+   "trucchetti": [
+    "produrre_fiamma",
+    "guida"
+   ],
+   "incantesimi": [
+    "cura_ferite",
+    "intralciare",
+    "luminescenza",
+    "onda_tonante",
+    "parola_guaritrice",
+    "bacche_benefiche"
+   ]
+  },
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, liberarti da una rete.",
+   "des": "Farti colpire di meno, agire prima e colpire con la scimitarra.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "Conoscere la natura e capire la magia.",
+   "sag": "La forza dei tuoi incantesimi e quanti ne prepari. E accorgerti di trappole e bugie.",
+   "car": "Convincere o ingannare le persone."
+  }
+ },
+ "monaco": {
+  "nome": "Monaco",
+  "nomi": {
+   "m": "Monaco",
+   "f": "Monaca",
+   "n": "Monaco"
+  },
+  "ruolo": "sera",
+  "dv": 8,
+  "ts": [
+   "for",
+   "des"
+  ],
+  "quante": 2,
+  "abilita": [
+   "acrobazia",
+   "atletica",
+   "furtivita",
+   "intuizione",
+   "religione",
+   "storia"
+  ],
+  "priorita": [
+   "des",
+   "sag",
+   "cos",
+   "for",
+   "int",
+   "car"
+  ],
+  "armatura": "nessuna",
+  "armi": [
+   "spada_corta",
+   "arti_marziali",
+   "dardo"
+  ],
+  "stile": "mischia",
+  "tratti": [
+   "Arti marziali: pugni e calci usano la Destrezza. Dopo un attacco in mischia puoi darne un altro con l’azione bonus.",
+   "Difesa senza armatura: la tua Classe Armatura è 10 più Destrezza e Saggezza."
+  ],
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, arrampicarti.",
+   "des": "Quasi tutto: colpire, difenderti, agire prima.",
+   "cos": "Più punti ferita.",
+   "int": "Cercare indizi e ricordare cose studiate.",
+   "sag": "La tua difesa e la forza delle tue tecniche. E accorgerti di trappole e bugie.",
+   "car": "Convincere o ingannare le persone."
+  }
+ },
+ "ranger": {
+  "nome": "Ranger",
+  "nomi": {
+   "m": "Ranger",
+   "f": "Ranger",
+   "n": "Ranger"
+  },
+  "ruolo": "pizzik",
+  "dv": 10,
+  "ts": [
+   "for",
+   "des"
+  ],
+  "quante": 3,
+  "abilita": [
+   "atletica",
+   "furtivita",
+   "indagare",
+   "intuizione",
+   "natura",
+   "percezione",
+   "sopravvivenza"
+  ],
+  "priorita": [
+   "des",
+   "sag",
+   "cos",
+   "for",
+   "int",
+   "car"
+  ],
+  "armatura": "leggera",
+  "armi": [
+   "spada_corta",
+   "spada_corta",
+   "arco_lungo"
+  ],
+  "stile": "distanza",
+  "tratti": [
+   "Esploratore nato: la costa è il tuo terreno. Nelle prove di Natura e Sopravvivenza, se le conosci, il bonus di competenza vale doppio.",
+   "Due spade corte: dopo un attacco con la prima puoi colpire con l’altra usando l’azione bonus."
+  ],
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, arrampicarti.",
+   "des": "Quasi tutto: tirare con l’arco, colpire con le spade, difenderti, agire prima.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "Conoscere la natura e cercare indizi.",
+   "sag": "La forza dei tuoi incantesimi dal secondo livello, e accorgerti di trappole e bugie.",
+   "car": "Convincere o ingannare le persone."
+  }
+ },
+ "stregone": {
+  "nome": "Stregone",
+  "nomi": {
+   "m": "Stregone",
+   "f": "Stregona",
+   "n": "Stregone"
+  },
+  "quantiTrucchetti": 4,
+  "trucchetti": [
+   "colpo_accurato",
+   "dardo_fuoco",
+   "fiotto_acido",
+   "luce",
+   "luci_danzanti",
+   "mano_magica",
+   "raggio_gelo",
+   "spruzzo_velenoso",
+   "stretta_folgorante",
+   "tocco_gelido",
+   "illusione_minore",
+   "messaggio",
+   "prestidigitazione",
+   "riparare"
+  ],
+  "incantesimi": [
+   "armatura_magica",
+   "charme_persone",
+   "dardo_incantato",
+   "mani_brucianti",
+   "nube_nebbia",
+   "onda_tonante",
+   "ritirata_rapida",
+   "scudo",
+   "sonno",
+   "spruzzo_colorato",
+   "vita_falsata",
+   "caduta_morbida",
+   "camuffare_se_stesso",
+   "comprensione_linguaggi",
+   "immagine_silenziosa",
+   "individuazione_magico",
+   "saltare"
+  ],
+  "ruolo": "fenwald",
+  "dv": 6,
+  "ts": [
+   "cos",
+   "car"
+  ],
+  "quante": 2,
+  "abilita": [
+   "arcano",
+   "inganno",
+   "intimidire",
+   "intuizione",
+   "persuasione",
+   "religione"
+  ],
+  "priorita": [
+   "car",
+   "cos",
+   "des",
+   "sag",
+   "int",
+   "for"
+  ],
+  "armatura": "nessuna",
+  "armi": [
+   "pugnale",
+   "balestra"
+  ],
+  "stile": "distanza",
+  "incCar": "car",
+  "sempre": [],
+  "tratti": [],
+  "conosciuti": 2,
+  "predefiniti": {
+   "trucchetti": [
+    "dardo_fuoco",
+    "stretta_folgorante",
+    "luce",
+    "prestidigitazione"
+   ],
+   "incantesimi": [
+    "mani_brucianti",
+    "scudo"
+   ]
+  },
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, liberarti da una rete.",
+   "des": "Farti colpire di meno, agire prima e colpire con pugnale e balestra.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "Cercare indizi e capire la magia.",
+   "sag": "Accorgerti di trappole e bugie, resistere agli incantesimi della mente.",
+   "car": "La forza dei tuoi incantesimi, e convincere o ingannare le persone."
+  }
+ },
+ "warlock": {
+  "nome": "Warlock",
+  "nomi": {
+   "m": "Warlock",
+   "f": "Warlock",
+   "n": "Warlock"
+  },
+  "ruolo": "pizzik",
+  "dv": 8,
+  "ts": [
+   "sag",
+   "car"
+  ],
+  "quante": 2,
+  "abilita": [
+   "arcano",
+   "indagare",
+   "inganno",
+   "intimidire",
+   "natura",
+   "religione",
+   "storia"
+  ],
+  "priorita": [
+   "car",
+   "des",
+   "cos",
+   "sag",
+   "int",
+   "for"
+  ],
+  "armatura": "leggera",
+  "armi": [
+   "pugnale",
+   "balestra"
+  ],
+  "stile": "distanza",
+  "incCar": "car",
+  "trucchetti": [
+   "colpo_accurato",
+   "deflagrazione_occulta",
+   "mano_magica",
+   "spruzzo_velenoso",
+   "tocco_gelido",
+   "illusione_minore",
+   "prestidigitazione"
+  ],
+  "incantesimi": [
+   "charme_persone",
+   "intimorire_infernale",
+   "protezione_bene_male",
+   "ritirata_rapida",
+   "comprensione_linguaggi",
+   "scritto_illusorio",
+   "servitore_inosservato"
+  ],
+  "sempre": [],
+  "tratti": [
+   "Magia del patto: hai pochi slot, ma tornano tutti con ogni riposo, anche breve."
+  ],
+  "quantiTrucchetti": 2,
+  "conosciuti": 2,
+  "predefiniti": {
+   "trucchetti": [
+    "deflagrazione_occulta",
+    "illusione_minore"
+   ],
+   "incantesimi": [
+    "intimorire_infernale",
+    "comprensione_linguaggi"
+   ]
+  },
+  "aiuti": {
+   "for": "Ti serve poco: spingere, sollevare, liberarti da una rete.",
+   "des": "Farti colpire di meno, agire prima e colpire con pugnale e balestra.",
+   "cos": "Più punti ferita e meno rischio di perdere la concentrazione.",
+   "int": "Cercare indizi e capire la magia.",
+   "sag": "Accorgerti di trappole e bugie, resistere agli incantesimi della mente.",
+   "car": "La forza dei tuoi incantesimi, e convincere o ingannare le persone."
+  }
+ }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "merenvale"
+version.workspace = true
+edition.workspace = true
+
+# Il gioco a sé stante usa solo la libreria, senza rete: default-features = false.
+[features]
+default = ["server"]
+server = ["dep:axum", "dep:tokio"]
+
+[[bin]]
+name = "merenvale"
+path = "src/main.rs"
+required-features = ["server"]
+
+[dependencies]
+regole = { path = "../regole" }
+storia = { path = "../storia" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+axum = { version = "0.8", optional = true, default-features = false, features = ["http1", "tokio", "ws"] }
+tokio = { version = "1", optional = true, features = ["rt-multi-thread", "net", "fs", "macros", "time", "io-util", "sync"] }

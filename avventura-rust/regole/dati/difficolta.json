@@ -1,0 +1,72 @@
+{
+  "predefinita": "equilibrata",
+  "livelli": [
+    { "id": "racconto", "nome": "Racconto", "testo": "Per chi vuole seguire la storia più che combattere.", "prove": -2, "nemici": { "vita": 0.8, "colpire": -2, "temporanei": 4 }, "viaggi": { "ore": 0.6, "massimo": 2, "fasce": [0.6, 0.9, 1.1, 1.4], "sfinimento": { "cd": 5, "veglia": [1, 1], "massimo": 3 } } },
+    { "id": "equilibrata", "nome": "Equilibrata", "testo": "Storia e scontri alla pari. Consigliata.", "prove": 0, "nemici": { "vita": 1.1, "colpire": 1 }, "viaggi": { "ore": 1, "massimo": 4, "fasce": [1, 1, 1, 1], "sfinimento": { "cd": 10, "veglia": [1, 2], "massimo": 6 } } },
+    { "id": "tattica", "nome": "Tattica", "testo": "Per chi ama combattere e ragionare a ogni turno.", "prove": 0, "nemici": { "vita": 1.2, "colpire": 2, "danni": 1, "astuzia": 1 }, "viaggi": { "ore": 1.3, "massimo": 4, "fasce": [1.25, 1.1, 1, 0.8], "sfinimento": { "cd": 10, "veglia": [1, 2], "massimo": 6 } } },
+    { "id": "implacabile", "nome": "Implacabile", "testo": "Per chi vuole scontri duri: ogni errore costa.", "prove": 1, "nemici": { "vita": 1.25, "colpire": 3, "danni": 1, "astuzia": 2 }, "viaggi": { "ore": 1.6, "massimo": 4, "fasce": [1.5, 1.2, 0.95, 0.6], "sfinimento": { "cd": 10, "veglia": [1, 2], "massimo": 6 } } }
+  ],
+  "viaggi": {
+    "ore": { "marcia": 0.05, "campo": 0.025 },
+    "strade": [
+      { "nome": "senza incontri", "ore": 0, "fasce": [1, 1, 1, 1] },
+      { "nome": "sicura", "ore": 0.6, "fasce": [0.5, 0.8, 1.2, 1.4] },
+      { "nome": "normale", "ore": 1, "fasce": [1, 1, 1, 1] },
+      { "nome": "pericolosa", "ore": 1.5, "fasce": [1.5, 1.2, 0.9, 0.7] }
+    ],
+    "fasce": {
+      "nomi": ["pericolo", "ostacolo", "stranezza", "aiuto"],
+      "base": [29, 25, 25, 19],
+      "minimo": 5,
+      "pericolo_massimo": 60,
+      "limiti": [0.25, 4],
+      "notte": [1.3, 0.7, 1.2, 0.7],
+      "terreni": { "palude": [1, 1.3, 1, 1], "montagna": [1, 1.3, 1, 1], "fango": [1, 1.3, 1, 1], "bosco": [1, 1, 1.3, 1], "costa": [1, 1, 1.2, 1], "mare": [1, 1, 1.2, 1] },
+      "gruppo": {
+        "guida": [0.9, 0.85, 1, 1],
+        "sopravvivenza": [1, 0.9, 1, 1],
+        "privilegio": [0.9, 1, 1, 1],
+        "forzata": [1.1, 1.1, 1, 1],
+        "sfinito": [1.1, 1.1, 1, 1],
+        "fame": [1, 1.1, 1, 1]
+      }
+    },
+    "casuali": 2,
+    "guide": ["ranger", "druido"],
+    "privilegi": { "bestie": ["mandriano"], "cerca": ["cuoco_bordo", "gente_rete"], "sconto": ["gente_banco"] },
+    "cibo": {
+      "prezzo": 1,
+      "sconto": 0.67,
+      "in_partenza": 3,
+      "cerca": { "pianura": 12, "costa": 12, "bosco": 10, "collina": 13, "sentiero": 13, "palude": 14, "fango": 15, "montagna": 16 }
+    },
+    "riposano_senza_dormire": ["elfo"]
+  },
+  "scontri": {
+    "fontana": {
+      "equilibrata": { "vita": 1, "colpire": 0 },
+      "tattica": { "vita": 1.1, "colpire": 1, "danni": -1, "attacchi": 2, "iniziativa": 3, "civili": 0 },
+      "implacabile": { "vita": 1.1, "colpire": 6, "danni": -1, "attacchi": 3, "iniziativa": 15, "civili": -6 }
+    },
+    "cisterna": {
+      "equilibrata": { "vita": 1 },
+      "tattica": { "in_piu": [{ "tipo": "ratto", "x": 13, "y": 5, "gruppo": "topi", "sveglio": false }, { "tipo": "ratto", "x": 11, "y": 1, "gruppo": "topi", "sveglio": false }, { "tipo": "ratto", "x": 14, "y": 3, "gruppo": "topi", "sveglio": false, "fino": 4 }] },
+      "implacabile": { "in_piu": [{ "tipo": "ratto", "x": 13, "y": 5, "gruppo": "topi", "sveglio": false }, { "tipo": "ratto", "x": 11, "y": 1, "gruppo": "topi", "sveglio": false }, { "tipo": "annegato", "x": 20, "y": 5, "gruppo": "annegato", "sveglio": false }] }
+    },
+    "vicolo": {
+      "implacabile": { "rinforzi": [{ "tipo": "bandito", "x": 21, "y": 7, "gruppo": "rinforzi", "round": 3, "testo": "Un altro bandito arriva di corsa dal fondo del vicolo." }] }
+    },
+    "grata": {
+      "equilibrata": { "in_piu": [{ "tipo": "ratto", "x": 9, "y": 5, "n": 2, "gruppo": "topi" }, { "tipo": "ratto", "x": 11, "y": 6, "gruppo": "topi", "fino": 4 }] },
+      "tattica": { "in_piu": [{ "tipo": "ratto", "x": 9, "y": 5, "n": 2, "gruppo": "topi" }, { "tipo": "ratto", "x": 11, "y": 6, "gruppo": "topi", "fino": 4 }] },
+      "implacabile": { "colpire": 1, "danni": 0, "in_piu": [{ "tipo": "ratto", "x": 9, "y": 5, "n": 2, "gruppo": "topi" }, { "tipo": "melma", "x": 5, "y": 5, "gruppo": "melma", "fino": 4 }] }
+    },
+    "binari": {
+      "equilibrata": { "colpire": 2, "danni": 1 },
+      "implacabile": { "rinforzi": [{ "tipo": "minatore", "x": 19, "y": 5, "gruppo": "rinforzi", "round": 2, "testo": "Un altro minatore esce dal buio della galleria." }] }
+    },
+    "pozzo": {
+      "implacabile": { "colpire": 2, "rinforzi": [{ "tipo": "scheletro", "x": 19, "y": 2, "gruppo": "rinforzi", "fino": 4, "round": 3, "testo": "Un altro scheletro si rialza accanto alla ruota." }] }
+    }
+  }
+}

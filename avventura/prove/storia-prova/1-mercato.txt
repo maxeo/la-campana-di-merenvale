@@ -1,0 +1,104 @@
+== inizio_sera | luogo: piazza | titolo: Due ore a piedi | memorabile | evento: origine
+! monete+6, entra fenwald
+Dal santuario a Brel sono due ore a piedi.
+Io (stanca): «Cerco una donna.»
+-> mercato
+
+== inizio_fenwald | luogo: piazza | titolo: La porta sbagliata | memorabile | evento: origine
+! monete+4, entra sera
+Il carro ti ha lasciato alla porta sbagliata.
+? [eco] Compro una pera per scusarmi con la porta. -> mercato {+pera, monete-1, scusa=si}
+? [colore] [se ha.magia_sonno] Addormento il portiere e poi mi scuso. -> mercato
+? [colore] Entro e basta. -> mercato
+
+== inizio_pizzik | luogo: piazza | titolo: Conti aperti | memorabile | evento: origine
+! monete=3, entra sera
+[se passivo.percezione>=12] Senti tre passi dietro di te. Poi due. Poi nessuno.
+? [bivio] [prova furtivita 12 con vantaggio] Sparisco fra i banchi. -> pizzik_ok / pizzik_no
+? [colore] Mi volto e saluto. -> mercato
+  Non risponde nessuno, il che è peggio.
+
+== pizzik_ok | titolo: Fra i banchi
+! monete+2
+Fra un banco e l’altro trovi due monete. Trovare è un verbo largo.
+-> mercato
+== pizzik_no
+Finisci in una cesta di pere.
+-> mercato {+pera}
+
+// Snodo senza testo: si attraversa da solo.
+== mercato | luogo: piazza | perla
+-> piazza_libera
+
+== piazza_libera | luogo: piazza | titolo: Giorno di mercato | una | musica: mercato
+[se giri=0]{
+Si vende quello che c’è.
+[se classe=mago | car.int>=15] I prezzi sono scritti con tre errori.
+[se proprio & (razza=halfling | razza=gnomo | razza=nano)] Un banco ti offre un seggiolino.
+
+E pere, dappertutto.
+}altrimenti{
+Il gatto del cordaio si è spostato.
+  [se giri>=2]{
+  Guarda il mare.
+  }
+}
+? [colore] Parlo con la donna delle reti. -> tessa
+? [bivio] [se protagonista!=pizzik] Una nana discute con un mulattiere. -> hilde
+? [colore] «Belle pere.» -> resta
+  Tessa: «Vengono dal mare. Non lo dica alle pere.»
+? [colore] [animo bene] [se ha.pera] [costa pera] Regalo la pera a un bambino. -> resta {diario mercato}
+  Il bambino la guarda come si guarda un parente.
+? [bivio] [costa 2 monete] Compro una pozione. -> resta {+pozione}
+-> rintocco
+
+== tessa | titolo: Tessa
+! giri+1
+Tessa: «Vi devo un rammendo.» Poi guarda {nome}, che {è entrato|è entrata|sta arrivando} dalla parte sbagliata.
+? [eco] [se scusa] «Anch’io ho chiesto scusa a una porta.» -> piazza_libera {scusa=no}
+? [colore] La lascio al suo lavoro. -> piazza_libera
+
+== hilde | titolo: La nana
+! giri+1, entra hilde
+Hilde (contenta): «Fammi vedere quel braccio.»
+? [eco] Glielo faccio vedere. -> piazza_libera {fiducia_hilde+1}
+? [colore] Il braccio sta bene dov’è. -> piazza_libera {fiducia_hilde-1}
+
+== rintocco | luogo: piazza | titolo: Il rintocco | perla
+Suona una campana che non c’è.
+@battaglia fontana -> vinta: dopo | persa: dopo_persa
+
+== dopo_persa | luogo: ospizio
+! pf+2 di tutti
+Ti svegli in un letto che non è il tuo.
+-> dopo
+
+== dopo | luogo: piazza | titolo: Dopo il rintocco | perla
+Il mercato ricomincia a respirare.
+[se salve>=3] Qualcuno applaude. Smette subito, imbarazzato.
+[se salvata.tessa] Tessa: «Quattro figli. Me li ha ridati tutti e quattro.»
+[se presente.hilde] Hilde (preoccupata): «Fammi vedere quel braccio.»
+! +moneta, riposo breve
+? [eco] [se moneta_chi=nessuno] Mi infilo in tasca la moneta. -> resta {moneta_chi=io}
+? [eco] [se moneta_chi=nessuno & presente.hilde] La do a Hilde. -> resta {moneta_chi=hilde, fiducia_hilde+1}
+  Hilde: «La metto con le altre cose che non mi piacciono.»
+? [bivio] [prova religione 12] Guardo la moneta da vicino. -> moneta_ok / moneta_no
+? [bivio] [prova medicina 10 di hilde con svantaggio] Chiedo a Hilde di esaminarla. -> moneta_ok / moneta_no
+-> ospizio
+
+== moneta_ok | titolo: La moneta
+! diario polvere
+[se moneta_chi=hilde]{
+La moneta è calda della mano di Hilde.
+}altrimenti{
+La moneta è calda. {nome} no.
+}
+-> ospizio
+== moneta_no
+È una moneta. Di più non vuole dire.
+-> ospizio
+
+== inizio_kaelos | luogo: piazza | titolo: L’ultima firma | memorabile | evento: origine
+! monete+6
+Sul bordo della fontana leggi una ricevuta.
+? [colore] La firmo. -> mercato

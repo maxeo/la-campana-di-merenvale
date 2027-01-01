@@ -1,0 +1,513 @@
+// La campana di Merenvale, primo pezzo. Tutto ciò che i testi usano è dichiarato qui.
+// Ruoli (protagonista=): sera ha aperto la porta alla ladra; fenwald le ha insegnato la serratura; pizzik deve duecento monete alla gilda; kaelos ha un patto e tre anime oneste da non consegnare.
+// Altri sette ruoli sono solo di chi si crea il personaggio: campana, rete, corsia, miniera, tetti, carico, commilitone. Con loro il gruppo è quello di quando si gioca Kaelos: entrano Sera, Fenwald e Pizzik, Hilde o Renzo resta coi bambini, e Kaelos al mercato si incontra ma non si unisce.
+// Compagni: Hilde accompagna paladini, maghi e guerrieri; Renzo accompagna ladri e chierici. I due ruoli si escludono a vicenda. Fenwald, Sera e Pizzik entrano al rintocco se non sono il protagonista. Kaelos entra solo se lo si invita al mercato: con lui alla fontana, Hilde o Renzo resta indietro a proteggere i bambini e torna subito dopo.
+// Voci. Fenwald: dà del lei, si corregge («cioè»), chiede scusa agli oggetti. Pizzik: veloce, conta soldi, si vanta e poi si vergogna. Hilde: dà del tu e ordini, ha ragione anche quando ha torto.
+// Sera: dà del lei, non mente e quindi tace. Renzo: frasi corte, conta le persone, non ammette. Tea: stanca, numeri, niente aggettivi. Tessa: giudica tutto come una cucitura. Kaelos: dà del lei, frasi concluse, parole da contratto, mai minaccioso; preso in fallo cita date e clausole.
+// Che cosa non si dice qui: il nome dell’allieva, chi è la pellegrina, chi paga la miniera, chi ascolta dall’altra parte, chi è il Creditore.
+
+// ---------- SCRITTE DAL MOTORE ----------
+automatica salve: 0..4 = 0
+automatica ferite: 0..4 = 0
+// La sorte di chi era alla fontana. salve conta i vivi illesi, ferite i vivi feriti, morti gli adulti morti: la somma è sempre 4. I bambini si contano a parte, in bambini_morti. Nessuna sorte dipende da quella di un parente.
+automatica morti: 0..4 = 0
+automatica bambini_morti: 0..3 = 0
+automatica sorte.tessa: salva, ferita, morta = salva
+automatica sorte.cordaio: salva, ferita, morta = salva
+automatica sorte.fornaia: salva, ferita, morta = salva
+automatica sorte.pescatore: salva, ferita, morta = salva
+automatica bimbo.tessa: salvo, morto = salvo
+automatica bimbo.cordaio: salvo, morto = salvo
+automatica bimbo.fornaia: salvo, morto = salvo
+// salvata.x è chi ha portato via quella persona e nessun’altra. Il figlio di Tessa si chiama Nico per chi gioca e «elio» nei dati: Elio è il cestaio.
+automatica salvata.tessa: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica salvata.cordaio: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica salvata.fornaia: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica salvata.pescatore: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica salvata.elio: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica salvata.lina: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica salvata.tito: no, sera, fenwald, pizzik, hilde, renzo, kaelos, campana, rete, corsia, miniera, tetti, carico, commilitone, fede_buona, fede_neutra, fede_malvagia = no
+automatica segno.rete: 0..1 = 0
+automatica segno.condotto: 0..1 = 0
+automatica segno.conca: 0..1 = 0
+automatica caduto.sera: 0..1 = 0
+automatica caduto.fenwald: 0..1 = 0
+automatica caduto.pizzik: 0..1 = 0
+automatica caduto.hilde: 0..1 = 0
+automatica caduto.renzo: 0..1 = 0
+automatica caduto.kaelos: 0..1 = 0
+
+// ---------- FIDUCIA ----------
+variabile fiducia_sera: 0..4 = 2
+variabile fiducia_fenwald: 0..4 = 2
+variabile fiducia_pizzik: 0..4 = 2
+variabile fiducia_hilde: 0..4 = 2
+variabile fiducia_renzo: 0..4 = 2
+variabile fiducia_tea: 0..4 = 2
+variabile fiducia_kaelos: 0..4 = 2
+
+// ---------- INIZI ----------
+variabile chiave: no, collo, sacca, mano = no
+variabile pellegrino: no, taciuto, verita, fasciato = no
+variabile guanti: no, scala, voce = no
+variabile compleanno: 0..1 = 0
+variabile lettera: no, tasca, menta, strappata = no
+variabile ronzio: no, mare, orecchio, rotto, lezione = no
+variabile borsa: no, resa, vuota, rimessa, vantata, scoperta, aggiunta = no
+variabile paga: no, presa, lasciata, meta = no
+variabile gilda: no, promessa, vanto, spugna = no
+variabile firma: no, voce, corretta, pagata = no
+variabile kaelos_pizzik: 0..1 = 0
+
+// ---------- INIZI NUOVI ----------
+variabile intento: no, testimone, riserbo, quattro, disparte, porzione, conto, avviso, manica, denuncia, secchio, garanzia, due, cambio, spiegazione = no
+variabile seguito: 0..1 = 0
+
+// ---------- MERCATO ----------
+variabile giri: 0..9 = 0
+variabile rammendo: no, pagato, aiuto = no
+variabile etichetta: 0..1 = 0
+variabile scommessa: no, primo, ultimo = no
+variabile bicchieri: 0..1 = 0
+variabile calce: 0..1 = 0
+variabile brocche_tea: 0..1 = 0
+variabile matita: no, detta, altra = no
+variabile bussolotti: no, scoperto, perso = no
+variabile obolo: 0..1 = 0
+variabile poesia: 0..1 = 0
+variabile guanti_sera: 0..2 = 0
+variabile uomo_renzo: 0..1 = 0
+
+// ---------- FONTANA ----------
+variabile primo: no, voce, conto, armi = no
+variabile persa_fontana: 0..1 = 0
+variabile da_tessa: nessuno, io, altri = nessuno
+variabile da_pescatore: nessuno, io = nessuno
+variabile dopo: no, vivi, morti = no
+variabile pane: 0..1 = 0
+variabile gatto: 0..1 = 0
+variabile letto: no, rifatto, sfatto = no
+variabile moneta_sa: no, storia, voto, occhi, leggenda, mezza = no
+variabile polvere: no, vista, mani = no
+variabile moneta_chi: nessuno, io, fenwald, sera, kaelos, tessa, morti, vendute = nessuno
+// La famiglia colpita che la storia mette in primo piano, una sola. perdita=no: sono vivi tutti e sette.
+variabile perdita: no, adulto, bambino, tutti = no
+variabile casa: nessuna, tessa, cordaio, fornaia, pescatore = nessuna
+// Chi ha portato via il superstite di quella casa.
+variabile scampato: no, io, altri = no
+variabile al_molo: tessa, figli = tessa
+
+// ---------- OSPIZIO ----------
+variabile ora: giorno, sera = giorno
+variabile ascolta: 0..1 = 0
+variabile mina_crepe: 0..1 = 0
+variabile curando: nessuno, mina, giusto = nessuno
+variabile guarito: nessuno, mina, giusto = nessuno
+variabile cura_sera: 0..1 = 0
+variabile dopo_cura: no, verita, gesto = no
+variabile acqua: no, forse, traccia, capito = no
+variabile tea: no, convinta, amica = no
+variabile tea_scale: 0..1 = 0
+variabile tea_notte: 0..1 = 0
+variabile tea_detto: no, nomi, fiume, vero, silenzio, insieme, lavate = no
+variabile giro: no, nomi, canto, coperte = no
+variabile confidente: nessuno, sera, fenwald, pizzik, hilde, renzo, kaelos, tea = nessuno
+
+// ---------- CISTERNA ----------
+variabile chiede: nessuno, sera, fenwald, pizzik, hilde, renzo, kaelos = nessuno
+variabile guida_tono: no, insieme, fischio = no
+variabile rientri: 0..2 = 0
+variabile persa_cisterna: 0..1 = 0
+variabile riva: 0..1 = 0
+variabile conca_gesto: no, mano, voce, moneta = no
+variabile date: no, copiate, aggiunta, cancellate = no
+variabile chiave_conca: no, io, tea, aperta = no
+variabile secchio: 0..1 = 0
+
+// ---------- EPILOGO ----------
+variabile soldi: no, tenute, reparto, meta, argano, debito, famiglia, offerta = no
+variabile primo_letto: 0..1 = 0
+variabile accanto: no, hilde, fenwald, sera, pizzik, renzo, kaelos, tea, tessa, famiglia = no
+variabile pista: no, sottoporto, miniera, santuario, sonno = no
+variabile disegno: no, copia = no
+
+// ---------- OGGETTI ----------
+oggetto pera: Una pera salata | È caduta dai Giardini e l’hanno ripescata a Brel.
+oggetto cucchiaino_sale: Un cucchiaino d’osso | riservato | Ha tre tacche sul manico. Bastiano giura di averlo tenuto in custodia da ieri.
+oggetto polvere_nera: Polvere nera in un pezzo di tela | indizio | Viene dai polmoni degli annegati e sa di sale.
+oggetto brocca_riga: Una brocca con la riga nera | indizio | Brocca di terracotta con un manico. Sul fondo si vede un sottile deposito nero.
+oggetto brocca_pulita: Una brocca pulita | indizio | È dello stesso vasaio e ha lo stesso manico. Sul fondo non c’è deposito. L’acqua odora di pietra e pioggia.
+oggetto fango: Fango d’argine sotto una brocca | indizio | Fango grigio misto ad alghe, raccolto alla base di una delle brocche. Viene dalla riva del Verno.
+oggetto registro: Il foglio dei letti | indizio | Su venti righe sono annotati ventuno nomi. Per ciascuno ci sono una data e una crocetta nella colonna C o F.
+oggetto parola_mina: La testimonianza di Mina | indizio | Mina ha detto a Tea che l’acqua sapeva di fango. La febbre le è venuta dopo.
+oggetto boccetta: Una boccetta d’acqua del Verno | La polvere nera si deposita sul fondo e l’acqua sopra torna limpida.
+oggetto vg_debito: Un favore da rendere
+oggetto vg_nodo: Un nodo di corda rossa
+
+// ---------- PARLANTI ----------
+parlante Sera: img sera | Sera Lumenne, paladina del santuario di Santa Maren
+parlante Fenwald: img fenwald | Fenwald Quillbrand, bibliotecario in pensione
+parlante Pizzik: img pizzik | Pizzik Morrowsell, ladro di mestiere
+parlante Hilde: img hilde | Hilde Brunagor, fondatrice dell’ospizio
+parlante Renzo: img renzo | Renzo Calvani, in passato capitano
+parlante Kaelos: img kaelos | Kaelos Ardhane, garante di carovane
+parlante Tessa: img tessa | Tessa Ago, ripara le reti dei pescatori
+parlante Tea: img tea | Tea, addetta ai malati dell’ospizio
+parlante Bastiano: img bastiano | Bastiano, l’oste di Brel
+parlante Bambina: Una bambina tutta sporca di calce
+parlante Mercante: Il mercante della carovana del sale
+parlante Garzone: Il garzone della carovana
+parlante Pellegrino: Un pellegrino, marito di Ida
+parlante Bottonaia: La bottonaia del mercato
+parlante Buttafuori: Fa il buttafuori a Sottoporto e vende spugne
+parlante Pescatore: Il vecchio pescatore
+parlante Ricettatore: Un ricettatore che si spaccia per venditore di ostriche. Al momento non ne ha.
+parlante Giusto: Giusto, campanaro
+parlante Mina: Mina, una ragazzina di dodici anni
+parlante Viandante: Un uomo di mezza età incontrato in viaggio
+parlante Contadina: Una donna di mezza età incontrata in viaggio
+parlante Figlia: La donna che taglia la vela del padre, al mercato di Sottoporto
+parlante Esattore: Chi riscuote i debiti per il Registro di Drusco
+parlante Pescivendola: La donna delle sogliole, al mercato di Merenvale
+parlante Vecchio: Un uomo anziano incontrato in viaggio
+parlante Ragazzo: Un ragazzo incontrato in viaggio
+
+// ---------- LUOGHI ----------
+luogo piazza: Piazza del mercato di Brel
+luogo piazza_alba: Piazza del mercato di Brel
+luogo banco_oste: Piazza del mercato di Brel
+luogo banco_bottoni: Piazza del mercato di Brel
+luogo ospizio: Ospizio del porto
+luogo corridoio: Corridoio dell’ospizio
+luogo cisterna: La cisterna
+luogo conca: La stanza rotonda
+luogo sera: Brel, di sera
+
+// ---------- VISIONI ----------
+visione fontana: riserva conca | Hand-drawn comic style with bold black ink outlines, crosshatching and muted warm parchment colors. A town market square seen from below, from under the grey rippling water of a round stone fountain, looking up through a circle of light. Leaning over the rim, {eroe}, {persona}, {vesti}, {gesto}. Around them, {compagni}. {folla}. In the foreground, seen from behind and underwater, three pale figures in antique buttoned long coats, two of them with a small bronze bell coin on a cord at the neck, reach upward with open hands toward the voices like people looking for a door in the dark. {esito}. Fishing nets, market stalls, floating pears, morning light, melancholic mood.
+visione origine: riserva conca | Hand-drawn comic style with bold black ink outlines, crosshatching and muted warm parchment colors. Scene reflected in the still water of a large bronze basin, soft circular vignette. {origine}. Quiet, intimate, melancholic mood, warm lamp light against deep shadows.
+
+frase eroe
+  [se !proprio & protagonista=sera] an adult woman with long silver hair in a low ponytail, gold eyes and pale golden skin
+  [se !proprio & protagonista=fenwald] a short elderly gnome man with a long white beard, bushy eyebrows and a long nose
+  [se !proprio & protagonista=pizzik] a small wiry goblin man with olive-green skin, large pointed ears and yellow eyes
+  [se !proprio & protagonista=kaelos] a tall broad bronze dragonborn man with green-bronze scales, short horned crest and amber vertical-pupil eyes
+  [se razza=elfo] a slender elf with long pointed ears
+  [se razza=nano] a stocky dwarf with braided hair
+  [se razza=halfling] a small curly-haired halfling
+  [se razza=gnomo] a short gnome with a long nose and bright eyes
+  [se razza=mezzelfo] a half-elf with slightly pointed ears
+  [se razza=mezzorco] a tall broad half-orc with grey-green skin and small tusks
+  [se razza=tiefling] a tiefling with curved horns and reddish skin
+  [se razza=dragonide] a tall dragonborn with a scaled reptilian face
+  [se razza=aasimar] a tall aasimar with faintly glowing golden eyes
+  [se razza=goblin] a small wiry goblin with green skin and large pointed ears
+  a human traveller with a weathered face
+frase persona
+  [se genere=f] an adult woman
+  [se genere=m] an adult man
+  an adult with androgynous features
+frase vesti
+  [se !proprio & protagonista=sera] in a white linen surcoat with a gold sun emblem over a dark blue tunic
+  [se !proprio & protagonista=fenwald] in a deep indigo wool robe embroidered with silver stars
+  [se !proprio & protagonista=pizzik] in a black shirt, a grey waistcoat and patched trousers
+  [se !proprio & protagonista=kaelos] in a black leather doublet with copper buckles over a dark purple wool shirt and a charcoal grey cloak
+  [se classe=paladino] in polished mail with a shield and a small silver medal on the chest
+  [se classe=chierico] in simple mail and a long priestly tabard with a small silver medal on the chest
+  [se classe=mago] in a long travelling robe with ink-stained sleeves and a satchel of books
+  [se classe=guerriero] in worn mail and leather with a sword at the belt
+  [se classe=warlock] in a dark travelling coat over worn leather, with a short wooden staff
+  [se classe=barbaro] in a heavy fur-collared vest over a rough wool shirt and leather bracers, with a large battle axe
+  [se classe=ranger] in a weathered green cloak over leather armour, with a longbow on the back
+  [se classe=stregone] in a fitted burgundy coat with bronze buttons and open sleeves, sparks of light around the fingers
+  [se classe=bardo] in a bright travelling doublet with a rolled collar, with a small lute on the back and a thin rapier at the belt
+  [se classe=monaco] in a simple sleeveless grey tunic with cloth-wrapped forearms and a rope belt
+  [se classe=druido] in a moss-green cloak over leather armour with a round wooden shield and a wreath of leaves
+  in a dark hooded jacket with many pockets
+frase gesto
+  [se persa_fontana=1 & (sorte.tessa!=salva | bimbo.tessa=morto)] lying unconscious on the wet cobblestones while an innkeeper in an apron drags the hero away by one boot
+  [se persa_fontana=1] lying unconscious on the wet cobblestones while a woman with a sewing needle in her hair drags the hero away by one boot
+  [se primo=voce] shouting with one arm stretched out to warn the crowd
+  [se primo=conto] counting the frightened families with a raised finger
+  stepping forward with weapon ready
+frase compagni
+  [se protagonista=sera & (classe=paladino | classe=mago | classe=guerriero | classe=warlock | classe=barbaro | classe=ranger | classe=stregone | classe=bardo | classe=monaco | classe=druido)] an old gnome in a starry indigo robe, a small green goblin in a grey waistcoat and a stocky old dwarf woman with a thick grey braid
+  [se protagonista=sera] an old gnome in a starry indigo robe, a small green goblin in a grey waistcoat and a broad man in a dark green tunic with a scar through one eyebrow
+  [se protagonista=fenwald & (classe=paladino | classe=mago | classe=guerriero | classe=warlock | classe=barbaro | classe=ranger | classe=stregone | classe=bardo | classe=monaco | classe=druido)] a silver-haired woman in a white surcoat with a gold sun, a small green goblin in a grey waistcoat and a stocky old dwarf woman with a thick grey braid
+  [se protagonista=fenwald] a silver-haired woman in a white surcoat with a gold sun, a small green goblin in a grey waistcoat and a broad man in a dark green tunic with a scar through one eyebrow
+  [se protagonista=pizzik & (classe=paladino | classe=mago | classe=guerriero | classe=warlock | classe=barbaro | classe=ranger | classe=stregone | classe=bardo | classe=monaco | classe=druido)] a silver-haired woman in a white surcoat with a gold sun, an old gnome in a starry indigo robe and a stocky old dwarf woman with a thick grey braid
+  [se protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik] a silver-haired woman in a white surcoat with a gold sun, an old gnome in a starry indigo robe and a small green goblin in a grey waistcoat
+  a silver-haired woman in a white surcoat with a gold sun, an old gnome in a starry indigo robe and a broad man in a dark green tunic with a scar through one eyebrow
+frase folla
+  [se salve>=3 & perdita=no] Families with children being led safely away between the stalls
+  [se da_tessa=io & sorte.tessa!=morta & bimbo.tessa=salvo] A woman with a sewing needle in her hair and her four sons taking shelter behind a market cart
+  [se ferite>=2] Townspeople carrying neighbours away on wooden shutters used as stretchers
+  Townspeople hiding under market stalls and behind carts
+frase esito
+  [se persa_fontana=1 & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa's sons throw a wide net from the edge of the square
+  [se segno.rete & bimbo.tessa=salvo] A wide fishing net hangs in the air, thrown by Tessa's sons
+  Broken glasses and overturned pots glitter on the cobblestones
+frase origine
+  [se protagonista=sera] A small side door of a seaside sanctuary on a rainy night, seen from above, from a little bronze bell: a hand holding an old iron key keeps the door open for a hooded pilgrim in a soaked cloak and long black velvet gloves, who holds an unlit candle, face hidden by the hood
+  [se protagonista=fenwald] A tall library shelf seen from inside a bronze lock: a young woman seen from behind practises opening the lock, her face turned away, while a teacher's ink-stained hands hold a lamp beside her, and a pot of mint stands on the shelf
+  [se protagonista=kaelos] A dawn market square seen from the dark still water of a stone fountain: a bronze dragonborn man rests his bare palm on the cold rim beside a wagon receipt, while three faint handprints linger in red sand at the bottom of the water
+  [se protagonista=campana] Inside a coastal bell tower before sunrise, two still bronze bells with hanging clappers, a narrow gap of pale sky between them, a taut rope in the foreground
+  [se protagonista=rete] Underwater view up through wet fishing mesh, an overturned wooden stool caught in the net with a long fishing knife wedged between its rungs, floral ribbon on the handle, a hand hauling the net above
+  [se protagonista=corsia] Close view from behind a thin translucent ward register held to lamplight, a quill pressing two crowded handwritten entries onto the last line, mismatched hospital beds beyond
+  [se protagonista=miniera] A stone bridge with white pebbles along the parapet above a dark river, a worker seen from behind leaning over the wall, a cloth sack tied with a shirt sleeve in the grass
+  [se protagonista=tetti] Low view from a net shed courtyard toward a whitewashed tiled roof, a startled figure peering over the eaves, a chalky hand and a knife beside taut fishing mesh in the foreground
+  [se protagonista=carico] Close view across a wagon bed laden with six cloth bales, a quill signing a freight slip as an assistant withdraws two fingers from the corner of the paper
+  [se protagonista=commilitone] A night watch beside fading embers, a weary guard seen from the side pulling a blanket up over a sleeping companion’s shoulder, two wooden dice on a flat stone
+  [se protagonista=fede_buona] Two straw hats on folding cots seen from a moored ferry, a frying pan sticking out of a sack on the quay
+  [se protagonista=fede_neutra] A basket maker comparing his profile with a wax likeness on a wooden board in the market arcade
+  [se protagonista=fede_malvagia] A closed serving hatch reflected on an empty glass standing on a charcoal cross on a napkin
+  A smoky underground card table seen from a hanging bronze lamp: a player seen from above holds a fan of cards and leans over a few last coins, while an elegant old hand with a butter knife waits in the shadow behind the chair
+
+// ---------- TESSERE ----------
+tessera pane_e_sale | peso: 89 | titolo: Alla tavola di Bastiano
+  [se credente & pantheon=terre] Il primo pezzo di pane è tornato dalla cucina con una fetta di formaggio sopra. A impastare era stato Bastiano.
+  [se credente & pantheon=classico] A notte fonda il campanaro di turno è sceso in piazza. Bastiano gli ha scaldato il piatto tenuto da parte alla seconda strofa.
+  [se credente & pantheon=reami] A fine cena l’ultimo a ricevere il pane ha attraversato tutta la piazza per restituire un pizzico di sale al primo. L’ha trovato già in camicia da notte.
+  [se credente & pantheon=norrene] Al primo brindisi un marinaio ha portato un bicchiere al compagno di guardia sulla barca. Al secondo gli ha portato anche lo stufato.
+  [se credente & pantheon=greche] La mattina dopo Bastiano ha spostato la panca. L’unico tratto di terra fra le pietre della piazza, dove la sera prima era stato versato il vino, ora è a portata di mano.
+  [se credente & pantheon=egizie & (sorte.fornaia=morta | bimbo.fornaia=morto)] Bastiano ha tagliato una pera in diciassette spicchi.
+  [se credente & pantheon=egizie] Bastiano ha tagliato una pera in diciassette spicchi. La fornaia ha voluto vedere il coltello e se l’è fatto prestare per la festa dei nipoti.
+  [se credente & pantheon=celtiche] Al terzo colpo sul tavolo è saltato il cucchiaio di Bastiano. Per cercarlo sotto la panca ha ritrovato il mazzo delle chiavi della cantina.
+  [se (divinita=ao | divinita=ao_classico) & bambini_morti=0] A fine cena Bastiano ha fatto sollevare il tavolo a quattro facchini. Il calzolaio ha rimesso il tacco alla scarpa di {nome} e sotto la gamba corta ha inchiodato un tacco nuovo.
+  salta
+tessera ospizio | peso: 100 | titolo: L’ospizio del porto
+  [se soldi=reparto & primo_letto=1] Per fare spazio ai venti letti, tutti diversi e arrivati su due carri, hanno portato fuori le reti vecchie. Tea ha dormito nel primo per undici ore senza togliersi le scarpe. Al risveglio ha cambiato le lenzuola per una donna di Ranaccia con due gemelli.
+  [se soldi=reparto] Al posto delle reti ci sono venti letti, ancora senza tende. Di notte Tea fa il giro con la lampada bassa. Sotto il quarantotto barrato qualcuno ha scritto «paggato» e un’altra mano ha cancellato una g.
+  [se soldi=meta] Tea ha lasciato spazio fra i dieci letti nuovi. Nell’altra metà della stanza Mina gioca al mare fra le reti. Ogni mattina Tea controlla la data segnata sul muro.
+  [se soldi=argano] L’argano del cordaio fa due cigolii a ogni giro. I due cugini si danno il cambio e riempiono tutte le brocche alla cisterna. Da tre giorni non si ammala nessuno e Tea ha potuto comprarsi un paio di scarpe.
+  [se soldi=debito] I letti sono ancora venti per ventuno malati. Tea ha ripassato il quarantotto sul muro, che cominciava a sbiadire.
+  [se tea=amica] Con venti letti e nuovi malati, Tea stende due coperte per terra e dice che almeno laggiù c’è fresco. Se qualcuno chiede di noi, dice che siamo in viaggio e riprende il giro.
+  I malati sono ventiquattro, i letti venti. Tea ha tirato una corda nello stanzone delle reti e ci ha steso delle coperte per dare un po’ di riparo a chi dorme a terra.
+tessera personale | peso: 98 | titolo: La tua storia
+  [se protagonista=sera & confidente=nessuno & segno.conca] Da quando ho visto la pellegrina accendere la candela, mi chiedo quanto di quello che mi ha detto fosse vero. Madre Alba mi ha spedito del miele senza biglietto. Ho messo il barattolo dietro gli altri.
+  [se protagonista=sera & confidente=nessuno & chiave=mano] Per combattere ho passato la chiave nella sinistra, poi l’ho rimessa nella destra. Nessuno mi ha chiesto perché la tenessi in mano. Per domani ho pronta almeno la prima parte della risposta. Quella è vera.
+  [se protagonista=sera & confidente=nessuno] A sei persone ho parlato della teca vuota. A nessuno ho detto della porta. Dal letto Mina mi ha chiesto come fosse entrata quella donna. Le ho detto di dormire. Era già tardi.
+  [se protagonista=sera & chiave=sacca] Ho detto che la porta l’ho aperta io. Ho tolto la chiave dal calzino e l’ho lasciata sul comodino. Ora devo salire da Madre Alba e dirglielo con le stesse parole.
+  [se protagonista=sera] Ho raccontato tutto a una persona e con me si comporta come prima. Da Madre Alba ci sono due ore a piedi. Ho preparato solo l’inizio: «Io ho aperto la porta.»
+  [se protagonista=fenwald & confidente=nessuno & segno.conca] Ho ricopiato il sette col ricciolo quattro volte, sempre uguale al modello sul muro. A margine ho scritto che è un modo abbastanza diffuso di fare i sette. Agli altri ho detto che la grafia era bella.
+  [se protagonista=fenwald & confidente=nessuno] A chi mi ha chiesto del libro ho risposto che per quel furto ci voleva una mano esperta. Mi hanno creduto. Non ho dovuto spiegare dove potesse essersi fatta la mano.
+  [se protagonista=fenwald & segno.conca] Ho detto che avevo insegnato a qualcuno ad aprire lo scaffale. Un sette col mio ricciolo non basta per dire che sia stata lei a scrivere sul muro. La sua risata, quando mi ha corretto, me la ricordo ancora.
+  [se protagonista=fenwald] Ho detto che avevo insegnato a qualcuno ad aprire lo scaffale. Mi hanno chiesto com’era. Ho risposto per un’ora. Solo alla fine mi sono accorto che ne parlavo ancora con orgoglio, al presente.
+  [se protagonista=kaelos & confidente=nessuno] La scadenza resta sul foglio e non ne ho parlato con nessuno. Di notte appoggio la mano sul bordo della brocca. L’acqua resta ferma.
+  [se protagonista=kaelos & confidente=tea] Ho parlato del patto a Tea. Non mi ha chiesto di annullarlo. Mi ha chiesto se avevo già cenato e ha segnato la data sul muro.
+  [se protagonista=kaelos] Ho detto a una persona della scadenza e delle tre firme che mancano. È il primo atto che non tengo soltanto io.
+  [se protagonista=pizzik & soldi=debito] Me ne mancano centocinquanta. Alla gilda hanno contato due volte le monete che ho portato. Una signora ha chiesto chi le aveva mandate e intanto si è tagliata un’altra fetta di pane da imburrare.
+  [se protagonista=pizzik & confidente!=nessuno & confidente!=tea] Devo ancora duecento monete. A tavola chi lo sapeva mi ha versato da bere, con la borsa bene in vista. Mi ha fatto piacere, me ne sono accorto a fine cena.
+  [se protagonista=pizzik & confidente=tea] Devo ancora duecento monete. Tea ha messo il mio nome sotto quello del ventunesimo malato. Come malattia ha scritto «conti», così al prossimo giro si ricorda di chiedermi come va.
+  [se protagonista=campana & confidente!=nessuno] Dopo che ne ho parlato in corridoio, abbiamo provato a rifare la nota insieme. La mattina dopo ci siamo trovati alla finestra prima delle cinque, senza metterci d’accordo.
+  [se protagonista=campana] Prima delle cinque ho teso l’orecchio alla finestra. Ho sentito le due campane di Brel. Per la terza ho aspettato finché Bastiano ha portato il pane.
+  [se protagonista=rete & sorte.pescatore=morta] salta
+  [se protagonista=rete & confidente!=nessuno] Al vecchio ho raccontato anche la parte che avrei preferito tenere per me. Mi ha fatto sedere sullo sgabello e ha voluto che gli insegnassi quel punto che tiene anche sotto tiro.
+  [se protagonista=rete] Al mattino il vecchio ha controllato la rete un palmo alla volta. Mi aspettavo che mi chiedesse del taglio. Voleva sapere se domani uscivo ancora con lui.
+  [se protagonista=corsia & confidente!=nessuno] La mattina dopo, insieme al pane per i letti è arrivata una fetta per chi fa il giro. Qualcuno aveva riferito in cucina il mio discorso sulla cena. Ho mangiato prima che si freddasse.
+  [se protagonista=corsia] Al mattino ho visto passare ventuno scodelle. L’ultima era di legno, col manico di una tazza. Per far tornare il conto Bastiano ha dovuto frugare in credenza.
+  [se protagonista=miniera & confidente!=nessuno] Ho ripetuto a Neri quello che avevo detto in corridoio. Mi ha chiesto di accompagnarlo almeno fino al carro. Il cavallo aspettava e noi abbiamo fatto la strada più lunga.
+  [se protagonista=miniera] Quando Neri mi ha chiesto cos’avevo da fare il giorno della partenza, ho tirato fuori ago e filo. Gli ho sistemato il colletto senza rispondergli.
+  [se protagonista=tetti & confidente!=nessuno] Ho portato il ragazzo sul tetto e gli ho fatto vedere quanto si distingue da lassù. Ha provato a gridare verso il cortile. Stavolta il salto l’ho fatto io.
+  [se protagonista=tetti] Prima di ripartire ho guardato il cortile dal basso. Da dove stava il ragazzo il sole arriva dritto negli occhi. Può darsi che di me abbia sentito soltanto la voce.
+  [se protagonista=carico & confidente!=nessuno] Ho fatto leggere al ragazzo il conto per intero. Ha diviso il totale per sei e mi ha chiesto se la prossima volta voglio cominciare con una balla sola.
+  [se protagonista=carico] Ho messo via la carta con la mia firma. Sotto ci ho scritto quanto potevo pagare davvero, e ho lasciato il resto della riga in bianco.
+  [se protagonista=commilitone & confidente!=nessuno] Ho chiesto a Lupo perché quella volta mi abbia lasciato dormire. Dice che russavo così forte che da lontano sembravamo almeno in quattro.
+  [se protagonista=commilitone] A fine cena ho trovato Lupo con la testa sulle braccia. Gli ho tirato su il mantello e ho fatto la guardia alla porta finché si è svegliato.
+  [se protagonista=fede_buona & confidente!=nessuno] Mentre rimettevo a posto la padella di Lino, chi mi aveva ascoltato in corridoio mi ha chiesto che fine avesse fatto il pesce di mio padre. Ho dovuto pensarci un momento. L’avevamo mangiato tutti insieme sul molo. Mi ha fatto bene ricordarmi anche quella parte della giornata.
+  [se protagonista=fede_buona] Ho rimesso la padella di Lino nella sacca col manico di fuori, come l’avevo trovata. Mi manca il rumore che fa la mattina quando ci batte sopra il cucchiaio per chiamarci a mangiare. Stasera ho appoggiato l’orecchio alla porta per sentire se tossiva ancora.
+  [se protagonista=fede_neutra & confidente!=nessuno] A cena ho mostrato il profilo di cera a chi mi aveva ascoltato in corridoio. «Adesso copri il naso e dimmi se ti sembra ancora Elio.» Per la prima volta da stamattina ho avuto il coraggio di guardare anch’io.
+  [se protagonista=fede_neutra] Prima di chiudere la cassetta ho girato ancora una volta il profilo di cera verso la luce. Ormai riconoscerei Elio anche di spalle. Mi spaventa pensare a quante volte, per dare un nome a un morto, mi è bastato molto meno.
+  [se protagonista=fede_malvagia & confidente!=nessuno] A cena ho chiesto a chi mi aveva ascoltato in corridoio quanto voleva per tenere la bocca chiusa. Mi ha passato il piatto e ha chiesto un’altra fetta di pane. Che sollievo quando ho capito che mi stava prendendo in giro.
+  [se protagonista=fede_malvagia] Ho disegnato a memoria la saletta della Triglia, fino alla croce sul tovagliolo di Nuto. Per la prima volta da quando faccio questo mestiere mi preoccupa sapere quanto si sente dall’altra parte del muro quando parlo io.
+  [se protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos] salta
+  Devo ancora duecento monete. A cena ho riso parecchio e ho tenuto per me la faccenda. Quando il buttafuori è passato a salutarmi, ho detto che era un parente.
+tessera tessa | peso: 95 | titolo: Tessa Ago
+  [se sorte.tessa=morta & bimbo.tessa=salvo] I figli di Tessa finiscono di calafatare la barca. Quando rimettono la vela, si vede fin dove l’aveva rammendata la madre. Da lì in poi i punti vanno un po’ di traverso.
+  [se sorte.tessa=morta] salta
+  [se bimbo.tessa=morto] Tessa scende al molo e si siede con la schiena contro la barca. Il più piccolo dei tre figli le porta da casa il cuscino che usa per cucire. Lei ne solleva un angolo perché ci si sieda anche lui.
+  [se accanto=tessa & (da_tessa!=nessuno | rammendo!=no)] Tessa passa le sere a calafatare la barca con la lampada al collo. I figli l’aiutano senza discutere perché credono che abbia trovato un acquirente. Lei li lascia fare e per una settimana in casa si litiga meno del solito.
+  [se accanto=tessa] Sul fianco della barca Tessa ha scritto «venticinque» a gesso e dice a chi passa che i soldi andranno all’ospizio. Il più piccolo dei figli ci va ogni sera, zoppicando, a controllare che si legga ancora.
+  [se da_tessa=io] I figli di Tessa hanno inciso il mio nome sul remo sinistro. Tessa ha visto l’errore e ha detto di lasciarlo. Così si riconosce di chi è il lavoro.
+  [se da_tessa=altri] Tessa ha cucito quattro colletti nuovi per i figli. Dentro ci ha fissato quattro prese di spago, per poterli afferrare meglio se dovesse ricapitare.
+  [se rammendo!=no] Nella rete Tessa ha trovato un buco fatto da un pesce. È l’unico che ha preso e l’hanno diviso in cinque, a tavola con la tovaglia.
+  Il più piccolo dei figli di Tessa fa il giro della fontana per mostrarle che può camminare, anche se zoppica. Lei lo tiene d’occhio mentre ricuce una vela. Quando le chiedono dei forestieri, si concentra sull’ago.
+tessera lutto | peso: 94 | titolo: Sulla scogliera
+  [se morti=1 & bambini_morti=0 & sorte.tessa=morta] Il giorno del funerale di Tessa le reti al molo restano asciutte. Sulla scogliera i figli si passano l’ago per dare gli ultimi punti al sudario che hanno cucito insieme.
+  [se morti=1 & bambini_morti=0 & sorte.cordaio=morta] Il banco del cordaio resta chiuso. Sulla scogliera, quando è ora di calare la cassa, sua moglie svolge la gomena che ha portato da casa e ne passa un capo ai vicini.
+  [se morti=1 & bambini_morti=0 & sorte.fornaia=morta] Dopo il funerale della fornaia sulla scogliera, a Brel per tre giorni non si trova pane. La quarta mattina i nipoti riaccendono il forno. Prima che sia pronta la prima infornata c’è già la fila.
+  [se morti=1 & bambini_morti=0 & sorte.pescatore=morta] Il vecchio pescatore non aveva parenti. Al funerale sulla scogliera va tutta la piazza. Sulla strada del ritorno chi sa la leggenda di Merenvale la racconta a chi non l’ha mai sentita.
+  [se morti>=2 & bambini_morti=0] Il giorno del funerale metà dei banchi del mercato resta chiusa. Dalla piazza sale alla scogliera un solo corteo per tutti quelli che Brel ha perso alla fontana.
+  salta
+tessera famiglie | peso: 90 | titolo: Le famiglie della fontana
+  [se perdita=bambino] La mattina dopo una donna passa dalla fontana con le brocche per chi è rimasto a casa. Davanti a ogni porta ne posa una. Aspetta di sentire il chiavistello prima di andare alla porta successiva.
+  [se perdita=tutti] La mattina dopo i vicini si ritrovano alla fontana per dividersi il lavoro. Quando hanno finito di decidere chi va al mercato e chi resta coi ragazzi, uno torna a casa a prendere le chiavi.
+  [se morti=1 & bambini_morti=0] Le altre famiglie si danno il cambio sulla panca accanto alla vasca. Anche quando c’è da stringersi per far sedere qualcuno, un posto resta libero.
+  [se morti>=2 & bambini_morti=0] Alla fontana di Brel non viene più nessuno ad attingere acqua. Chi era in piazza quella mattina fa il giro largo anche quando ha le mani vuote.
+  [se salve=4 & perdita=no] Le quattro famiglie hanno messo una panca accanto alla vasca. La sera si danno il cambio lì, con le spalle all’acqua, e cantano tutti e quindici. Fanno posto anche al cordaio, che stona.
+  [se ferite=1 & perdita=no & persa_fontana=0 & (sorte.cordaio=ferita | sorte.pescatore=ferita)] Il braccio guarisce bene. Per una pera il malato lo mostra ai bambini e racconta come si è rotto. A ogni racconto alza un po’ la mano per indicare quanto erano alti gli annegati.
+  [se salve=3 & perdita=no] Tre famiglie passano ogni mattina dalla fontana, salutano da lontano e proseguono. La quarta preferisce girare per l’altra strada e gli altri la lasciano fare.
+  [se persa_fontana=1 & perdita=no] Al mercato, quando raccontano come si sono salvati, tirano fuori la rete, la gomena e la panca. Qualcuno ricorda a voce più bassa che i forestieri erano davanti alla vasca mentre loro si riparavano sotto i banchi.
+  [se gatto=1 & sorte.cordaio!=morta] Al terzo giorno il gatto del cordaio è sceso dal campanile. Ora dorme sulla gomena dalla parte di terra. Il cordaio racconta che l’ho visto io. Dice che chi vive a Brel non si ferma mai a guardare in alto.
+  [se ferite>=2 & perdita=no & (sorte.cordaio=ferita | sorte.pescatore=ferita)] All’ospizio chi ha un braccio steccato ha ancora fiato per raccontare la storia della fontana. Tea gli chiede di lasciare il tempo di ordinare da mangiare anche a chi è sul punto di riaddormentarsi.
+  [se pane=1 & sorte.fornaia!=morta] La fornaia ha dato il mio nome a una pagnotta bassa e scura, con la crosta dura. Al mercato la chiedono per nome.
+  Per attingere alla fontana usano un secchio con la corda lunga. Per strada le famiglie che erano lì quella mattina si riconoscono e si salutano con un cenno.
+tessera tea | peso: 88 | titolo: Tea
+  [se tea=amica & accanto=tea] Tea si è svegliata all’alba sul tavolo di Bastiano con quattro mantelli addosso. Li ha restituiti tutti piegati. Sul mio ha cucito un bottone.
+  [se tea=amica & giro=nomi] Sul foglio nuovo Tea scrive per esteso da dove viene l’acqua di ogni malato. Ha aggiunto il mio nome accanto a «cisterna», nel caso mi serva un letto.
+  [se tea=amica & tea_detto=lavate] Tea ha rimesso insieme la brocca rotta con la calce dei tetti. Perde ancora, quindi la tiene vuota sul davanzale. Ogni volta che la spolvera le viene da ridere.
+  [se tea=amica] Al posto delle dodici brocche con la riga, Tea ne ha comprate dodici blu, un po’ storte e più economiche. Al mattino ne riempie due e aspetta che qualcuno venga a prendere la seconda.
+  [se tea_detto=nomi] Tea tiene su un foglio i dodici nomi e di sera va a chiedere come stanno. Il settimo si chiama Lello. A lui porta l’acqua per primo, anche se ogni volta lui si lamenta che è fredda.
+  [se tea_detto=vero] Tea ha segnato con la stoffa rossa le brocche della cisterna e ha rotto le altre in cortile. Fa ancora i sessantadue gradini cinque volte al giorno, ma sul viso le si vede meno la stanchezza.
+  [se tea_detto=fiume] Agli ammalati Tea spiega che la polvere è arrivata dal fiume. Quando è sola lava di nuovo il cucchiaio e lo infila nel cassetto in mezzo agli altri.
+  [se fiducia_tea>=3] Tea riesce di nuovo a dormire tre ore sotto la lampada accesa in mezzo alla stanza. Al risveglio conta i letti prima ancora di alzarsi.
+  Una volta al giorno Tea si ferma per il tempo di cambiare una pezza e si siede fra il quinto e il sesto letto. La lasciano in pace. Ogni tanto chi dorme nel sesto le posa una mano sulla testa.
+tessera acqua | peso: 85 | titolo: L’acqua
+  [se segno.condotto & (soldi=argano | secchio=1)] Da quando si beve solo dalla cisterna, nessuno si è più ammalato. Per chi ha ancora la febbre serviranno altre cure.
+  [se segno.condotto] Ora si sa perché l’acqua della cisterna è buona. Lungo il fiume hanno segnato i pozzi con stracci neri. Tea sa anche chi ci va lo stesso di notte per risparmiarsi la strada.
+  [se riva=1 & ha.boccetta] Nella mia boccetta la polvere si posa ogni sera e torna a mescolarsi all’acqua quando riprendo a camminare. Il Verno scende ancora torbido dalle colline. A monte qualcuno deve aver aperto un passaggio.
+  [se riva=1] La mattina dopo, sull’imbocco murato ci sono due file di mattoni in più. Il muratore, che ha una figlia nel letto nove, ha rifiutato il pagamento. Fuori dal muro passa ancora il Verno, limpido in mezzo e nero sul bordo.
+  Non abbiamo visto da dove entra l’acqua della cisterna. Tea assaggia la prima brocca e aspetta un’ora prima di darla ai bambini. Finora l’acqua è sempre stata buona.
+tessera malati | peso: 80 | titolo: I malati dell’ospizio
+  [se guarito=mina & dopo_cura=gesto] Mina è uscita sulle sue gambe, con le scarpe prese in prestito. Torna ogni pomeriggio e stringe la mano a tutti i malati, come mi ha visto fare.
+  [se guarito=mina] Il letto di Mina è rimasto vuoto quasi un’ora. Prima di andare ha passato la calce della cugina su tutte e quarantasei le crepe. I malati ora discutono di dove porti quel fiume bianco.
+  [se guarito=giusto] Giusto è tornato sul campanile e ha legato i battenti con uno straccio. Dice che è meglio aspettare prima di rispondere. La sera guarda verso il mare e batte il tempo con un dito.
+  [se ascolta=1] Da quando qualcuno lo ha ascoltato, Giusto parla del tempo e del prezzo delle candele con gli altri malati. Ha ancora la febbre. Quando si addormenta, tiene la mano aperta contro il pavimento.
+  [se mina_crepe=1] Mina ha ancora la febbre e conta quarantanove crepe e mezzo. Ci tiene alla metà perché l’abbiamo contata così insieme.
+  Dopo due giorni Giusto dice «ascolta» proprio nelle pause in cui Mina prende fiato fra un numero e l’altro. Tea ha provato a separarli ma la mattina dopo ha ritrovato i letti vicini.
+tessera moneta | peso: 75 | titolo: Le monete degli annegati
+  [se moneta_chi=io & moneta_sa!=no] Tengo addosso le due monete. Sono sempre tiepide. Le separo in due tasche e al mattino le trovo una sopra l’altra. Vicino all’acqua evito di dire Merenvale.
+  [se moneta_chi=io] Tengo le due monete. Se mi chiedono cosa siano, dico che sono un ricordo. Non so di chi. Anche se le separo, al mattino le ritrovo una sopra l’altra.
+  [se moneta_chi=fenwald & presente.fenwald] Fenwald ha misurato e pesato le monete e ne ha disegnata una per pagina. Una sera si è sorpreso a chiedere scusa ad alta voce per il disturbo. Da allora non le ha più esaminate.
+  [se moneta_chi=sera & presente.sera] Ogni sera Sera scioglie il nodo del fazzoletto per controllare che ci siano entrambe le monete. Da un pezzo nessuno le affidava qualcosa. Riannoda il fazzoletto con cura.
+  [se moneta_chi=kaelos & presente.kaelos] Kaelos tiene le due monete in una busta di carta spessa, separata dal resto. Ogni sera controlla la chiusura con il dito senza aprirla.
+  [se moneta_chi=tessa] Tessa ha cucito le monete nel grembiule. Quando si china sulla fontana l’orlo si tira di un dito verso il mare. Lei lo tiene fermo col ginocchio e lavora.
+  [se moneta_chi=morti] Hanno sepolto gli annegati sulla scogliera, due con la loro moneta al collo. La bottonaia ha aggiunto il bottone che mancava. Sulla lapide, al posto dei nomi, si legge «ospiti».
+  [se moneta_chi=vendute] Ho ancora dieci monete d’oro. Tre scale sotto il porto, le due di bronzo sono esposte sotto una lampada schermata. Sul cartellino il prezzo è già triplicato.
+  Quando si è fatto buio, chi aveva le monete in tasca se le è tenute. A quell’ora nessuno aveva più voglia di prenderle in consegna.
+tessera conca | peso: 70 | titolo: La stanza rotonda
+  [se segno.conca & chiave_conca=io & conca_gesto=voce] Da quando ho preso la chiave, ripenso a quando ho chiesto chi c’era. Di notte, quando il vento si ferma, mi chiedo ancora se il silenzio della Conca fosse una risposta.
+  [se segno.conca & chiave_conca=io] Ho una delle due chiavi. Due notti dopo Tea ha trovato della cera fresca davanti alla serratura della porta di bronzo.
+  [se segno.conca & chiave_conca=tea] Tea tiene la chiave fra quella della dispensa e quella del lavatoio. Scende ogni giorno a spolverare la Conca. Prima di richiudere controlla il muro e borbotta che potevano almeno chiedere il permesso.
+  [se segno.conca] Al mattino ho trovato chiusa la porta che avevo lasciato aperta. Sullo stuoino qualcuno aveva lasciato una candela nuova con un nastro.
+  [se segno.condotto] Tea appoggia le scope alla porta di bronzo, ancora chiusa. Dice che da allora ronzano meno e che in ogni caso non sapeva dove metterle.
+  Fra il nono e il decimo letto sale ancora la nota che non abbiamo potuto seguire. Tea ci ha messo un tappeto. Il suono passa lo stesso e chi scende dal letto trova caldo sotto i piedi.
+tessera date | peso: 66 | titolo: Le date della Conca
+  [se date=copiate] Tengo in sacca il foglio piegato in quattro. Quasi ogni mattina ci trovo la data di oggi. Mi fermo un momento su quella riga. Non so a chi appartenga.
+  [se date=aggiunta] Due giorni dopo qualcuno ha fatto un segno piccolo e preciso accanto alla data che ho scritto. È lo stesso segno che c’è vicino a tutte le altre.
+  [se date=cancellate] Due giorni dopo hanno riscritto la colonna che avevo cancellato, con la stessa grafia e nello stesso ordine. Stavolta hanno premuto di più il gesso.
+  [se segno.conca] Tea è scesa a leggere le date sul muro. Quando ha trovato il proprio compleanno ha detto «ah» ed è tornata alle pezze.
+  I bicchieri di Bastiano hanno ripreso a ronzare la sera. Al banco c’è chi conta i giorni passati e si chiede quanto durerà.
+tessera hilde | peso: 62 | titolo: Hilde Brunagor
+  [se caduto.hilde & !presente.hilde] Il grembiule di Hilde è ancora al chiodo. Nel forziere c’erano undici monete, la poesia e il conto del secondo reparto, preciso al centesimo. All’ingresso usano la sua mazza per tenere aperta la porta.
+  [se classe=chierico & curando!=nessuno] Quattro giorni dopo, Hilde è tornata da Valdoro con il mulo zoppo, undici monete e una poesia. Alle notizie sull’acqua ha posato i sacchi in silenzio. Poi ha chiesto chi aveva recitato il rito e quale avesse usato.
+  [se classe=ladro | classe=chierico] Quattro giorni dopo, Hilde è arrivata da Valdoro con un mulo zoppo, undici monete e una poesia. Ha ascoltato il racconto senza sedersi. Poi ha staccato l’aglio dalle finestre e ha chiesto chi fossero i forestieri e se avevano mangiato.
+  [se accanto=hilde] Hilde ha lasciato vicino alla porta uno zaino con la corda, il brodo secco e la falce per le erbe del Cerchio delle Querce. Ogni tanto lo guarda, poi si volta verso di me.
+  [se soldi=tenute & fiducia_hilde<=1] Durante il viaggio Hilde evita di parlare dei soldi. Quando passiamo davanti a una locanda, conta le coperte che abbiamo e quelle che le mancano.
+  [se poesia=1] Hilde ha appeso la poesia della rondine vicino alle istruzioni per lavarsi le mani. Due malati hanno pianto leggendola e lei si è assicurata che non fosse salita la febbre.
+  [se obolo=1] Sotto Valdoro, nel registro delle offerte, Hilde ha aggiunto e sottolineato «Brel, forestieri, una». Fa vedere quella riga ogni volta che va a chiedere soldi.
+  [se paga=lasciata | paga=meta] Da Valdoro, racconta Hilde, ha riportato undici monete e una spada. Ha già trovato dove spendere tutte le monete. Dice che per la spada deve mettere in tavola di più, ma quando c’è da spostare i letti sa a chi chiedere.
+  Tolto l’aglio dalle finestre, Hilde l’ha usato per il brodo. A chi le ricorda quello che diceva dell’aria risponde che ogni tanto bisogna aprire lo stesso, per cambiare odore.
+tessera sera | peso: 60 | titolo: Il santuario di Santa Maren
+  [se protagonista=sera & pellegrino=taciuto] Il pellegrino è sceso al tramonto dopo aver visto la teca vuota. Mi ha salutato da lontano e ringraziato per le indicazioni. A Ida racconta quanto era bello il vetro.
+  [se protagonista=sera & pellegrino=verita] Dopo aver toccato il vetro anche per Ida, il pellegrino è tornato all’ospizio e ha chiesto se c’era da fasciare qualche piede. Ne ha fasciati nove, perché per vedere la teca vuota gli era bastato poco.
+  [se protagonista=sera] A metà salita il pellegrino si è accorto che gli avevo rifatto la fasciatura e non gli avevo risposto. Al ritorno ha lasciato da Bastiano delle calze fatte da Ida per chi fosse stato gentile con lui.
+  [se caduto.sera & !presente.sera] Hanno riportato lo scudo di Sera su un carro di rape. Madre Alba è andata ad aspettarlo al cancello. Nella fodera ha trovato un foglio con scritto solo «devo dirle una cosa». Ha messo il foglio nella teca.
+  [se accanto=sera] Durante il viaggio Sera rallenta per aspettarmi. Quando la raggiungo prende fiato e dice che forse pioverà. Da giorni vorrebbe parlarmi e finisce sempre per parlare del tempo.
+  [se guanti_sera>=1] A ogni porta chiediamo dei guanti neri. Io guardo le mani. Sera guarda in faccia chi ci risponde. La preoccupa che finora sembrino aver detto tutti la verità.
+  [se fiducia_sera<=1] Sera cammina, si scalda e mangia con noi. Per la preghiera della sera si allontana sempre di dodici passi.
+  Sera passa il panno solo all’interno dello scudo. Di notte dorme poco e, quando bussano alla porta di una locanda, si sveglia prima degli altri.
+tessera fenwald | peso: 58 | titolo: Il Tomo delle Maree
+  [se protagonista=fenwald & lettera=menta] Dopo i tre inizi e la riga sulla menta ho chiuso la lettera. L’ho affidata a un carrettiere diretto a Cinderwick con scritto «far proseguire». Appena è partito ho ripensato al tono. Forse era troppo gentile.
+  [se protagonista=fenwald & lettera=strappata] Una sera, per esercizio, ho ricomposto sul tavolo i pezzi che tenevo in tasca. Manca l’angolo col nome.
+  [se protagonista=fenwald] Ho ancora in tasca la lettera coi tre inizi. L’acqua della fontana ha sciolto l’inchiostro dei primi due. Il terzo si legge ancora dai segni della penna, che ha bucato il foglio.
+  [se caduto.fenwald & !presente.fenwald] L’ultima nota del quaderno di Fenwald si ferma alle tre e venti, a metà parola. Aveva ancora la matita dietro l’orecchio. A Cinderwick hanno tolto per qualche tempo il suo nome dall’elenco dei ritardi, poi l’hanno rimesso.
+  [se accanto=fenwald] Fenwald mi ha fatto leggere una lettera cortese di quattro righe, senza domande. Voleva sapere se si capiva che era preoccupato. Gli ho detto di sì e l’ha piegata soddisfatto.
+  [se matita=altra] Fenwald si stupisce di avere due matite. Per disegnare le carrucole usa solo quella che gli ho dato. Dice che gli viene un altro tratto.
+  [se matita=detta] Prima di alzarsi Fenwald trova la matita dietro l’orecchio e sorride. Quando cerca gli stivali, gli diciamo dove sono, uno alla volta.
+  [se fiducia_fenwald>=3] Fenwald mi ha affidato il quaderno per una giornata. Ogni mezz’ora chiedeva se pesava. La sera ha controllato le pagine con le stelle, poi me l’ha riaffidato.
+  Fenwald ricopia i cartelli della strada. Quello della miniera l’ha copiato due volte, perché non si spiega la vernice fresca dopo tanti anni di chiusura.
+tessera pizzik | peso: 56 | titolo: La gilda di Sottoporto
+  [se protagonista=pizzik & soldi=debito] Il buttafuori mi ha tenuto aperta la porticina. Non l’aveva mai fatto per nessuno. Ho detto «stasera no, grazie». Ha richiuso quando mi ha visto andare via.
+  [se protagonista=pizzik & gilda=promessa] Il buttafuori ha detto che pagherò tutto, interessi compresi. Quasi tutti hanno riso con affetto. La signora che imburrava il pane ha chiesto se c’ero alla fontana. Ha fatto cenno di darmi altro tempo.
+  [se protagonista=pizzik & gilda=vanto] A Sottoporto scommettono su cosa cercherò di rubare. Quasi tutti puntano sulla campana. Lì per lì mi è sembrata un’idea sciocca. Ci ho pensato tutta la notte.
+  [se protagonista=pizzik] Il buttafuori dice che gli ho portato fortuna. Ha venduto le altre due spugne e adesso espone il prezzo sulla porta. Mi ricorda il debito con più garbo. La cifra è sempre quella.
+  [se caduto.pizzik & !presente.pizzik] Nelle tasche di Pizzik c’erano tre bussolotti, una pallina e le borse ancora intatte di quasi tutti i presenti. La gilda ha mandato una corona col conto attaccato. Bastiano ha saldato il conto e tenuto la corona.
+  [se accanto=pizzik] Pizzik tiene la pera in tasca in un fazzoletto rubato. Dice che quando andrà a male ne cercherà un’altra uguale.
+  [se bussolotti=perso] Abbiamo cominciato a chiamare per nome la moneta dei bussolotti. Pizzik me l’ha restituita due volte e in mezzo se l’è vinta di nuovo.
+  [se bussolotti=scoperto] Pizzik mi ha mostrato apposta il trucco sbagliato per la pallina. Gliel’ho fatto notare e da allora dice in giro che lavoriamo insieme.
+  [se fiducia_pizzik<=1] Pizzik dorme vestito con la finestra socchiusa e la sacca per cuscino. Ogni mattina ha l’aria stupita di essersi svegliato ancora lì.
+  Pizzik evita il magazzino delle reti e dice che è per l’umidità. Quando una notte gli hanno lasciato una spugna sul davanzale, ha cambiato stanza.
+tessera renzo | peso: 54 | titolo: Renzo Calvani
+  [se caduto.renzo & !presente.renzo] Bastiano ha bruciato uno per uno i conti di Renzo Calvani. Sull’ultimo si leggeva ancora «capitano» sotto una riga di penna. Prima di buttarlo nel fuoco l’ha riscritto.
+  [se classe!=ladro & classe!=chierico] Alla fontana un uomo dalle spalle larghe e con una cicatrice sul sopracciglio ha rovesciato un tavolo per riparare un cane. Finito lo stufato in piedi, è partito per Valdoro e ha lasciato il conto da Bastiano, firmato «R. Calvani».
+  [se accanto=renzo] Renzo ha montato la guardia tutte le notti. Alla terza mi ha passato la lanterna, si è sdraiato ed è rimasto con gli occhi aperti fino al cambio.
+  [se borsa=vuota] Renzo sa che gli mancano due monete. Ogni tanto, quando pago io, mi ringrazia per nome e mi guarda un momento più del solito.
+  [se uomo_renzo=1] Da quando me ne ha parlato, Renzo chiede più forte nelle osterie se qualcuno ha visto un uomo magro sempre pronto a scherzare. A Brel uno ha riso per una barzelletta e Renzo si è voltato.
+  [se borsa=resa | borsa=vantata | borsa=aggiunta] Renzo chiude la borsa con un nodo da marinaio. Ci ho messo quattro secondi a scioglierlo. Adesso ogni mattina lui lo rifà e mi fa riprovare.
+  [se fiducia_renzo<=1] Renzo usa la borsa per appoggiarci la schiena quando dorme dall’altra parte del fuoco. Al mattino si massaggia le spalle e si lamenta del terreno.
+  Prima di spegnere la lampada Renzo fa il conto a voce alta. Anche quando arriva soltanto a «uno», si toglie gli stivali dopo aver finito.
+tessera kaelos | peso: 52 | titolo: Kaelos Ardhane
+  [se protagonista=kaelos & firma=voce] Il garzone è ripassato da Brel con un foglio da leggere prima di firmarlo. L’ho letto due volte. Non c’era niente da correggere, e gliel’ho detto.
+  [se protagonista=kaelos & firma=corretta] Il mercante ha portato la quietanza da un notaio. Il notaio ha chiesto chi avesse corretto quella riga. Poi ha voluto sapere se cercavo lavoro. Ho ringraziato e ho chiesto di non scrivere il mio nome.
+  [se protagonista=kaelos] Il garzone ha lasciato da Bastiano due monete in un cartoccio, col mio nome scritto storto. Le ho segnate come saldo. La ricevuta non l’ha voluta.
+  [se caduto.kaelos & !presente.kaelos] Nella custodia delle mappe di Kaelos hanno trovato tre ricevute saldate e un foglio piegato in quattro, senza nome. Bastiano lo tiene dietro i bicchieri.
+  [se !presente.kaelos] La mattina della fontana, al tavolo d’angolo, un dragonide di bronzo rileggeva un contratto. Prima di partire ha pagato il conto e si è fatto dare la ricevuta. Bastiano non ne aveva mai scritta una.
+  [se kaelos_pizzik=1] Da quando Pizzik gli ha reso una moneta davanti a tutti, Kaelos lascia la borsa chiusa con un nodo solo. Quando passano davanti a un pozzo rallenta comunque.
+  [se accanto=kaelos] Kaelos controlla le cinghie prima di partire e chiede sempre una ricevuta anche per il pane. Dice che aiuta a ricordare chi ha pagato.
+  [se fiducia_kaelos<=1] Kaelos cammina in coda al gruppo e tiene le mani dentro il mantello. Se gli passano una carta, la legge due volte prima di renderla.
+  Kaelos si ferma a ogni pozzo lungo la strada, ascolta un momento e poi riparte senza scrivere niente.
+tessera piste | peso: 50 | titolo: Domani
+  [se pista=sottoporto & moneta_chi=vendute] Dietro il magazzino delle reti si scende per tre scale. A Sottoporto si ricordano di chi ha portato le due monete di bronzo. Nel frattempo dalla miniera continua a scendere acqua nel Verno.
+  [se pista=sottoporto] Chiediamo della cassa a Sottoporto. Poi resta da vedere come fa la miniera chiusa a sporcare ancora il fiume.
+  [se pista=miniera & ha.boccetta] Sulla strada per Pietragrigia confronto a ogni ponte l’acqua del fiume con quella della boccetta. Più vado a monte, più l’acqua è nera. A Sottoporto resta da chiedere della cassa.
+  [se pista=miniera] Dopo il terzo ponte verso Pietragrigia i cavalli si rifiutano di bere. Resta anche la pista delle tre scale sotto il porto, della cassa che ronzava e della signora che ricorda bene quel passaggio.
+  [se pista=santuario & protagonista=sera] La salita al santuario comincia dopo l’ultima casa. Prima voglio parlare con Madre Alba, che a quest’ora starà scaldando il latte. Voglio rivedere la teca vuota.
+  [se pista=santuario] Al santuario possiamo vedere la teca vuota e chiedere se ricordano la pellegrina. Quando scendiamo, possiamo cercare la cassa a Sottoporto o seguire la polvere fino alla miniera.
+  [se etichetta=1 & sorte.tessa!=morta & bimbo.tessa=salvo] Ci siamo alzati tardi. Sul tavolo c’erano ancora le due strade segnate col vino e la pera con l’etichetta. Tessa aveva aggiunto a penna «Con calma. Prima quelle vicine».
+  Abbiamo dormito fino a tardi. Il cane si era seduto fra i due segni lasciati col vino sul tavolo: le tre scale sotto il porto e la miniera.
+tessera morte | peso: 100 | titolo: {nome}
+  [se visto.scala & tea=amica] Tea è scesa con la lampada e due figli di Tessa. Mi ha lavato il viso con l’acqua buona della cisterna. Ha aggiunto il mio nome e la data al foglio dei letti. La colonna dell’acqua è rimasta vuota e la lampada accesa.
+  [se visto.scala & bimbo.tessa=salvo] I figli di Tessa mi hanno trovato ai piedi dei sessantadue gradini. Mi hanno portato su in quattro, attenti agli spigoli. Tea mi ha sistemato nell’unico letto libero.
+  [se visto.scala] I figli di Tessa mi hanno trovato ai piedi dei sessantadue gradini. Mi hanno portato su in tre, attenti agli spigoli. Tea mi ha sistemato nell’unico letto libero.
+  [se salve>=1 & sorte.tessa!=morta & bimbo.tessa=salvo] A Brel il mercato è rimasto chiuso tutto il giorno. Tessa ha legato un filo rosso al lato della vasca dov’ero io. Chi è tornato a casa quella mattina ora tocca il filo quando passa. Il mio nome l’hanno saputo dagli altri.
+  A Brel conoscevano il mio nome e poco altro. Mi hanno sepolto sulla scogliera, un po’ lontano dagli annegati, con la faccia dalla parte di terra. La fontana ha ricominciato a gocciolare la sera stessa.
+
+// Le fedi: gli inizi, l’ira divina, le scelte di male e di violenza.
+luogo triglia: Locanda della Triglia, Brel
+parlante Rina: Rina, barcaiola di Vela Bassa
+parlante Elio: Elio, cestaio di Brel
+parlante Nuto: Nuto, oste alla Triglia
+variabile incarico_fede: no, barca, brande, coperto, confronto, restituito, annotato = no
+variabile ira_dove: letti, ultima_sera, sp_colazione, sp_mercato, sp_partenza, pg_paese, pg_voto, pg_ritorno, pg_campo = letti
+variabile ira_passo: 0..3 = 0
+variabile ira_errori: 0..6 = 0
+variabile ira_guida: no, pelor, nerull, fharlanghn, hextor = no
+variabile ira_sonno: 0..1 = 0
+variabile ira_segno: 0..1 = 0
+variabile ira_fatto: no, rammendo, ago, vetro, tea, nina, cintura, pugno, guscio, tazza, mulo, anticipo, baule, quietanza, stima, bronzi, compleanno, colonna, porta, smorfia, banditi, parola, drago, cucchiaio, murena, ivo, catena, piccone, paghe = no
+variabile ira_esito_fede: no, grazia, pelor, nerull, fharlanghn, hextor = no
+luogo fe_carro: Il carro dei cambi
+variabile fe_rammendo: 0..1 = 0
+variabile fe_banco: 0..1 = 0
+variabile fe_conto: 0..1 = 0
+variabile fe_tea: 0..1 = 0
+variabile fe_quota: 0..1 = 0
+variabile fe_turni: 0..1 = 0
+variabile fe_ghiaccio: 0..1 = 0
+variabile fe_parte: 0..1 = 0
+variabile fe_nina: 0..1 = 0
+variabile fe_cintura: 0..1 = 0
+variabile fe_carte: 0..1 = 0
+variabile fe_tazza: 0..1 = 0
+variabile fe_mulo: 0..1 = 0
+variabile fe_anticipo: 0..1 = 0
+variabile fe_tara: 0..1 = 0
+variabile fe_cappello: 0..1 = 0
+variabile fe_forni: 0..1 = 0
+variabile fe_ago: 0..1 = 0
+variabile fe_vetro: 0..1 = 0
+variabile fe_guscio: 0..1 = 0
+variabile fe_resa: 0..1 = 0
+variabile fe_baule: 0..1 = 0
+

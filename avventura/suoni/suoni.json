@@ -1,0 +1,1618 @@
+{
+ "v": 1,
+ "fonti": {
+  "noi": {
+   "titolo": "Sintesi fatta per il gioco",
+   "autore": "Studio di Merenvale",
+   "licenza": "Fatto da noi",
+   "pagina": null
+  },
+  "voci": {
+   "titolo": "Voci da mercato fatte con Pocket TTS",
+   "autore": "Studio di Merenvale; voci: Kyutai, corpus VCTK, Voice-Zero, Common Voice, Alba MacKenna",
+   "licenza": "CC-BY-4.0",
+   "pagina": "https://huggingface.co/kyutai/tts-voices"
+  },
+  "rpg80": {
+   "titolo": "80 CC0 RPG SFX",
+   "autore": "rubberduck",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/80-cc0-rpg-sfx"
+  },
+  "legno": {
+   "titolo": "100 CC0 metal and wood SFX",
+   "autore": "rubberduck",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx"
+  },
+  "sfx2": {
+   "titolo": "100 CC0 SFX #2",
+   "autore": "rubberduck",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/100-cc0-sfx-2"
+  },
+  "acqua": {
+   "titolo": "40 CC0 water / splash / slime SFX",
+   "autore": "rubberduck",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx"
+  },
+  "creature": {
+   "titolo": "80 CC0 creature SFX",
+   "autore": "rubberduck",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/80-cc0-creature-sfx"
+  },
+  "pack": {
+   "titolo": "RPG Sound Pack",
+   "autore": "artisticdude",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/rpg-sound-pack"
+  },
+  "fendenti": {
+   "titolo": "Swishes Sound Pack",
+   "autore": "artisticdude",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/swishes-sound-pack"
+  },
+  "passi": {
+   "titolo": "Different steps on wood, stone, leaves, gravel and mud",
+   "autore": "TinyWorlds",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud"
+  },
+  "grilli": {
+   "titolo": "Crickets ambient noise",
+   "autore": "Wolfgang_",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/crickets-ambient-noise-loopable"
+  },
+  "getto": {
+   "titolo": "Fountain in toulouse",
+   "autore": "aldor",
+   "licenza": "Pubblico dominio",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fountain_in_toulouse.ogg"
+  },
+  "silenzio": {
+   "titolo": "Soft Room Tone",
+   "autore": "callmethefoo",
+   "licenza": "CC0",
+   "pagina": "https://freesound.org/s/744447/"
+  },
+  "fs98676": {
+   "titolo": "distant cough",
+   "autore": "TheWah",
+   "licenza": "CC0",
+   "pagina": "https://freesound.org/s/98676/"
+  },
+  "fs154766": {
+   "titolo": "Man Coughing",
+   "autore": "jpkweli",
+   "licenza": "CC0",
+   "pagina": "https://freesound.org/s/154766/"
+  },
+  "fs784217": {
+   "titolo": "Chair Scoots (on wood floor)",
+   "autore": "OverlookHotelRecords",
+   "licenza": "CC0",
+   "pagina": "https://freesound.org/s/784217/"
+  },
+  "fs644490": {
+   "titolo": "Rustling bed sheets",
+   "autore": "Froey_",
+   "licenza": "CC0",
+   "pagina": "https://freesound.org/s/644490/"
+  },
+  "fs468073": {
+   "titolo": "rustling of bed comforter pillow",
+   "autore": "buzzatsea",
+   "licenza": "CC0",
+   "pagina": "https://freesound.org/s/468073/"
+  },
+  "gemini": {
+   "titolo": "Brani del gioco",
+   "autore": "Creati per il gioco con Gemini",
+   "licenza": "Fatto da noi",
+   "pagina": null
+  },
+  "fiume": {
+   "titolo": "Sea and river wave sounds (Vistola)",
+   "autore": "RandomMind",
+   "licenza": "CC0",
+   "pagina": "https://opengameart.org/content/sea-and-river-wave-sounds"
+  }
+ },
+ "effetti": {
+  "dado_urto": {
+   "file": [
+    "effetti/dado_urto_1.ogg",
+    "effetti/dado_urto_2.ogg",
+    "effetti/dado_urto_3.ogg",
+    "effetti/dado_urto_4.ogg",
+    "effetti/dado_urto_5.ogg",
+    "effetti/dado_urto_6.ogg",
+    "effetti/dado_urto_7.ogg",
+    "effetti/dado_urto_8.ogg",
+    "effetti/dado_urto_9.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.74,
+   "tono": 0.05,
+   "max": 12,
+   "ogni": 12,
+   "gruppo": "dado"
+  },
+  "dado_tocco": {
+   "file": [
+    "effetti/dado_tocco_1.ogg",
+    "effetti/dado_tocco_2.ogg",
+    "effetti/dado_tocco_3.ogg",
+    "effetti/dado_tocco_4.ogg",
+    "effetti/dado_tocco_5.ogg",
+    "effetti/dado_tocco_6.ogg",
+    "effetti/dado_tocco_7.ogg",
+    "effetti/dado_tocco_8.ogg",
+    "effetti/dado_tocco_9.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.5,
+   "tono": 0.08,
+   "max": 10,
+   "ogni": 14,
+   "gruppo": "dado"
+  },
+  "dado_vetro": {
+   "file": [
+    "effetti/dado_vetro_1.ogg",
+    "effetti/dado_vetro_2.ogg",
+    "effetti/dado_vetro_3.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.55,
+   "tono": 0.05,
+   "max": 2
+  },
+  "prova_riuscita": {
+   "file": [
+    "effetti/prova_riuscita.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.62,
+   "tono": 0,
+   "max": 1
+  },
+  "prova_fallita": {
+   "file": [
+    "effetti/prova_fallita.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.4,
+   "tono": 0,
+   "max": 1
+  },
+  "prova_venti": {
+   "file": [
+    "effetti/prova_venti.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.68,
+   "tono": 0,
+   "max": 1
+  },
+  "prova_uno": {
+   "file": [
+    "effetti/prova_uno.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "sfx2",
+    "rpg80"
+   ],
+   "volume": 0.52,
+   "tono": 0,
+   "max": 1
+  },
+  "fendente": {
+   "file": [
+    "effetti/fendente_1.ogg",
+    "effetti/fendente_2.ogg",
+    "effetti/fendente_3.ogg",
+    "effetti/fendente_4.ogg",
+    "effetti/fendente_5.ogg",
+    "effetti/fendente_6.ogg",
+    "effetti/fendente_7.ogg"
+   ],
+   "fonti": [
+    "fendenti",
+    "pack"
+   ],
+   "volume": 0.32,
+   "tono": 0.07,
+   "max": 3,
+   "ogni": 45
+  },
+  "arco": {
+   "file": [
+    "effetti/arco_1.ogg",
+    "effetti/arco_2.ogg",
+    "effetti/arco_3.ogg",
+    "effetti/arco_4.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "legno"
+   ],
+   "volume": 0.5,
+   "tono": 0.05,
+   "max": 3,
+   "ogni": 60
+  },
+  "balestra": {
+   "file": [
+    "effetti/balestra_1.ogg",
+    "effetti/balestra_2.ogg",
+    "effetti/balestra_3.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "legno"
+   ],
+   "volume": 0.52,
+   "tono": 0.05,
+   "max": 3,
+   "ogni": 60
+  },
+  "colpo_taglio": {
+   "file": [
+    "effetti/colpo_taglio_1.ogg",
+    "effetti/colpo_taglio_2.ogg",
+    "effetti/colpo_taglio_3.ogg",
+    "effetti/colpo_taglio_4.ogg"
+   ],
+   "fonti": [
+    "legno",
+    "sfx2",
+    "noi"
+   ],
+   "volume": 0.55,
+   "tono": 0.07,
+   "max": 3,
+   "ogni": 55,
+   "gruppo": "colpi"
+  },
+  "colpo_punta": {
+   "file": [
+    "effetti/colpo_punta_1.ogg",
+    "effetti/colpo_punta_2.ogg",
+    "effetti/colpo_punta_3.ogg"
+   ],
+   "fonti": [
+    "sfx2",
+    "legno",
+    "noi"
+   ],
+   "volume": 0.52,
+   "tono": 0.08,
+   "max": 3,
+   "ogni": 55,
+   "gruppo": "colpi"
+  },
+  "colpo_botta": {
+   "file": [
+    "effetti/colpo_botta_1.ogg",
+    "effetti/colpo_botta_2.ogg",
+    "effetti/colpo_botta_3.ogg"
+   ],
+   "fonti": [
+    "legno",
+    "sfx2",
+    "noi"
+   ],
+   "volume": 0.58,
+   "tono": 0.07,
+   "max": 3,
+   "ogni": 55,
+   "gruppo": "colpi"
+  },
+  "morso": {
+   "file": [
+    "effetti/morso_1.ogg",
+    "effetti/morso_2.ogg",
+    "effetti/morso_3.ogg",
+    "effetti/morso_4.ogg"
+   ],
+   "fonti": [
+    "pack",
+    "creature"
+   ],
+   "volume": 0.45,
+   "tono": 0.08,
+   "max": 3,
+   "ogni": 60,
+   "gruppo": "colpi"
+  },
+  "melma": {
+   "file": [
+    "effetti/melma_1.ogg",
+    "effetti/melma_2.ogg",
+    "effetti/melma_3.ogg",
+    "effetti/melma_4.ogg"
+   ],
+   "fonti": [
+    "acqua"
+   ],
+   "volume": 0.5,
+   "tono": 0.08,
+   "max": 2,
+   "ogni": 70,
+   "gruppo": "colpi"
+  },
+  "colpo_magia": {
+   "file": [
+    "effetti/colpo_magia_1.ogg",
+    "effetti/colpo_magia_2.ogg",
+    "effetti/colpo_magia_3.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "sfx2"
+   ],
+   "volume": 0.42,
+   "tono": 0.06,
+   "max": 3,
+   "ogni": 60,
+   "gruppo": "colpi"
+  },
+  "caduta": {
+   "file": [
+    "effetti/caduta_1.ogg",
+    "effetti/caduta_2.ogg",
+    "effetti/caduta_3.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "legno",
+    "sfx2",
+    "pack"
+   ],
+   "volume": 0.5,
+   "tono": 0.07,
+   "max": 2,
+   "ogni": 90
+  },
+  "passo": {
+   "file": [
+    "effetti/passo_1.ogg",
+    "effetti/passo_2.ogg",
+    "effetti/passo_3.ogg",
+    "effetti/passo_4.ogg",
+    "effetti/passo_5.ogg",
+    "effetti/passo_6.ogg",
+    "effetti/passo_7.ogg",
+    "effetti/passo_8.ogg",
+    "effetti/passo_9.ogg"
+   ],
+   "fonti": [
+    "passi",
+    "sfx2",
+    "noi"
+   ],
+   "volume": 0.23,
+   "tono": 0.07,
+   "max": 3,
+   "ogni": 70
+  },
+  "passo_acqua": {
+   "file": [
+    "effetti/passo_acqua_1.ogg",
+    "effetti/passo_acqua_2.ogg",
+    "effetti/passo_acqua_3.ogg"
+   ],
+   "fonti": [
+    "sfx2"
+   ],
+   "volume": 0.22,
+   "tono": 0.08,
+   "max": 3,
+   "ogni": 85
+  },
+  "rete": {
+   "file": [
+    "effetti/rete.ogg"
+   ],
+   "fonti": [
+    "pack",
+    "noi"
+   ],
+   "volume": 0.5,
+   "max": 1
+  },
+  "salvo": {
+   "file": [
+    "effetti/salvo.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.4,
+   "max": 2,
+   "ogni": 200
+  },
+  "iniziativa": {
+   "file": [
+    "effetti/iniziativa.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "legno"
+   ],
+   "volume": 0.38,
+   "max": 1
+  },
+  "calma": {
+   "file": [
+    "effetti/calma.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.4,
+   "max": 1
+  },
+  "turno_mio": {
+   "file": [
+    "effetti/turno_mio.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.34,
+   "max": 1,
+   "ogni": 300
+  },
+  "fine_turno": {
+   "file": [
+    "effetti/fine_turno.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "pack"
+   ],
+   "volume": 0.32,
+   "max": 1,
+   "ogni": 300
+  },
+  "cosa": {
+   "file": [
+    "effetti/cosa_1.ogg",
+    "effetti/cosa_2.ogg",
+    "effetti/cosa_3.ogg"
+   ],
+   "fonti": [
+    "legno",
+    "rpg80"
+   ],
+   "volume": 0.42,
+   "max": 1
+  },
+  "raggio_gelo": {
+   "file": [
+    "effetti/raggio_gelo.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.44,
+   "max": 2,
+   "ogni": 80
+  },
+  "fiamma_sacra": {
+   "file": [
+    "effetti/fiamma_sacra.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "rpg80"
+   ],
+   "volume": 0.46,
+   "max": 2,
+   "ogni": 80
+  },
+  "dardo_incantato": {
+   "file": [
+    "effetti/dardo_incantato_1.ogg",
+    "effetti/dardo_incantato_2.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.46,
+   "max": 2,
+   "ogni": 80
+  },
+  "onda_tonante": {
+   "file": [
+    "effetti/onda_tonante.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "sfx2"
+   ],
+   "volume": 0.52,
+   "max": 1
+  },
+  "sonno": {
+   "file": [
+    "effetti/sonno.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.42,
+   "max": 1
+  },
+  "armatura_magica": {
+   "file": [
+    "effetti/armatura_magica.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "pack"
+   ],
+   "volume": 0.44,
+   "max": 1
+  },
+  "cura": {
+   "file": [
+    "effetti/cura_1.ogg",
+    "effetti/cura_2.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.46,
+   "tono": 0.01,
+   "max": 2,
+   "ogni": 150
+  },
+  "dardo_tracciante": {
+   "file": [
+    "effetti/dardo_tracciante.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.48,
+   "max": 2,
+   "ogni": 80
+  },
+  "palla_fuoco": {
+   "file": [
+    "effetti/palla_fuoco.ogg"
+   ],
+   "fonti": [
+    "noi",
+    "rpg80"
+   ],
+   "volume": 0.52,
+   "max": 1
+  },
+  "pozione": {
+   "file": [
+    "effetti/pozione.ogg"
+   ],
+   "fonti": [
+    "pack"
+   ],
+   "volume": 0.46,
+   "max": 1
+  },
+  "oggetto": {
+   "file": [
+    "effetti/oggetto_1.ogg",
+    "effetti/oggetto_2.ogg",
+    "effetti/oggetto_3.ogg"
+   ],
+   "fonti": [
+    "pack",
+    "noi"
+   ],
+   "volume": 0.4,
+   "tono": 0.04,
+   "max": 1,
+   "ogni": 250
+  },
+  "moneta": {
+   "file": [
+    "effetti/moneta_1.ogg",
+    "effetti/moneta_2.ogg"
+   ],
+   "fonti": [
+    "pack",
+    "rpg80"
+   ],
+   "volume": 0.4,
+   "max": 1,
+   "ogni": 250
+  },
+  "pagina": {
+   "file": [
+    "effetti/pagina_1.ogg",
+    "effetti/pagina_2.ogg",
+    "effetti/pagina_3.ogg"
+   ],
+   "fonti": [
+    "rpg80"
+   ],
+   "volume": 0.4,
+   "tono": 0.05,
+   "max": 1,
+   "ogni": 250
+  },
+  "livello": {
+   "file": [
+    "effetti/livello.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.52,
+   "max": 1
+  },
+  "riposo": {
+   "file": [
+    "effetti/riposo.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.42,
+   "max": 1
+  },
+  "smentita": {
+   "file": [
+    "effetti/smentita.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.4,
+   "max": 1
+  },
+  "scelta": {
+   "file": [
+    "effetti/scelta_1.ogg",
+    "effetti/scelta_2.ogg",
+    "effetti/scelta_3.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.17,
+   "tono": 0.03,
+   "max": 1,
+   "ogni": 70,
+   "gruppo": "interfaccia"
+  },
+  "apri": {
+   "file": [
+    "effetti/apri.ogg"
+   ],
+   "fonti": [
+    "pack"
+   ],
+   "volume": 0.16,
+   "max": 1,
+   "ogni": 120,
+   "gruppo": "interfaccia"
+  },
+  "chiudi": {
+   "file": [
+    "effetti/chiudi.ogg"
+   ],
+   "fonti": [
+    "pack"
+   ],
+   "volume": 0.13,
+   "max": 1,
+   "ogni": 120,
+   "gruppo": "interfaccia"
+  },
+  "no": {
+   "file": [
+    "effetti/no.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.22,
+   "max": 1,
+   "ogni": 400,
+   "gruppo": "interfaccia"
+  },
+  "richiamo": {
+   "file": [
+    "effetti/richiamo_1.ogg",
+    "effetti/richiamo_2.ogg",
+    "effetti/richiamo_3.ogg",
+    "effetti/richiamo_4.ogg",
+    "effetti/richiamo_5.ogg",
+    "effetti/richiamo_6.ogg",
+    "effetti/richiamo_7.ogg",
+    "effetti/richiamo_8.ogg",
+    "effetti/richiamo_9.ogg",
+    "effetti/richiamo_10.ogg"
+   ],
+   "fonti": [
+    "voci"
+   ],
+   "volume": 0.62,
+   "tono": 0.03,
+   "grida": true,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "gabbiano": {
+   "file": [
+    "effetti/gabbiano_1.ogg",
+    "effetti/gabbiano_2.ogg",
+    "effetti/gabbiano_3.ogg",
+    "effetti/gabbiano_4.ogg",
+    "effetti/gabbiano_5.ogg",
+    "effetti/gabbiano_6.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.1,
+   "tono": 0.06,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "goccia": {
+   "file": [
+    "effetti/goccia_1.ogg",
+    "effetti/goccia_2.ogg",
+    "effetti/goccia_3.ogg",
+    "effetti/goccia_4.ogg",
+    "effetti/goccia_5.ogg",
+    "effetti/goccia_6.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.34,
+   "tono": 0.1,
+   "bus": "ambiente",
+   "max": 5
+  },
+  "goccia_vicina": {
+   "file": [
+    "effetti/goccia_vicina_1.ogg",
+    "effetti/goccia_vicina_2.ogg",
+    "effetti/goccia_vicina_3.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.3,
+   "tono": 0.1,
+   "bus": "ambiente",
+   "max": 3
+  },
+  "tosse": {
+   "file": [
+    "effetti/tosse_1.ogg",
+    "effetti/tosse_2.ogg"
+   ],
+   "fonti": [
+    "fs98676",
+    "fs154766"
+   ],
+   "volume": 0.2,
+   "tono": 0.02,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "stoffa": {
+   "file": [
+    "effetti/stoffa_1.ogg",
+    "effetti/stoffa_2.ogg",
+    "effetti/stoffa_3.ogg"
+   ],
+   "fonti": [
+    "fs644490",
+    "fs468073"
+   ],
+   "volume": 0.2,
+   "tono": 0.05,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "sedia": {
+   "file": [
+    "effetti/sedia_1.ogg",
+    "effetti/sedia_2.ogg",
+    "effetti/sedia_3.ogg"
+   ],
+   "fonti": [
+    "fs784217"
+   ],
+   "volume": 0.2,
+   "tono": 0.05,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "legno": {
+   "file": [
+    "effetti/legno_1.ogg",
+    "effetti/legno_2.ogg",
+    "effetti/legno_3.ogg",
+    "effetti/legno_4.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.22,
+   "tono": 0.08,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "barca": {
+   "file": [
+    "effetti/barca_1.ogg",
+    "effetti/barca_2.ogg",
+    "effetti/barca_3.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.24,
+   "tono": 0.08,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "sciabordio": {
+   "file": [
+    "effetti/sciabordio_1.ogg",
+    "effetti/sciabordio_2.ogg",
+    "effetti/sciabordio_3.ogg",
+    "effetti/sciabordio_4.ogg"
+   ],
+   "fonti": [
+    "acqua"
+   ],
+   "volume": 0.2,
+   "tono": 0.1,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "bicchieri": {
+   "file": [
+    "effetti/bicchieri_1.ogg",
+    "effetti/bicchieri_2.ogg",
+    "effetti/bicchieri_3.ogg",
+    "effetti/bicchieri_4.ogg",
+    "effetti/bicchieri_5.ogg",
+    "effetti/bicchieri_6.ogg"
+   ],
+   "fonti": [
+    "sfx2",
+    "noi"
+   ],
+   "volume": 0.15,
+   "tono": 0.07,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "ferro_lontano": {
+   "file": [
+    "effetti/ferro_lontano_1.ogg",
+    "effetti/ferro_lontano_2.ogg",
+    "effetti/ferro_lontano_3.ogg"
+   ],
+   "fonti": [
+    "legno"
+   ],
+   "volume": 0.12,
+   "tono": 0.07,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "legno_banco": {
+   "file": [
+    "effetti/legno_banco_1.ogg",
+    "effetti/legno_banco_2.ogg",
+    "effetti/legno_banco_3.ogg",
+    "effetti/legno_banco_4.ogg"
+   ],
+   "fonti": [
+    "legno"
+   ],
+   "volume": 0.16,
+   "tono": 0.08,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "rintocco_lontano": {
+   "file": [
+    "effetti/rintocco_lontano_1.ogg",
+    "effetti/rintocco_lontano_2.ogg"
+   ],
+   "fonti": [
+    "noi"
+   ],
+   "volume": 0.3,
+   "tono": 0.01,
+   "bus": "ambiente",
+   "max": 2
+  },
+  "fuoco": {
+   "file": [
+    "effetti/fuoco_1.ogg",
+    "effetti/fuoco_2.ogg",
+    "effetti/fuoco_3.ogg"
+   ],
+   "fonti": [
+    "rpg80"
+   ],
+   "volume": 0.22,
+   "tono": 0.08,
+   "bus": "ambiente",
+   "max": 2
+  }
+ },
+ "fondi": {
+  "folla": {
+   "file": "ambiente/folla.ogg",
+   "fonti": [
+    "voci"
+   ]
+  },
+  "tavolata": {
+   "file": "ambiente/tavolata.ogg",
+   "fonti": [
+    "voci"
+   ]
+  },
+  "fontana": {
+   "file": "ambiente/fontana.ogg",
+   "fonti": [
+    "getto"
+   ]
+  },
+  "fiume": {
+   "file": "ambiente/fiume.ogg",
+   "fonti": [
+    "fiume"
+   ]
+  },
+  "vento": {
+   "file": "ambiente/vento.ogg",
+   "fonti": [
+    "noi"
+   ]
+  },
+  "aria": {
+   "file": "ambiente/aria.ogg",
+   "fonti": [
+    "noi"
+   ]
+  },
+  "stanza": {
+   "file": "ambiente/stanza.ogg",
+   "fonti": [
+    "silenzio"
+   ]
+  },
+  "grilli": {
+   "file": "ambiente/grilli.ogg",
+   "fonti": [
+    "grilli"
+   ]
+  },
+  "grotta": {
+   "file": "ambiente/grotta.ogg",
+   "fonti": [
+    "noi",
+    "acqua"
+   ]
+  },
+  "conca": {
+   "file": "ambiente/conca.ogg",
+   "fonti": [
+    "noi"
+   ]
+  }
+ },
+ "ambienti": {
+  "mercato": {
+   "musica": "mercato",
+   "fondi": {
+    "folla": [
+     0.95
+    ],
+    "fontana": [
+     0.13,
+     2600
+    ],
+    "aria": [
+     0.1
+    ]
+   },
+   "sparsi": [
+    [
+     "richiamo",
+     3,
+     15,
+     1,
+     0.7
+    ],
+    [
+     "gabbiano",
+     38,
+     130,
+     0.7,
+     0.7
+    ],
+    [
+     "legno_banco",
+     17,
+     75,
+     0.7,
+     0.8
+    ],
+    [
+     "bicchieri",
+     45,
+     150,
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  "mercato_alba": {
+   "musica": "mercato",
+   "fondi": {
+    "folla": [
+     0.3,
+     1200
+    ],
+    "fontana": [
+     0.3,
+     3200
+    ],
+    "aria": [
+     0.2
+    ]
+   },
+   "sparsi": [
+    [
+     "gabbiano",
+     26,
+     95,
+     0.8,
+     0.7
+    ],
+    [
+     "legno_banco",
+     13,
+     55,
+     0.8,
+     0.7
+    ],
+    [
+     "richiamo",
+     35,
+     110,
+     0.5,
+     0.6
+    ],
+    [
+     "ferro_lontano",
+     55,
+     170,
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  "fontana": {
+   "musica": "mercato",
+   "fondi": {
+    "folla": [
+     0.5,
+     1900
+    ],
+    "fontana": [
+     0.65
+    ],
+    "aria": [
+     0.1
+    ]
+   },
+   "sparsi": [
+    [
+     "richiamo",
+     11,
+     42,
+     0.6,
+     0.7
+    ],
+    [
+     "goccia_vicina",
+     5,
+     14,
+     0.7
+    ],
+    [
+     "gabbiano",
+     45,
+     140,
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  "osteria": {
+   "musica": "mercato",
+   "fondi": {
+    "folla": [
+     0.4,
+     1500
+    ],
+    "tavolata": [
+     0.7
+    ]
+   },
+   "sparsi": [
+    [
+     "bicchieri",
+     4,
+     19,
+     1.5,
+     0.6
+    ],
+    [
+     "richiamo",
+     28,
+     90,
+     0.4,
+     0.7
+    ],
+    [
+     "legno_banco",
+     10,
+     38,
+     0.9,
+     0.6
+    ]
+   ]
+  },
+  "tetti": {
+   "musica": "mercato",
+   "fondi": {
+    "folla": [
+     0.32,
+     1000
+    ],
+    "aria": [
+     0.45
+    ]
+   },
+   "sparsi": [
+    [
+     "gabbiano",
+     17,
+     70,
+     1,
+     0.7
+    ],
+    [
+     "richiamo",
+     20,
+     70,
+     0.4,
+     0.7
+    ],
+    [
+     "legno",
+     24,
+     80,
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  "magazzino": {
+   "musica": "mercato",
+   "fondi": {
+    "folla": [
+     0.24,
+     700
+    ],
+    "stanza": [
+     0.13
+    ]
+   },
+   "sparsi": [
+    [
+     "legno_banco",
+     14,
+     50,
+     0.7,
+     0.7
+    ],
+    [
+     "barca",
+     20,
+     60,
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  "dopo": {
+   "musica": null,
+   "fondi": {
+    "folla": [
+     0.2,
+     900
+    ],
+    "fontana": [
+     0.5
+    ],
+    "aria": [
+     0.25
+    ]
+   },
+   "sparsi": [
+    [
+     "goccia_vicina",
+     4,
+     11,
+     0.8
+    ],
+    [
+     "legno_banco",
+     18,
+     65,
+     0.7,
+     0.7
+    ],
+    [
+     "gabbiano",
+     40,
+     125,
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  "porto": {
+   "musica": null,
+   "fondi": {
+    "fiume": [
+     0.75
+    ],
+    "vento": [
+     0.3
+    ]
+   },
+   "sparsi": [
+    [
+     "barca",
+     7,
+     20,
+     1
+    ],
+    [
+     "sciabordio",
+     6,
+     18,
+     1
+    ],
+    [
+     "gabbiano",
+     30,
+     105,
+     1,
+     0.7
+    ]
+   ]
+  },
+  "ospizio": {"musica": "ospizio", "fondi": {"stanza": [0.04]}, "sparsi": [["stoffa", 25, 80, 0.25, 0.3]]},
+  "corridoio": {"musica": "ospizio", "fondi": {"stanza": [0.05], "grotta": [0.04]}, "sparsi": [["goccia", 14, 40, 0.4]]},
+  "cisterna": {
+   "musica": "cisterna",
+   "fondi": {
+    "grotta": [
+     0.8
+    ]
+   },
+   "sparsi": [
+    [
+     "goccia",
+     1.6,
+     6.5,
+     1
+    ],
+    [
+     "sciabordio",
+     14,
+     40,
+     0.5
+    ]
+   ]
+  },
+  "conca": {
+   "musica": "cisterna",
+   "fondi": {
+    "conca": [
+     0.8
+    ],
+    "grotta": [
+     0.3
+    ]
+   },
+   "sparsi": [
+    [
+     "goccia",
+     4,
+     13,
+     0.8
+    ],
+    [
+     "rintocco_lontano",
+     24,
+     60,
+     1
+    ]
+   ]
+  },
+  "sera": {
+   "musica": null,
+   "fondi": {
+    "grilli": [
+     0.11,
+     4200
+    ],
+    "fiume": [
+     0.4,
+     1800
+    ],
+    "aria": [
+     0.12
+    ]
+   },
+   "sparsi": [
+    [
+     "sciabordio",
+     9,
+     28,
+     0.8
+    ],
+    [
+     "legno",
+     25,
+     70,
+     0.4,
+     0.6
+    ]
+   ]
+  },
+  "tavolata": {
+   "musica": null,
+   "fondi": {
+    "tavolata": [
+     0.9
+    ],
+    "folla": [
+     0.16,
+     1000
+    ],
+    "fiume": [
+     0.15,
+     1500
+    ]
+   },
+   "sparsi": [
+    [
+     "bicchieri",
+     3,
+     17,
+     1.6,
+     0.7
+    ],
+    [
+     "fuoco",
+     14,
+     48,
+     0.7,
+     0.5
+    ],
+    [
+     "legno_banco",
+     18,
+     60,
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  "scontro": {
+   "musica": "battaglia",
+   "fondi": {
+    "fontana": [
+     0.16,
+     2800
+    ],
+    "aria": [
+     0.25
+    ]
+   },
+   "sparsi": [
+    [
+     "legno_banco",
+     20,
+     70,
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  "scontro_cisterna": {
+   "musica": "battaglia",
+   "fondi": {
+    "grotta": [
+     0.7
+    ]
+   },
+   "sparsi": [
+    [
+     "goccia",
+     2.5,
+     9,
+     0.8
+    ]
+   ]
+  },
+  "titolo": {
+   "musica": "titolo",
+   "fondi": {
+    "fontana": [
+     0.3,
+     3000
+    ],
+    "aria": [
+     0.18
+    ],
+    "folla": [
+     0.28,
+     1100
+    ]
+   },
+   "sparsi": [
+    [
+     "gabbiano",
+     40,
+     130,
+     0.7,
+     0.7
+    ],
+    [
+     "rintocco_lontano",
+     30,
+     80,
+     0.8
+    ]
+   ]
+  },
+  "fine": {
+   "musica": "epilogo",
+   "fondi": {
+    "fiume": [
+     0.35,
+     1800
+    ],
+    "grilli": [
+     0.08,
+     4200
+    ]
+   },
+   "sparsi": []
+  }
+ },
+ "fondali": {
+  "piazza": "mercato",
+  "piazza_alba": "mercato_alba",
+  "banco_bottoni": "mercato",
+  "banco_oste": "mercato",
+  "mulattiere": "mercato",
+  "fontana_vicina": "fontana",
+  "osteria": "osteria",
+  "tetti": "tetti",
+  "magazzino": "magazzino",
+  "piazza_dopo": "dopo",
+  "scala_porto": "porto",
+  "riva": "sera",
+  "ospizio": "ospizio",
+  "ospizio_letto": "ospizio",
+  "corridoio": "corridoio",
+  "cisterna": "cisterna",
+  "conca": "conca",
+  "sera": "sera",
+  "tavolata": "tavolata"
+ },
+ "musica": {
+  "titolo": {
+   "file": "musica/titolo.ogg",
+   "fonti": [
+    "gemini"
+   ],
+   "volume": 1,
+   "giro": [
+    24.3,
+    160.3
+   ]
+  },
+  "mercato": {
+   "file": "musica/mercato.ogg",
+   "fonti": [
+    "gemini"
+   ],
+   "volume": 1,
+   "giro": [
+    11.5,
+    83.5
+   ]
+  },
+  "ospizio": null,
+  "cisterna": {
+   "file": "musica/cisterna.ogg",
+   "fonti": [
+    "gemini"
+   ],
+   "volume": 1,
+   "giro": [
+    29,
+    125
+   ]
+  },
+  "battaglia": {
+   "file": "musica/battaglia.ogg",
+   "fonti": [
+    "gemini"
+   ],
+   "volume": 1,
+   "giro": [
+    42.9,
+    102.7
+   ],
+   "sempre": true
+  },
+  "epilogo": {
+   "file": "musica/titolo.ogg",
+   "fonti": [
+    "gemini"
+   ],
+   "volume": 0.6,
+   "giro": [
+    24.3,
+    160.3
+   ]
+  }
+ }
+}

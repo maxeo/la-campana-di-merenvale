@@ -1,0 +1,239 @@
+== sp_banchina | luogo: molo | titolo: L’ala sotto il molo
+[se bimbo.tessa=morto & sorte.tessa!=morta] Tessa è seduta contro la chiglia della barca in secca. Al suo posto lavorano i tre figli. Devono finire la rete da carico e ne devono ancora pagare metà.
+[se bimbo.tessa=morto & sorte.tessa=morta] Al posto di Tessa lavorano i tre fratelli rimasti. Hanno portato da casa gli aghi della madre per finire la rete da carico. Ne devono ancora pagare metà.
+
+Al molo delle reti gli scaricatori di Brel stanno tirando su una cassa di ghiaccio quando dal fondo del porto arriva un boato. La banchina si solleva di un palmo e i barili in fila davanti al magazzino cominciano a rotolare verso il mare.
+[se al_molo=tessa] Tessa: «Giù!»
+[se al_molo=figli] Dal molo il maggiore dei figli di Tessa grida «Giù!»
+Un cavo di canapa spazza il molo all’altezza della testa. A un capo c’è ancora appesa la rete da carico e, impigliata per un piede fra le maglie, una donna con una lunga treccia rossa.
+Mentre la rete la solleva fin sopra i tetti delle baracche, la donna si stringe la treccia fra i denti per avere le mani libere.
+[se sp_segno=1] Io: «Bice! Dov’è la lama?»
+[se sp_segno=1] Bice sputa la treccia.
+[se sp_segno=1] Bice: «Nello stivale! Quello che ho ancora addosso!»
+[se al_molo=tessa & sp_segno=0] Tessa: «Bice! Molla la treccia, ti tengo io!»
+[se sp_segno=0 & al_molo=figli] Il maggiore dei figli di Tessa corre sotto la rete. «Bice, lascia la treccia! Ti prendo io!»
+
+Sotto di lei emerge dalla schiuma un’ala larga quanto la piazza del mercato. Fra le macchie luminose a forma di stella si apre un occhio scuro grande come una ruota. Segue Bice a ogni oscillazione della rete.
+[se visto.sp_salto] Io: «È la razza che ho visto dalla barca di Remo! Ha un gancio della rete conficcato nell’ala.»
+[se !visto.sp_salto] Io: «È una razza! Guardate dove le si è piantato il gancio della rete, proprio sul bordo dell’ala.»
+? [bivio] [animo bene] [prova atletica 13] Afferro il cavo quando ripassa. Voglio arrivare fino a Bice. -> sp_volo / sp_strappo
+? [bivio] [se presente.pizzik & protagonista!=pizzik] [prova acrobazia 12 di pizzik] «Pizzik, ti lancio io. Riesci a prenderla?» -> sp_volo / sp_strappo
+? [eco] [se al_molo=tessa] Aiuto Tessa a stendere la rete sotto Bice. Lascio che sia lei a dirci quando tagliare. -> sp_presa {sp_rete=1}
+? [eco] [se al_molo=figli] Stendo la rete sotto Bice coi figli di Tessa. Per tagliare aspetto il loro segnale. -> sp_presa {sp_rete=1}
+? [colore] Taglio subito il cavo d’ormeggio. Cadrà in acqua, lontano dai pali. -> sp_strappo
+
+== sp_tardi | luogo: molo | titolo: Mezzogiorno
+! sp_perso=1
+A mezzogiorno, scendendo di corsa dalla scogliera, si vede Bice appesa per un piede sopra il porto. Della rete da carico restano poche maglie. Il cavo si sfila dall’argano. Sotto Bice affiora l’ala di una razza enorme col gancio piantato nel bordo.
+Bice: «Prendete il cavo!»
+? [bivio] [prova atletica 14] Afferro il cavo insieme a chi è sceso con me dalla scogliera. -> sp_presa / sp_strappo
+? [colore] Corro alla scaletta del molo. Bice sta per cadere in acqua. -> sp_strappo
+
+== sp_volo | luogo: molo | titolo: Un palmo fuori portata
+Il cavo si tende di colpo e solleva anche il tratto di rete rimasto sul molo. Per un momento Bice è a portata di mano, poi una folata di vento la spinge al largo. Per tornare indietro deve arrampicarsi a forza di braccia, con un piede ancora prigioniero.
+Bice: «La lama, presto!»
+[se presente.pizzik & protagonista!=pizzik] Pizzik è già sul cavo. Si tiene con le ginocchia e le porge una lama dalla parte del manico.
+[se !presente.pizzik | protagonista=pizzik] Io: «Lascia stare la rete, il coltello te lo prendo io dallo stivale. Ecco, afferra il manico.»
+Bice taglia la maglia che le stringe il piede e si aggrappa alla fune. Dondola per un po’ a gambe larghe, in attesa che la razza torni a galla.
+Bice: «Sai nuotare?»
+Io: «Quanto lontano?»
+Bice: «Fino a lì.»
+L’ala passa sotto il cavo. Appena sotto il gancio, fra due chiazze luminose, si schiude una seconda bocca irta di denti minuscoli.
+Io: «Se devo saltare, passami il coltello. Provo a liberarla.»
+! sp_rete=1
+? [bivio] «Al mio tre!» Ci lasciamo cadere sull’ala. -> sp_ala {sp_fune=volo}
+? [colore] [se al_molo=tessa] «Tessa, tira!» Faccio scendere Bice per prima verso il molo. -> sp_presa
+? [colore] [se al_molo=figli] «Tirate, ragazzi!» Aiuto Bice a scendere per prima verso il molo. -> sp_presa
+
+== sp_presa | luogo: molo | titolo: Una maglia alla volta
+[se (da_tessa!=nessuno | rammendo!=no) & al_molo=tessa] Tessa: «Si ricorda quanto stringono queste maglie? Se le passi sul gomito, così la mano le resta libera.»
+[se da_tessa=nessuno & rammendo=no & al_molo=tessa] Tessa: «Metta il gomito qui. La mano la lasci libera. La vuole usare anche domani, sì?»
+[se al_molo=tessa] Tessa tende una seconda rete fra la banchina e la prua di una chiatta. Appena Tessa dà il segnale, Bice piomba nella rete di schiena, col coltello ancora in pugno. La rete si abbassa fin quasi a toccare l’acqua e il fasciame della chiatta scricchiola sotto lo strappo.
+[se al_molo=figli] I figli di Tessa tendono una seconda rete fra la banchina e la prua di una chiatta. Il maggiore aspetta che Bice sia proprio sopra di loro e grida «Ora!» Bice cade di schiena nella rete, col coltello in pugno. Le maglie sfiorano l’acqua e il fasciame della chiatta scricchiola.
+Per un attimo nessuno si muove. Poi dalla rete spunta una mano che stringe un coltello.
+Bice: «Qualcuno lo prende? Non riesco a girarmi.»
+Io: «Tienilo per il manico e dammi l’altra mano. Appoggia un piede sul bordo. Così, adesso tira.»
+Bice riesce a reggersi in piedi. Sulla caviglia si distinguono già i segni delle maglie.
+[se presente.hilde] Hilde: «Siediti. Se dici che non hai niente, giuro che ti ci metto io.»
+Bice: «Va bene. Ma staccatela da quel ferro o ci porta via il molo.»
+[se bimbo.tessa=morto & funerale=si] Il maggiore dei figli di Tessa riconosce {nome}. «Ci siamo visti sulla scogliera. Se vuole passare sotto l’ala, prenda la nostra barca. La mettiamo in acqua noi.»
+? [bivio] [animo bene] Prendo il coltello e scendo con la rete fin sul dorso della bestia. -> sp_ala {sp_fune=volo}
+? [eco] [se al_molo=tessa] «Tessa, la sua barca può passarci sotto?» -> sp_chiglia {sp_fune=larga}
+? [eco] [se sorte.tessa=morta & bimbo.tessa=salvo] «Con la barca di vostra madre riusciamo a passarci sotto?» -> sp_chiglia {sp_fune=larga}
+? [eco] [se bimbo.tessa=morto & funerale=si] «Sì, proviamo a passarci sotto con la vostra barca.» -> sp_chiglia {sp_fune=larga}
+? [eco] [se bimbo.tessa=morto & funerale=no] «Con la barca di vostra madre riusciamo a passarci sotto?» -> sp_negata
+? [colore] Apro il fermo dell’argano. Si porterà dietro la rete. -> sp_taglio {sp_fune=taglio}
+
+== sp_strappo | luogo: molo | titolo: Fra i pali
+La corda cede con un rumore secco. Bice descrive un arco sopra la banchina e sparisce in acqua. Una scarpa finisce nel cesto di una pescivendola.
+La schiuma nasconde perfino la scaletta del pontile. Poi un pugno sfonda dal basso il coperchio di una nassa e dall’apertura spunta una treccia rossa.
+Bice: «Mi aiuti o aspetti che faccia le uova?»
+Io: «Spingi sul fondo della nassa mentre io tiro via il coperchio!»
+Il vimini cede. Bice si sfila la nassa dalla testa e la corrente la spinge contro la scaletta.
+[se presente.renzo] Renzo: «Ce l’ho. Prendi l’altra mano.»
+Quando arriva in cima Bice si guarda il piede nudo, poi guarda la scarpa nel cesto.
+Bice: «Mi hanno detto che oggi facevo mezza giornata.»
+Sotto il molo la razza dà un altro strattone. Dalle fessure fra le assi l’acqua schizza fin sopra i tetti delle baracche.
+
+[se bimbo.tessa=morto & funerale=si] Il maggiore dei figli di Tessa riconosce {nome}. «Ci siamo visti sulla scogliera. Se vuole passare sotto l’ala, prenda la nostra barca. La mettiamo in acqua noi.»
+
+! sp_perso=1
+? [bivio] [se al_molo=tessa] Aiuto Bice ad alzarsi e chiedo a Tessa di portarmi sotto il molo. -> sp_chiglia {sp_fune=larga}
+? [bivio] [se sorte.tessa=morta & bimbo.tessa=salvo] Aiuto Bice a rimettersi in piedi. «Ragazzi, mi portate sotto il molo con la barca di vostra madre?» -> sp_chiglia {sp_fune=larga}
+? [bivio] [se bimbo.tessa=morto & funerale=si] Aiuto Bice ad alzarsi e accetto il passaggio sulla barca. -> sp_chiglia {sp_fune=larga}
+? [bivio] [se bimbo.tessa=morto & funerale=no] Aiuto Bice a rimettersi in piedi. «Ragazzi, mi portate sotto il molo con la barca di vostra madre?» -> sp_negata
+? [colore] Sgancio l’argano prima che si stacchi anche il pontile. -> sp_taglio {sp_fune=taglio}
+? [colore] «La scarpa la recupero io.» -> resta
+  La pescivendola l’ha già vuotata. Nella punta c’era un gamberetto vivo che si tiene per il disturbo.
+
+== sp_negata | luogo: molo | titolo: Sui due tronchi
+[se sorte.tessa!=morta] La barca è in secca su due tronchi. Tessa è seduta per terra con la schiena contro la chiglia. Quando vede arrivare {nome} scuote la testa.
+[se sorte.tessa!=morta] Tessa: «Lei per Nico non aveva tempo. La barca la lasci dov’è.»
+[se sorte.tessa=morta] La barca è in secca su due tronchi. Il più piccolo dei figli di Tessa tiene il remo e guarda il maggiore. Il maggiore scuote la testa. «Per mamma e Nico non vi siete fermati. La barca resta qui.»
+? [bivio] [prova persuasione 13] «Se la razza si porta via il molo, si porta via anche chi ci lavora.» -> sp_chiglia / sp_taglio
+? [eco] [se disegno=copia] «Venga uno di voi al remo. Decidete voi quando si torna.» -> sp_chiglia {sp_accordo=remo}
+  Il maggiore riconosce la carta da pacchi che spunta dalla sacca di {nome}. «Al remo ci vengo io. Quando dico di tornare, però, mi dia retta.»
+? [bivio] [prova atletica 13] Lascio la barca dov’è e scendo lungo i pali con una corda. -> sp_ala / sp_fondo {sp_fune=volo}
+? [colore] Lascio stare la barca e apro il fermo dell’argano. -> sp_taglio {sp_accordo=argano}
+  I ragazzi si scostano per lasciare libero il passaggio fino all’argano.
+
+== sp_ala | luogo: molo | titolo: Sulla schiena della razza
+[se visto.sp_negata] La corda tiene. Quando l’ala passa sotto il palo, {nome} lascia la presa e ci si lascia cadere sopra.
+
+Al primo contatto con la pelle della razza si accende una macchia azzurra. La luce corre da una macchia all’altra lungo tutta l’ala e per un istante sul molo si distinguono le facce degli scaricatori anche in fondo alle baracche.
+[se al_molo=tessa] Tessa: «Giù la testa! Sta per riprendere fiato!»
+[se al_molo=figli] Dal molo il maggiore dei figli di Tessa grida «Giù la testa, che riprende fiato!»
+La razza inarca il dorso. Fra due file di denti si apre una fessura da cui irrompe un getto d’aria calda, carica di sale.
+Io (tra sé): «Il gancio è penetrato fino alla curva. Per far uscire la punta devo spingerlo ancora un poco. Se si immerge adesso mi porta giù con lei.»
+[se classe=paladino | classe=chierico] Io (tra sé): «Conosco questo tremore. Lo sento anche quando curo una ferita e chi ho sotto le mani ha paura che gli faccia ancora più male.»
+? [colore] [se privilegio=gente_rete | classe=ladro] Smonto la punta avvitata del gancio e lo sfilo all’indietro. -> sp_scia {sp_rete=1}
+? [bivio] [prova medicina 12] Aspetto il respiro, accompagno il ferro e lo libero. -> sp_scia / sp_fondo
+? [bivio] [prova sag 12] Appoggio la mano vicino all’occhio. Provo a tenerla calma mentre lavoro. -> sp_scia / sp_fondo
+? [colore] Taglio la maglia vicinissima al gancio. Almeno può allontanarsi. -> sp_fondo
+
+== sp_chiglia | luogo: molo | titolo: Il lato che tira
+! sp_fune=larga
+La barca di Tessa è in secca su due tronchi. Ci vogliono tutte le spalle disponibili per spingerla in acqua.
+[se visto.sp_negata & sp_accordo=no] Arriva un cenno d’assenso. Il maggiore chiama i fratelli. «Prendetela a poppa. A prua spingo io.»
+[se bimbo.tessa=morto & sp_accordo!=remo] Il maggiore dei figli di Tessa indica la prua. «La tenga un po’ a destra, come ci ha insegnato mamma. Appena la lascia fare tira a sinistra.»
+[se accanto=tessa & al_molo=tessa] Tessa: «Si ricorda che le dicevo della barca? Guardi come tira a sinistra anche senza remi.»
+[se da_tessa!=nessuno] Due dei figli di Tessa saltano a bordo ancora prima che la chiglia tocchi l’acqua.
+[se rammendo=pagato & al_molo=tessa] Tessa: «Piano quando si china a prua. Il mio rammendo tiene, ma la stoffa lì accanto è vecchia.»
+A prua l’ala della razza copre tutto il cielo. Fra la pelle dell’animale e il bordo della barca nuota un banco di pesciolini trasparenti. Dove filtra un raggio di sole si vede sul legno perfino l’ombra delle lische.
+[se al_molo=tessa] Io: «Tessa, ancora una spanna a destra e ci arrivo. No, aspetti, stiamo tornando indietro!»
+[se al_molo=figli] Io: «Una spanna più a destra, ragazzi, e ci arrivo. Aspettate, andiamo indietro!»
+? [colore] [se al_molo=tessa] «Tessa, mi dia il remo. La teniamo ferma sotto il palo.» -> sp_scia {sp_rete=1}
+  Tessa: «Punti la pala sul fondo! Il manico affonda nel fango.»
+? [colore] [se al_molo=figli] «Tenete il remo con me. Se facciamo forza insieme la teniamo ferma sotto il palo.» -> sp_scia {sp_rete=1}
+  Il maggiore stringe il remo insieme a {nome}. «Sul fondo ci va la pala! Se lo giriamo, il manico affonda nel fango.»
+? [bivio] [se presente.sera & protagonista!=sera] [prova atletica 11 di sera] «Sera, mi tiene per la cintura? Devo sporgermi ancora.» -> sp_scia / sp_fondo
+? [bivio] [prova acrobazia 12] Passo sul bordo e salto oltre il gancio. Col mio peso dovrebbe sganciarsi. -> sp_scia / sp_fondo
+? [colore] Lascio andare il ferro. Voglio vedere dove s’infila quando si immerge. -> sp_fondo
+
+== sp_fondo | luogo: nove | titolo: A occhi aperti
+[se visto.sp_negata & !visto.sp_ala & !visto.sp_chiglia] La corda scivola lungo il palo bagnato. Per un momento {nome} resta a pelo d’acqua, poi l’ala si alza.
+
+Il colpo d’ala solleva un muro d’acqua che si richiude sopra la rete. Sott’acqua, fra le bolle, per un momento è impossibile distinguere il fondo dalla superficie. Poi, in alto, compaiono i piedi di Bice che penzolano dal pontile.
+La razza si infila di taglio fra due pali e le sue macchie illuminano la volta di un grande arco sommerso. Dietro le sbarre che chiudono il passaggio, un uomo mangia tranquillamente una mela.
+D’un tratto l’uomo sgrana gli occhi e indica in alto.
+Dalla banchina Bice cala una pertica. Quando la ritira, fra gli spruzzi si sente un gran tossire.
+Bice: «Piano. Hai tutto il tempo per respirare.»
+Io: «Quello con la mela…»
+Bice: «Mio fratello. Gli hai fatto prendere un colpo.»
+! sp_marea=1
+! sp_perso=1
+? [colore] «Tuo fratello respira sott’acqua?» -> resta
+  Bice: «Dall’altra parte c’è aria. Ti sembra di averlo davanti, poi allunghi una mano e ti bagni fino al gomito. Anche lui, la prima settimana, tornava a casa con una manica sola da strizzare.»
+? [colore] Mi lascio tirare su e chiedo un panno asciutto. -> sp_ghiaccio
+? [colore] Resto ancora un attimo a guardare le luci che si allontanano. -> sp_ghiaccio
+  L’ultima a spegnersi è una macchia a forma di stella appena sotto la coda.
+
+== sp_scia | luogo: molo | titolo: Dietro la coda
+Appena il ferro si sfila, la rete si affloscia e l’ala torna libera.
+Io: «Fate largo, che ho ancora in mano il gancio! È più lungo del mio braccio…»
+Sulla banchina nessuno si muove. Tutti guardano in alto.
+La razza vola sopra le case di Brel, tanto vicina ai tetti che dalla finestra dell’ospizio un malato sporge il braccio fasciato per accarezzarla. Il sole le attraversa le pinne e sui muri del porto corrono le ombre dei piccoli pesci che nuotano nel velo d’acqua rimasto sulle ali.
+La bestia fa un giro attorno al campanile e si lascia cadere oltre i frangiflutti. Un’onda entra nelle cantine, solleva i coperchi dei barili e deposita sulla banchina il carico di ghiaccio che Bice stava cercando di recuperare.
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Non credo che… Mi scusi, potrebbe tenermi il cappello? Voglio vedere se lo rifà.»
+! sp_marea=1
+! sp_rete=1
+? [colore] Saluto la razza agitando il gancio. -> sp_ghiaccio
+  Per un istante, al largo, si alza la punta di un’ala.
+? [colore] Controllo se dall’ospizio hanno visto. -> sp_ghiaccio
+  Alla finestra si sono affacciate tante facce che per farcele stare hanno dovuto aprire anche l’altra imposta.
+
+== sp_taglio | luogo: molo | titolo: La parte che resta
+! sp_fune=taglio
+[se visto.sp_negata & sp_accordo=no] Nessuno si muove. Un palo si inclina verso il mare e {nome} corre ad aprire il fermo dell’argano.
+
+La catena dell’argano corre sul tamburo sempre più veloce. Salta l’ultimo perno e la rete sparisce sotto la superficie.
+[se al_molo=tessa] Tessa si trascina indietro per non finire in acqua.
+[se al_molo=figli] Il maggiore dei figli di Tessa si aggrappa alle assi e si tira indietro appena in tempo.
+La razza attraversa il porto trascinandosi dietro la rete. Quando passa di taglio fra due rocce il gancio si incastra e per liberarsi la bestia deve strapparsi un pezzo d’ala. Anche da lontano si vede la tacca che le è rimasta sul bordo.
+[se al_molo=tessa] Tessa: «Va bene. Allora si ricomincia.»
+[se al_molo=figli] Il ragazzo si asciuga le mani sui calzoni. «Domani ci tocca ricominciare dalla prima maglia.»
+[se al_molo=tessa] Io: «La rete era sua?»
+[se al_molo=figli] Io: «Quella che si è portata via era la rete di vostra madre?»
+[se al_molo=tessa] Tessa: «La metà. L’altra metà la stavo ancora pagando.»
+[se sorte.tessa=morta] Il ragazzo annuisce. «Mamma ne aveva pagata metà. L’altra metà la dobbiamo ancora pagare noi.»
+[se al_molo=figli & sorte.tessa!=morta] Il ragazzo annuisce. «È di mamma. Per metà l’ha già pagata. Per l’altra metà ci eravamo messi d’accordo di dare qualcosa alla fine di ogni settimana.»
+Bice si siede con la schiena contro l’argano e si toglie le alghe dai capelli. Sotto il pontile dondolano i resti di una cassa piena di ghiaccio. L’oste e due ragazzi si sono già tirati su i calzoni per andare a prenderla.
+? [colore] [animo legge] «Quanto le devo per la mia parte?» -> resta
+  [se al_molo=tessa] Tessa: «Ha visto come tirava? Se aspettava un altro po’ ci toccava pagare il molo. Venga domani, se ha tempo, che mi serve una mano.»
+  [se al_molo=figli] Il ragazzo scuote la testa. «Se aspettava ancora un po’ veniva giù anche il molo. Se domani ha un’ora, ci dia una mano con la rete.»
+? [eco] [animo bene] Resto a tirar su le maglie che galleggiano, anche se facciamo tardi. -> sp_ghiaccio {sp_rete=1, sp_perso=1}
+? [colore] Aiuto Bice a controllare il carico. -> sp_ghiaccio
+
+== sp_ghiaccio | luogo: molo | titolo: La consegna
+Sul molo gli scaricatori hanno raccolto tutto il ghiaccio che sono riusciti a salvare. Bice ne stacca una scheggia col dorso di un coltello e sotto la crosta bianca si vede il fianco di un pesce di rame. Dietro la lente che gli fa da occhio un granchio muove appena una zampa.
+Bice: «Ce n’erano sei. Uno è partito da solo a cercare aiuto. Gli altri, se si scaldano prima di arrivare al mercato, mi scappano da tutte le parti.»
+[se sp_segno=1] Io: «Quel biglietto che aveva in pancia l’hai scritto tu?»
+[se sp_segno=1] Bice: «Mentre quello scemo di mio fratello mi assicurava che il cavo teneva benissimo.»
+[se sp_viaggio=guado] Io: «Per il vostro ghiaccio il carro dell’ospizio è finito nel Verno.»
+[se sp_viaggio!=guado] Io: «Tea mi ha chiesto di informarmi sul carro dell’ospizio. Sai se ieri è arrivato al lavatoio?»
+[se sp_viaggio!=guado] Bice: «Sì, l’ho portato io. Quando sono arrivata avevano già chiuso. Ci hanno tolto un turno e adesso devo anche consegnare il ghiaccio prima dei panni. E devono ancora pagarmi per quella cassa che cantava.»
+[se sp_viaggio=guado] Bice: «Lo so. Finito il giro qui sotto procuro una ruota al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
+[se ha.sp_targa] Bice prende il cartellino del santuario, asciuga con la manica il numero sotto il prezzo e se lo avvicina agli occhi.
+[se !ha.sp_targa] Io: «La cassa che hanno portato giù a Sottoporto? Ti ricordi il numero della spedizione?»
+Bice: «Il diciassette. Quel numero l’ho scritto tante di quelle volte per chiedere la paga che me lo ricordo anche di notte.»
+[se !visto.pg_paga] Bice: «Se scopri chi ha pagato, vieni a dirmelo.»
+[se visto.pg_paga] Io: «L’ha pagato la miniera, coi soldi del turno di notte. Mi manca la vostra ricevuta.»
+? [colore] «Cantava? Pensavo che ronzasse.» -> resta
+  Bice: «Da fuori. Con la cassa sulla spalla e l’orecchio contro il legno si sentiva una donna. Ogni volta che cambiavo spalla ricominciava da capo.»
+? [colore] «Mi fai vedere come funziona il pesce?» -> resta
+  Bice solleva la lente. Il granchio si gira e le presenta le pinze.
+  Bice: «Con me è arrabbiato. Di solito gli fai annusare un pezzo di stoffa e lui ti trova chi la portava. Se non trova nessuno va da Bastiano, perché gli dà da mangiare.»
+? [bivio] «Ci vediamo al banco dei facchini. Voglio sapere chi vi deve la paga.» -> sp_accessi
+? [eco] [animo bene] «Porto io una cassa. Così tu vai a spiegare a Tea cosa è successo al carro.» -> sp_accessi {sp_turno=1}
+
+== sp_accessi | luogo: molo | titolo: Sotto le cantine
+Dietro il magazzino delle reti, al riparo di una tettoia, una porticina dà sulle scale che scendono a Sottoporto. Il buttafuori della gilda tiene un braccio di traverso sull’ingresso. Con la mano libera mostra a una cliente una spugna alla volta.
+Io (tra sé): «Per arrivare al banco dei facchini mi serve la parola d’ordine. A meno che non ci sia un altro ingresso.»
+[se sp_turno=1] Io (tra sé): «Con la cassa di Bice sulle spalle potrei passare per una persona del turno.»
+[se sp_marea=1] Sotto il pontile si è scoperta una fila di sbarre. L’acqua resterà bassa ancora per poco.
+[se sp_marea=0] Sotto il pontile l’acqua entra a ondate fra le sbarre di una grata. Ogni volta che si ritira, dietro si vede uno spazio asciutto.
+[se protagonista=pizzik & gilda=spugna] Il buttafuori saluta Pizzik agitando una spugna nuova, grande il doppio di quella che gli ha venduto.
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «La parola la so. Se però la dico io, quello mi tiene qui finché pago.»
+? [bivio] [se protagonista=pizzik | presente.pizzik | sp_turno=1 | protagonista=commilitone] Vado a parlare con quello delle spugne. -> sp_spugna
+? [se !fe_vetro] [bivio] Cerco Bastiano. A chi viene a bere da lui deve pur scappare la parola d’ordine. -> sp_parola
+? [bivio] Scendo sotto il pontile a guardare la grata. -> sp_grata
+? [colore] [se proprio & !visto.sp_firma & al_molo=tessa] Prima di scendere lascio un messaggio a Tessa. -> sp_firma
+? [colore] [se proprio & !visto.sp_firma & al_molo=figli] Prima di scendere chiedo ai figli di Tessa di tenermi un messaggio. -> sp_firma
+
+== sp_firma | luogo: molo | titolo: Una persona che lo sappia
+[se al_molo=tessa] Tessa trova una matita e un pezzo di carta da pacchi. Sul lato buono c’è ancora l’indirizzo di una fabbrica di galleggianti.
+[se al_molo=figli] Il maggiore dei figli di Tessa rimedia una matita e spiana un pezzo di carta da pacchi. Su un lato si legge ancora l’indirizzo di una fabbrica di galleggianti.
+[se al_molo=tessa] Tessa: «Come la devo segnare?»
+[se al_molo=figli] Il ragazzo appoggia la punta sul foglio. «Che nome scrivo?»
+Io: «{nome}.»
+Lo ripete mentre scrive. Quando arriva al bordo gira il foglio e continua sul retro.
+[se al_molo=tessa] Tessa: «Così almeno se viene qualcuno a chiedere dov’è glielo mando dietro. O preferisce che gli dica di ripassare?»
+[se al_molo=figli] Il ragazzo alza gli occhi dal foglio. «Se viene qualcuno a cercarla, gli dico dove trovarla o lo faccio ripassare?»
+[se background=personalizzato] [adatta] Io (tra sé): «Di quelli che potrebbero venire a cercarmi qui, a uno vorrei proprio far sapere cosa ho visto.»
+[se privilegio=campanaro] Io: «L’anello di bronzo sul palo della scala ha dato la stessa nota che ho sentito in piazza. Mi presti la matita, la segno sopra il mio nome.»
+[se privilegio=mani_corsia] Io: «Accanto all’indirizzo disegno la croce che Tea ricama sulle lenzuola di chi deve restare a letto. Se il foglio arriva all’ospizio capirà da dove vengo.»
+? [eco] «Se non torno lasci una copia del foglio all’ospizio. Ci scrivo anche quello che so della cassa.» -> sp_accessi {sp_pegno=copia}
+? [eco] «Lo dica a chi viene a chiedere. Se non viene nessuno, lo racconti lei a cena.» -> sp_accessi {sp_pegno=voce}
+? [eco] «Solo a me, quando torno. Non so ancora di chi posso fidarmi.» -> sp_accessi {sp_pegno=privato}
+  [se al_molo=tessa] Tessa piega la carta e la cuce con due punti nella fodera del grembiule.
+  [se al_molo=figli] Il ragazzo si toglie il berretto, piega il foglio in quattro e lo infila nella fodera.

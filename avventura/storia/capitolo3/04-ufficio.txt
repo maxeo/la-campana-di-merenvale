@@ -1,0 +1,189 @@
+== pg_finestrino | luogo: ufficio | titolo: Il lume nella collina
+In fondo all’ufficio Berto trascina lo sgabello del sorvegliante davanti a una cassettiera. Sale col piede sinistro, badando a non appoggiare il destro, ed estrae l’ultimo cassetto in alto. Nel vano rimasto libero luccica l’imboccatura di un tubo d’ottone.
+Berto: «Sali tu, adesso. Guarda dentro, dalla parte della lente.»
+Io: «C’è una casa sottosopra. E quella bambina che sembra appesa al soffitto…»
+Berto: «La riconosci?»
+Io: «È Nella! Sta salutando con tutte e due le braccia.»
+Berto: «Saluta così ogni volta che guarda verso la miniera. Il tubo l’abbiamo trovato ieri. Per risponderle ci voleva una lampada che riconoscesse. Lei non sa ancora che la vedo.»
+Sul fianco del cassetto ci sono le istruzioni per trasmettere il peso dei carichi alla stazione di valle. Per ogni cifra un disegno mostra quante volte coprire la luce con la mano. Subito dopo il nove comincia l’alfabeto.
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Mi scusi, mi lasci dare un’occhiata. Mi pare di ricordare il codice della Torre. La esse si fa con una pausa nel mezzo, a meno che non sia una cifra.»
+? [colore] Passo la lampada a Berto. «Falle vedere il sette. Riconoscerà la crepa anche da lì.» -> pg_tavolo
+  Nella abbassa le braccia e sparisce dalla finestra. Quando torna, alle sue spalle si affollano i vicini di tutta la strada.
+? [eco] Trasmetto la parola «aperto». Mi faccio ripetere da Nella quello che ha letto. -> pg_tavolo {pg_segnale=risposta, pg_fiducia+1}
+  Berto ripete a voce alta le lettere che arrivano da valle. Alle ultime due comincia a ridere.
+  Berto: «Ha scritto “Avevo capito. Scendi”.»
+
+== pg_tavolo | luogo: ufficio | titolo: Le cose del sorvegliante
+[se !visto.pg_tavolo] Nell’ufficio del sorvegliante i sette minatori hanno fatto posto ai pagliericci sopra le cataste di documenti. Hanno lasciato libero il tavolo della paga, dove qualcuno ha inciso col coltello un campo da gioco. Accanto alla cassaforte, sopra una pila di circolari, rimane mezzo secchio d’acqua pulita.
+[se !visto.pg_tavolo] Ugo raccoglie i tappi che servono da pedine e li mette via in un sacchetto, separando i bianchi dai rossi.
+[se !visto.pg_tavolo] Ugo: «Questa non è finita. Chi passa da casa mia domenica venga prima di pranzo che la finiamo.»
+[se visto.pg_tavolo] Sul tavolo sgombro ora c’è posto per aprire un registro intero. Dino fa la guardia nel corridoio e a ogni passaggio dà un’occhiata dentro dallo spioncino.
+[se pg_ordine=acqua & pg_guardia=esca] Berto: «Appoggia due dita sul tubo sotto il finestrino. Senti come vibra? L’armatura si muove ancora.»
+[se pg_ordine=uomini] La colata di fango, dal lato della passerella, batte a intervalli sempre più brevi. A ogni colpo uno dei sette alza la testa.
+? [colore] [se !visto.pg_finestrino] «Possiamo far sapere a qualcuno che siete vivi?» -> pg_finestrino
+? [eco] [se !visto.pg_acqua] «Berto, da quanto tempo hai questa tosse?» -> pg_acqua
+? [eco] [se !visto.pg_dino] Aiuto Dino a ripiegare la giacca che non entra in nessuna sacca. -> pg_dino
+? [colore] [se !visto.pg_fogli] Sollevo il materasso delle carte e cerco i nomi del turno. -> pg_fogli
+? [bivio] [se !visto.pg_scrigno] Provo ad aprire la cassaforte mentre si preparano a uscire. -> pg_scrigno
+? [colore] Chiedo a Ugo di avvolgere tutti i documenti nel telo e portarmeli all’uscita. -> pg_firme
+
+== pg_acqua | luogo: ufficio | titolo: Il bicchiere col fondo spesso
+Berto: «Da quando hanno cambiato il turno. All’inizio mi pizzicava solo qui.»
+Berto si tocca l’incavo fra le clavicole. Prima di riprendere a parlare aspetta che il respiro torni regolare.
+Berto: «Adesso mi basta sentire i picconi. Mi viene da risponderle e mi manca l’aria.»
+Io: «A chi?»
+Berto attinge un dito d’acqua dal secchio e fa girare il bicchiere fra le mani. A ogni giro l’acqua sfiora il bordo, ma lui non beve.
+Berto: «A mia madre. Mi ha chiesto se mangiavo abbastanza. Le ho risposto che c’era il formaggio, ma l’avevamo già finito. Ho quasi quarant’anni e dico ancora le bugie a mia madre.»
+[se pg_sussurro=peso] Io (tra sé): «Anche da qui, dal fondo del bicchiere. È lo stesso rumore che faceva la sedia di casa quando la spostavamo.»
+[se nome_sale=1] Io (tra sé): «Il mio nome lo hanno sentito fin qui. Mi chiedo con che voce gli sia arrivato.»
+? [colore] «Nella ti aspetta alla finestra. Vuoi che le dica qualcosa quando torno in paese?» -> resta
+  Berto: «Se ne parli con Nella, del formaggio non dirle niente. Poi si preoccupa.»
+? [eco] «Anch’io ho riconosciuto una voce nella galleria. Non ti sembrerà tanto strano quando ti dico di chi era.» -> pg_tavolo {pg_fiducia+1}
+  Berto ascolta senza interrompere. Alla fine porge il bicchiere. Per un momento nella stanza si sente solo il rotolare di un tappo sfuggito a Ugo.
+? [bivio] [se pg_sussurro!=peso] [prova medicina 12] Gli chiedo di tossire dentro un panno chiaro. Voglio capire che cosa arriva fin quassù dal pozzo. -> pg_residuo / pg_tosse
+? [bivio] [se pg_sussurro=peso] [prova medicina 12 con svantaggio] Tengo un panno chiaro davanti alla bocca di Berto. Cerco di concentrarmi sulla tosse anche se sento ancora la voce. -> pg_residuo / pg_tosse
+? [bivio] [se presente.hilde] [prova medicina 12 di hilde] «Hilde, vieni a sentire come respira adesso che non ha più fretta.» -> pg_residuo / pg_tosse
+
+== pg_residuo | luogo: ufficio | titolo: La polvere sui denti
+Il panno si copre di piccolissimi punti grigi. Quando Berto cerca di pulirsi i denti con l’angolo della tela lascia una seconda fila di punti esattamente all’altezza della gengiva.
+[se ha.pg_saggio] Io: «Ho qui una fiala con lo scarto del lavaggio. Se la inclino, i granelli si raccolgono in fili sottili come quelli sulla tela.»
+[se ha.brocca_riga] Io: «Guarda sul fondo di questa brocca. L’ho portata dall’ospizio di Brel. Anche qui è rimasta una riga di polvere grigia.»
+[se ha.brocca_riga] Berto: «Le faceva quello della foce. A Nella ne ho presa una piccola, da tenere a tavola.»
+Ugo: «Quella polvere viene dal lavaggio del sale. Per una borsa di sale buono ci restano cento sacchi di scarto. Prima di aprire la vasca lasciavamo che la polvere si depositasse sul fondo.»
+Io: «Poi?»
+Ugo: «Poi ci hanno chiesto di fare in sette giorni il lavoro di un mese. Dopo un’ora bisognava già aprire lo scarico. Il resto finiva nel Verno.»
+Io: «Riempio una fiala con un po’ di questo deposito. Alla pesa dovranno vederlo.»
+[se presente.hilde] Hilde: «E il resto vi arriva addosso tutte le volte che il mantice riparte. Tieni la tela davanti alla bocca, Berto. Questa è pulita.»
+! +pg_saggio
+? [colore] «Mi fai vedere sul muro quale leva devo toccare?» -> pg_tavolo
+  Ugo disegna col carbone una ruota, un gancio e una freccia verso il basso. Poi ci ripensa e aggiunge una seconda freccia più grande.
+? [eco] Taglio il panno in modo che ne resti metà a Berto per la dichiarazione alla pesa. -> pg_tavolo {pg_fiducia+1}
+
+== pg_tosse | luogo: ufficio | titolo: Tutti insieme
+Al primo colpo di tosse di Berto, Ugo gli prende il bicchiere perché non se lo rovesci addosso. Al secondo comincia a tossire anche lui.
+Io: «C’è una brocca da qualche parte? Aprite la porta, qui manca l’aria!»
+Dalla galleria entra una corrente che solleva la polvere nera dal davanzale e la porta dritta verso i letti. Dino strappa una coperta dal tavolo e la blocca nel vano col ginocchio.
+Dino: «Bagnala. Passami quel secchio.»
+Io: «Quella è l’acqua che bevete.»
+Dino: «Ne prendiamo altra quando usciamo. Bagna la coperta.»
+A ogni bicchiere versato dall’alto, sulla coperta si allarga una chiazza scura. L’acqua che cola dalla parte dell’ufficio resta limpida. Dall’altra parte, nel corridoio, è grigia. Passa un bel po’ prima che tutti riprendano fiato.
+[se presente.hilde] Hilde: «Guarda come si è ridotta la stoffa. Se al posto della coperta ci metti i polmoni di uno che passa qui dodici ore al giorno…»
+? [colore] «Da quanto è cambiata l’aria?» -> pg_tavolo
+  Dino: «Quando hanno tolto il fermo alla vasca. Puoi contare i giorni sull’ordine di consegna, lì sotto il letto.»
+? [eco] [animo bene] Riempio col poco che resta la borraccia piccola di Berto. -> pg_tavolo {pg_fiducia+1}
+  Berto la mette nella tasca interna della camicia, quella vicino al cuore.
+
+== pg_dino | luogo: ufficio | titolo: Una manica pesante
+Seduto sul bordo del pagliericcio, Dino ha già provato a ripiegare la giacca in sette modi diversi. Ogni volta una manica rimane più gonfia dell’altra e alla fibbia della sacca manca un dito per arrivare al primo foro.
+Io: «Se levi quello che hai nel polsino magari ci sta.»
+Dino: «Se lo levo non so dove metterlo.»
+Dino rivolta il polsino. Una seconda cucitura attraversa entrambi gli strati della stoffa. La scuce con la punta del coltello e ne estrae un involto legato con una cordicella verde. Dentro tintinnano delle monete.
+Dino: «Sono di Darun Tanesh. Il primo anticipo che aveva preso qui. Voleva portarlo a sua sorella, così smetteva di chiedergli quando si decideva a fare un lavoro serio.»
+Sulla stoffa c’è scritto Ghurla Tanesh. La prima lettera è ricamata con una cura particolare. Il resto del nome, per farlo stare nello spazio rimasto, diventa sempre più piccolo.
+Io: «Lui dov’è?»
+Dino: «È morto con gli altri del suo turno. Lavora ancora ai binari. Quello che offre il piccone a chi passa gli stava accanto anche da vivo.»
+? [colore] «Vuoi che lo tenga io finché arriviamo in paese?» -> pg_anticipo {+pg_anticipo}
+? [eco] «Lo lasciamo a Livia insieme a una tua lettera per Ghurla. Le dici tu quello che faceva suo fratello qui.» -> pg_tavolo {pg_cassa=casa}
+  Dino: «Prima mi fai la cortesia di risistemare la manica? Livia me l’ha già cucita un’altra volta, mi ha detto che questa era l’ultima.»
+? [colore] «Come lo riconosco, là fuori?» -> resta
+  Dino: «Gli ho messo il mio fazzoletto. Ha due quadri rossi, così larghi. Da pulito era bello.»
+
+== pg_anticipo | luogo: ufficio | titolo: Per sua sorella
+Dino tende l’involto oltre il tavolo, ma al momento di lasciarlo andare tiene ancora un dito nella cordicella verde.
+Dino: «Se passi da quelle parti, guarda che lei non sa come è andata. Le avevano detto che lui aveva smesso di lavorare la notte prima.»
+Io: «Chi gliel’ha detto?»
+Dino: «Io. Mi hanno portato un foglio e mi hanno detto di metterci il nome sotto. Che almeno così a casa non si preoccupavano. Adesso mi sembra una cosa tanto stupida che a dirlo mi viene da ridere.»
+Non ride. Gira il polso, libera il dito dalla cordicella e riprende a fare la sacca.
+[se presente.renzo] Renzo: «Hai firmato col tuo nome o con quello di lui?»
+[se presente.renzo] Dino: «Col mio.»
+[se presente.renzo] Renzo: «Bene. Allora il prossimo lo scrivi tu.»
+[se presente.kaelos & protagonista!=kaelos] Kaelos: «Se le serve una copia della rettifica, me ne occupo io. Per quella è meglio avere un testimone.»
+? [colore] «Lo consegno chiuso a Livia. Lo puoi controllare anche alla pesa.» -> pg_tavolo {pg_cassa=casa, -pg_anticipo}
+? [eco] [animo legge] «Lo porto con me quando vado a denunciare la paga sparita. Ghurla deve poter scegliere se essere presente.» -> pg_tavolo {pg_cassa=prova, pg_fiducia+1}
+  Dino si siede dall’altra parte del tavolo e detta una frase a Ugo. Quando la rilegge gli fa togliere la parte dove cercava di spiegarsi.
+
+== pg_fogli | luogo: ufficio | titolo: Inchiostro e burro
+Ugo e Berto sollevano il materasso. Alla paglia sono rimasti appiccicati i fogli su cui il sorvegliante si faceva portare la colazione. In mezzo, protetti da una copertina di cuoio, ci sono i contratti del turno di notte.
+Il primo ha una macchia di burro tonda come il fondo di un bicchiere. A un angolo della macchia il grasso ha reso la carta trasparente. Si vede la firma sul retro.
+Io: «O. Vey, per il Duca.»
+[se protagonista=fenwald] Io (tra sé): «Per due inverni ho visto quella O in cima a ogni pagina di esercizi. Orsola lasciava uno spicchio aperto in alto e lo ripassava con l’inchiostro solo quando aveva riletto il compito.»
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Aspetti un momento, per favore. Posso vedere quella lettera da vicino?»
+[se visto.sp_conto] Il numero del fondo da cui arrivavano i soldi del viaggio di Sottoporto è ripetuto a margine, sotto la voce «spese vive».
+? [colore] Giro il foglio e provo a leggere le righe nascoste dal grasso. -> pg_rovescio
+? [eco] [se protagonista=fenwald | presente.fenwald] Cerco un’altra firma con cui confrontare la prima. -> pg_allieva
+? [bivio] [se ha.sp_quietanza | ha.sp_matrice] Sovrappongo il conto del porto alla colonna delle spese. -> pg_rovescio
+? [colore] Riordino i fogli così come li abbiamo trovati. -> pg_tavolo
+
+== pg_rovescio | luogo: ufficio | titolo: Il viaggio pagato coi morti
+Dal contratto capovolto scivola fuori una striscia di carta lunga quanto il tavolo. È il rendiconto di un mese di lavoro. Accanto a ogni nome sono segnate le spese di trasporto da trattenere sulla paga.
+Ugo toglie la candela dal suo piattino e la fa passare dietro la pagina.
+Ugo: «Adesso guarda che giorno è.»
+Il primo viaggio a carico di Lauro risale a tre giorni dopo il funerale. Il secondo gli costa metà della paga del mese. Alla fine del foglio qualcuno gli ha addebitato anche il noleggio di una cassa col marchio del porto.
+[se visto.sp_ammette] Io: «Una croce tirata col righello. Ho già visto una firma del genere a Sottoporto, sulla ricevuta di Bice.»
+[se !visto.sp_conto] A fianco del viaggio c’è l’indirizzo del banco dei facchini di Sottoporto. Sotto, in caratteri minuti, il disegno di un pesce con una cerniera sulla pinna.
+Io: «Quando avete chiesto le paghe vi hanno fatto vedere questo?»
+Ugo: «Se ce l’avessero fatto vedere saremmo scesi a denunciarlo la mattina stessa. Ci siamo seduti qui ad aspettare, e quello ci ha girato la chiave.»
+? [eco] Uso la candela per segnare su una seconda carta le righe da mostrare ad Ada. -> pg_tavolo {pg_fiducia+1}
+? [colore] Controllo se alla fine del foglio c’è un indirizzo per le contestazioni. -> pg_tavolo
+  C’è. La stessa stanza in cui hanno chiuso i sette, il primo giorno di ogni mese, dall’alba alle sei.
+
+== pg_allieva | luogo: ufficio | titolo: La O aperta
+Sul contratto di Berto il cerchio della O è quasi chiuso. La penna si è fermata appena prima di raggiungere il punto di partenza. Nell’ultima pagina della cartella c’è una nota di quattro righe, firmata per esteso.
+[se protagonista=fenwald] Io: «Orsola Vey. È stata mia allieva.»
+[se protagonista=fenwald] Berto: «Quella che è venuta qui a farci firmare i contratti?»
+[se protagonista=fenwald] Io: «È la sua firma, sì. Mi fai vedere dove finisce la nota?»
+[se protagonista!=fenwald & presente.fenwald] Fenwald: «Orsola Vey. Perdonatemi un momento. Le ho insegnato io a tenere la penna senza macchiare il polsino.»
+[se protagonista!=fenwald & presente.fenwald] Io: «È l’allieva di cui parlava?»
+[se protagonista!=fenwald & presente.fenwald] Fenwald: «Sì. E questo è proprio il suo modo di ricordarsi le cose che le restano da fare.»
+Accanto alle cifre dei sacchi ancora da consegnare, Orsola ha annotato il nome della figlia di Berto. L’ultima riga, scritta in fretta, dice «Nella. Compleanno in primavera. Chiedere il giorno».
+Berto: «E me l’ha chiesto davvero. Credevo le stesse simpatica.»
+[se protagonista=sera] Io: «Portava i guanti?»
+[se presente.sera & protagonista!=sera] Sera: «Mi scusi. Portava i guanti?»
+[se protagonista=sera | presente.sera] Berto: «Neri. Non se li è tolti nemmeno per firmare.»
+[se protagonista=sera] Io (tra sé): «Anche a Madre Alba la pellegrina ha chiesto il giorno del compleanno. E quando ha acceso la candela portava ancora i guanti neri.»
+[se presente.sera & protagonista!=sera] Sera: «Anche a Madre Alba aveva chiesto il compleanno. Potrebbe essere lei.»
+[se segno.conca & protagonista!=sera & !presente.sera] Io (tra sé): «Anche sul muro della cisterna c’erano i compleanni.»
+? [eco] «Può darsi che le stia simpatica. Vorrei sentire che cosa le direbbe se Nella le chiedesse di leggere la pagina con la paga di suo padre.» -> pg_tavolo {pg_fiducia+1}
+? [colore] Segno il punto e richiudo la copertina. Prima di accusarla voglio sapere chi ha girato la chiave. -> pg_tavolo
+  Berto: «Il sorvegliante. Quella notte, qui dentro, lei non l’ho vista.»
+
+== pg_scrigno | luogo: ufficio | titolo: La domenica del sorvegliante
+La cassaforte è più bassa del secchio che le hanno messo davanti. Sullo sportello c’è un disco nero su cui sono dipinti i giorni della settimana. Una piccola apertura quadrata permette di vedere l’interno. In fondo c’è un mucchio di buste numerate.
+Dino: «Se riesci ad aprirla mi fai una cortesia. Da quando siamo entrati è sempre domenica, qua dentro.»
+Io: «Provo a spostare la lancetta sul lunedì.»
+Da dietro lo sportello arriva un suono di campane lontane e la lancetta torna dritta sulla domenica.
+[se visto.pg_quadrante] Io: «L’uomo con la scodella sotto lo sportello è lo stesso del quadrante in galleria. Tiene perfino le mani alla stessa altezza.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «C’è anche la toppa. La vedete? Io mi concentrerei sulla toppa. A litigare col calendario finisce che ci facciamo notte.»
+? [bivio] [prova indagare 13] Cerco il punto in cui il disegno della domenica si sovrappone al giorno di paga. -> pg_buste / pg_scatto
+? [bivio] [se presente.pizzik & protagonista!=pizzik] [prova rapidita 13 di pizzik] «Prova con la toppa. Tienimi intere le buste, per favore.» -> pg_buste / pg_scatto
+? [eco] [se ha.sp_arnesi | visto.pg_quadrante] Fermo il richiamo del disco mentre Ugo sposta la lancetta sulla bilancia. -> pg_buste
+? [colore] «Ugo, a che ora faceva pausa quello che portava la chiave?» -> pg_scatto
+
+== pg_buste | luogo: ufficio | titolo: Ottanta
+Il fermo rientra con uno schiocco. Le campane suonano ancora una volta, poi si sente il rumore delle posate di una famiglia numerosa che si mette a tavola.
+Ugo: «Di solito smetteva all’arrosto.»
+Dino allinea le buste davanti ai compagni. Su ognuna ci sono il nome e la somma dovuta per due o tre mesi di arretrati.
+Io: «Sette buste, ottanta monete in tutto. Aspetta, sotto ce n’è un’altra.»
+Sul fondo c’è una busta vuota con un’annotazione a matita. «Per chi riporta il personale a valle, prelevare il dovuto da queste somme.»
+Dino: «Come sarebbe da queste somme?»
+Ugo: «Che se ci riportano a casa, i soldi li possono prendere loro.»
+Dino: «E io che cosa gli dico a Livia, che dopo tutta questa fatica ho guadagnato il viaggio fino al forno?»
+[se presente.pizzik & protagonista!=pizzik] Pizzik si rilegge la frase, poi gira il foglio per controllare che non continui dall’altra parte.
+Io: «Portiamo tutto alla pesa. Le buste restano chiuse finché non siamo in paese.»
+? [colore] [animo legge] Faccio contare le buste a Dino prima di chiudere la sacca. -> pg_tavolo
+? [eco] Chiedo a Ugo di ricopiare la frase sul suo quaderno. Voglio vedere chi ha il coraggio di difenderla in paese. -> pg_tavolo {pg_fiducia+1}
+  Ugo lascia uno spazio bianco sotto la frase grande abbastanza per una firma.
+
+== pg_scatto | luogo: ufficio | titolo: Quando passa il carrello
+Dino: «Lui mangiava alle due. La domenica mangiava tutto il giorno.»
+Ugo: «La chiave la portava il capoturno con la cena. Sapete dov’è finita la borsa delle scodelle?»
+Si mettono a cercare fra le coperte, guardano sotto al secchio e dentro gli stivali. Finalmente Berto si leva dalla schiena il piccolo cuscino su cui era appoggiato. Dentro, fra due strati di lana, si sente battere qualcosa di duro.
+Berto: «E io che pensavo di avere male ai reni.»
+La chiave ha perso un dente e si blocca a un quarto di giro dalla fine. Proprio allora un carrello passa sul binario sopra l’ufficio. Alla prima vibrazione l’anta si apre e dal fondo comincia a cadere una pioggia di monete.
+Ci vuole un’ora per rimetterle nelle buste, seguendo le somme scritte a matita a fianco di ogni nome.
+Dino: «Ottanta. E questa che cosa sarebbe?»
+Ugo: «È per chi ci tira fuori di qui. Il sorvegliante dice di pagare il soccorso con i nostri arretrati.»
+! pg_olio-1
+? [colore] «Richiudiamo tutto. Alla pesa lo facciamo leggere anche alle famiglie.» -> pg_tavolo
+? [eco] [animo legge] Scrivo davanti ai sette il conto di quello che ho raccolto. -> pg_tavolo {pg_fiducia+1}
+  Dino aspetta che l’inchiostro si asciughi per metterci la mano sopra. «Adesso ti credo. Passami il pennino, che firmo anch’io.»

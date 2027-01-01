@@ -1,0 +1,70 @@
+{
+ "acrobazia": [
+  "Acrobazia",
+  "des"
+ ],
+ "arcano": [
+  "Arcano",
+  "int"
+ ],
+ "atletica": [
+  "Atletica",
+  "for"
+ ],
+ "furtivita": [
+  "Furtività",
+  "des"
+ ],
+ "indagare": [
+  "Indagare",
+  "int"
+ ],
+ "inganno": [
+  "Inganno",
+  "car"
+ ],
+ "intimidire": [
+  "Intimidire",
+  "car"
+ ],
+ "intuizione": [
+  "Intuizione",
+  "sag"
+ ],
+ "medicina": [
+  "Medicina",
+  "sag"
+ ],
+ "natura": [
+  "Natura",
+  "int"
+ ],
+ "percezione": [
+  "Percezione",
+  "sag"
+ ],
+ "persuasione": [
+  "Persuasione",
+  "car"
+ ],
+ "rapidita": [
+  "Rapidità di mano",
+  "des"
+ ],
+ "religione": [
+  "Religione",
+  "int"
+ ],
+ "storia": [
+  "Storia",
+  "int"
+ ],
+ "sopravvivenza": [
+  "Sopravvivenza",
+  "sag"
+ ],
+ "intrattenere": [
+  "Intrattenere",
+  "car"
+ ]
+}

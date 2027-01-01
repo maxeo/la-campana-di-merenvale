@@ -1,0 +1,287 @@
+{
+ "sera": {
+  "liv": 5,
+  "scuro": 12,
+  "maestria": [],
+  "slot": {
+   "1": 4,
+   "2": 2
+  },
+  "magie": [],
+  "ris": {
+   "mani": 25,
+   "senso": 4,
+   "luce": 1
+  },
+  "tratti": [
+   "Imposizione delle mani: 5 punti ferita al giorno da distribuire col tocco. Con 5 punti cura anche una malattia.",
+   "Percezione del divino: senti il sacro e il profano intorno a te.",
+   "Mani guaritrici degli aasimar: una volta al giorno ridai 1 punto ferita.",
+   "Scurovisione 18 m."
+  ],
+  "pf": 44,
+  "cond": {},
+  "id": "sera",
+  "nome": "Sera",
+  "intero": "Sera Lumenne",
+  "classe": "Paladina",
+  "razza": "Aasimar",
+  "car": {
+   "for": 16,
+   "des": 10,
+   "cos": 14,
+   "int": 8,
+   "sag": 12,
+   "car": 18
+  },
+  "pfMax": 44,
+  "ca": 18,
+  "vel": 6,
+  "comp": [
+   "atletica",
+   "intuizione",
+   "persuasione",
+   "religione"
+  ],
+  "ts": [
+   "sag",
+   "car"
+  ],
+  "armi": [
+   "spada_lunga",
+   "giavellotto"
+  ],
+  "dv": 10,
+  "stile": "mischia",
+  "attacchi": 2,
+  "punizione": true
+ },
+ "fenwald": {
+  "liv": 5,
+  "scuro": 12,
+  "maestria": [],
+  "slot": {
+   "1": 4,
+   "2": 3,
+   "3": 2
+  },
+  "magie": [
+   "raggio_gelo",
+   "dardo_incantato",
+   "onda_tonante",
+   "sonno",
+   "armatura_magica",
+   "palla_fuoco"
+  ],
+  "ris": {
+   "recupero": 1
+  },
+  "tratti": [
+   "Recupero arcano: una volta al giorno, con un riposo breve, riprende uno slot.",
+   "Astuzia gnomesca: vantaggio ai tiri salvezza su Intelligenza, Saggezza e Carisma contro la magia.",
+   "Scurovisione 18 m."
+  ],
+  "pf": 32,
+  "cond": {},
+  "id": "fenwald",
+  "nome": "Fenwald",
+  "intero": "Fenwald Quillbrand",
+  "classe": "Mago",
+  "razza": "Gnomo",
+  "car": {
+   "for": 8,
+   "des": 14,
+   "cos": 14,
+   "int": 18,
+   "sag": 12,
+   "car": 10
+  },
+  "pfMax": 32,
+  "ca": 12,
+  "senzaArmatura": true,
+  "vel": 5,
+  "comp": [
+   "arcano",
+   "storia",
+   "indagare",
+   "medicina"
+  ],
+  "ts": [
+   "int",
+   "sag"
+  ],
+  "armi": [
+   "pugnale"
+  ],
+  "incCar": "int",
+  "dv": 6,
+  "stile": "distanza",
+  "astuzia": true
+ },
+ "pizzik": {
+  "liv": 5,
+  "scuro": 12,
+  "maestria": [
+   "furtivita",
+   "rapidita"
+  ],
+  "slot": {},
+  "magie": [],
+  "ris": {
+   "furia": 1
+  },
+  "tratti": [
+   "Attacco furtivo: 1d6 in più una volta per turno, con vantaggio o con un alleato accanto al bersaglio.",
+   "Fuga agile: ti disimpegni o ti nascondi con un’azione bonus.",
+   "Furia dei piccoli: una volta per riposo, 1 danno in più contro chi è più grande.",
+   "Scurovisione 18 m."
+  ],
+  "pf": 38,
+  "cond": {},
+  "id": "pizzik",
+  "nome": "Pizzik",
+  "intero": "Pizzik Morrowsell",
+  "classe": "Ladro",
+  "razza": "Goblin",
+  "car": {
+   "for": 8,
+   "des": 18,
+   "cos": 14,
+   "int": 12,
+   "sag": 10,
+   "car": 14
+  },
+  "pfMax": 38,
+  "ca": 15,
+  "vel": 6,
+  "comp": [
+   "furtivita",
+   "rapidita",
+   "acrobazia",
+   "inganno",
+   "indagare",
+   "percezione"
+  ],
+  "ts": [
+   "des",
+   "int"
+  ],
+  "armi": [
+   "spada_corta",
+   "arco_corto"
+  ],
+  "furtivo": 3,
+  "fuga": true,
+  "dv": 8,
+  "stile": "distanza",
+  "schivata": true,
+  "azioneScaltra": true
+ },
+ "hilde": {
+  "liv": 5,
+  "scuro": 12,
+  "maestria": [],
+  "slot": {
+   "1": 4,
+   "2": 3,
+   "3": 2
+  },
+  "magie": [
+   "fiamma_sacra",
+   "cura_ferite",
+   "parola_guaritrice",
+   "dardo_tracciante"
+  ],
+  "ris": {},
+  "tratti": [
+   "Dominio della Fornace: le tue cure ridanno 2 punti ferita in più.",
+   "Resilienza nanica: vantaggio contro il veleno.",
+   "Scurovisione 18 m."
+  ],
+  "pf": 43,
+  "cond": {},
+  "id": "hilde",
+  "nome": "Hilde",
+  "intero": "Hilde Brunagor",
+  "classe": "Chierica",
+  "razza": "Nana",
+  "car": {
+   "for": 14,
+   "des": 10,
+   "cos": 14,
+   "int": 10,
+   "sag": 18,
+   "car": 12
+  },
+  "pfMax": 43,
+  "ca": 18,
+  "vel": 5,
+  "comp": [
+   "medicina",
+   "intuizione",
+   "religione",
+   "natura"
+  ],
+  "ts": [
+   "sag",
+   "car"
+  ],
+  "armi": [
+   "mazza"
+  ],
+  "incCar": "sag",
+  "dv": 8,
+  "stile": "cura",
+  "curaPiu": 2
+ },
+ "renzo": {
+  "liv": 5,
+  "scuro": 0,
+  "maestria": [],
+  "slot": {},
+  "magie": [],
+  "ris": {
+   "vento": 1,
+   "impeto": 1
+  },
+  "tratti": [
+   "Recuperare energie: una volta per riposo, azione bonus, ridai a te stesso 1d10+1 punti ferita.",
+   "Stile di difesa: +1 alla Classe Armatura."
+  ],
+  "pf": 44,
+  "cond": {},
+  "id": "renzo",
+  "nome": "Renzo",
+  "intero": "Renzo Calvani",
+  "classe": "Guerriero",
+  "razza": "Umano",
+  "car": {
+   "for": 18,
+   "des": 13,
+   "cos": 15,
+   "int": 10,
+   "sag": 12,
+   "car": 14
+  },
+  "pfMax": 44,
+  "ca": 17,
+  "vel": 6,
+  "comp": [
+   "atletica",
+   "intimidire",
+   "percezione",
+   "sopravvivenza"
+  ],
+  "ts": [
+   "for",
+   "cos"
+  ],
+  "armi": [
+   "spada_due_mani",
+   "balestra"
+  ],
+  "dv": 10,
+  "stile": "mischia",
+  "attacchi": 2
+ }
+}

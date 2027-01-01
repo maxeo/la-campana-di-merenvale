@@ -1,0 +1,344 @@
+== inizio_campana | luogo: piazza_alba | titolo: Prima dell’alba | memorabile | evento: origine
+! monete+6
+Un rintocco fa vibrare i vetri dell’osteria del mercato di Brel. Fuori è ancora buio. Bastiano, l’oste, sta impilando le panche per portarle in piazza. L’unico tavolo che ha lasciato al suo posto è quello dove {nome} ha passato la notte, con la testa appoggiata sulle braccia.
+Io: «Che ora è?»
+Bastiano: «Le cinque le battono fra poco. Le avevo detto che su quel tavolo ci si dorme bene.»
+Io: «Allora che campana ho sentito?»
+Bastiano posa la panca. Per un po’ si sente solo il crepitio della legna in cucina. Poi la campana piccola batte le cinque e quella grande ripete i colpi un momento dopo, più piano.
+
+Io: «Ce n’è un’altra, più bassa di queste due. Dove la tenete?»
+Bastiano: «A Brel ne abbiamo due. Se ce ne fosse un’altra pagherei anche per quella, può starne certissimo.»
+[adatta] Io (tra sé): «Mi succede ancora di svegliarmi con la paura di aver fatto tardi al lavoro.»
+Io: «Mi fa uscire? Vorrei sentirla da fuori.»
+Bastiano: «Aspetti, {nome}, mi regga la porta che passo anch’io.»
+? [colore] Tengo la porta col piede e prendo un capo della panca. -> campana_panca
+? [colore] «Chi suona a quest’ora?» -> resta
+  Bastiano: «Il sostituto di Giusto. Fa piano con la grossa perché sua moglie dorme ancora.»
+
+== campana_panca | luogo: piazza_alba | titolo: Le gambe della panca
+Davanti al banco dell’oste la panca dondola. Bastiano si china a cercare una zeppa e proprio allora risuona la nota di prima, così vicina che sembra venire da sotto il sedile.
+Bastiano: «Che c’è? Le ho pestato un piede?»
+Io: «L’ha sentita adesso?»
+Bastiano: «Ho sentito battere la panca. Provi a tenerla ferma.»
+? [bivio] [prova percezione 11] Appoggio l’orecchio al legno e sollevo una gamba alla volta. -> campana_pietra / campana_oste
+? [bivio] [prova indagare 12] Controllo in quale giuntura si muove la polvere fra le pietre. -> campana_pietra / campana_oste
+
+== campana_pietra | luogo: piazza_alba | titolo: La lastra
+Io: «Bastiano, guardi. Se sollevo la gamba dalla parte della fontana il suono smette. Appena la rimetto giù lo sento fin dentro la mandibola.»
+Io: «Si sieda qui. Tenga i piedi su questa lastra.»
+Bastiano si siede. Dopo un poco solleva tutti e due i piedi insieme.
+Bastiano: «Oh. E io che volevo farci mettere un tavolo.»
+Bastiano trascina la panca sulla lastra accanto. Prima di sedersi di nuovo prova a picchiare i tacchi sul selciato.
+Io: «Qui non si sente più. Eppure ci siamo spostati di un passo appena.»
+-> campana_ore
+
+== campana_oste | luogo: piazza_alba | titolo: La zeppa
+Appena {nome} accosta l’orecchio al legno, Bastiano dà un colpo di martello sulla zeppa. Il colpo rimbomba da un capo all’altro della panca.
+Io: «Aspetti un momento prima di dare l’altro.»
+Bastiano: «Ho finito. Guardi che se ha bisogno di dormire il tavolo è ancora libero.»
+Bastiano torna dalla cucina con un panno bagnato nell’acqua fresca. Quando finalmente il fischio all’orecchio si attenua, in piazza stanno già aprendo i banchi.
+Io: «Grazie, le rendo il panno.»
+Io: «Mi crede almeno un po’?»
+Bastiano: «Abbastanza da aver lasciato il tavolo dentro.»
+-> campana_ore
+
+== campana_ore | luogo: banco_oste | titolo: Il cambio
+Bastiano: «Giusto mi ha chiesto la stessa cosa martedì. Voleva sapere se ci credevo, a una campana che sentiva solo lui. Poi gli è salita la febbre.»
+Io: «Dov’è adesso?»
+Bastiano: «All’ospizio. Alle dieci il suo sostituto scende in piazza a mangiare. Se gli lascia detto qualcosa glielo porta.»
+[adatta] Io (tra sé): «Una volta mi hanno dato la colpa di un turno andato male. Mi ricordo ancora chi si è fatto avanti per me.»
+Io (tra sé): «Resto fino alle dieci. Voglio sapere se dal campanile si sente anche mentre suonano le ore.»
+? [eco] «Dica pure in giro che la sento anch’io. Se ridono, mi trovano qui.» -> mercato {intento=testimone}
+  Bastiano: «Comincio da mia moglie. Ha già riso di me martedì.»
+? [eco] «Vorrei parlarne prima con Giusto. Mi indichi il sostituto quando arriva.» -> mercato {intento=riserbo}
+  Bastiano: «Le porto due scodelle insieme. Così vi lasciano mangiare in pace.»
+
+== inizio_rete | luogo: piazza_alba | titolo: La pesca di stamattina | memorabile | evento: origine
+! monete+6
+All’alba, al molo di Brel, la rete che {nome} ha preso in prestito per la notte pesa tanto che per tirarla su bisogna puntare i piedi contro la bitta. Il vecchio pescatore che l’ha prestata sposta il cesto a ogni strattone per non perdere nemmeno un pesce.
+Pescatore: «Piano, {nome}. Se è grosso come sembra ci mangiamo anche domani.»
+La rete si apre e nel cesto cade uno sgabello da cucina con le gambe all’aria. Fra le traverse è incastrato un lungo coltello da rete.
+Pescatore: «Per mangiare abbiamo da sederci. Il resto lo prendiamo domani.»
+
+Io: «Questo sgabello lo conosco. Ieri sera lo usavo mentre aggiustavo la rete che mi ha prestato. L’avevo lasciato sotto la tettoia, accanto alla rete.»
+Pescatore: «E il coltello?»
+Io: «Quello l’ho restituito a lei.»
+Il vecchio si tocca la cintura e tira fuori il suo, col manico di osso. Quello fra le traverse ha il manico avvolto in una fettuccia a fiori.
+[adatta] Io (tra sé): «Mi hanno insegnato a rendere le cose in prestito un po’ meglio di come le ho avute.»
+? [colore] Distendo la rete sul molo per controllare il lavoro di ieri. -> rete_taglio
+? [colore] «Lo sgabello di chi era?» -> resta
+  Pescatore: «Mio. Vede la gamba corta? L’ho segata io. Dovevo solo pareggiarla alle altre tre.»
+
+== rete_taglio | luogo: piazza_alba | titolo: Il filo nuovo
+Il rammendo tiene. Due spanne più in là qualcuno ha tagliato la rete. L’ultima maglia è ancora impigliata sulla punta del coltello. Il bordo della rete comincia a scivolare fra le assi.
+Pescatore: «Se perde anche i piombi, stasera a casa mi tocca spiegare a mia moglie perché presto ancora la roba.»
+? [bivio] [prova atletica 11] Punto i piedi sulla bitta e sollevo tutto insieme. -> rete_piombi / rete_cima
+? [bivio] [prova sopravvivenza 12] Passo la cima nella maglia intera per tirare su il peso dal centro. -> rete_piombi / rete_cima
+
+== rete_piombi | luogo: piazza_alba | titolo: Tutti e dodici
+Sul molo, in mezzo a una manciata di gamberetti, rotolano i piombi della rete. Il vecchio li conta due volte, poi raccoglie i gamberetti e li porge a {nome}.
+Pescatore: «Tutti e dodici. Questi se li tenga per l’esca.»
+Il vecchio tira fuori un pezzo di carta per avvolgere la lama.
+Io: «Tenga lei l’esca. Io porto il coltello alla bottonaia. Magari riconosce il nastro.»
+-> rete_fiori
+
+== rete_cima | luogo: piazza_alba | titolo: Il pezzo che manca
+La traversa si spezza. Il coltello passa fra le assi insieme all’ultimo tratto di rete. Del manico resta soltanto la fettuccia a fiori, ancora stretta nel pugno.
+Pescatore: «Due piombi. Posso recuperarli quando si ritira l’acqua, se mi aiuta a sollevare le assi.»
+Io: «Ci sarò. A che ora?»
+Pescatore: «Venga alla fontana. Quando l’ombra arriva alla mia lenza, andiamo.»
+Io: «Intanto vado a mostrare questa fettuccia alla bottonaia. Se l’ha venduta lei, magari si ricorda a chi.»
+-> rete_fiori
+
+== rete_fiori | luogo: banco_bottoni | titolo: Fiori di lino
+Al mercato di Brel la bottonaia ha appena aperto il banco. Per esaminare i fiorellini sul nastro si mette gli occhiali e avvicina la stoffa alla punta del naso.
+Bottonaia: «Questo nastro lo do a Tessa Ago. Ci fascia i manici perché i suoi figli si riempiono le mani di vesciche.»
+Io: «Uno di quei manici era nella rete che dovevo rendere intera stamattina.»
+Bottonaia: «Allora aspetti qui. Vengono tutti e quattro ad aiutare la madre alla fontana. Se vuol sapere chi ha perso il coltello, guardi a chi manca.»
+[adatta] Io (tra sé): «A me bastava che mi chiedessero conto di qualcosa davanti agli altri per farmi passare la voglia di parlare.»
+? [eco] Chiedo alla bottonaia di mandarmi i quattro insieme. Voglio che vedano il danno. -> mercato {intento=quattro}
+  Bottonaia: «Le lascio il banco grande per stenderci la rete.»
+? [eco] «Se uno viene a cercare il nastro, me lo mandi da solo. Gli tengo il posto qui.» -> mercato {intento=disparte}
+  La bottonaia offre uno sgabello.
+  Io (tra sé): «Prima di sedermi stavolta guardo bene cosa c’è fra le traverse.»
+
+== inizio_corsia | luogo: corridoio | titolo: Alla fine del turno | memorabile | evento: origine
+! monete+6
+Sulla porta dell’ospizio del porto di Brel è appeso l’elenco dei malati di febbre. Per {nome} il turno di notte è finito, ma prima di uscire c’è un conto da rifare. Il dito che scorre sotto i nomi arriva in fondo al foglio e ricomincia da capo.
+Io (tra sé): «Ventuno nomi. E ieri sera io ho distribuito venti scodelle. A chi è mancata la cena?»
+Dal cortile arriva il rumore del primo carro diretto al mercato.
+Io (tra sé): «Ho promesso a Bastiano di riportargli la pentola appena apre il banco. Se davvero ho saltato qualcuno, sul fondo c’è ancora la minestra che mi ha lasciato per colazione.»
+[adatta] Io (tra sé): «Quando faccio la notte ho fame a metà turno. Al mattino mi passa e mi prende freddo.»
+? [colore] Rientro con la pentola. Voglio sapere chi ho lasciato senza cena. -> corsia_cena
+? [colore] Cerco la riga che ho saltato. -> resta
+  Due nomi stanno sulla stessa riga. Il secondo continua sul legno dello stipite.
+
+== corsia_cena | luogo: ospizio | titolo: A piedi del letto
+In fondo alla stanza due persone dormono nello stesso letto, coi piedi dell’una accanto alla testa dell’altra. A terra c’è una scodella sola. Sul bordo sono rimaste due croste di pane.
+Io (tra sé): «Ieri sera qui dormiva una persona sola. Poi mi hanno mandato in cucina a lavare le stoviglie. A che ora è arrivata l’altra?»
+Da sotto la coperta spunta la mano di una donna. Le dita si chiudono intorno al polso di {nome} e allentano subito la presa. Tremano.
+? [bivio] [prova medicina 11] Controllo se riesce a deglutire prima di offrirle il brodo. -> corsia_cucchiaio / corsia_campanello
+? [bivio] [prova intuizione 12] Le porgo il cucchiaio e cerco di capire dal gesto se vuole aiuto. -> corsia_cucchiaio / corsia_campanello
+
+== corsia_cucchiaio | luogo: ospizio | titolo: Due croste
+La donna si tira su da sola. Appena riceve il cucchiaio lo posa in mezzo alle due croste di pane e ne spinge una verso l’uomo che dorme ai suoi piedi.
+Io: «Una scodella a metà?»
+La donna fa di sì.
+Io: «Allora aspetti un momento che scaldo la mia colazione. Per due tazze ce n’è abbastanza.»
+Quando è ora di riportare la pentola all’oste, sul pavimento accanto al letto ci sono due tazze vuote.
+-> corsia_banco
+
+== corsia_campanello | luogo: ospizio | titolo: Un colpo sul bordo
+Io: «Può aprire la bocca un momento?»
+La donna stringe i denti e batte l’unghia sulla scodella. Alla luce della lampada si sveglia anche l’uomo ai suoi piedi.
+L’uomo mima il gesto di mangiare un cucchiaio per uno. Quando vede la pentola, la donna scuote la testa.
+Io: «Va bene, la minestra la metto da parte. Vi lascio una tazza per uno. Se avete bisogno di qualcosa, battete sul bordo così.»
+Dal letto arriva subito un colpetto. La donna alza la mano per salutare. In cucina c’è il tempo di travasare la minestra e lavare la pentola prima che apra il banco dell’oste.
+-> corsia_banco
+
+== corsia_banco | luogo: banco_oste | titolo: Il conto della cucina
+Bastiano: «{nome}, se mi riporta la pentola a quest’ora vuol dire che il fondo si è attaccato.»
+Io: «Il fondo è pulito. Quante porzioni ha mandato ieri?»
+Bastiano: «Venti per i letti e una per chi lavava i piatti. Perché?»
+Io: «Stanotte è arrivata una donna. In due hanno mangiato per uno. A mezzogiorno come facciamo?»
+Bastiano tira fuori una tavoletta. Sotto ogni numero c’è il disegno di una scodella.
+Bastiano: «La fornaia viene a ritirare il conto qui in piazza. Se resta fino a quando arriva, le facciamo cambiare anche quello del pane.»
+[adatta] Io (tra sé): «Ho visto passare giornate intere prima che qualcuno si accorgesse di una razione in meno.»
+? [eco] [animo bene] «Per oggi dia alla donna la mia porzione. Aspetto qui la fornaia.» -> mercato {intento=porzione}
+  Bastiano: «E intanto si mangi almeno il fondo della pagnotta.»
+? [eco] «Aggiunga una scodella al conto. Alla fornaia lo spiego io.» -> mercato {intento=conto}
+  Bastiano fa spazio accanto alla tavoletta e porge il gesso a {nome}.
+
+== inizio_miniera | luogo: piazza_alba | titolo: Il carro di Pietragrigia | memorabile | evento: origine
+! monete+6
+All’alba, nella piazza del mercato di Brel, {nome} aspetta un vecchio compagno di lavoro. Arriva anche l’ultimo carro dalle colline. Sul sedile dei passeggeri c’è soltanto un sacco legato con la manica di una camicia.
+Io (tra sé): «Quella è la camicia di Neri. Il rammendo storto sul gomito gliel’ho fatto io.»
+Io: «Dov’è Neri?»
+Il carrettiere si toglie il berretto per grattarsi la testa. Di Neri non sa nulla. Ha raccolto il sacco sul ciglio della strada, al terzo ponte. Lo consegna a {nome} e riparte senza aspettare altre domande.
+Io (tra sé): «Al terzo ponte. Da lì fino a Brel ci vuole mezza giornata a piedi. Neri è partito tre giorni fa.»
+[se background=minatore_pietragrigia] Io (tra sé): «A Pietragrigia eravamo nella stessa squadra. Quando hanno chiuso la miniera mi ha aiutato a portare a casa i ferri.»
+[se background!=minatore_pietragrigia] Io (tra sé): «Abbiamo lavorato nella stessa squadra sulle colline. Per anni, se c’era un lavoro per due, chiamavano noi.»
+[adatta] Io (tra sé): «Con tutta la gente che scende da questi carri, il passo di Neri lo riconoscerei anche di spalle.»
+? [colore] Porto il sacco all’osteria dove dovevamo incontrarci. -> miniera_sacco
+? [colore] Controllo se sulla tavola è rimasto altro. -> resta
+  Sul legno c’è la sagoma del sacco, disegnata dalla polvere che ha perso per strada.
+
+== miniera_sacco | luogo: banco_oste | titolo: Il fagotto
+Bastiano: «Ancora qui, {nome}? Se fosse arrivato di notte l’avrei mandato a svegliarla.»
+Io: «È arrivata la sua roba. Posso aprirla sul banco?»
+Bastiano protegge il banco con un grembiule. Sciolto il nodo della manica, dal sacco rotola fuori un cartoccio. Fra un paio di calze e il pane secco si è sparsa un po’ della polvere nera che contiene.
+? [bivio] [prova natura 12] Metto un pizzico di polvere in un piatto. Voglio vedere cosa resta sul fondo quando ci verso l’acqua. -> miniera_fondo / miniera_macchia
+? [bivio] [prova indagare 12] Cerco fra le pieghe della carta qualche granello da esaminare sul piatto. -> miniera_fondo / miniera_macchia
+
+== miniera_fondo | luogo: banco_oste | titolo: Il piatto bianco
+Nell’acqua la polvere si deposita subito. Appena il piatto s’inclina, sul fondo brillano minuscole pagliuzze.
+Io (tra sé): «Ne ho viste di uguali nei fossi sotto la miniera di Pietragrigia.»
+Io: «Mi fa tenere il piatto fino a quando tornano i carri? Vorrei farlo vedere a chi passa di lassù.»
+Bastiano: «Se lo tenga. Per la minestra ormai si vede troppo il nero.»
+Sul davanzale al sole il fondo del piatto comincia già ad asciugarsi.
+-> miniera_ponte
+
+== miniera_macchia | luogo: banco_oste | titolo: Il grembiule
+Il cartoccio scivola sul bordo del piatto e rovescia la brocca. L’acqua raggiunge il pane e sul grembiule di Bastiano si allarga una macchia nera.
+Bastiano: «Ci ho già perso un grembiule con quella roba. Il carrettiere che è finito all’ospizio ci si era pulito gli stivali.»
+Io: «Si ricorda da dove veniva?»
+Bastiano: «Dalle colline. A lui può chiederlo, sta al dodicesimo letto.»
+Il grembiule finisce a sgocciolare sul filo dietro il banco.
+-> miniera_ponte
+
+== miniera_ponte | luogo: piazza | titolo: La strada a ritroso
+Bastiano accompagna {nome} alla fermata dei carri. Per tornare alle colline i carrettieri devono passare davanti alla fontana.
+Io: «Al terzo ponte ci si può fermare?»
+Bastiano: «Ci cambiano i cavalli. Chi sta di turno lassù viene al mercato col primo carro di ritorno. Guardi là, stanno già liberando il posto.»
+[adatta] Io (tra sé): «Quando tardavo io, a casa lasciavano il lume alla finestra. Mi dava fastidio che lo sapessero tutti.»
+Io (tra sé): «Se aspetto qui posso chiedergli perché al ponte c’era il sacco senza Neri.»
+? [eco] Scrivo il nome di Neri su una tavola e la alzo perché si legga dai carri. -> mercato {intento=avviso}
+  Bastiano regge l’altra estremità della tavola perché il vento non la rovesci.
+? [eco] Ripiego la manica sul rammendo. Mostrerò solo quello a chi era di turno. -> mercato {intento=manica}
+  Io (tra sé): «Se voleva far perdere le tracce, vorrei sapere perché prima di chiamare mezzo paese.»
+
+== inizio_tetti | luogo: piazza_alba | titolo: Dalla parte del mare | memorabile | evento: origine
+! monete+6
+Al mercato di Brel il sole sta appena spuntando dal mare e sul tetto sopra il banco dei bottoni la calce fresca copre già metà dei coppi. La bottonaia ha promesso a {nome} la colazione se il lato verso il porto sarà tutto bianco prima dell’apertura.
+[adatta] Io (tra sé): «Mi piace lavorare a quest’ora. Prima che comincino a chiedermi quanto manca riesco a fare il doppio.»
+Dall’orlo del tetto, dove pende il secchio della calce, si vede il cortile del magazzino delle reti. Un uomo trascina una rete sotto il portico. La tende fra due chiodi, si guarda intorno e ci passa il coltello da cima a fondo.
+Io: «Ehi!»
+
+L’uomo alza la testa e si copre la faccia col bavero. Molla la rete e si infila nel vicolo. Sul muro dove si è appoggiato resta l’impronta bianca di una mano.
+Bottonaia: «{nome}, se ha finito mi cala il secchio? Mi sta colando la calce sui nastri.»
+? [colore] «Un momento, voglio vedere dove va quello che è uscito dal cortile.» -> tetti_colmo
+? [colore] «Dal suo banco vede il vicolo?» -> resta
+  Bottonaia: «Vedo le ginocchia di chi passa. Se vuole sapere chi è, deve dirmi almeno di che colore ha le calze.»
+
+== tetti_colmo | luogo: piazza_alba | titolo: I coppi asciutti
+Io (tra sé): «Dal colmo vedrei tutte e due le uscite. Per arrivarci devo passare sulla calce fresca. A meno di mettere i piedi su quell’unica fila di coppi ancora asciutti.»
+? [bivio] [prova acrobazia 12] Lascio la pennellessa nel secchio e salgo lungo la fila. -> tetti_vicolo / tetti_tenda
+? [bivio] [prova percezione 13] Cerco i coppi ben fermi prima di mettere il piede sul colmo. -> tetti_vicolo / tetti_tenda
+
+== tetti_vicolo | luogo: piazza_alba | titolo: Una manica bianca
+Dal colmo del tetto si vede l’uomo fermarsi all’uscita del vicolo per rivoltare una manica sporca di calce. Sotto il braccio ha una seconda rete, avvolta stretta.
+Io: «Va alla fontana. Ha una rete con sé.»
+Bottonaia: «Da qui vedo quattro paia di gambe. Tutti con le stesse calze.»
+Io: «Aspetti che scendo. Le faccio vedere come ha rivoltato la manica. Così magari lo riconosce.»
+-> tetti_paga
+
+== tetti_tenda | luogo: banco_bottoni | titolo: Le impronte
+Il primo coppo si muove sotto il piede. Per fortuna la scala regge allo strattone, ma nel secchio della calce finisce uno stivale fino alla caviglia. La calce trabocca sulla tenda del banco.
+Bottonaia: «Resti sulla scala. Da sotto vedo dove ha ceduto il coppo.»
+La bottonaia tiene ferma la scala fino all’ultimo gradino. Una volta staccata la tenda, sotto la striscia di calce fresca si distingue l’impronta di una mano. È già asciutta.
+Io: «Qualcuno si era pulito qui prima di me.»
+Io: «Le do una mano a lavarla alla fontana. Prenda l’altro capo, così la portiamo senza sporcarci.»
+-> tetti_paga
+
+== tetti_paga | luogo: banco_bottoni | titolo: Chi ha preso la calce
+Bottonaia: «Ieri sera ho lasciato qui il secchio pieno. Stamattina ne mancava un palmo. Ho pensato che avesse cominciato presto.»
+Io: «Quando ho messo il piede sul primo piolo ne mancava già un palmo.»
+Bottonaia: «Allora qualcuno si è servito prima. E adesso al magazzino chi glielo spiega che quello con la calce sulle mani ha tagliato una rete?»
+Io: «Ho le mani bianche anch’io.»
+La bottonaia porge il pane avvolto in un tovagliolo.
+[adatta] Io (tra sé): «La prima paga che ho perso per un lavoro fatto da altri me la ricordo fino all’ultimo soldo.»
+Io: «Aspetto qui chi viene a ritirare la rete. Se si mettono a cercare qualcuno con le mani bianche vorrei esserci anch’io.»
+? [eco] [animo legge] «Dica a chi passa che dal tetto ho visto tagliare la rete. Se mi cercano, sono qui.» -> mercato {intento=denuncia}
+  Prima ancora che finisca la colazione, la bottonaia chiama la vicina del banco delle uova.
+? [eco] «Mi tenga il secchio. Voglio vedere chi torna a prenderne ancora.» -> mercato {intento=secchio}
+  La bottonaia lo mette al solito posto, con il manico girato verso il vicolo.
+
+== inizio_carico | luogo: piazza_alba | titolo: Il carro vuoto | memorabile | evento: origine
+! monete+6
+Il carro col carico garantito da {nome} è già nella piazza del mercato di Brel. Da sotto il telone spunta il capo di una corda. A sollevare il telo si scopre che la corda, arrotolata con cura, è tutto quello che rimane delle sei balle di tela caricate la sera prima.
+Io (tra sé): «Sei balle di tela da reti, da consegnare a Tessa Ago prima dell’apertura del mercato. Se manca qualcosa pago io. Sotto c’è la mia firma.»
+[adatta] Io (tra sé): «Da quando ho cominciato a rispondere dei guai degli altri mi sveglio a ogni rumore.»
+Il garzone arriva di corsa con un fascio di cinghie. Alla vista di {nome} rallenta e comincia a districarle una per una.
+
+Garzone: «Mi hanno detto di portarle qui. Se cerca il carro del sale è quello più avanti.»
+Io: «Cerco la tela. Ieri sera quando abbiamo chiuso il telone c’era ancora tutta.»
+Garzone: «Ho aiutato a scaricare prima che facesse luce. Lei dormiva. Dovevamo svegliarla?»
+? [colore] «Sì. Adesso mi fa vedere dove l’avete messa?» -> carico_porta
+? [colore] «Chi le ha detto di lasciarmi dormire?» -> resta
+  Garzone: «Lei, ieri sera. Ha detto che per una volta voleva arrivare fino all’alba.»
+
+== carico_porta | luogo: piazza_alba | titolo: La consegna
+Il ragazzo fa strada fino al retro del magazzino delle reti. Accanto a una porticina un uomo dispone tre spugne sopra una cassetta.
+Garzone: «Qui c’era uno col foglio. Ha contato sei e ci ha mandati a prendere le cinghie.»
+Io: «E la ricevuta?»
+Il garzone porge a {nome} un foglio piegato in otto. C’è scritta una parola sola, «ricevo». Chi ha firmato ha premuto tanto da strappare la carta.
+? [bivio] [prova indagare 12] Accosto i lembi dello strappo e cerco di leggere la firma. -> carico_segno / carico_spugne
+? [bivio] [prova persuasione 12] Chiedo al venditore di spugne di aiutarmi a ricomporre la firma. -> carico_segno / carico_spugne
+
+== carico_segno | luogo: piazza_alba | titolo: Il segno in fondo
+Sotto il polpastrello si distingue il solco lasciato dalla penna. Alla fine della firma le linee formano il disegno di un’ostrica aperta, col puntino in mezzo.
+Io: «Chi firma così?»
+Buttafuori: «Quello delle ostriche. Se lo trovi chiedigli anche quando pensa di portarmele, che aspetto da giovedì.»
+Io: «Aspetti che mi copio il segno. Ecco, si riprenda la ricevuta.»
+-> carico_pegno
+
+== carico_spugne | luogo: piazza_alba | titolo: Carta bagnata
+Appena il foglio si posa sulla cassetta, dalle spugne cola acqua sulla firma. Il garzone prova ad asciugarla sulla camicia. Gli resta sul petto, a rovescio.
+Buttafuori: «Se dovete farvi dare un’altra firma, quello che ha ritirato la tela vende ostriche in piazza.»
+Garzone: «E se adesso dice che non mi ha mai visto?»
+Io: «Ci vengo anch’io. Tenga il foglio, anche così.»
+-> carico_pegno
+
+== carico_pegno | luogo: piazza | titolo: In attesa del banco
+Al banco delle ostriche c’è solo un secchio vuoto. Il ragazzo si china sulla garanzia e legge la firma in fondo al foglio.
+Garzone: «{nome}, quanto le costa se non troviamo la tela?»
+Io: «Più di quello che ho. E se dico che l’ha consegnata lei a un altro, quanto costa a lei?»
+Garzone: «Il posto. A casa aspettano la paga sabato.»
+[adatta] Io (tra sé): «La prima volta che ho dovuto rendere conto di un errore ho passato la notte a rifare i conti.»
+Io: «Resto in piazza finché apre. Se ha ricevuto sei balle voglio sapere per conto di chi.»
+? [eco] [animo bene] «Vada al suo carro. Sul foglio basta il mio nome.» -> mercato {intento=garanzia}
+  Il ragazzo si allontana, poi torna a lasciare sul banco la cinghia che teneva in mano.
+? [eco] [animo legge] «Mi serve un testimone. Se resta con me diciamo tutti e due come sono andate le cose.» -> mercato {intento=due}
+  Garzone: «Prima lo dico io. Se sbaglio qualcosa mi corregge.»
+
+== inizio_commilitone | luogo: banco_oste | titolo: Il posto davanti alla porta | memorabile | evento: origine
+! monete+6
+Nell’osteria del mercato di Brel, alla luce del fuoco della cucina, {nome} rilegge la lettera di un vecchio compagno di guardia.
+Io (tra sé): «“Vieni subito a Brel. Mi trovi all’osteria del mercato, al solito posto davanti alla porta. Porta i dadi, che qui mi fanno pagare anche quelli.”»
+Davanti alla porta c’è una sedia vuota, col sedile sfondato. Bastiano, l’oste, la usa per tenere aperto il battente mentre scarica la legna.
+Io: «Da quanto manca Lupo?»
+Bastiano: «Dipende. Lei è {nome}?»
+Io: «Sì. Ci conosciamo da quando facevamo la guardia insieme. Mi ha scritto di venire subito.»
+
+Bastiano: «Allora manca da ieri sera. Mi ha detto che sarebbe tornato prima che arrivasse lei, e che se faceva tardi dovevo darle la cena.»
+Io: «A quest’ora?»
+Bastiano: «Gliel’ho tenuta in caldo tutta la notte. Fra un po’ devo chiamarla colazione.»
+[adatta] Io (tra sé): «Quando ci davano il cambio mangiavo così in fretta che poi chiedevo agli altri cosa c’era nel piatto.»
+? [colore] Mi siedo a mangiare dove vedo la porta. -> commilitone_dadi
+? [colore] «Perché gli avete sfondato la sedia?» -> resta
+  Bastiano: «Ci si è messo in piedi per far vedere quanto era alto il suo capitano. Da allora fa vedere solo la sedia.»
+
+== commilitone_dadi | luogo: banco_oste | titolo: La posta
+Bastiano posa sul tavolo lo stufato e un bicchiere capovolto. Sotto ci sono due dadi di legno che mostrano un cinque e un due.
+Io: «E mi ha fatto portare i miei?»
+Bastiano: «Questi li ha fatti ieri col manico di un cucchiaio. Me li ha lasciati in pagamento. Dice che lei sa leggerli.»
+Io (tra sé): «Di guardia segnavamo col carbone due facce dei dadi. Una per il posto e una per l’ora. Se i numeri erano uguali si restava sul posto e si sommavano i punti per sapere l’ora. Con tutto questo nero come faccio a leggerli?»
+? [bivio] [prova percezione 12] Giro i dadi contro la fiamma e cerco i punti opachi. -> commilitone_ora / commilitone_brodo
+? [bivio] [prova indagare 11] Confronto i segni sui dadi con quelli sul fondo del bicchiere. -> commilitone_ora / commilitone_brodo
+
+== commilitone_ora | luogo: banco_oste | titolo: Due cinque
+Sotto lo strato di grasso, su ciascun dado il carbone segna la faccia col cinque.
+Io: «Cinque e cinque, dieci. È l’ora del cambio. Lupo vuole che lo aspetti qui.»
+Bastiano: «Allora le porto un altro po’ di sugo. Prima delle dieci fa in tempo a finirlo.»
+Sul davanzale, bene in vista dalla piazza, i due dadi mostrano entrambi il cinque.
+-> commilitone_piazza
+
+== commilitone_brodo | luogo: banco_oste | titolo: Il mestolo
+Un dado cade nello stufato. Bastiano lo pesca col mestolo. Il carbone si stacca e lascia una striscia nera nel piatto.
+Bastiano: «Forse dovevo dirle subito che ha chiesto a che ora qui si cambia la guardia.»
+Io: «E lei cosa gli ha detto?»
+Bastiano: «Alle dieci, davanti alla fontana. Poi mi sono accorto che mi mancava il cucchiaio.»
+Una volta lavato, il dado finisce accanto all’altro sul davanzale.
+-> commilitone_piazza
+
+== commilitone_piazza | luogo: piazza | titolo: Fino alle dieci
+Mentre trascina la sedia in piazza, Bastiano indica col mento il magazzino delle reti.
+Bastiano: «Ieri sera è andato lì a dare il cambio a uno che vende spugne. Aveva paura ad andarci da solo. Me l’ha detto mentre gli allacciavo il polsino.»
+Io: «Ci riesce benissimo da solo.»
+Bastiano: «Ieri gli tremava la mano.»
+[adatta] Io (tra sé): «A me prendeva alle ginocchia. Per nasconderlo mi offrivo di fare il giro lungo.»
+Io (tra sé): «Aspetto il cambio qui in piazza. Se non torna, almeno saprò a chi chiedere dove ha passato la notte.»
+? [eco] [animo bene] «Se lo vede prima di me, gli dica che gli copro io il prossimo turno.» -> mercato {intento=cambio}
+  Bastiano: «Glielo dico. Adesso mi aiuta a rimettere la sedia contro la porta?»
+? [eco] «Se torna gli dica che stavolta voglio sapere in che cosa mi sta tirando dentro.» -> mercato {intento=spiegazione}
+  Bastiano: «Glielo dico con le sue parole. Le mie le ha già sentite ieri sera.»

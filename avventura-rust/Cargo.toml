@@ -1,0 +1,22 @@
+[workspace]
+members = ["regole", "storia", "merenvale", "contenuti"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+# senza float_roundtrip l'ultima cifra dei decimali letti da un salvataggio può cambiare
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+# Le tracce ripetono decine di migliaia di passi: senza ottimizzare ci vorrebbero minuti.
+[profile.dev]
+opt-level = 2
+debug = 1

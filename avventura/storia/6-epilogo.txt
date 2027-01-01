@@ -1,0 +1,290 @@
+// Le cinquanta monete, l'ultima sera, il giorno dopo.
+
+== cinquanta | luogo: ospizio | titolo: La raccolta | perla
+[se ora=giorno & perdita=no] Prima di cena, nel cortile dell’ospizio, si presentano in sei vestiti a festa. Si fermano al lavatoio per decidere chi deve parlare. Alla fine tocca a Bastiano, che per l’occasione si è perfino tolto il grembiule.
+[se ora=giorno & perdita!=no] Prima di cena, nel cortile dell’ospizio, si presenta soltanto Bastiano. Si è tolto il grembiule.
+[se ora=sera & perdita=no] Sul bordo del lavatoio, nel cortile dell’ospizio, aspettano sei persone vestite a festa. Devono essere lì da parecchio perché una si è addormentata con la testa sulla spalla del cordaio. L’oste fa segno di lasciarla dormire.
+[se ora=sera & perdita!=no] Sul bordo del lavatoio, nel cortile dell’ospizio, aspetta soltanto Bastiano. Dev’essere lì da parecchio.
+Bastiano si fa avanti con un sacchetto e la lista delle offerte raccolte in piazza.
+[se perdita=no] Accanto a ogni nome c’è una cifra. Solo l’ultima riga, quella in cui ha scritto «il cane», è rimasta senza importo.
+[se perdita=no] Bastiano: «La gente del mercato ha messo insieme cinquanta monete d’oro per voi, per quello che avete fatto stamattina alla fontana. Le contiamo qui davanti a tutti, così dopo nessuno ha da ridire.»
+[se morti=1 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono quaranta monete d’oro, tutte per voi.»
+[se morti=2 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono trenta monete d’oro, tutte per voi.»
+[se morti=3 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono venti monete d’oro, tutte per voi.»
+[se morti=4 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono dieci monete d’oro, tutte per voi.»
+
+[se bambini_morti>=1] Bastiano mette da parte dieci monete e richiude il sacchetto.
+[se bambini_morti>=1] Bastiano: «La raccolta del mercato va a chi ha perso qualcuno alla fontana. Queste dieci me le hanno rimandate indietro per voi, per il viaggio.»
+
+[se razza=goblin & perdita=no] Bastiano: «Aspetta. Le conto io. Tu tieni le mani sul tavolo.»
+[se razza=goblin & perdita=no] Bastiano si ferma, poi porge il sacchetto. Dietro di lui qualcuno tira il fiato.
+[se persa_fontana=1 & bambini_morti=0] Bastiano: «Sappiamo com’è finita. Però abbiamo votato e la piazza ha deciso così. Voi alla vasca ci siete andati. Noi eravamo sotto i banchi.»
+[se perdita=no] La fornaia dice che cinquanta monete per quattro famiglie salvate sono poche. Il cordaio le dà una gomitata.
+[se protagonista=kaelos & firma=voce & perdita=no] Bastiano: «Sul foglio ho segnato anche la sua lettura di stamattina. Il garzone è passato a lasciarle due noci per il disturbo.»
+[se protagonista=kaelos & firma=corretta & perdita=no] Bastiano: «Il mercante ha mandato a dire che quel foglio lo fa rileggere a un notaio. Ho risposto che qui le monete sono contate giuste.»
+[se protagonista=kaelos & firma=pagata & perdita=no] Bastiano: «Qui ho scritto due monete in più per il garante che paga al posto del ragazzo. Così siamo pari.»
+
+Dalla porta dell’ospizio Tea guarda il magazzino delle reti, dall’altra parte del cortile. Sulla parete accanto alla sua spalla c’è ancora il conto fatto a matita per trasformare lo stanzone in una seconda corsia. Per altri venti letti ci vorrebbero quarantotto monete.
+[se privilegio=garante_carovane & perdita=no] Io (tra sé): «Rifaccio la somma mentre Bastiano conta. Il totale torna se per il cane conto zero.»
+[se privilegio=scrivano & perdita=no] Io (tra sé): «Riconosco la mano di Bastiano anche in fondo alla pagina. Per scrivere “il cane” ha fatto la stessa coda lunga che mette nei conti del vino.»
+? [colore] [se privilegio=soldato & perdita=no] «Chi ha già dato faccia un passo indietro, così vediamo se manca qualcuno.» -> resta
+  Fanno tutti un passo indietro. Bastiano controlla la lista e indica il cane, che è rimasto al suo posto.
+? [svolta] [se perdita=no] Tengo le cinquanta monete per pagare le spese di viaggio. -> soldi_dopo {soldi=tenute, monete+50}
+? [svolta] [se morti=1 & bambini_morti=0] Tengo le quaranta monete per pagare le spese di viaggio. -> soldi_dopo {soldi=tenute, monete+40}
+? [svolta] [se morti=2 & bambini_morti=0] Tengo le trenta monete per pagare le spese di viaggio. -> soldi_dopo {soldi=tenute, monete+30}
+? [svolta] [se morti=3 & bambini_morti=0] Tengo le venti monete per pagare le spese di viaggio. -> soldi_dopo {soldi=tenute, monete+20}
+? [svolta] [se morti=4 & bambini_morti=0] Tengo le dieci monete per pagare le spese di viaggio. -> soldi_dopo {soldi=tenute, monete+10}
+? [svolta] [animo bene 2] [se perdita=no] Consegno il sacchetto a Tea per aprire il secondo reparto. -> soldi_dopo {soldi=reparto, fiducia_tea+2}
+? [svolta] [animo bene 2] [se morti=1 & bambini_morti=0] [costa 10 monete] Aggiungo dieci monete delle mie e do a Tea tutte e cinquanta per aprire il secondo reparto. -> soldi_dopo {soldi=reparto, fiducia_tea+2}
+? [svolta] [animo bene 2] [se morti=2 & bambini_morti=0] [costa 20 monete] Aggiungo venti monete delle mie e do a Tea tutte e cinquanta per aprire il secondo reparto. -> soldi_dopo {soldi=reparto, fiducia_tea+2}
+? [svolta] [animo bene 2] [se morti=3 & bambini_morti=0] [costa 30 monete] Aggiungo trenta monete delle mie e do a Tea tutte e cinquanta per aprire il secondo reparto. -> soldi_dopo {soldi=reparto, fiducia_tea+2}
+? [svolta] [animo bene 2] [se morti=4 & bambini_morti=0] [costa 40 monete] Aggiungo quaranta monete delle mie e do a Tea tutte e cinquanta per aprire il secondo reparto. -> soldi_dopo {soldi=reparto, fiducia_tea+2}
+? [svolta] [animo bene] [se perdita=no] Do venticinque monete a Tea per i primi dieci letti. Tengo le altre per il viaggio. -> soldi_dopo {soldi=meta, monete+25, fiducia_tea+1}
+? [svolta] [animo bene] [se morti=1 & bambini_morti=0] Do venticinque monete a Tea per i primi dieci letti. Tengo le altre quindici per il viaggio. -> soldi_dopo {soldi=meta, monete+15, fiducia_tea+1}
+? [svolta] [animo bene] [se morti=2 & bambini_morti=0] Do venticinque monete a Tea per i primi dieci letti. Tengo le altre cinque per il viaggio. -> soldi_dopo {soldi=meta, monete+5, fiducia_tea+1}
+? [svolta] [animo bene] [se morti=3 & bambini_morti=0] [costa 5 monete] Aggiungo cinque monete delle mie e do a Tea venticinque monete per i primi dieci letti. -> soldi_dopo {soldi=meta, fiducia_tea+1}
+? [svolta] [animo bene] [se morti=4 & bambini_morti=0] [costa 15 monete] Aggiungo quindici monete delle mie e do a Tea venticinque monete per i primi dieci letti. -> soldi_dopo {soldi=meta, fiducia_tea+1}
+? [svolta] [animo bene 2] [se morti<=1 & bambini_morti=0] «Con questi soldi compriamo un argano e una corda buona e paghiamo due persone per tirare su l’acqua.» -> soldi_dopo {soldi=argano, fiducia_tea+1}
+? [svolta] [animo bene 2] [se morti=2 & bambini_morti=0] [costa 10 monete] «Ci metto altre dieci monete. Con quaranta compriamo l’argano e una corda buona e paghiamo due persone per tirare su l’acqua.» -> soldi_dopo {soldi=argano, fiducia_tea+1}
+? [svolta] [animo bene 2] [se morti=3 & bambini_morti=0] [costa 20 monete] «Ci metto altre venti monete. Con quaranta compriamo l’argano e una corda buona e paghiamo due persone per tirare su l’acqua.» -> soldi_dopo {soldi=argano, fiducia_tea+1}
+? [svolta] [animo bene 2] [se morti=4 & bambini_morti=0] [costa 30 monete] «Ci metto altre trenta monete. Con quaranta compriamo l’argano e una corda buona e paghiamo due persone per tirare su l’acqua.» -> soldi_dopo {soldi=argano, fiducia_tea+1}
+? [svolta] [animo bene, legge] [se classe=warlock & perdita=no] «Per l’argano bastano quaranta monete, se mettiamo per iscritto i turni di chi tira su l’acqua e la paga di ciascuno.» Le altre dieci le tengo. -> soldi_dopo {soldi=argano, monete+10, fiducia_tea+1}
+? [svolta] [animo legge] [se protagonista=pizzik & perdita=no] Porto tutte e cinquanta le monete al buttafuori della gilda stasera. Me ne resteranno centocinquanta da pagare. -> soldi_dopo {soldi=debito}
+? [svolta] [animo legge] [se protagonista=pizzik & morti=1 & bambini_morti=0] [costa 10 monete] Alle quaranta monete ne aggiungo dieci delle mie. Stasera ne porto cinquanta al buttafuori della gilda. Me ne resteranno centocinquanta da pagare. -> soldi_dopo {soldi=debito}
+? [svolta] [animo legge] [se protagonista=pizzik & morti=2 & bambini_morti=0] [costa 20 monete] Alle trenta monete ne aggiungo venti delle mie. Stasera ne porto cinquanta al buttafuori della gilda. Me ne resteranno centocinquanta da pagare. -> soldi_dopo {soldi=debito}
+? [svolta] [animo legge] [se protagonista=pizzik & morti=3 & bambini_morti=0] [costa 30 monete] Alle venti monete ne aggiungo trenta delle mie. Stasera ne porto cinquanta al buttafuori della gilda. Me ne resteranno centocinquanta da pagare. -> soldi_dopo {soldi=debito}
+? [svolta] [animo legge] [se protagonista=pizzik & morti=4 & bambini_morti=0] [costa 40 monete] Alle dieci monete ne aggiungo quaranta delle mie. Stasera ne porto cinquanta al buttafuori della gilda. Me ne resteranno centocinquanta da pagare. -> soldi_dopo {soldi=debito}
+? [svolta] [animo bene] [se bambini_morti>=1] «Riporti anche queste dieci a chi gliele ha date.» -> soldi_dopo {soldi=famiglia}
+  Bastiano: «Va bene. Dirò che ve le ho offerte e che mi avete chiesto di riportarle a casa.»
+? [svolta] [se bambini_morti>=1] Prendo le dieci monete per il viaggio. -> soldi_dopo {soldi=offerta, monete+10}
+  Bastiano: «Domattina passo a dire che vi sono arrivate.»
+? [svolta] [animo bene 2] [se bambini_morti>=1] [costa 50 monete] Lascio le dieci monete alla famiglia. Do a Tea cinquanta monete delle mie per aprire il secondo reparto. -> soldi_dopo {soldi=reparto, fiducia_tea+2}
+? [svolta] [animo bene] [se bambini_morti>=1] [costa 25 monete] Lascio le dieci monete alla famiglia. Do a Tea venticinque monete delle mie per i primi dieci letti. -> soldi_dopo {soldi=meta, fiducia_tea+1}
+? [svolta] [animo bene 2] [se bambini_morti>=1] [costa 40 monete] «Le dieci monete lasciatele alla famiglia. Ne metto quaranta delle mie per l’argano, una corda buona e due persone che tirino su l’acqua.» -> soldi_dopo {soldi=argano, fiducia_tea+1}
+? [svolta] [animo legge] [se protagonista=pizzik & bambini_morti>=1] [costa 50 monete] Lascio le dieci monete alla famiglia. Stasera porto cinquanta monete delle mie al buttafuori della gilda. Me ne resteranno centocinquanta da pagare. -> soldi_dopo {soldi=debito}
+? [colore] [se perdita=no] «Chi ha contribuito di più?» -> resta
+  Bastiano: «Il cordaio, tre monete. Mi ha anche chiesto se gli davo il resto.»
+? [colore] [se perdita=no] «Bastiano, perché c’è il cane sulla lista?» -> resta
+  Bastiano: «Ha portato un osso. L’ho messo in conto a me, già che l’avevo scritto.»
+
+== soldi_dopo | luogo: ospizio | titolo: Il sacchetto
+[se soldi=reparto & presente.hilde] ! fiducia_hilde+1
+[se soldi=reparto & presente.sera] ! fiducia_sera+1
+[se soldi=tenute & presente.hilde] ! fiducia_hilde-1
+[se soldi=tenute & presente.sera] ! fiducia_sera-1
+[se soldi=argano & presente.fenwald] ! fiducia_fenwald+1
+[se soldi=meta & presente.pizzik] ! fiducia_pizzik+1
+[se soldi=debito & presente.renzo] ! fiducia_renzo+1
+[se soldi=tenute] Io (tra sé): «Il sacchetto è qui. Volevo dire a Tea cosa ho deciso di farne, ma è già tornata dai malati. Dov’era appoggiata ha lasciato una macchia accanto al quarantotto.»
+
+[se soldi=famiglia] Bastiano rimette le dieci monete nel sacchetto, stringe il laccio e torna in piazza. Tea gli tiene aperta la porta.
+[se soldi=offerta] Bastiano ripiega la lista. Le dieci monete pesano tutte dalla stessa parte e {nome} ne sposta metà nell’altra tasca.
+
+[se soldi=reparto] Tea prende la matita da dietro l’orecchio, barra il quarantotto e scrive «Avanzano due monete». Sottolinea il due.
+[se soldi=meta] Tea rifà sul muro il conto per dieci letti. Per i primi due ha già i nomi dei malati che smetteranno di dormire in fondo al letto di qualcun altro.
+[se soldi=argano & sorte.cordaio!=morta & bimbo.cordaio=salvo] Il cordaio si offre di montare l’argano. La carrucola ce l’ha già, la corda può metterla lui e ha due cugini che cercano lavoro. Tea si siede sul barile e per la prima volta da quando è cominciato il turno si sfila una scarpa per guardarsi il piede.
+[se soldi=argano & (sorte.cordaio=morta | bimbo.cordaio=morto)] Due cugini del cordaio si offrono di montare l’argano. Tea si siede sul barile e per la prima volta da quando è cominciato il turno si sfila una scarpa per guardarsi il piede.
+[se soldi=debito] Io: «Ecco il sacchetto. Sono cinquanta.»
+[se soldi=debito] Il buttafuori conta le monete e annota il pagamento.
+[se soldi=debito] Buttafuori: «Ne mancano centocinquanta. È la prima volta che qualcuno torna con tutto il sacchetto.»
+[se soldi=debito & gilda=spugna] Buttafuori: «E con la spugna come ti trovi?»
+
+[se soldi=reparto & presente.hilde] Hilde va nello stanzone a vedere dove si possono aprire le finestre.
+[se soldi=tenute & presente.hilde] Hilde: «Se ti servono per la strada, tienile. La piazza le ha date a voi.»
+[se soldi=tenute & presente.hilde] Hilde prende una pila di coperte, la posa su un’altra sedia e dopo un momento la rimette dov’era.
+[se soldi=tenute & presente.sera & protagonista!=sera] Sera: «Capisco che debba pensare anche al viaggio.»
+[se soldi=tenute & presente.sera & protagonista!=sera] Sera guarda il conto sul muro e si prende un momento prima di tornare dagli altri.
+[se (soldi=reparto | soldi=argano) & presente.pizzik & protagonista!=pizzik] Pizzik segue con lo sguardo il sacchetto fino alla porta.
+[se soldi=tenute & presente.pizzik & protagonista!=pizzik & perdita=no] Pizzik: «Cinquanta? Quando cominciano a fare le parti chiamami. A me va bene anche quello che avanza.»
+[se soldi=meta & presente.pizzik & protagonista!=pizzik & perdita=no] Pizzik: «Venticinque per noi. Se ci chiedono quanto resta, stavolta mi torna il conto.»
+[se soldi=argano & presente.fenwald & protagonista!=fenwald] Fenwald prova tre disegni per la carrucola. Al terzo trova un punto in cui fissarla.
+[se soldi=debito & presente.renzo] Renzo: «Hai fatto il primo pagamento, allora.»
+[se soldi=debito & presente.renzo] Renzo resta un po’ a pensarci, poi cerca in borsa il primo dei suoi conti d’osteria e se lo rilegge.
+[se soldi=debito & presente.hilde] Hilde annuisce. Si volta a contare i letti e, quando ha finito, annuisce di nuovo, più piano.
+[se soldi=reparto & presente.renzo] Renzo si fa dare un martello per liberare il magazzino. Entro mezzanotte ha portato in cortile tutte le reti vecchie.
+[se soldi=reparto & presente.kaelos & protagonista!=kaelos] Kaelos controlla le due monete avanzate, le spinge verso Tea e chiede che vengano annotate sotto il conto del reparto.
+[se soldi=tenute & presente.kaelos & protagonista!=kaelos] Kaelos: «Se sono nostre per il viaggio, almeno le segniamo in chiaro. Quando torniamo si riprende il discorso.»
+? [eco] [se soldi=reparto] «Ha già pensato a chi dare il primo letto?» -> ultima_sera {primo_letto=1}
+  Tea: «Ci dormirei io, una notte sola. La mattina lo rifaccio per il prossimo.»
+? [colore] [se soldi=tenute] «Possiamo riparlarne quando torniamo?» -> ultima_sera
+  Tea: «Sì, passi quando torna.»
+  Lo dice dalla stanza accanto, mentre torna a occuparsi dei letti.
+? [colore] [se soldi=meta] «Quando torniamo, penseremo agli altri dieci.» -> ultima_sera
+  Tea annota sul muro gli altri dieci letti e ci aggiunge la data.
+? [colore] [se soldi=argano] «Si risparmia sessantadue gradini a viaggio.» -> ultima_sera
+  Tea: «Centoventiquattro. Bisogna contarli anche all’andata.»
+? [colore] [se soldi=debito] Chiedo al buttafuori di segnare la data del primo pagamento. -> ultima_sera
+  Buttafuori: «Adesso si aspettano che torni con il resto. Fossi in te, comincerei a cercarlo.»
+? [colore] Cerco un posto dove mangiare. -> ultima_sera
+
+== ultima_sera | luogo: sera | titolo: La sera in piazza | perla
+[se ora=sera & perdita=adulto] È quasi mezzanotte. Ai tavoli di Bastiano, in piazza, c’è chi aspetta ancora a mangiare per far compagnia a chi arriva adesso. I sei bicchieri rimasti interi passano di mano in mano.
+[se ora=sera & perdita=no] È quasi mezzanotte e in piazza, ai tavoli di Bastiano, c’è ancora chi chiede un altro piatto di stufato. La cena la offre l’oste, che passa fra le panche a ricordare a tutti fin dove arriva l’invito. I sei bicchieri rimasti interi passano di mano in mano.
+[se ora=giorno & perdita=adulto] Bastiano ha portato i tavoli in piazza. I sei bicchieri rimasti interi passano di mano in mano. Anche da questo capo della tavolata si sente gocciolare la fontana.
+[se ora=giorno & perdita=no] Bastiano ha apparecchiato in piazza e fa il giro dei tavoli per spiegare agli ospiti che cosa offre lui e che cosa devono pagarsi. Restano sei bicchieri interi e passano di mano in mano. Ogni volta che la fontana smette di gocciolare, per un momento si abbassano anche le voci.
+[se perdita=bambino] Per la veglia Bastiano ha lasciato in piazza pochi tavoli, con le lampade basse. Chi passa si ferma appena il tempo di stringere una mano. Dei sei bicchieri rimasti interi ce n’è sempre uno pieno che nessuno ha toccato.
+[se perdita=tutti] I vicini hanno portato le sedie per la veglia. Bastiano ha apparecchiato pochi tavoli e ha abbassato le luci. I sei bicchieri rimasti interi bastano per tutti, perché quasi nessuno si ferma a lungo.
+[se tea=amica] Tea arriva con la sua sedia. Non era sicura di trovarne una libera.
+[se morti<=1 & bambini_morti=0] Le famiglie hanno portato le sedie da casa. Ogni tanto qualcuno alza il bicchiere come per brindare, poi beve in silenzio.
+[se (sorte.cordaio=ferita | sorte.pescatore=ferita) & bambini_morti=0] Un malato col braccio nella stecca segue la tavolata dalla finestra e interviene ogni tanto nei discorsi.
+
+[se perdita=no] Bastiano rovescia il tavolo. Nico aggiunge i pesci sotto le barche, Lina misura le curve con lo spago che il gatto le tira via e Tito segna le locande con una pagnotta ciascuna. A Velhaven finiscono la strada. Sul mare litigano ancora.
+[se casa=pescatore] Bastiano rovescia il tavolo. Nico finisce le barche, Lina tende lo spago e Tito segna l’ultima locanda. Parlano piano di quanto dev’essere alta la collina per vedere il mare da Velhaven.
+[se perdita=adulto & casa=tessa] Nico è sotto il tavolo. Quando Bastiano lo rovescia, si vedono le barche in fila lungo il molo. Ne manca una. «Quella di mamma la facevo per ultima.» Nico rimette il gesso in tasca.
+[se perdita=bambino & casa=tessa] Appena Bastiano rovescia il tavolo, Tessa mette la mano fra lo straccio e il disegno.
+[se perdita=bambino & casa=tessa] Tessa: «Qui sotto ci sono i pesci di Nico. Aspetti che li guardi tutti, per favore.»
+[se perdita=adulto & casa=cordaio] Sotto il tavolo Lina ha misurato metà della strada. Quando Bastiano lo rovescia, tiene un dito sul punto dove si è fermata. «Papà mi teneva lo spago dall’altra parte.»
+[se perdita=bambino & casa=cordaio] Il cordaio è tornato per la veglia. Ferma il polso di Bastiano prima che passi lo straccio sul tavolo rovesciato. «Questa curva l’ha rifatta sei volte, Lina. Mi lasci qui il tavolo ancora un po’.»
+[se perdita=adulto & casa=fornaia] Tito è sotto il tavolo. Bastiano lo aiuta a rovesciarlo e gli indica una locanda senza pagnotta. «Qui la nonna diceva che fanno il pane lungo. Non mi ricordo più quanto.» Tito posa il gesso.
+[se perdita=bambino & casa=fornaia] La fornaia prende lo straccio dalle mani di Bastiano. Sul fondo del tavolo rovesciato, in ogni pagnotta, Tito ha segnato tre tagli. «Anche in quella piccola. Venga a vedere, che da lì non si vede.»
+[se perdita=tutti] Dalla casa dove mancano tutti e due non viene nessuno alla veglia. I vicini portano fuori le sedie e a turno restano accanto al tavolo rovesciato. Quando comincia a scendere l’umidità lo spostano sotto la tettoia.
+[se perdita=tutti & casa=cordaio] Prima di sedersi, il vicino che ha chiuso il banco mette un piattino per il gatto accanto alla porta.
+[se perdita=tutti & casa=fornaia] I vicini si mettono d’accordo per portare la colazione ai nipoti alla locanda. Per domani il forno resta spento.
+
+[se rammendo=pagato] Il rammendo di Tessa è ancora intatto. Il vestito ha ceduto tutto intorno alla cucitura.
+[se rammendo=aiuto & sorte.tessa!=morta & bimbo.tessa=salvo] Io (tra sé): «Tessa mi fa cenno di reggerle la rete. Anche al buio si vede che non ha buchi.»
+[se persa_cisterna=1 & sorte.tessa!=morta & bimbo.tessa=salvo & bambini_morti=0] I figli di Tessa raccontano per la quarta volta come hanno calato la rete dall’apertura dei secchi per tirare fuori tutti dalla cisterna. A ogni racconto il carico diventa un po’ più pesante.
+[se secchio=1] Io (tra sé): «Il manico del secchio mi ha lasciato un solco sul palmo.»
+[se protagonista=kaelos & firma!=no] Io (tra sé): «La ricevuta di stamattina è ancora nel farsetto. Il conto del carico è chiuso. Quello col Creditore no.»
+[se proprio & protagonista=campana] Il sostituto di Giusto raggiunge {nome} a tavola. Durante il rintocco era in cima al campanile e ha visto la fune tremare fra le sue mani. Le due campane erano ferme.
+[se proprio & intento=testimone] Io: «Lo ripeta per favore anche a quelli laggiù. Stamattina ridevano quando Giusto diceva di aver sentito una terza campana.»
+[se proprio & intento=riserbo] Prima che la notizia faccia il giro dei tavoli, Giusto riceve la visita di {nome} e del suo sostituto. Li fa accomodare ai piedi del letto per sentire tutta la storia.
+[se proprio & protagonista=campana & seguito=1] Io (tra sé): «Ho provato a battere il ritmo di Giusto sul tavolo. Il suo sostituto mi ha fermato la mano proprio dove si era fermato lui.»
+[se proprio & protagonista=rete & sorte.tessa!=morta & bimbo.tessa=salvo] Il più giovane dei figli di Tessa finalmente racconta come si è tagliata la rete. L’aveva appoggiata sullo sgabello per tagliare un pezzo di spago e gli era scappata la lama. Quando il legno si è messo a ronzare ha spinto via lo sgabello col piede, proprio nel punto dove al mattino è stata calata la rete.
+[se proprio & intento=quattro & sorte.tessa!=morta & bimbo.tessa=salvo] I fratelli gli reggono la rete mentre rifà il tratto tagliato. Ogni tanto uno gli sfila l’ago per fargli vedere come si fa.
+[se proprio & intento=disparte & sorte.tessa!=morta & bimbo.tessa=salvo] In disparte, su una panca, il ragazzo si siede a rammendare con {nome}. Ai fratelli che lo chiamano risponde che arriva appena ha finito.
+[se proprio & protagonista=rete & seguito=1 & sorte.tessa!=morta & bimbo.tessa=salvo] Col martello del vecchio pescatore e una tavola avanzata dal banco, il ragazzo e {nome} chiudono il varco sotto la tettoia.
+
+[se proprio & protagonista=rete & bimbo.tessa=morto] Sulla strada per la piazza il più piccolo dei figli di Tessa ferma {nome}. «La rete l’ho tagliata io. Mi è scappata la lama mentre tagliavo lo spago. Poi lo sgabello ha cominciato a ronzare e l’ho spinto in acqua. Volevo che lo sapesse.»
+
+[se proprio & protagonista=corsia] Bastiano stende sul tavolo il conto della fornaia e indica l’ultima riga.
+[se proprio & protagonista=corsia] Bastiano: «{nome}, da stasera il pane si conta per bocche. Ventuno.»
+[se proprio & intento=porzione] Io (tra sé): «La donna che ha avuto il mio pranzo ha chiesto a Bastiano di tenermi il pezzo con più sale sulla crosta. Come faceva a sapere che è quello che preferisco?»
+[se proprio & intento=conto & sorte.fornaia!=morta & bimbo.fornaia=salvo] Accanto alla scodella in più, la fornaia ha segnato una pagnotta. Prima di chiudere il conto chiede a {nome} di controllare la somma.
+[se proprio & protagonista=corsia & seguito=1] Io (tra sé): «Anche sul conto di domani ci sono due cerchietti in fondo all’ultima riga. Sono uguali a quelli che ho disegnato sul foglio dei letti.»
+[se proprio & protagonista=miniera] Sul carro di ritorno dalle colline c’è Neri. Saluta {nome} col braccio che ha ancora la manica. Si è fermato al terzo ponte per cercare il punto in cui l’acqua del Verno comincia a trascinare con sé la polvere nera.
+[se proprio & intento=avviso] Al ponte gli hanno riferito del cartello col suo nome. Per la prossima volta Neri chiede la cortesia di scriverlo almeno un po’ più piccolo.
+[se proprio & intento=manica] Io (tra sé): «Gli ho mostrato il rammendo e chiesto sottovoce se si nascondeva da qualcuno. Dice che per passare inosservato avrebbe scelto una camicia intera.»
+[se proprio & protagonista=miniera & seguito=1] Neri riconosce il nome del barcaiolo scritto sul polsino di {nome} e fa aggiungere lì accanto che gli deve ancora il prezzo del ritorno.
+[se proprio & protagonista=tetti & sorte.tessa!=morta & bimbo.tessa=salvo] Bottonaia: «{nome}, venga a vedere chi mi ha riportato la calce.»
+[se proprio & protagonista=tetti & sorte.tessa!=morta & bimbo.tessa=salvo] È uno dei figli di Tessa. Con un dito sporco di calce mostra come ha segnato di bianco una fila di maglie per seguirla col coltello al buio. Da quella rete doveva ricavare due reti da getto e aveva paura di dirlo a sua madre.
+[se proprio & intento=denuncia & sorte.tessa!=morta & bimbo.tessa=salvo] Il ragazzo chiede a {nome} di accompagnarlo al banco delle uova. Ci tiene che anche lì sappiano che la rete era sua.
+[se proprio & intento=secchio & sorte.tessa!=morta & bimbo.tessa=salvo] Il ragazzo rimette il secchio al suo posto. Stavolta, prima di prendere un pugno di calce per il lavoro di domani, chiede il permesso.
+[se proprio & protagonista=tetti & seguito=1 & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa gli restituisce la striscia di lino. Il ragazzo se la avvolge al polso per mostrare come ci tiene fermo il filo.
+
+[se proprio & protagonista=tetti & bimbo.tessa=morto] Alla porta di casa il secondo figlio di Tessa restituisce la calce alla bottonaia. «Mi serviva per segnare le maglie da tagliare. Volevo fare due reti da getto.» Fa vedere a {nome} la riga bianca che gli è rimasta sulla manica.
+
+[se proprio & protagonista=carico & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa arriva a cena con sei pezzi di cimosa, uno per ogni balla di tela. Il venditore di ostriche le aveva fatte portare al deposito di sotto. Lì Tessa le ha trovate ancora legate, tutte e sei col nome di {nome} sul cartellino.
+[se proprio & protagonista=carico & al_molo=figli & !(sorte.tessa=morta & bimbo.tessa=morto)] Uno dei figli di Tessa posa accanto al piatto di {nome} sei cimose, una per balla. Il venditore di ostriche aveva mandato la tela al deposito di sotto. Lì il ragazzo ha trovato le sei balle ancora legate, ognuna col nome di {nome} sul cartellino.
+[se proprio & protagonista=carico & sorte.tessa=morta & bimbo.tessa=morto] Bastiano posa accanto al piatto di {nome} sei cimose, una per balla. Gliele ha affidate uno dei figli di Tessa. Il venditore di ostriche aveva mandato la tela al deposito di sotto. Lì il ragazzo ha trovato le sei balle ancora legate, ognuna col nome di {nome} sul cartellino.
+[se proprio & intento=garanzia] Io: «Per il ritiro firmo io. Ehi, mi sente da lassù sul carro? Sabato si porti a casa la paga intera!»
+[se proprio & intento=due & sorte.tessa!=morta & bimbo.tessa=salvo] Il garzone racconta la consegna davanti a Tessa. Quando arriva al foglio strappato lei gli fa vedere come piegarlo perché tenga.
+[se proprio & protagonista=carico & seguito=1 & sorte.tessa!=morta & bimbo.tessa=salvo] Sulla mezza ricevuta che {nome} posa davanti a Tessa, lei scrive «ricevuto tutto». Stavolta la firma si legge fino in fondo.
+[se proprio & protagonista=carico & seguito=1 & bimbo.tessa=morto] Io: «Mi firmi qui per le sei balle di tela? È la metà della ricevuta che è rimasta a me.»
+[se proprio & protagonista=carico & seguito=1 & bimbo.tessa=morto] Il maggiore dei figli di Tessa appoggia il foglio allo stipite di casa, scrive «ricevuto tutto» e sotto mette il proprio nome.
+[se proprio & protagonista=commilitone] Bastiano: «{nome}, si giri. Stavolta Lupo è riuscito a farsi dare il cambio.»
+[se proprio & protagonista=commilitone] Lupo prende posto accanto a {nome}. Da tre notti, mentre fa la guardia alla porta del magazzino, sente ronzare la maniglia di bronzo. Prima di dirlo agli altri voleva che a sentirla fosse anche una persona di cui si fida.
+[se proprio & intento=cambio] Io: «Finisci pure lo stufato. Poi andiamo alla porticina e ci mettiamo d’accordo per il cambio.»
+[se proprio & intento=spiegazione] Io (tra sé): «Gli ho fatto raccontare tutto da capo. Quando gli ho chiesto quanto lo pagano per stare alla porta mi ha risposto all’orecchio.»
+[se proprio & protagonista=commilitone & seguito=1] Io (tra sé): «Mi ha restituito il dado. Stavolta ha annerito una faccia sola, quella che usavamo per dire che si poteva andare a dormire.»
+
+[se bambini_morti>=1] Un carrettiere indica {nome}. «Con tutta quella gente armata in piazza, possibile che nessuno potesse arrivarci prima?»
+[se bambini_morti>=1] Bastiano abbassa la voce.
+[se bambini_morti>=1] Bastiano: «Dal tuo carro si vedeva la vasca? Dal mio banco vedevo appena chi avevo davanti.»
+
+Io (tra sé): «Se domani partiamo presto, questa è l’ultima occasione per fare due chiacchiere con calma.»
+[se privilegio=accolito] Una donna prende posto accanto a {nome}. A veder passare il mestolo dello stufato le torna in mente suo padre, che a tavola riusciva a far ridere tutti con un cucchiaio.
+[se privilegio=cresciuto_strada & bambini_morti=0] Io (tra sé): «Da sotto la panca mi è arrivato un cartoccio con tre noccioli di pesca. Sul foglio c’è scritto che per giocare devo rimandarne indietro due. Vediamo cosa succede se ne tengo uno.»
+[se privilegio=cuoco_bordo & bambini_morti=0] Io: «Bastiano, è questa la cipolla che ha lasciato cuocere tutto il giorno? Mi dia un pezzo di pane che raccolgo il sugo sul fondo.»
+[se privilegio=mandriano] Il cane gira due volte sotto la panca. Appena trova spazio fra i piedi di {nome} si accuccia col muso appoggiato a un ginocchio.
+[se privilegio=becchino] La bottonaia chiede a {nome} come si fa a chiudere il colletto di un morto senza sollevargli la testa. Segue il giro dell’ago curvo con tanta attenzione che si dimentica di mangiare.
+? [eco] Aiuto a ricopiare la strada su carta da pacchi. -> resta {disegno=copia}
+  [se perdita=no | casa=pescatore] Ne fanno due. Una resta a casa, l’altra la consegnano a {nome}. Prima di lasciarla andare, Lina controlla con lo spago che le curve siano lunghe uguali.
+  [se perdita!=no & casa!=pescatore] Bastiano regge la carta mentre {nome} ripassa le linee. Alla fine ci sono due copie. Bastiano ne mette via una per la famiglia e consegna l’altra a {nome}.
+? [colore] [se bambini_morti>=1] «Lei dov’era quando ha sentito suonare?» -> resta
+  Il carrettiere indica il fondo della piazza. «Dietro il carro. Mi tenevo stretto alla ruota.»
+? [eco] [se presente.hilde] Mi siedo accanto a Hilde. -> domani {accanto=hilde, fiducia_hilde+1}
+  Hilde: «Per la gente che è già a letto mi servono le erbe del Cerchio delle Querce. Mi mancano settantadue ore di sonno e il mulo zoppica. Se vuoi venire, tieni pronta la sacca. Il resto lo carico io.»
+? [eco] [se presente.fenwald & protagonista!=fenwald] Mi siedo accanto a Fenwald. -> domani {accanto=fenwald, fiducia_fenwald+1}
+  Fenwald: «A un certo punto ho smesso di correggere i compiti di una mia allieva. Era molto brava, ne ero sicuro. Ora che ci penso, alla fine del trimestre mi faceva anche comodo avere un quaderno in meno sulla scrivania.»
+? [eco] [se presente.sera & protagonista!=sera] Mi siedo accanto a Sera. -> domani {accanto=sera, fiducia_sera+1}
+  Sera: «Le è mai successo di far entrare qualcuno perché pensava che avesse bisogno d’aiuto?»
+  Sera si versa un po’ d’acqua e controlla il fondo del bicchiere. Poi chiede di riparlarne un’altra volta.
+? [eco] [se presente.pizzik & protagonista!=pizzik] Mi siedo accanto a Pizzik. -> domani {accanto=pizzik, fiducia_pizzik+1}
+  [se perdita=no] Pizzik: «Oggi mi hanno ringraziato in quattro. Ho tenuto il conto. Uno mi ha dato anche una pera. Non mi era mai capitato.»
+  [se perdita!=no & morti<=3] Pizzik: «Oggi mi hanno ringraziato. Non mi era mai capitato.»
+  Pizzik si strofina gli occhi e borbotta delle cipolle. Sulla tavola non ce ne sono.
+  [se protagonista=kaelos] Pizzik spinge sul tavolo una moneta da un soldo. «Questa l’ho presa dalla tasca del buttafuori per sbaglio. Gliela renda lei, visto che conta tutto.»
+  [se protagonista=kaelos & bambini_morti=0] Io (tra sé): «Il palmo sinistro si scalda di colpo. È la prima volta oggi che mi viene da ridere.»
+  [se protagonista=kaelos] Io: «La tengo in deposito. Gliela restituisco appena ci passiamo davanti.»
+? [eco] [se presente.renzo] Mi siedo accanto a Renzo. -> domani {accanto=renzo, fiducia_renzo+1}
+  Renzo: «Per la guardia di stanotte segna me. Ho già deciso che resto sveglio.»
+? [eco] [se presente.kaelos & protagonista!=kaelos] Mi siedo accanto a Kaelos. -> domani {accanto=kaelos, fiducia_kaelos+1}
+  [se presente.pizzik & protagonista!=pizzik] Pizzik passa dietro il tavolo e posa una moneta davanti a Kaelos. «Le è caduta dalla sacca. Io l’ho solo raccolta. Sul serio.»
+  [se presente.pizzik & protagonista!=pizzik & bambini_morti=0] Kaelos si guarda la mano aperta, poi ride piano, una volta sola.
+  Kaelos: «Se domani si parte davvero, stabiliamo almeno chi paga le tappe. Mi fido più dei conti che delle promesse.»
+? [eco] Mi siedo vicino a Tea, che dorme col viso sul tavolo. -> domani {accanto=tea, fiducia_tea+1}
+  Tea ha la guancia sul tovagliolo e stringe ancora il manico di una brocca vuota.
+  Io: «Piano. Lasciamola dormire.»
+? [bivio] [se sorte.tessa!=morta & bimbo.tessa=salvo & bambini_morti=0] Mi siedo con Tessa. «Se ci servisse una barca, potremmo chiederla a lei?» -> domani {accanto=tessa}
+  [se da_tessa!=nessuno | rammendo=pagato | rammendo=aiuto] Tessa: «Ne ho una sola, in secca. Puzza e tira a sinistra, ma prendetela pure. Se fate un buco, indicatemelo prima di riportarla in acqua.»
+  [se da_tessa=nessuno & rammendo=no] Tessa: «Con la mia barca ci lavorano quattro figli. Se vi serve, sono venticinque monete. Le date all’ospizio, così per me va bene.»
+? [eco] [se (casa=tessa & perdita!=adulto) | casa=cordaio | casa=fornaia] Mi siedo con chi è rimasto. -> domani {accanto=famiglia}
+  [se casa=tessa] Sulla soglia di casa il maggiore dei figli di Tessa si sposta per far posto a {nome}. Restano seduti sul gradino finché dalla piazza arriva il rumore dei piatti che Bastiano mette via.
+  [se casa=cordaio] La moglie del cordaio chiede a {nome} se domani pioverà. Dalla porta di casa si vede appena un pezzo di cielo. Per un po’ guardano passare le nuvole.
+  [se casa=fornaia] Alla locanda uno dei nipoti della fornaia fa scorrere una noce da un capo all’altro della panca. Quando arriva a {nome}, una mano la rimanda indietro.
+
+== domani | luogo: sera | titolo: Le piste per domani | perla
+[se (protagonista=kaelos & accanto=pizzik) | (accanto=kaelos & presente.pizzik & protagonista!=pizzik)] ! kaelos_pizzik=1
+Prima di sparecchiare, Bastiano sposta i piatti per far posto a una carta del ducato disegnata col dito intinto nel vino. Il corso del Verno attraversa il tavolo dalle colline di Pietragrigia fino al porto di Brel.
+Un carrettiere posa il dito a monte, dove la miniera è chiusa da dodici anni. È da lassù, dice, che il fiume porta ancora a valle polvere fresca di miniera.
+Bastiano: «E qui, dietro il magazzino delle reti, ci sono le scale per Sottoporto. Dieci giorni fa ci hanno portato una cassa che ronzava.»
+[se guanti=scala] La bottonaia ha visto bene una signora coi guanti neri che scendeva dietro alla cassa.
+[se moneta_chi=vendute] Io: «A Sottoporto sono arrivate anche le due monetine con la campana. In tasca ho le dieci monete d’oro della vendita.»
+[se ha.boccetta] Io: «Mi fate posto per la boccetta? Guardate il nero sul fondo.»
+[se segno.conca] Io: «E sotto l’ospizio c’è la stanza rotonda. Qualcuno ci torna ancora a scrivere date sul muro.»
+[se privilegio=sapiente] Io (tra sé): «Ho visto una carta del ducato con le distanze segnate in ore di carro. A risalire il Verno ci voleva il doppio che a scendere.»
+[se privilegio=minatore_pietragrigia] Io: «Quella di Pietragrigia si riconosce anche dopo che ti lavi le mani. Basta guardare fra le dita, dove luccica ancora.»
+? [bivio] «Andiamo prima a Sottoporto. Chiediamo chi ha visto passare quella cassa.» -> notte {pista=sottoporto}
+? [bivio] «Cominciamo dalla miniera. Finché l’acqua del Verno è sporca, qui non possono berla.» -> notte {pista=miniera}
+? [bivio] «Saliamo prima al santuario. Voglio sapere se lassù hanno sentito il rintocco.» -> notte {pista=santuario}
+  [se protagonista=sera] Io (tra sé): «Domani rifaccio la salita. A metà strada so già che comincerò a provare quello che devo dire a Madre Alba quando metterà il latte sul fuoco.»
+  [se protagonista!=sera & presente.sera] Sera annuisce appena sente nominare il santuario. Passa il resto della conversazione in silenzio.
+? [colore] «Decidiamo dopo aver dormito.» -> notte {pista=sonno}
+  Sono tutti d’accordo. Il cane è sotto il tavolo e dorme da un’ora.
+
+== notte | luogo: sera | titolo: Prima di dormire
+[se !visto.conca_fontana] Io (tra sé): «Un sorso d’acqua e poi spengo la luce. Aspetta… Perché l’acqua trema se la brocca è ancora sul davanzale?»
+[se visto.conca_fontana] Io (tra sé): «Prima di bere ho guardato due volte il fondo della brocca. Dopo quello che ho visto nella Conca mi aspettavo di trovare qualcosa anche qui.»
+[se !visto.conca_fontana] -> brocca_trema
+-> livello
+
+== brocca_trema | luogo: sera | titolo: La visione nella brocca
+Io (tra sé): «Nella brocca vedo la piazza di stamattina, dal fondo della fontana. Lassù, in mezzo a tutte quelle facce, gli annegati tendono le mani verso chi sta gridando.»
+[se persa_fontana=1] Io (tra sé): «Mi vedo a terra. Uno di loro mi scavalca e guarda dove mette i piedi.»
+[se persa_fontana=0] Io (tra sé): «Mi riconosco fra le facce sopra la vasca. Da qui sotto il rumore che faccio copre le altre voci.»
+Io (tra sé): «Adesso sul fondo si vede soltanto la terracotta. L’acqua ha il sapore di quella buona della cisterna.»
+@visione fontana
+-> livello
+
+== livello | luogo: sera | titolo: Alla fine della giornata | perla
+[se protagonista=campana] Io (tra sé): «Mi metto a letto e aspetto che battano l’ora. Alla seconda campana riesco a chiudere gli occhi.»
+[se protagonista=rete] Io (tra sé): «Scuoto le scarpe sul pavimento. Ne esce abbastanza sabbia da farmi tornare in mente il molo.»
+[se protagonista=corsia] Io (tra sé): «Conto i piatti che tornano in cucina. Stavolta aspetto anche quello di chi ha portato la cena.»
+[se protagonista=miniera] Io (tra sé): «Ho ricucito uno strappo sul polsino di Neri. Il punto storto sul gomito l’ho lasciato dov’era.»
+[se protagonista=tetti] Io (tra sé): «Mi lavo le mani nel catino. Fra le dita c’è ancora del bianco e sul fondo si vede ogni impronta.»
+[se protagonista=carico] Io (tra sé): «Per la prima volta da stamattina piego il foglio senza rifare il conto di sei balle di tela.»
+[se protagonista=commilitone] Io (tra sé): «Metto i dadi sul comodino. Uno rotola giù e dalla stanza accanto mi chiedono quanto ho fatto.»
+[se protagonista=sera] Io (tra sé): «Lo scudo è già pulito. Ci passo il panno un’altra volta. Alla luce della candela vedo che oggi mi è venuto un callo nuovo.»
+[se protagonista=fenwald] Io (tra sé): «Dieci pagine senza alzare gli occhi. A margine della terza c’è una formula che ieri non avrei saputo ricavare.»
+[se protagonista=kaelos] Io (tra sé): «Appoggio il palmo sulla brocca fredda sul davanzale. Non c’è nessuna voce. Sono dieci giorni di silenzio. Il patto è ancora aperto e non so ancora chi lo chiuderà.»
+[se classe=guerriero] Io (tra sé): «Stamattina quella parata mi è riuscita per caso. Al buio mi riesce di nuovo.»
+[se classe=guerriero] Al secondo tentativo la spada batte contro il comodino.
+[se classe=ladro] Io (tra sé): «A letto provo il trucco. La moneta passa fra le dita e nella manica. Al buio mi riesce così bene che adesso devo cercarla. Eccola. Dietro l’orecchio.»
+@livello 2
+-> fine
+
+== fine | luogo: sera | titolo: Brel, di notte
+[se !fe_vetro] Nel porto si spengono le luci, una finestra dopo l’altra. Sul banco di Bastiano i sei bicchieri rimasti interi cominciano a ronzare. Stavolta, sul canovaccio umido, scivolano tutti e sei nella stessa direzione, verso il mare.
+[se fe_vetro] Nel porto si spengono le luci. Bastiano posa sul canovaccio sei bicchieri di riserva. Cominciano a ronzare e a scivolare tutti insieme verso il mare.
+-> sp_mattino

@@ -1,0 +1,769 @@
+{
+  "nefasto": {
+    "chi": [
+      {
+        "testo": "Una grandinata buca il telo che protegge i bagagli. Quando finalmente si trova riparo, tutti hanno le mani gonfie per aver cercato di coprirsi la testa.",
+        "effetti": "pf-3 di tutti"
+      },
+      {
+        "testo": "Dalla borsa di {nome} viene un tintinnio sempre più debole. Una cucitura si è aperta sotto la cintura e, a contare quel che resta, metà del denaro è andata persa lungo il viaggio.",
+        "effetti": "monete/2"
+      },
+      {
+        "testo": "Uno strattone alla tracolla fa perdere l’equilibrio a {nome}. La fibbia si rompe e il peso dello zaino ricade per intero sul polso teso a parare la caduta. Le dita si muovono ancora, ma non riescono più a serrare il pugno.",
+        "effetti": "pf-4, peso des"
+      },
+      {
+        "testo": "Sul valico un’intera parete di roccia scivola a valle e si porta via il sentiero. Per tornare alla strada bisogna ridiscendere fino al ponte e risalire dal versante opposto. Si perdono tre ore.",
+        "ore": 3,
+        "quando": "giorno",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "Nel sonno {nome} si gira e finisce oltre il bordo della scarpata. Un carbonaio di guardia al fuoco sente il grido e cala una fune. In cambio del soccorso si fa promettere una notte di veglia alla prossima cottura.",
+        "effetti": "+vg_debito",
+        "quando": "notte",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "Un tasso scava sotto il campo e sbuca proprio sotto il sacco delle provviste. Alla luce della lanterna si vede ancora la coda che scompare nel buco. Sottoterra, insieme al tasso, finiscono tre pasti.",
+        "effetti": "razioni-3",
+        "quando": "notte"
+      }
+    ],
+    "cosa": [],
+    "esito": []
+  },
+  "pericolo": {
+    "chi": [
+      {
+        "testo": "Una folata rovescia negli occhi di tutti la cenere ancora calda di un braciere. Per un po’ si riesce a vedere soltanto attraverso un velo di lacrime.",
+        "effetti": "pf-1 di tutti"
+      },
+      {
+        "testo": "Nel sacco del pane qualcosa si muove. Un topo salta fuori appena si scioglie il laccio e lascia dietro di sé le briciole di un pasto intero.",
+        "effetti": "razioni-1"
+      },
+      {
+        "testo": "Una spina lunga quanto un ago ha attraversato il fondo dello zaino. Nel rimetterselo in spalla, {nome} se la pianta nella schiena e deve aspettare che qualcuno la sfili con le pinze.",
+        "effetti": "pf-2"
+      },
+      {
+        "testo": "Una raffica schiaccia contro la parete la scala di corda che scende alla spiaggia. Per mezz’ora nessuno si azzarda a metterci un piede, neppure il ragazzo che riscuote il pedaggio.",
+        "ore": 0.5,
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "Fra le canne si alza il dorso di un cinghiale. Il vento gli porta l’odore della compagnia e la bestia prende la fuga per il campo arato, seguita da cinque piccoli a strisce.",
+        "quando": "giorno",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "La crosta asciutta del pantano si spacca sotto gli stivali di {nome}. Per tirar fuori una gamba bisogna affondare l’altra, finché un mandriano non allunga il bastone dal bordo del prato.",
+        "effetti": "pf-2",
+        "quando": "giorno",
+        "terreni": [
+          "fango"
+        ]
+      },
+      {
+        "testo": "Da monte rotolano sassi grossi come noci. Un pastore indica un riparo sotto la roccia e ci si stringe tutti lì dentro per un’ora, finché passa l’ultima pecora del gregge che li smuove.",
+        "ore": 1,
+        "quando": "giorno",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "Due gabbiani afferrano per i lembi il tovagliolo con il pranzo e la cena di {nome}. In volo tirano ognuno dalla sua parte e tutti e due i pasti finiscono in mare.",
+        "effetti": "razioni-2",
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "Qualcuno ha teso un laccio per le lepri proprio dove l’erba nasconde il sentiero. Lo stivale di {nome} scatta in aria e il ginocchio urta una radice. Il laccio si scioglie prima che si possa tirar fuori il coltello.",
+        "effetti": "pf-2",
+        "quando": "giorno"
+      },
+      {
+        "testo": "Una scintilla cade nel cappuccio di {nome} durante la guardia. Quando arriva l’odore di bruciato, sulla nuca è già spuntata una vescica.",
+        "effetti": "pf-2",
+        "quando": "notte"
+      },
+      {
+        "testo": "Un cane si avvicina al fuoco zoppicando. Appena vede il prosciutto appeso al treppiede si alza sulle zampe posteriori e scappa con la cena di domani, di colpo guarito.",
+        "effetti": "razioni-1",
+        "quando": "notte"
+      },
+      {
+        "testo": "Un ramo si spezza sopra il campo e trascina a terra il telo. Le spine graffiano tutte le mani che si allungano nel buio per liberare chi dorme sotto.",
+        "effetti": "pf-1 di tutti",
+        "quando": "notte"
+      },
+      {
+        "testo": "Nella notte una vipera cerca il caldo sotto la coperta di {nome}. Al primo movimento scivola fuori e va ad arrotolarsi accanto alla pietra del focolare. Per il resto della guardia nessuno ravviva le braci.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Dal canneto arriva un grugnito e due zanne spuntano sotto il telo. La scrofa rovescia la pentola, mangia lo stufato per due e torna dai piccoli senza neanche sfiorare le coperte.",
+        "effetti": "razioni-2",
+        "quando": "notte",
+        "terreni": [
+          "fango"
+        ]
+      }
+    ],
+    "cosa": [],
+    "esito": []
+  },
+  "ostacolo": {
+    "chi": [
+      {
+        "testo": "La chiave del lucchetto dei bagagli cade in una fessura. Ci vuole mezz’ora per piegare uno spillone nel modo giusto e riprenderla per l’anello.",
+        "ore": 0.5
+      },
+      {
+        "testo": "Il laccio di uno stivale si rompe proprio dove passa nel primo occhiello. Con un pezzo di spago al posto del laccio, {nome} si ritrova con una scarpa che cigola a ogni passo."
+      },
+      {
+        "testo": "La farina ha preso umidità e nel sacco si è formata una palla dura. A romperla si scopre che la muffa è arrivata fino al centro. Bisogna buttare via un pasto.",
+        "effetti": "razioni-1"
+      },
+      {
+        "testo": "Una processione occupa tutta la strada. Dietro alla statua del santo vengono le famiglie di sette paesi e prima di poter attraversare passa un’ora.",
+        "ore": 1,
+        "quando": "giorno",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Il traghettatore è sulla riva opposta e dorme con la testa sul remo. Dopo mezz’ora di richiami lo sveglia il cane, che ha sentito aprire il cestino del pranzo.",
+        "ore": 0.5,
+        "quando": "giorno",
+        "terreni": [
+          "fango"
+        ]
+      },
+      {
+        "testo": "Due muli carichi di fascine si incontrano a metà della salita. Nessuno dei due arretra finché i padroni si scambiano le bestie e ripartono ciascuno col mulo dell’altro.",
+        "quando": "giorno",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "L’alta marea ha coperto il primo tratto della strada. Un’ora dopo, sulle lastre di nuovo scoperte, si fanno largo prima i granchi e poi i viandanti.",
+        "ore": 1,
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "Le indicazioni al bivio sono fresche di vernice e il pittore le ha appoggiate al muro per farle asciugare. Per sapere dove andare bisogna bussargli alla porta e fargli girare le frecce a mano.",
+        "quando": "giorno"
+      },
+      {
+        "testo": "Una ruota di mulino spruzza acqua sul solo punto dove si può guadare il canale. Il mugnaio ferma la ruota per lasciar passare tutti e all’ultimo chiede una mano per farla ripartire.",
+        "quando": "giorno",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Sulla stradina un’oca difende un nido vuoto. Per passare senza farsi beccare bisogna aspettare mezz’ora che il contadino rientri coi piccoli in una cesta.",
+        "ore": 0.5,
+        "quando": "giorno"
+      },
+      {
+        "testo": "Una striscia di fango si è seccata fra la suola e il tacco di {nome}. A ogni passo si stacca una scaglia, finché l’ultima scopre il chiodo che faceva zoppicare. Basta ribatterlo con un sasso.",
+        "quando": "giorno",
+        "terreni": [
+          "fango"
+        ]
+      },
+      {
+        "testo": "Nel buio due coperte identiche finiscono nello stesso fagotto. Si cerca quella mancante per tutto il campo finché chi ha troppo caldo si decide a togliersene una.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Il vento cambia direzione e il fumo invade la tenda. Si sposta l’ingresso dalla parte opposta e per il resto della notte si entra e si esce scavalcando i bagagli.",
+        "quando": "notte"
+      },
+      {
+        "testo": "La fune della tenda si allenta a ogni raffica. Dopo il terzo risveglio {nome} trova finalmente il motivo. Il picchetto è piantato in una grossa rapa.",
+        "quando": "notte",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Un riccio si è addormentato dentro la sacca delle pentole. Per preparare la cena bisogna sfilargli di sotto una gavetta alla volta, badando a dove si mettono le dita.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Il sacchetto del sale si apre fra le provviste. Al lume di candela lo zucchero gli somiglia tanto che per scoprirlo bisogna assaggiare la pappa d’avena. Una porzione finisce nel fosso.",
+        "effetti": "razioni-1",
+        "quando": "notte"
+      }
+    ],
+    "cosa": [],
+    "esito": []
+  },
+  "stranezza": {
+    "chi": [
+      {
+        "testo": "Dalla tasca di {nome} arriva il rumore di un temporale. Nel ditale da cucito piove tanto forte che trabocca. Basta capovolgerlo per far tornare il sereno."
+      },
+      {
+        "testo": "Nel pane appena spezzato si vede una scala a chiocciola scavata nella mollica. Dal fondo sale una formica con una briciola sulle spalle. Prima che arrivi in cima, dietro di lei si chiude una porticina."
+      },
+      {
+        "testo": "Lo specchietto di {nome} mostra un viso che ha appena finito di ridere. A ogni occhiata il sorriso si allarga di nuovo, finché anche da questa parte del vetro diventa difficile restare seri."
+      },
+      {
+        "testo": "Un albero carico di mele cresce a testa in giù sotto un’isola dei Giardini Erranti. Quando il vento scuote i rami, le mele cadono verso l’alto e si raccolgono fra le radici.",
+        "quando": "giorno",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Fra due scogli le onde si fermano a mezz’aria. Un bambino passa sotto l’arco d’acqua per recuperare una palla e appena torna sulla sabbia l’onda si rompe alle sue spalle.",
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "La strada gira intorno a un pozzo e per tre volte riporta allo stesso secchio rovesciato. Dopo mezz’ora {nome} lo rimette in piedi. Alla curva successiva si vede finalmente la discesa.",
+        "ore": 0.5,
+        "quando": "giorno",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "Una fila di ciottoli attraversa il sentiero a piccoli balzi. L’ultimo si ferma sullo stivale di {nome} e aspetta che il piede si alzi per saltare nel fosso.",
+        "quando": "giorno"
+      },
+      {
+        "testo": "Sul fondo di una pozzanghera c’è una tavola apparecchiata per sei. Quando comincia a piovere, da sotto il tavolo esce una mano che apre un ombrello sopra la zuppiera.",
+        "quando": "giorno",
+        "terreni": [
+          "fango"
+        ]
+      },
+      {
+        "testo": "Uno spaventapasseri scende dal palo e va a sedersi all’ombra di un fico. I corvi gli fanno posto sul muretto e uno gli lascia sul ginocchio una spiga di grano.",
+        "quando": "giorno",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Dalla porta di un capanno esce un uomo con una barca sulle spalle. La posa in cima alla rupe e scende a prendere i remi. Al suo ritorno la nebbia è così fitta che la barca ci galleggia sopra.",
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "All’imbocco della galleria il sole proietta sulla parete due ombre di {nome}. Una entra, l’altra rimane al sole. All’uscita la seconda è già lì che aspetta.",
+        "quando": "giorno",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "Ogni volta che {nome} russa, la fiamma della candela si piega verso la coperta. Quando il russare cessa, lo stoppino emette un lungo fischio e dal giaciglio gli risponde un altro fischio uguale.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Una falena si posa sulla carta del viaggio. Richiude le ali e resta disegnata sulla strada fino all’alba, quando si stacca dal foglio e vola via lasciando due macchioline d’inchiostro.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Nel cielo sopra la tenda si apre una finestra illuminata. Qualcuno scuote una tovaglia e sul telo cade una pioggia di briciole. Alla seconda scossa scende anche un cucchiaino.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Un grillo comincia a cantare dentro la borraccia vuota. Quando {nome} avvicina l’orecchio al collo della fiasca, il grillo tace e dal fondo si sente il mare.",
+        "quando": "notte"
+      },
+      {
+        "testo": "Di notte le canne intorno al campo si piegano tutte dalla stessa parte. Sulle punte passa un airone addormentato, che continua a tenere una zampa sola anche quando le canne lo depongono sulla riva.",
+        "quando": "notte",
+        "terreni": [
+          "fango"
+        ]
+      }
+    ],
+    "cosa": [],
+    "esito": []
+  },
+  "aiuto": {
+    "chi": [
+      {
+        "testo": "Una donna in viaggio con due bambini apre il cestino per cercare un fazzoletto. Ne tira fuori anche una pagnotta ripiena che sua madre ci ha infilato di nascosto. Ne ha già altre tre e lascia questa alla compagnia per la prossima sosta.",
+        "effetti": "razioni+1"
+      },
+      {
+        "testo": "Un guaritore riconosce le bende annodate male e si ferma a rifarle. Quando ha finito il giro, tutti riescono a muoversi senza che la tela tiri sulle ferite.",
+        "effetti": "pf+2 di tutti"
+      },
+      {
+        "testo": "Un mercante ha perso la montatura degli occhiali e offre tre monete a chi la trova. Le paga volentieri quando {nome} gli mostra dove si è impigliata, fra i riccioli della sua barba.",
+        "effetti": "monete+3"
+      },
+      {
+        "testo": "Un pescatore cuoce le sarde su una lastra di pietra. Per liberare il posto alla seconda infornata ne avvolge una dozzina in foglie di vite e le regala a chi passa, ancora calde per il pranzo.",
+        "effetti": "razioni+1",
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "Sulla salita una donna offre un posto sul carro in cambio di un po’ di compagnia. Quando finisce di raccontare la storia dei suoi tre mariti, la schiena di {nome} ha smesso di far male.",
+        "effetti": "pf+3",
+        "quando": "giorno",
+        "terreni": [
+          "collina"
+        ]
+      },
+      {
+        "testo": "Un apprendista speziale cerca qualcuno che gli legga la ricetta scritta in fondo a una scatola. La ricompensa per aver decifrato la grafia del maestro è la prima pozione di guarigione della giornata.",
+        "effetti": "pozioni+1",
+        "quando": "giorno"
+      },
+      {
+        "testo": "Nel frutteto è il giorno della raccolta e i cesti sono già pieni. Il padrone invita la compagnia a prendere le susine dai rami bassi. Ne bastano pochi minuti per riempire il sacco di frutta per due pasti.",
+        "effetti": "razioni+2",
+        "quando": "giorno",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Una lavandaia tende una corda fra due salici e appende ad asciugare anche le calze di chi si ferma al guado. Per quando il bucato è asciutto, l’acqua fresca ha tolto a tutti il bruciore dai piedi.",
+        "effetti": "pf+1 di tutti",
+        "quando": "giorno",
+        "terreni": [
+          "fango"
+        ]
+      },
+      {
+        "testo": "Un venditore di stoviglie ha bisogno di due mani che reggano il vassoio mentre lega il carico. Alla fine del lavoro lascia scivolare sul piatto davanti a {nome} tre monete di rame.",
+        "effetti": "monete+3",
+        "quando": "giorno"
+      },
+      {
+        "testo": "Un boscaiolo di ritorno a casa vede che il fuoco del campo stenta a prendere. Spacca un ceppo e mostra come usare il cuore asciutto per ravvivare le fiamme. Al caldo si sciolgono le spalle indolenzite di tutti.",
+        "effetti": "pf+2 di tutti",
+        "quando": "notte"
+      },
+      {
+        "testo": "Durante la guardia arriva una ragazza in cerca di suo padre. Lo trova al fuoco vicino che ha già cenato con altri viandanti. I due pani farciti che gli aveva portato li lascia qui per le prossime due soste.",
+        "effetti": "razioni+2",
+        "quando": "notte"
+      },
+      {
+        "testo": "Il cane da pastore si accuccia contro la schiena di {nome} e ci resta fino al mattino. Il calore ha fatto passare il dolore e per alzarsi bisogna convincere il cane che è ora di lavorare.",
+        "effetti": "pf+3",
+        "quando": "notte",
+        "terreni": [
+          "pianura"
+        ]
+      },
+      {
+        "testo": "Una levatrice si ferma al campo per riaccendere la lanterna. Mentre aspetta che lo stoppino prenda, si accorge delle fasciature stese ad asciugare e lascia accanto alle bende una pozione di guarigione.",
+        "effetti": "pozioni+1",
+        "quando": "notte"
+      },
+      {
+        "testo": "Un profumo di castagne sveglia la compagnia. Il vecchio che le arrostisce a pochi passi ne riempie un cartoccio con la scusa che sono troppo dure per i suoi denti. Al campo ce n’è per un pasto.",
+        "effetti": "razioni+1",
+        "quando": "notte",
+        "terreni": [
+          "collina"
+        ]
+      }
+    ],
+    "cosa": [],
+    "esito": []
+  },
+  "meraviglioso": {
+    "chi": [
+      {
+        "testo": "Una mano grande quanto una foglia spunta dalla tasca di {nome} e chiede aiuto a gesti. Liberato dalla cucitura, un ometto in abito da festa si sfila dal collo una catenina di dodici monete. Le lascia in fila sul palmo che lo ha accolto e spicca il volo.",
+        "effetti": "monete+12"
+      },
+      {
+        "testo": "Dal tappo della borraccia sboccia un fiore di vetro. Quando i petali si aprono, due gocce rosse cadono sul palmo di {nome} e il vetro si richiude intorno a ciascuna. Le due ampolle portano il sigillo dei guaritori.",
+        "effetti": "pozioni+2"
+      },
+      {
+        "testo": "Un’ape d’oro si dibatte fra le maglie di una sciarpa. Appena torna libera, uno sciame intero viene a posarsi sulla stoffa. Quando riparte lascia sei pani coperti di miele, ciascuno grande abbastanza per un pasto.",
+        "effetti": "razioni+6"
+      },
+      {
+        "testo": "Una barca arenata sulla rupe tende una vela fatta di nuvole. Appena {nome} scioglie la cima, la barca si alza e il capitano lancia a terra un nodo rosso. Grida di mostrarlo ai barcaioli dei Giardini per avere in cambio un passaggio fino alle isole.",
+        "effetti": "+vg_nodo",
+        "quando": "giorno",
+        "terreni": [
+          "costa"
+        ]
+      },
+      {
+        "testo": "Nel sonno si sente qualcuno che chiede di entrare al caldo. Quando si alza il telo, una volpe bianca fa il giro dei giacigli e poggia il muso su ogni ferita. Al mattino dei tagli di tutti restano solo righe sottili di pelo bianco.",
+        "effetti": "pf+10 di tutti",
+        "quando": "notte"
+      },
+      {
+        "testo": "Un gigante si china sopra il campo perché ha una lucciola nell’occhio. La luce scende lungo un filo che {nome} gli porge e il gigante, riconoscente, posa accanto al fuoco quattro focacce. Al sacco lega un nodo rosso della sua gente, perché in ogni casa dei giganti si sappia a chi offrire ospitalità.",
+        "effetti": "+vg_nodo, razioni+4",
+        "quando": "notte"
+      }
+    ],
+    "cosa": [],
+    "esito": []
+  },
+  "diario": [
+    "Il numero scelto dal fato fu {n}.",
+    "Sul margine del diario comparve il numero {n}.",
+    "Qualcuno pronunciò a mezza voce il numero {n}.",
+    "Il fato si manifestò con il numero {n}.",
+    "Per quel tratto del viaggio il numero era {n}.",
+    "La compagnia lesse sul foglio il numero {n}.",
+    "In fondo alla pagina era rimasto spazio per un solo numero, il {n}.",
+    "La punta della matita tracciò un {n}.",
+    "Accanto al nome della strada fu annotato il numero {n}.",
+    "Questa volta uscì il numero {n}.",
+    "Per quella tappa il diario riportava il numero {n}.",
+    "Il numero di quel passaggio fu {n}.",
+    "Fra due annotazioni di viaggio si leggeva il numero {n}.",
+    "Il responso del fato fu il numero {n}.",
+    "La voce di chi teneva il conto scandì il numero {n}.",
+    "Nel diario la riga cominciava con il numero {n}.",
+    "A fianco del percorso era scritto a matita il numero {n}.",
+    "La compagnia si fermò il tempo di segnare un {n}.",
+    "Prima di voltare pagina fu trascritto il numero {n}.",
+    "Il numero che il fato riservò ai viandanti fu {n}.",
+    {
+      "testo": "La luce del giorno illuminò il numero {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Fra le impronte del cammino comparve un {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Sotto il cielo aperto il fato scelse il numero {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Sulla carta spiegata al sole si leggeva un {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Alla luce del sole il numero si distingueva bene, era {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Durante la marcia uscì il numero {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "All’ombra di un cappello la matita segnò un {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Quando il gruppo rallentò il passo, il numero era {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Una mano fece ombra sul foglio per leggere il numero {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Il numero annotato in cammino fu {n}.",
+      "quando": "giorno"
+    },
+    {
+      "testo": "Accanto alle braci comparve il numero {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Al campo il fato scelse il numero {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Nel silenzio della notte qualcuno sussurrò il numero {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Alla luce della lanterna si riuscì a leggere un {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Sul foglio posato fra le coperte apparve un {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Chi era di guardia annunciò il numero {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Nel buio il numero {n} passò di bocca in bocca.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Al chiarore del fuoco si leggeva il numero {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Nella pagina dedicata alla notte fu segnato un {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Sotto le stelle uscì il numero {n}.",
+      "quando": "notte"
+    },
+    {
+      "testo": "Col mare in vista apparve il numero {n}.",
+      "terreni": [
+        "costa",
+        "mare"
+      ]
+    },
+    {
+      "testo": "Al rumore delle onde si aggiunse una voce che diceva {n}.",
+      "terreni": [
+        "costa",
+        "mare"
+      ]
+    },
+    {
+      "testo": "Il vento di mare sollevò la pagina su cui era scritto un {n}.",
+      "terreni": [
+        "costa",
+        "mare"
+      ]
+    },
+    {
+      "testo": "Sul foglio umido di salsedine si leggeva il numero {n}.",
+      "terreni": [
+        "costa",
+        "mare"
+      ]
+    },
+    {
+      "testo": "Di fronte al mare il fato indicò il numero {n}.",
+      "terreni": [
+        "costa",
+        "mare"
+      ]
+    },
+    {
+      "testo": "Fra le pieghe dei rilievi sulla carta spuntò un {n}.",
+      "terreni": [
+        "collina",
+        "montagna",
+        "sentiero"
+      ]
+    },
+    {
+      "testo": "Sul sentiero il numero del viaggio fu {n}.",
+      "terreni": [
+        "collina",
+        "montagna",
+        "sentiero"
+      ]
+    },
+    {
+      "testo": "Accanto al profilo del pendio fu scritto un {n}.",
+      "terreni": [
+        "collina",
+        "montagna",
+        "sentiero"
+      ]
+    },
+    {
+      "testo": "Lungo il fianco del rilievo uscì il numero {n}.",
+      "terreni": [
+        "collina",
+        "montagna",
+        "sentiero"
+      ]
+    },
+    {
+      "testo": "Dall’alto si udì ripetere il numero {n}.",
+      "terreni": [
+        "collina",
+        "montagna",
+        "sentiero"
+      ]
+    },
+    {
+      "testo": "Fra i solchi delle ruote qualcuno tracciò un {n}.",
+      "terreni": [
+        "pianura",
+        "fango"
+      ]
+    },
+    {
+      "testo": "La punta di un bastone disegnò a terra il numero {n}.",
+      "terreni": [
+        "pianura",
+        "fango"
+      ]
+    },
+    {
+      "testo": "Lungo le orme dei carri il fato segnò un {n}.",
+      "terreni": [
+        "pianura",
+        "fango"
+      ]
+    },
+    {
+      "testo": "Accanto all’impronta di uno stivale si distingueva il numero {n}.",
+      "terreni": [
+        "pianura",
+        "fango"
+      ]
+    },
+    {
+      "testo": "Dove la via si allargava comparve un {n}.",
+      "terreni": [
+        "pianura",
+        "fango"
+      ]
+    },
+    {
+      "testo": "Nel fitto della vegetazione risuonò il numero {n}.",
+      "terreni": [
+        "bosco",
+        "palude"
+      ]
+    },
+    {
+      "testo": "Su una foglia larga si leggeva un {n}.",
+      "terreni": [
+        "bosco",
+        "palude"
+      ]
+    },
+    {
+      "testo": "Fra le radici affiorava una pietra incisa col numero {n}.",
+      "terreni": [
+        "bosco",
+        "palude"
+      ]
+    },
+    {
+      "testo": "Una voce ripeté fra le fronde il numero {n}.",
+      "terreni": [
+        "bosco",
+        "palude"
+      ]
+    },
+    {
+      "testo": "All’ombra dei rami si distinse il numero {n}.",
+      "terreni": [
+        "bosco",
+        "palude"
+      ]
+    },
+    {
+      "testo": "Il numero più basso, {n}, annunciò una disgrazia.",
+      "solo": 1
+    },
+    {
+      "testo": "Il fato scelse il numero {n} e la compagnia si mise in allarme.",
+      "solo": 1
+    },
+    {
+      "testo": "Alla vista del numero {n} la compagnia si preparò al peggio.",
+      "solo": 1
+    },
+    {
+      "testo": "Bastò leggere il numero {n} perché cessassero le risate.",
+      "solo": 1
+    },
+    {
+      "testo": "Il numero {n} fu il primo avviso del pericolo.",
+      "solo": 1
+    },
+    {
+      "testo": "A quella tappa toccò il numero più temuto, il {n}.",
+      "solo": 1
+    },
+    {
+      "testo": "Il numero {n} annunciò un dono inatteso.",
+      "solo": 100
+    },
+    {
+      "testo": "Il fato fu generoso e scelse il numero {n}.",
+      "solo": 100
+    },
+    {
+      "testo": "Alla vista del numero {n} si levò un grido di gioia.",
+      "solo": 100
+    },
+    {
+      "testo": "La compagnia festeggiò il numero più alto, il {n}.",
+      "solo": 100
+    },
+    {
+      "testo": "Quel momento fortunato finì nel diario col numero {n}.",
+      "solo": 100
+    },
+    {
+      "testo": "Il numero {n} precedette una meraviglia.",
+      "solo": 100
+    }
+  ],
+  "campo": {
+    "cena": [
+      "Alla fine del giro delle scodelle rimane un mestolo di minestra. La pentola passa di mano in mano perché ognuno possa intingere un ultimo pezzo di pane.",
+      "Io: «Chi ha cucinato? Prima che si addormenti vorrei sapere cosa ci ha messo insieme alle cipolle.»"
+    ],
+    "mezza_razione": [
+      "Il pane viene tagliato nel senso della lunghezza, così anche a chi prende la fetta più sottile tocca un po’ di crosta.",
+      "Io: «Mangiamo piano. Se finisco prima degli altri passo il resto della cena a guardare le loro mani.»"
+    ],
+    "digiuno_regge": [
+      "Chi salta il pasto si allontana dal fuoco col pretesto di raccogliere legna. Sulla via del ritorno basta l’odore della cena a far stringere lo stomaco."
+    ],
+    "digiuno_cede": [
+      "Al momento di stringere il nodo della sacca, a chi è rimasto senza cena manca la forza nelle dita. Occorrono tutti e due i pollici anche solo per riaprire la fibbia."
+    ],
+    "veglia": [
+      "Nella luce delle lanterne i solchi dei carri sembrano tutti uguali. Più volte la fila si ferma perché qualcuno è convinto di aver già superato quella curva.",
+      "Io: «Mi è sembrato di vedere un uomo seduto sul ciglio della strada. Era la mia ombra sulla siepe.»"
+    ],
+    "seconda_veglia": [
+      "Chi cammina da due notti si addormenta per qualche passo alla volta. Al risveglio il sentiero è di lato e il piede è già nel fosso."
+    ],
+    "riposo": [
+      "Dopo il cambio della guardia ci vuole poco per riprendere sonno. Al mattino il primo rumore è il raschiare di un cucchiaio nella pentola."
+    ],
+    "riposo_rotto": [
+      "Ogni volta che qualcuno si alza per aggiungere legna, dal buio una voce domanda se è già ora di partire. Quando spunta il sole le coperte sono ancora in disordine.",
+      "Io: «Ho sentito tutti i cambi della guardia. Mi pare di aver chiuso gli occhi un momento fa.»"
+    ]
+  }
+}

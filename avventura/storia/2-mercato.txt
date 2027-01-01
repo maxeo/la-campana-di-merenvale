@@ -1,0 +1,351 @@
+// Il mercato: scene in ordine libero, al massimo quattro prima del rintocco.
+
+== mercato | luogo: piazza | titolo: Giorno di mercato | perla | una
+[se giri=0]{
+Al mercato di Brel c’è tanta gente intorno ai pescatori che per passare bisogna stringersi contro i sacchi di rape delle campagne di Valdoro. Una donna si alza in punta di piedi per vedere cosa hanno preso dopo una settimana senza pesce. Dalla prima cesta rotola fuori una pera, impigliata in un ciuffo d’alghe.
+
+Oltre i tetti bianchi si distinguono appena i Giardini Erranti, le isole cariche di frutteti che ogni autunno sorvolano la costa. Quest’anno passano così al largo che le pere cadono in mare. I pescatori le hanno tirate su con le reti.
+Io (tra sé): «Quella donna ancora aspetta. Si vede che spera nella seconda cesta.»
+
+La donna chiede se può portare almeno una pera al marito. Ha la febbre e all’ospizio del porto sono finiti i letti.
+Io (tra sé): «Se mi sposto contro il banco del cordaio, forse riesce a passare.»
+Il cordaio tira indietro una gomena per farle strada.
+Sotto il tavolo di Bastiano, Nico, Lina e Tito disegnano col gesso sul legno la strada che faranno quando usciranno da Brel. Sono arrivati a Velhaven e da un pezzo discutono se da lì si veda il mare.
+}
+[se giri=1] Il gatto del cordaio dorme su una gomena, con una zampa fuori dal bordo.
+[se giri=2] Il gatto del cordaio si sveglia e alza la testa verso il mare.
+[se giri=3] Il gatto del cordaio non c’è più. Il cordaio lo chiama, prima per nome e poi per insulto.
+[se giri>=4] La fontana gocciola più piano.
+[se privilegio=criminale & giri=0] Io (tra sé): «Quello delle ostriche tiene il secchio vuoto e dà il resto a chi passa. Chissà cosa vende oggi.»
+[se privilegio=custode_soglia & giri=0] Io (tra sé): «Sulla porta del magazzino ci sono due graffi alla stessa altezza. Ci è passato qualcosa di largo e chi lo portava ha dovuto girarlo.»
+[se privilegio=imbiancatetti & giri=0] Io (tra sé): «Dal tettuccio di questo banco vedo anche dietro i carri. Quella donna con le due brocche non riuscirà mai a passare di lì.»
+? [colore] [se !fe_ago & giri<4] Vado dalla donna che esamina una rete sul bordo della fontana. -> tessa
+? [colore] [se !fe_vetro & giri<4] Vado al banco dell’oste, dove ci sono dei bicchieri in fila su un canovaccio bagnato. -> bastiano
+? [colore] [se giri<4] Vado dai tre bambini sporchi di calce che prendono pere da una cesta. -> pere
+? [colore] [se giri<4] Vado incontro alla donna che attraversa la piazza con due brocche. -> tea_piazza
+? [colore] [se protagonista!=fenwald & giri<4] Chiedo al vecchio gnomo che cosa sente attraverso la porta. -> incontro_fenwald
+? [colore] [se protagonista!=sera & giri<4] Chiedo alla donna con un sole ricamato sul petto chi sta cercando. -> incontro_sera
+? [colore] [se protagonista!=pizzik & giri<4] Mi fermo a guardare il goblin che gioca con tre bussolotti. -> incontro_pizzik
+? [colore] [se classe!=ladro & classe!=chierico & giri<4] Mi avvicino alla nana che discute con il mulattiere. -> incontro_hilde
+? [colore] [se (classe=ladro | classe=chierico) & giri<4] Mi avvicino al tavolo dell’uomo che mangia lo stufato a credito. -> incontro_renzo
+? [colore] [se protagonista!=kaelos & giri<4] Mi avvicino al tavolo d’angolo dove un dragonide rilegge un contratto. -> incontro_kaelos
+? [colore] Mi siedo un momento sul bordo della fontana. -> rintocco
+
+== tessa | luogo: piazza | titolo: Un buco a forma di coltello
+! giri+1
+Sul bordo della fontana Tessa Ago tiene un capo della rete sotto il tallone e l’altro sulle ginocchia. Per stenderla tutta, sei braccia da un’estremità all’altra, le basterebbe chiedere aiuto a uno dei suoi quattro figli. Sono lì dietro di lei, tutti e quattro occupatissimi a guardare altrove.
+[se proprio & protagonista=rete] Io (tra sé): «Tessa ferma l’ago. Sul manico delle sue forbici riconosco i fiori della fettuccia.»
+Tessa: «Mi tiene quest’angolo, per cortesia? Ecco, se tira un po’ si vede meglio. Guardi dove ho il dito. Lo vede com’è diritto lo strappo?»
+
+Io: «E i ragazzi cosa dicono?»
+Tessa: «Che gli manca il mare. Sono sette giorni che non escono a pesca. Stamattina per tenersi occupati mi hanno aggiustato una porta che si chiudeva benissimo.»
+Sul fondo della cesta di Tessa, accanto al rocchetto, c’è una pera con un’etichetta cucita alla buccia. Tessa prende il filo e alza gli occhi sul vestito di {nome}.
+Tessa: «Aspetti un momento. Già che ho l’ago in mano…»
+[se protagonista=sera & !proprio] Tessa: «Quella sopraveste le tira sulla spalla. Guardi, qui i punti sono troppo stretti.»
+[se proprio] Tessa: «Al gomito si vede già attraverso la stoffa. Se mi dà la manica adesso, me la cavo con due punti.»
+[se protagonista=fenwald & !proprio] Tessa: «Maestro, guardi la tasca. Si sta staccando proprio qui, lungo la cucitura.»
+[se protagonista=pizzik & !proprio] Tessa: «Quella toppa l’ha fatta lei? L’ago ha preso appena il bordo. Se ci mette qualcosa in tasca, le cede.»
+[se protagonista=kaelos & !proprio] Tessa: «La fibbia sul fianco le ha tagliato la lana. Se la lascia così, alla prossima tappa cede tutta la cucitura.»
+[se protagonista=kaelos & !proprio] Io: «La segno nella manutenzione. Quanto chiede per due punti dritti?»
+? [eco] [se !fe_rammendo & privilegio=gente_banco & rammendo=no] «Le tengo il banco mentre finisce il lavoro. Per il mio vestito facciamo alla pari?» -> mercato {rammendo=aiuto}
+  Tessa: «Alla pari. Intanto dica a chi chiede che i rammendi li prendo anche domani.»
+? [eco] [se privilegio=scrivano & etichetta=0] Avvicino la pera agli occhi e seguo col dito le lettere sbiadite sull’etichetta. -> resta {etichetta=1}
+  Io: «Chiede di avvisare Ama Tela a Lastalta se troviamo le pere in mare. Ha scritto piccolo per farci stare anche il nome del paese, lassù in montagna.»
+? [eco] [se !fe_rammendo & privilegio=aggiustatutto] Raddrizzo il gancio della sua cesta con due colpi sul bordo della vasca. «Facciamo cambio col rammendo?» -> mercato {rammendo=aiuto}
+  Tessa: «Provi a sollevarla. Tiene? Bene, adesso dia qua la manica.»
+? [eco] [costa 1 monete] «Allora la ripari. Pago adesso.» -> mercato {rammendo=pagato}
+  Tessa: «Ecco. Il filo l’ho tirato due volte. Provi a muovere il braccio.»
+? [se !fe_rammendo] [eco] «Posso pagarla tenendole la rete?» -> mercato {rammendo=aiuto}
+  Tessa: «La può tenere un po’ più su? Sì, lì. Così vedo dove finisce lo strappo.»
+? [eco] [se privilegio!=scrivano] Noto un’etichetta cucita a una pera. Mi chino a leggerla. -> resta {etichetta=1}
+  Io: «C’è scritto: se ci trovate in mare, avvisate Ama Tela a Lastalta. Ma Lastalta è in cima alle montagne.»
+  Tessa: «Vorrei scriverle. Guardi che punti regolari ha fatto Ama Tela per fermare l’etichetta.»
+? [colore] [se privilegio=gente_rete] «Taglio di lama, e la corda era asciutta. L’hanno fatto a terra.» -> resta
+  Tessa posa l’ago. I figli alzano tutti gli occhi verso il campanile. Il più piccolo è il primo a cedere e a voltarsi verso {nome}.
+  Tessa: «Allora lei le reti le conosce. Io glielo dico da una settimana, a questi quattro.»
+? [colore] «Chi ha tagliato la rete?» -> resta
+  I quattro figli guardano il campanile, tutti insieme.
+  Tessa: «Dicono che sia stato un pesce. Io un taglio così lo faccio col coltello.»
+? [colore] Lascio Tessa al suo rammendo. -> mercato
+
+== bastiano | luogo: piazza | titolo: Ventiquattro bicchieri
+! giri+1
+Il banco di Bastiano, l’oste, dà sulla piazza. Fra la gente che si appoggia per ordinare e quella che aspetta il resto, lui riesce a tenere libera una striscia di legno per una fila di bicchieri.
+[se ha.cucchiaino_sale] Bastiano: «La chiave della quattro me la ridà quando riparte. Prima non mi serve.»
+[se razza=goblin] Bastiano continua a parlare con un avventore e leva i cucchiai dal banco.
+[se razza=dragonide | razza=tiefling | razza=mezzorco] Bastiano (a gran voce): «Buongiorno! Venga pure, qui al banco c’è posto!»
+[se razza=halfling | razza=nano | razza=gnomo] Bastiano accosta col piede una cassetta della frutta, senza alzare lo sguardo.
+[se ronzio=rotto | ronzio=lezione] Bastiano: «Ventitré bicchieri. Stamattina ne avevo ventiquattro. Ora mi tocca comprarne un altro.»
+[se guanti=voce] Bastiano: «Lei cerca la signora con i guanti. Me l’hanno detto al banco delle uova.»
+[se protagonista=kaelos & firma=voce] Bastiano: «Al banco delle spezie parlano già della sua lettura ad alta voce. Il mercante non ha ancora pagato la tassa del carro.»
+[se protagonista=kaelos & firma=voce] Io: «La clausola era scritta in chiaro. Io ho letto il testo.»
+[se protagonista=kaelos & firma=corretta] Bastiano: «Il mercante ha lasciato detto che cerca un garante che non tocchi i suoi fogli. Se torna a protestare per la correzione, cosa gli dico?»
+[se protagonista=kaelos & firma=corretta] Io: «Se vuole un arbitro, gli dia il nome di un notaio.»
+[se protagonista=kaelos & firma=pagata] Bastiano: «Mi ha detto il garzone che lei ha chiuso la quietanza di tasca propria. Da queste parti non capita spesso.»
+[se protagonista=kaelos & firma=pagata] Io: «Per due monete avrei dovuto lasciare che ci rimettesse il ragazzo?»
+
+Io: «Come mai li tiene così distanti, quei bicchieri?»
+Bastiano: «È una settimana che di sera cominciano a vibrare. Fanno un ronzio che lo sente fin nei denti. Se non ci metto un canovaccio bagnato sotto e un dito di spazio in mezzo, si rompono tutti.»
+Io: «E sa da cosa dipende?»
+Bastiano: «Sono i topi.»
+[se privilegio=teatrante] Io (tra sé): «Prima di dire “topi” ha preso fiato e guardato il pubblico. Qualcuno deve aver riso, la prima volta.»
+? [colore] [se privilegio=campanaro] «Ha provato a tenere un bicchiere per il piede mentre gli altri suonano?» -> resta
+  Bastiano: «Sì. Se stringo piano lo sento meglio. Se stringo forte, poi mi tocca spazzare.»
+? [colore] [se privilegio=garante_carovane] «Sul conto del vetraio vedo dodici bicchieri. Gli altri da dove vengono?» -> resta
+  Bastiano: «Li ho comprati l’anno scorso. Si riconoscono dal piede, se me ne rompe uno di quelli costa il doppio.»
+? [colore] [se privilegio=aggiustatutto] Blocco col sughero la gamba corta del banco. -> resta
+  Bastiano: «Ora almeno se cade un bicchiere so che la colpa è dei topi.»
+? [colore] «Da quando i topi ronzano?» -> resta
+  Bastiano posa la bottiglia e spinge avanti un bicchiere con un dito.
+? [eco] «Scommettiamo. Il primo a cadere sarà il primo della fila.» -> mercato {scommessa=primo}
+  Bastiano: «Sono fermi da stamattina. Ci sto per una moneta.»
+? [eco] «Scommettiamo. Il primo a cadere sarà l’ultimo in fondo.» -> mercato {scommessa=ultimo}
+  Bastiano: «Quello è il più pesante. Se vuol puntare proprio su quello, facciamo una moneta.»
+? [eco] Appoggio un dito sull’orlo di un bicchiere e aspetto. -> mercato {bicchieri=1}
+  Io: «Il vetro sta fermo. Lei ha sentito qualcuno alle mie spalle? Per un attimo mi è sembrato che stessero per chiamarmi.»
+? [colore] [se razza=goblin] «I cucchiai li avevo già contati. Sono undici.» -> resta
+  Bastiano: «Dieci, undici. Aspetti. Da questa parte, con le maniche bene in vista.»
+? [colore] [se classe=guerriero] «Se la sera c’è da spostare qualcuno, io lavoro.» -> resta
+  Bastiano: «Mio cognato resta fino a chiusura. Se stasera mi tocca mandarlo a casa, quanto mi prende per una mano?»
+? [colore] Bevo e faccio cenno di segnare sul conto. -> mercato
+  Bastiano: «Vada pure. Il bicchiere lo segno per la prossima volta.»
+
+== pere | luogo: piazza | titolo: I tetti imbiancati
+! giri+1
+Accanto alle ceste dei pescatori tre bambini si dividono le pere ripescate in mare. Due le infilano sotto la camicia. La terza, una bambina sporca di calce fino alle orecchie, ne tiene una alta sopra il naso di un cane e gli indica i tetti.
+Bambina: «Vedi i tetti bianchi? Li dipingiamo di bianco perché quando passano le isole vedano anche da lassù dove calare le ceste. Quest’anno però guarda dove sono finite le pere. In mare!»
+Il cane si volta verso chi arriva.
+? [eco] [se privilegio=gente_banco] «Una pera per assaggio? Se mi piace ti mando i clienti.» -> mercato {+pera}
+  Bambina: «Allora prendi quella grossa. E quando la mangi mettiti dove ti vedono.»
+? [colore] [se privilegio=gente_rete] «Le avete raccolte dove gira la corrente, dietro il molo?» -> resta
+  Bambina: «Sì. Tu come fai a saperlo? Da qui si vede solo quando l’acqua è bassa.»
+? [eco] [se privilegio=cresciuto_strada] Mi accovaccio vicino al cane. «Fate a metà anche con chi passa di qui per la prima volta?» -> mercato {+pera}
+  Bambina: «Questa la puoi tenere intera. Il cane ha già mangiato la mia metà.»
+? [colore] [se privilegio=cuoco_bordo] Annuso una pera vicino al picciolo. «Scommetto che sotto il sale è dolce.» -> resta
+  Bambina: «Lì sì. Dalla parte dove ha battuto sul molo sa un po’ di barca.»
+? [eco] [se privilegio=mandriano] Faccio annusare al cane il dorso della mano e aspetto che si avvicini. -> mercato {+pera}
+  Il cane posa una pera ai piedi di {nome}.
+  Bambina: «Puoi prenderla. A lui piace solo andare a cercarle.»
+? [eco] [se privilegio!=mandriano & privilegio!=gente_banco & privilegio!=cresciuto_strada] Chiedo una pera e me la metto in tasca. -> mercato {+pera}
+  Bambina: «Mangiala prima di sera. Io ieri ne ho mangiata una a letto e sono rimasta sveglia a pensare finché ha fatto giorno.»
+? [eco] Mi faccio insegnare a impastare la calce. -> mercato {calce=1}
+  Bambina: «Mettici ancora un po’ d’acqua. Ah, aspetta, ne hai messa troppa.»
+  [se razza=goblin | razza=elfo | razza=mezzelfo] Bambina: «Aspetta, non muoverti. Voglio vedere se queste orecchie sono vere. Ecco, adesso sono bianche tutte e due.»
+  [se razza!=goblin & razza!=elfo & razza!=mezzelfo] Bambina: «Girati. Ci metto la mia mano così si sa che l’abbiamo fatta insieme. Adesso hai la schiena bianca.»
+? [colore] Ne assaggio una. -> resta
+  Io: «È salata.»
+  Bambina: «È di mare.»
+? [colore] [se razza=dragonide | razza=tiefling] «Perché mi guardi così?» -> resta
+  Bambina: «Aspetto di vedere se sai fare il fuoco. Lo sai fare?»
+? [colore] [se protagonista=kaelos] «Lei le pere le vende o le regala?» -> resta
+  Bambina: «Dipende da chi le chiede. Per lei è una moneta.»
+  Io: «Onesto. Tengo il conto a memoria.»
+? [colore] «E se quest’anno le ceste non scendono?» -> resta
+  Bambina: «Li lasciamo bianchi. Tanto prima o poi piove.»
+? [colore] Saluto la bambina. Poi, per correttezza, il cane. -> mercato
+
+== tea_piazza | luogo: piazza | titolo: Due brocche
+! giri+1
+A metà della piazza Tea, che lavora all’ospizio del porto, deve fermarsi. Ha una brocca piena per mano e davanti a lei due carri si sono messi di traverso. Tessa, la donna che rammenda le reti alla fontana, le libera un posto sulla pietra per posare il carico.
+Tessa: «Tea, siediti un momento. Quanti malati avete adesso?»
+Tea: «I letti sono venti e stanotte ho dovuto metterne due nello stesso letto, uno ai piedi dell’altro. E c’è il vecchio in fondo che continua a chiamarmi. Dice “ascolta” e appena mi chino per sentire sta zitto.»
+? [eco] [animo bene] [se privilegio=accolito] «Se vuole fermarsi un momento, le tengo io le brocche.» -> resta {fiducia_tea+1}
+  Tea: «A volte mi chiamano in tre insieme e mi scappa di rispondere male. Poi passo la notte a chiedere scusa.»
+? [colore] [se privilegio=mani_corsia] «Appoggi il peso sul fianco. Così un braccio resta libero.» -> resta
+  Tea: «E con quello apro la porta. Mi fa vedere come cambia lato senza posarle?»
+? [eco] [animo bene] «Dia qua, le porto io le brocche fino all’ospizio.» -> mercato {brocche_tea=1}
+  Io: «Questa qui ha il fondo pulito. Come mai l’altra è bagnata fuori e sa di fango d’argine?»
+  Tea: «L’ho posata sull’argine per riprendere fiato. Ecco la porta dell’ospizio, adesso ce la faccio da sola. Grazie.»
+? [colore] «Da quanto tempo non dorme?» -> resta
+  Tea: «Da martedì, credo.»
+  Tea: «Aspetti. Sì, martedì. Mi riprendo le brocche.»
+? [colore] [se protagonista=sera] «Posso darle una benedizione.» -> resta
+  Tea: «Intanto mi regge una brocca, per favore?»
+? [colore] [se protagonista=fenwald] «Venti letti e ventuno malati. Chi sta in due?» -> resta
+  Tea: «I due più magri. Adesso si danno fastidio e hanno ripreso a lamentarsi. È un buon segno.»
+? [colore] [se protagonista=kaelos] «Se manca un letto, chi firma la consegna dei nuovi?» -> resta
+  Tea: «Nessuno. Mi servono quarantotto monete, e i conti li so già fare.»
+? [colore] [se classe=ladro] «Quanto vale una brocca vuota?» -> resta
+  Tea: «Vuota non mi serve. Piena ci faccio bere un malato.»
+? [colore] [se classe=guerriero] «All’ospizio serve qualcuno per i pesi?» -> resta
+  Tea: «Venga pure. Ci sono venti letti e per rifarne certi devo spostare chi ci dorme.»
+? [colore] La lascio passare. -> mercato
+
+// ---------- I COMPAGNI ----------
+== incontro_fenwald | luogo: piazza | titolo: La maniglia
+! giri+1
+Alla porta del magazzino delle reti un vecchio gnomo tiene premuto il fondo di un bicchiere contro la maniglia di bronzo. Per arrivare ad appoggiare l’orecchio all’orlo del bicchiere deve stare in punta di piedi. Sulla manica della veste indaco una macchia d’inchiostro copre metà delle stelle ricamate.
+Fenwald: «Sento un ronzio. Se stacco il bicchiere dal metallo smette. Ah, mi perdoni. Fenwald Quillbrand, bibliotecario in pensione. Per caso ha visto una matita?»
+La maniglia vibra di nuovo. Fenwald si stacca appena in tempo per riprendere il bicchiere.
+? [eco] «Ce l’ha dietro l’orecchio.» -> resta {matita=detta, fiducia_fenwald+1}
+  Fenwald: «Come, dietro l’orecchio? Ah. La ringrazio, è da stamattina che la cerco.»
+? [eco] Gli indico una matita per terra, diversa dalla sua. -> resta {matita=altra}
+  Fenwald: «Va bene anche questa. Anzi, scrive subito.»
+  Io: «Adesso ne ha una di scorta. L’altra è dietro l’orecchio.»
+? [colore] «Che cosa cerca, a Brel?» -> resta
+  Fenwald: «Cerco un libro. L’hanno preso dallo scaffale della biblioteca dove lavoravo e ci hanno lasciato una pianta.»
+? [colore] [se classe=ladro] «Vuole che provi ad aprire la porta?» -> resta
+  Fenwald: «È già aperta, guardi. Il rumore viene dalla maniglia, cioè dal metallo stesso.»
+? [colore] [se protagonista=pizzik] «Se il rumore viene da sotto, so a chi chiedere. Lei sa seguirlo? Io cerco un lavoro a Sottoporto. Mi accompagna fin dove si sente?» -> mercato {entra fenwald}
+  Fenwald: «Volentieri. Cerco un libro sparito dalla Torre. Se sa a chi chiedere anche di quello, meglio.»
+? [colore] [se protagonista=sera] «Cerco una pellegrina. Mi aiuta a chiedere ai banchi? Posso cercare chi ha sentito il ronzio.» -> mercato {entra fenwald}
+  Fenwald: «Volentieri. Già che ci siamo chiedo anche di un libro sparito dalla biblioteca dove lavoravo.»
+? [colore] [se protagonista=kaelos] «Lei legge note in fondo alla pagina?» -> resta
+  Fenwald: «Quasi solo quelle. Mi tolga una curiosità: in draconico il verbo di garanzia va prima o dopo il nome?»
+  Io: «Prima di risponderle, lei sa come si annulla una formula già firmata?»
+  Fenwald si aggiusta gli occhiali e cerca la matita. Nessuno dei due risponde.
+? [colore] [se protagonista=kaelos] «Mi accompagna a controllare questo ronzio? In cambio, se ha qualcosa in draconico, glielo leggo io.» -> mercato {entra fenwald}
+  Fenwald: «Accordo equo. Cioè, mi conviene molto.»
+? [colore] Lo lascio alla sua maniglia. -> mercato
+
+== incontro_pizzik | luogo: piazza | titolo: Tre bussolotti
+! giri+1
+Sul banco di un goblin passano di mano in mano tre bussolotti di legno. Il pubblico si sposta a destra e a sinistra per seguire la pallina. Pizzik aspetta che tutti abbiano scelto da che parte stare e scambia di nuovo i bussolotti.
+Pizzik: «Dov’è la pallina? Una moneta a tentativo! Il signore di prima ha indovinato. Dov’è finito? Ah, è andato a comprarsi un cavallo.»
+[se protagonista=sera] I bussolotti rallentano.
+[se protagonista=sera] Pizzik: «Viene dal santuario? Una moneta a tentativo anche per lei, regole uguali per tutti.»
+[se protagonista=kaelos] Io (tra sé): «Un tavolo da gioco senza registro. Lo tengo d’occhio come un debitore in ritardo.»
+[se protagonista=kaelos] Pizzik: «Il signore con le squame vuole puntare? Da lei prendo anche due monete alla volta.»
+? [eco] «La pallina ce l’hai in mano.» -> pizzik_trucco {bussolotti=scoperto, fiducia_pizzik+1}
+  Pizzik: «Piano, che sentono gli altri. Pizzik Morrowsell.»
+? [eco] [costa 1 monete] Punto sul bussolotto di mezzo. -> pizzik_trucco {bussolotti=perso}
+  Pizzik solleva prima il bussolotto di mezzo, poi gli altri due. Sotto sono vuoti.
+  Pizzik: «Visto? Non avevi nemmeno sbagliato. Pizzik Morrowsell.»
+? [colore] «A Sottoporto queste cose si fanno ancora?» -> pizzik_trucco
+  Pizzik: «Laggiù preferiscono le carte. Io resto qui per un po’. È più asciutto.»
+? [colore] [se protagonista=sera] «Un mestiere onesto non le interessa?» -> pizzik_trucco
+  Pizzik: «Ne ho provati due. Nel primo rubava il padrone.»
+? [colore] Passo oltre, con una mano sulla borsa. -> mercato
+  Pizzik: «Quella è la mano giusta! Tasca sbagliata, però!»
+
+== pizzik_trucco | luogo: piazza | titolo: La pallina
+Pizzik impila i bussolotti. La pallina gli cade sul banco e lui la ferma col mignolo.
+? [colore] [se protagonista=fenwald] «Mi fa vedere come la nasconde?» -> mercato {entra pizzik}
+  Pizzik: «Senti qua.»
+  Pizzik batte un bussolotto sul banco con la destra. Con la sinistra si chiude la pallina nel palmo.
+  Io: «Guardavo il bussolotto. Alla Torre facevamo scattare un fermo per distrarre chi apriva il sigillo. Da stamattina mi distrae una maniglia che ronza.»
+  Pizzik: «Ronza? Ho sentito ronzare una cassa mentre la portavano giù a Sottoporto.»
+  Io: «Mi accompagna? Vorrei sentire se è lo stesso rumore.»
+  Pizzik: «Ti porto alla scala. Se capisci che cosa c’è nella cassa, magari mi pagano per la dritta.»
+? [colore] [se protagonista=sera] «Mi insegna come la nasconde?» -> mercato {entra pizzik}
+  Pizzik: «Senta qua.»
+  Pizzik batte un bussolotto sul banco con la destra. Con la sinistra si chiude la pallina nel palmo.
+  Io: «Basta un colpo e guardo dalla parte sbagliata. Se hanno fatto così al santuario, capisco come hanno aperto la teca senza farsi vedere.»
+  Pizzik: «Una teca? Il tipo delle spugne conosce gente che apre serrature. Posso indicarle il banco.»
+  Io: «Mi accompagna? Gli chiedo anche della pellegrina che sto cercando.»
+  Pizzik: «Va bene, se parla lei. Con me vuole parlare solo di soldi.»
+? [colore] [se protagonista=kaelos] «Una moneta a tentativo e da me ne prenderebbe due. Ha un debito da pagare?» -> mercato {entra pizzik}
+  Pizzik: «Non è un debito. Be’, sono duecento monete.»
+  Io: «Da dieci giorni non sento più una voce nei pozzi. Vorrei chiedere a Sottoporto se qualcuno sa perché. Mi accompagna?»
+  Pizzik: «Se il conto lo paga lei, le indico la scala.»
+  Io: «Una giornata alla volta. In fede, niente anticipi.»
+? [colore] Passo oltre. -> mercato
+
+== incontro_hilde | luogo: piazza | titolo: Undici monete e una poesia
+! giri+1
+[se proprio & classe=guerriero & visto.inizio_pizzik] Io: «Hilde! Siamo arrivati dopo tre giorni di strada e hai già ripreso a scaricare.»
+Al banco del mulattiere Hilde Brunagor, una nana, scarica dal mulo due sacche di bende. La prima viene via subito, la seconda resta impigliata nella cinghia e il mulo si sposta di lato. Hilde saluta in nanico la persona più vicina e le chiede con un cenno di tenere la sacca.
+Hilde: «Dammi una mano, che il mulattiere ha paura di sporcarsi. Queste bende vanno all’ospizio del porto. L’ho aperto coi soldi del mio funerale e sono tre settimane che giro in cerca di altri soldi per tenerlo aperto.»
+Hilde: «A Valdoro ho bussato a ventidue case, con tanto d’inchino. Ho rimediato undici monete e una poesia. Prendi il sacco da sotto. Piega le ginocchia, così.»
+[se razza=nano] Io: «Quel saluto in nanico lo usavamo in famiglia. Era tanto che non lo sentivo.»
+[se razza=nano] Hilde: «Allora sai anche cosa si fa in famiglia quando uno scarica il mulo. Si prende l’altro sacco.»
+? [eco] [animo bene] [costa 1 monete] Metto una moneta nel forziere. -> resta {obolo=1, fiducia_hilde+1}
+  Hilde: «La segno sotto Brel. Una moneta, e ho fatto meno fatica che a Valdoro.»
+? [eco] «E la poesia com’è?» -> resta {poesia=1}
+  Hilde: «Ce l’ho nel grembiule. Senti come comincia, con quella rondine che sta male.»
+  Hilde: «Alla terza riga la rondine respira a fatica. Secondo me aveva la polmonite, ma chi ha scritto la poesia non se n’è accorto.»
+? [colore] [animo bene] «Porto io un sacco. All’ospizio vorrei chiedere della febbre.» -> mercato {entra hilde}
+  Hilde: «Prendi quello delle bende. Ti presento Tea.»
+? [colore] «Ha già visto l’ospizio?» -> resta
+  Hilde: «Sono arrivata adesso. Prima le bende. Se entro a mani vuote Tea, la ragazza che cura i malati, mi chiede se ho mangiato, e poi non mi racconta niente.»
+? [colore] [se protagonista=fenwald] «Che cosa pensa di questa febbre?» -> resta
+  Hilde: «Aria di palude. L’ho detto dal primo giorno.»
+  Io: «Alla Torre lo dicevo con la stessa sicurezza. Ha visto da dove viene l’aria?»
+? [colore] [se protagonista=kaelos] «Lei cerca fondi senza garanti. Quante firme le servono?» -> resta
+  Hilde: «Mi bastano monete buone e due braccia. Le firme le metto io sul registro.»
+? [colore] [se proprio & classe=guerriero & visto.inizio_pizzik] «Tre giorni, e la poesia non me l’ha detta.» -> resta
+  Hilde: «Avevi già il forziere sulla schiena. C’è un limite a quello che si può chiedere.»
+? [colore] Piego le ginocchia come mi ha mostrato Hilde, l’aiuto a mettere giù il sacco e la saluto. -> mercato
+
+== incontro_sera | luogo: piazza | titolo: Una signora con i guanti
+! giri+1
+Una donna dai capelli d’argento ripete la stessa domanda a ogni banco. Sulla sopravveste ha un sole ricamato e sugli stivali la polvere di parecchie miglia di strada. Al banco delle uova le indicano due vicoli diversi. Lei si volta e fissa gli occhi dorati su {nome}.
+Sera: «Forse lei mi può aiutare. Cerco una pellegrina che portava guanti neri. È passata di qui dieci giorni fa. Io vengo dal santuario di Santa Maren e… mi dispiace, più di questo non posso dirle.»
+[se protagonista=kaelos] Io: «Mi scusi per il disturbo.»
+[se protagonista=kaelos] Io (tra sé): «Le ho chiesto scusa prima ancora di sapere il suo nome. Mi scotta il palmo sinistro.»
+[se protagonista=kaelos] Sera: «È molto cortese. Di solito mi guardano prima i capelli e poi mi mandano altrove.»
+? [eco] [se protagonista=kaelos] «Le do una mano a chiedere ai banchi. Se sente parlare di un patto o di una voce nei pozzi, mi avvisi.» -> mercato {guanti_sera=1, fiducia_sera+1, entra sera}
+  Sera: «Mi chiamo Sera Lumenne. Le devo la mia parola: se sento qualcosa, glielo riferisco.»
+  Io: «Basta la parola. Grazie.»
+? [eco] [se protagonista=fenwald] «Le do una mano a cercarla ai banchi. Può chiedere anche di un libro della Torre?» -> mercato {guanti_sera=1, fiducia_sera+1, entra sera}
+  Sera: «Mi chiamo Sera Lumenne. Grazie. Gli altri mi hanno chiesto tutti perché. Va bene, chiedo del libro.»
+? [eco] [se protagonista=pizzik] «Cerchiamola ai banchi. Già che ci sono chiedo se qualcuno cerca una mano.» -> mercato {guanti_sera=1, fiducia_sera+1, entra sera}
+  Sera: «Mi chiamo Sera Lumenne. Grazie. Al banco delle uova cercavano un facchino. Cominciamo da lì?»
+? [colore] «Perché la cerca?» -> resta
+  Sera: «Le ho detto che non posso.»
+  Sera abbassa gli occhi sulle mani.
+? [colore] [se protagonista=pizzik] «Quanto paga, se la trovo?» -> resta
+  Sera: «Se la vede, mi faccia la cortesia di avvisarmi. Una ricompensa non gliela posso promettere.»
+  Io: «Di solito per una notizia così mi pagano. Se cambia idea, sa dove cercarmi.»
+? [eco] [se protagonista=pizzik] «C’è un tale che vende spugne davanti a una scala. La accompagno, ma chieda lei. Con me parla solo del mio debito.» -> mercato {guanti_sera=2, fiducia_sera+1, entra sera}
+  Sera: «Quello delle spugne. Va bene. Chiedo della pellegrina e sento se ha un lavoro da offrirle.»
+? [colore] [se protagonista=fenwald] «Guanti di che stoffa?» -> resta
+  Sera: «Di velluto nero. Me li ricordo bene perché li ha tenuti anche mentre accendeva la candela.»
+? [colore] «Mi dispiace, non l’ho vista.» -> mercato
+  Sera: «Grazie lo stesso.»
+
+== incontro_renzo | luogo: piazza | titolo: Stufato
+! giri+1
+[se borsa=no] Al tavolo vicino alla porta dell’osteria, Renzo Calvani mangia lo stufato con una mano e tiene l’altra vicino alla spada. Dall’altro capo della sala Bastiano, l’oste, gli mostra il conto. Renzo alza il sopracciglio segnato da una cicatrice e fa cenno di aggiungerci anche il pane.
+[se borsa=resa | borsa=vantata | borsa=aggiunta] Renzo Calvani sposta la borsa sull’altro fianco e accosta uno sgabello col piede.
+[se borsa=rimessa] Io (tra sé): «Renzo Calvani tiene la borsa davanti al piatto. Ha guardato dalla mia parte senza riconoscermi.»
+[se borsa=scoperta] Renzo Calvani copre la borsa con una mano e continua a mangiare.
+[se borsa=vuota] Renzo: «Renzo Calvani. Aspetta. Mi mancano due monete.»
+Un avventore ride vicino alla porta. Renzo si volta e posa il cucchiaio.
+Renzo: «Per un attimo ho creduto fosse lui. Cerco uno che ha sempre la battuta pronta. Se lo incontri, tieni d’occhio la borsa. Mentre tu ridi lui ti conta i soldi.»
+? [eco] «Com’è fatto?» -> resta {uomo_renzo=1, fiducia_renzo+1}
+  Renzo: «Magro. Si fa voler bene in fretta. Una notte era di guardia mentre noi quaranta dormivamo.»
+  Renzo torna al piatto e mangia in silenzio.
+? [eco] [animo legge] [se borsa=vuota] [costa 2 monete] «Queste le ho trovate per terra.» -> resta {borsa=resa, fiducia_renzo+1}
+  Renzo: «Per terra.»
+  Io: «Per terra proprio vicino alla tua cintura.»
+? [colore] [se classe=ladro] «Io vado a cercare lavoro ai banchi. Vieni? Ti aiuto a tenere d’occhio chi passa.» -> mercato {entra renzo}
+  Renzo: «Va bene. Dammi il tempo di finire lo stufato.»
+? [colore] [se classe=ladro] «Io faccio ridere tutti. È un problema?» -> resta
+  Renzo: «Dipende. Mentre ridono, tu dove tieni le mani?»
+? [colore] «Hai l’aria di uno che comanda.» -> resta
+  Renzo: «Comandavo.»
+  Il cucchiaio si ferma a mezz’aria, poi riparte.
+? [colore] [se classe=chierico] «Vuole che preghi per qualcuno?» -> resta
+  Renzo: «Ci sono quaranta nomi. Se hai tempo, te li dico.»
+  Renzo: «Ci vuole un po’. Prendi, c’è mezzo pane.»
+? [colore] [se classe=chierico & protagonista=sera] «Ti ascolto mentre cerchiamo il tuo uomo. Tu mi dai una mano a chiedere della pellegrina?» -> mercato {entra renzo}
+  Renzo: «Sì. Di lei chiediamo al banco del pane.»
+? [colore] [se classe=chierico & protagonista!=sera] «Ti ascolto mentre cerchiamo il tuo uomo. Vieni con me fra i banchi?» -> mercato {entra renzo}
+  Renzo: «Prima il pane. Se è a Brel, a quest’ora è lì.»
+? [colore] Mi scuso, avevo scambiato il tavolo. -> mercato
+
+== incontro_kaelos | luogo: piazza | titolo: Il garante d’angolo
+! giri+1
+Al tavolo d’angolo dell’osteria un dragonide dalle scaglie di bronzo rilegge una ricevuta. Tiene il segno con la punta della penna. Quando l’ombra di {nome} cade sul foglio, lui sposta la custodia delle mappe dallo sgabello accanto al suo.
+Kaelos: «Kaelos Ardhane. Garante di carovane. Se cerca un posto, quello di fianco è libero.»
+[se razza=dragonide] Kaelos: «Non ne vedo molti sulla costa. Si sieda pure.»
+? [eco] [se protagonista=sera | protagonista=fenwald | protagonista=pizzik] «Se mi capita un foglio da firmare, mi aiuta a leggere le clausole piccole? Mi accompagna tra i banchi?» -> mercato {entra kaelos, fiducia_kaelos+1}
+  Kaelos: «È il mio lavoro. Vengo con lei. Quando avrà il foglio, discuteremo le condizioni.»
+  Kaelos raccoglie la custodia delle mappe e chiude il sigillo nella tasca interna.
+? [colore] «Che cosa fa un garante di carovane qui a Brel?» -> resta
+  Kaelos: «Ho garantito per il carico di una carovana. I carri sono arrivati all’alba e qui il mio lavoro sarebbe finito. Prima di ripartire vorrei sciogliere un patto. Il guaio è che da dieci giorni chi l’ha stretto con me non risponde più.»
+? [colore] [se lingua.draconico] «In draconico il verbo di garanzia va prima o dopo il nome?» -> resta
+  Kaelos: «E lei sa come si annulla una formula già sottoscritta?»
+  Kaelos posa la penna sul bordo del tavolo. Nessuno dei due risponde.
+? [colore] [se protagonista=sera] «Mi scusi per il disturbo.» -> resta
+  Kaelos: «No, scusi lei.»
+  Kaelos chiude di colpo la mano sinistra sotto il tavolo.
+? [colore] [se presente.renzo] «Conosce il capitano qui accanto?» -> resta
+  Kaelos: «Ha un conto aperto con l’oste e lo sa a memoria. A me basta per sedergli vicino.»
+? [colore] [se protagonista=sera | protagonista=fenwald | protagonista=pizzik] «Conosce la storia della città sprofondata al largo di Brel? Vorrei saperne di più. Quanto mi costa se viene con me?» -> mercato {entra kaelos}
+  Kaelos: «Mi si è scaldato il palmo mentre parlava.»
+  Kaelos si guarda la mano sinistra, poi la richiude.
+  Kaelos: «Va bene. Le tengo il passo fino al tramonto. In fede, niente promesse oltre la piazza.»
+? [colore] Lo lascio alle sue carte. -> mercato
+  Kaelos: «Buona giornata. Se le serve una firma, sa dove trovarmi.»

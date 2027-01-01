@@ -1,0 +1,460 @@
+{
+ "culti": {
+  "luce": {
+   "precetti": [
+    "Non sfruttare chi si affida alle tue cure.",
+    "Avverti chi corre un pericolo che conosci."
+   ],
+   "presagio": "La lampada si riflette sulla fibbia e sulla tazza. Sul mio simbolo non vedo più la fiamma."
+  },
+  "guerra": {
+   "precetti": [
+    "Rispetta la resa di chi ha deposto le armi.",
+    "Risparmia il primo colpo a chi offre una tregua o il cambio."
+   ],
+   "presagio": "La fibbia batte due volte contro il petto anche se resto immobile."
+  },
+  "legge": {
+   "precetti": [
+    "Non falsificare un patto.",
+    "Non attribuirti il mandato di un altro."
+   ],
+   "presagio": "Sul bordo del simbolo è rimasta l’impronta rovesciata di un sigillo."
+  },
+  "natura": {
+   "precetti": [
+    "Non sporcare l’acqua pulita.",
+    "Non mettere al lavoro per guadagno una bestia ferita."
+   ],
+   "presagio": "Una goccia d’acqua dolce ha lasciato un cerchio di sale sul metallo."
+  },
+  "viaggio": {
+   "precetti": [
+    "Non nascondere i pericoli della strada a chi segue.",
+    "Lascia utilizzabili i segnali del ritorno."
+   ],
+   "presagio": "Ogni volta che raddrizzo il laccio il simbolo torna a puntare verso la strada che ho appena fatto."
+  },
+  "sapere": {
+   "precetti": [
+    "Distingui le aggiunte dall’originale.",
+    "Conserva le testimonianze di cui non esiste copia."
+   ],
+   "presagio": "Ho pulito le incisioni e si sono di nuovo riempite di gesso."
+  },
+  "fortuna": {
+   "precetti": [
+    "Non truccare una partita offerta come vera.",
+    "Non vendere il diritto di scelta di un altro."
+   ],
+   "presagio": "Ho appoggiato il simbolo di taglio sulla panca. È ancora in equilibrio."
+  },
+  "mestieri": {
+   "precetti": [
+    "Non intascare il salario di un altro.",
+    "Non guastare gli strumenti di chi lavora."
+   ],
+   "presagio": "Ogni volta che lo tocco mi resta sul pollice una striscia di limatura."
+  },
+  "morte": {
+   "precetti": [
+    "Non fare commercio degli oggetti funebri.",
+    "Consegna il lascito di un morto a chi ne ha diritto."
+   ],
+   "presagio": "Il mio simbolo ha preso il freddo della pietra bagnata. Non riesco a scaldarlo fra le mani."
+  },
+  "tenebra": {
+   "precetti": [
+    "Custodisci i segreti che ti vengono affidati.",
+    "Non lasciare apposta tracce della tua intrusione."
+   ],
+   "presagio": "Ho sollevato il simbolo. La sua ombra è rimasta sulla camicia."
+  }
+ },
+ "divinita": {
+  "sole": {
+   "precetto": "Non lasciare la veglia prima che arrivi il cambio.",
+   "simbolo": "sole"
+  },
+  "fucina": {
+   "precetto": "Tieni un giaciglio caldo per chi si ammala in officina.",
+   "simbolo": "martello"
+  },
+  "apripista": {
+   "precetto": "Aggiungi una pietra al valico per chi perde la via.",
+   "simbolo": "stella"
+  },
+  "sentieri": {
+   "precetto": "Quando cambi casa insegna a Fronda la via nuova.",
+   "simbolo": "foglia"
+  },
+  "due_mani": {
+   "precetto": "Aspetta il tuo turno e non prendere quello di un altro.",
+   "simbolo": "meridiana"
+  },
+  "sorgenti": {
+   "precetto": "Dividi la prima acqua della festa fra Nara, Bel e Sima.",
+   "simbolo": "ciotola"
+  },
+  "drusco": {
+   "precetto": "Mantieni la parola data anche a un nemico e rispondi degli ordini che impartisci.",
+   "simbolo": "sigillo"
+  },
+  "malora": {
+   "precetto": "Non restituire al padrone ciò che hai recuperato da un naufragio.",
+   "simbolo": "lanterna"
+  },
+  "pelor": {
+   "precetto": "Non scegliere chi curare in base alla ricchezza.",
+   "simbolo": "sole"
+  },
+  "heironeous": {
+   "precetto": "Interponi lo scudo fra l’aggressore e chi non può difendersi.",
+   "simbolo": "saetta"
+  },
+  "san_cuthbert": {
+   "precetto": "Non sottrarre alla pena un colpevole per amicizia.",
+   "simbolo": "bastone"
+  },
+  "kord": {
+   "precetto": "Accetta una sfida leale anche quando rischi di perdere.",
+   "simbolo": "pugno"
+  },
+  "moradin": {
+   "precetto": "Insegna all’apprendista a riconoscere una crepa prima della tempra.",
+   "simbolo": "martello"
+  },
+  "yondalla": {
+   "precetto": "Conserva una parte del raccolto per le famiglie senza terra.",
+   "simbolo": "cornucopia"
+  },
+  "ehlonna": {
+   "precetto": "Risparmia la tana quando attraversi il bosco.",
+   "simbolo": "unicorno"
+  },
+  "garl": {
+   "precetto": "Lascia a chi subisce la burla la possibilità di ricambiarla.",
+   "simbolo": "pepita"
+  },
+  "corellon": {
+   "precetto": "Non distruggere un’opera per cancellare la memoria del suo autore.",
+   "simbolo": "mezzaluna"
+  },
+  "obad_hai": {
+   "precetto": "Lascia al bosco il tempo di riprendersi dopo il taglio.",
+   "simbolo": "maschera"
+  },
+  "fharlanghn": {
+   "precetto": "Accompagna fino al bivio chi non sa leggere le indicazioni.",
+   "simbolo": "orizzonte"
+  },
+  "boccob": {
+   "precetto": "Verifica un prodigio prima di insegnarne la causa.",
+   "simbolo": "occhio"
+  },
+  "olidammara": {
+   "precetto": "Non consegnare un complice per intascare la sua parte.",
+   "simbolo": "maschera"
+  },
+  "wee_jas": {
+   "precetto": "Rispetta le esequie scelte in vita dal defunto.",
+   "simbolo": "teschio"
+  },
+  "hextor": {
+   "precetto": "Obbedisci agli ordini del superiore cui hai giurato servizio.",
+   "simbolo": "frecce"
+  },
+  "nerull": {
+   "precetto": "Non vincolare mai un morto a un altro turno di lavoro.",
+   "simbolo": "falce"
+  },
+  "vecna": {
+   "precetto": "Non cedere l’ultimo segreto che ti dà potere su un rivale.",
+   "simbolo": "mano"
+  },
+  "erythnul": {
+   "precetto": "Non soffocare il panico che divide i tuoi nemici.",
+   "simbolo": "maschera"
+  },
+  "gruumsh": {
+   "precetto": "Non cedere senza lotta il territorio affidato al tuo clan.",
+   "simbolo": "occhio"
+  },
+  "tyr": {
+   "precetto": "Giudica con la stessa misura il potente e il mendicante.",
+   "simbolo": "bilancia"
+  },
+  "helm": {
+   "precetto": "Non abbandonare il posto di guardia per inseguire un’esca.",
+   "simbolo": "guanto"
+  },
+  "torm": {
+   "precetto": "Assumiti la responsabilità degli ordini che impartisci.",
+   "simbolo": "guanto"
+  },
+  "ilmater": {
+   "precetto": "Condividi il peso di chi non riesce più a portarlo.",
+   "simbolo": "corda"
+  },
+  "lathander": {
+   "precetto": "Offri un primo lavoro a chi prova a ricominciare.",
+   "simbolo": "alba"
+  },
+  "tempus": {
+   "precetto": "Non sottrarre al nemico il merito di una vittoria leale.",
+   "simbolo": "spada"
+  },
+  "selune": {
+   "precetto": "Fa’ luce a chi deve attraversare il buio senza guida.",
+   "simbolo": "stelle"
+  },
+  "mystra": {
+   "precetto": "Non privare un allievo della magia per timore di essere superato.",
+   "simbolo": "stelle"
+  },
+  "kelemvor": {
+   "precetto": "Non profittare del timore che i vivi hanno del giudizio dei morti.",
+   "simbolo": "bilancia"
+  },
+  "silvanus": {
+   "precetto": "Lascia spazio alle radici lungo gli argini.",
+   "simbolo": "foglia"
+  },
+  "tymora": {
+   "precetto": "Rischia del tuo quando inviti altri a tentare la sorte.",
+   "simbolo": "moneta"
+  },
+  "bahamut": {
+   "precetto": "Difendi chi denuncia un sopruso anche davanti al tuo signore.",
+   "simbolo": "drago"
+  },
+  "bane": {
+   "precetto": "Non tollerare che un sottoposto disconosca in pubblico il tuo comando.",
+   "simbolo": "pugno"
+  },
+  "shar": {
+   "precetto": "Non restituire alla luce un ricordo consacrato all’oblio.",
+   "simbolo": "disco"
+  },
+  "lolth": {
+   "precetto": "Non consegnare a un estraneo i piani della tua casata.",
+   "simbolo": "ragno"
+  },
+  "tiamat": {
+   "precetto": "Esigi il tributo pattuito prima di dividere il bottino.",
+   "simbolo": "draghi"
+  },
+  "n_odino": {
+   "precetto": "Accetta un costo personale per ottenere il sapere che cerchi.",
+   "simbolo": "corvi"
+  },
+  "n_thor": {
+   "precetto": "Accorri quando un prepotente minaccia la gente comune.",
+   "simbolo": "martello"
+  },
+  "n_freyja": {
+   "precetto": "Non costringere nessuno a ricambiare un amore con un incanto.",
+   "simbolo": "collana"
+  },
+  "n_freyr": {
+   "precetto": "Non consumare il grano destinato alla semina.",
+   "simbolo": "cinghiale"
+  },
+  "n_tyr": {
+   "precetto": "Mantieni la parola anche quando ti costa una ferita.",
+   "simbolo": "lupo"
+  },
+  "n_heimdall": {
+   "precetto": "Da’ l’allarme appena riconosci il pericolo alla frontiera.",
+   "simbolo": "corno"
+  },
+  "n_hel": {
+   "precetto": "Non respingere dalla sepoltura chi è morto di malattia.",
+   "simbolo": "volto"
+  },
+  "n_loki": {
+   "precetto": "Non svelare il trucco di un inganno ancora in corso.",
+   "simbolo": "serpenti"
+  },
+  "n_njord": {
+   "precetto": "Offri un ormeggio a chi cerca riparo dal vento.",
+   "simbolo": "nave"
+  },
+  "n_frigg": {
+   "precetto": "Tieni un posto in casa per chi torna da lontano.",
+   "simbolo": "fuso"
+  },
+  "n_balder": {
+   "precetto": "Non usare la fiducia ricevuta per preparare un agguato.",
+   "simbolo": "vischio"
+  },
+  "n_sif": {
+   "precetto": "Difendi i campi che danno da vivere alla tua gente.",
+   "simbolo": "treccia"
+  },
+  "n_skadi": {
+   "precetto": "Non inseguire per gioco una preda stremata dalla neve.",
+   "simbolo": "sci"
+  },
+  "n_bragi": {
+   "precetto": "Nomina chi ha composto il canto che esegui.",
+   "simbolo": "arpa"
+  },
+  "n_idun": {
+   "precetto": "Non riservare ai giovani il frutto che ridà vigore.",
+   "simbolo": "mela"
+  },
+  "g_zeus": {
+   "precetto": "Denuncia lo spergiuro di cui sei testimone.",
+   "simbolo": "fulmine"
+  },
+  "g_atena": {
+   "precetto": "Prima di ordinare l’assalto cerca una via che risparmi vite.",
+   "simbolo": "civetta"
+  },
+  "g_ares": {
+   "precetto": "Non comprare la fuga dal duello che hai provocato.",
+   "simbolo": "elmo"
+  },
+  "g_apollo": {
+   "precetto": "Non piegare un responso al desiderio di chi paga.",
+   "simbolo": "lira"
+  },
+  "g_artemide": {
+   "precetto": "Non cacciare nel luogo dove le madri allevano i piccoli.",
+   "simbolo": "arco"
+  },
+  "g_ade": {
+   "precetto": "Non barattare l’uscita di un morto dal suo regno.",
+   "simbolo": "elmo"
+  },
+  "g_poseidone": {
+   "precetto": "Rispetta il divieto di salpare dato per tempesta.",
+   "simbolo": "tridente"
+  },
+  "g_ermes": {
+   "precetto": "Consegna il messaggio senza alterarne una parola.",
+   "simbolo": "caduceo"
+  },
+  "g_efesto": {
+   "precetto": "Non scartare un artigiano per una menomazione.",
+   "simbolo": "tenaglie"
+  },
+  "g_demetra": {
+   "precetto": "Lascia le spighe cadute a chi viene a spigolare.",
+   "simbolo": "covone"
+  },
+  "g_era": {
+   "precetto": "Non falsificare il consenso a un matrimonio.",
+   "simbolo": "piume"
+  },
+  "g_afrodite": {
+   "precetto": "Non mettere in vendita le confidenze di chi ama.",
+   "simbolo": "conchiglia"
+  },
+  "g_dioniso": {
+   "precetto": "Non negare la festa a chi ha vendemmiato con te.",
+   "simbolo": "uva"
+  },
+  "g_ecate": {
+   "precetto": "Non rivelare il passaggio nascosto a chi insegue un fuggiasco.",
+   "simbolo": "torce"
+  },
+  "g_estia": {
+   "precetto": "Lascia una brace a chi deve riaccendere il fuoco di casa.",
+   "simbolo": "focolare"
+  },
+  "g_persefone": {
+   "precetto": "Rispetta il giorno convenuto per il ritorno.",
+   "simbolo": "melagrana"
+  },
+  "g_pan": {
+   "precetto": "Non chiudere ai pastori l’accesso al pascolo comune.",
+   "simbolo": "flauto"
+  },
+  "e_ra": {
+   "precetto": "Non lasciare senza guida la barca al cambio dell’alba.",
+   "simbolo": "disco"
+  },
+  "e_iside": {
+   "precetto": "Proteggi il nome segreto che hai appreso per guarire.",
+   "simbolo": "ali"
+  },
+  "e_osiride": {
+   "precetto": "Permetti ai familiari di ricomporre il corpo per il funerale.",
+   "simbolo": "pastorale"
+  },
+  "e_anubi": {
+   "precetto": "Resta di guardia alla tomba finché la pietra è in posto.",
+   "simbolo": "sciacallo"
+  },
+  "e_thoth": {
+   "precetto": "Registra ogni compenso prima di concedere uno sconto.",
+   "simbolo": "ibis"
+  },
+  "e_bastet": {
+   "precetto": "Accogli sotto il tetto la bestia che protegge le scorte di casa.",
+   "simbolo": "gatto"
+  },
+  "e_set": {
+   "precetto": "Non rinunciare al comando solo per diritto di nascita di un rivale.",
+   "simbolo": "bestia"
+  },
+  "e_horus": {
+   "precetto": "Difendi il diritto dell’erede a essere ascoltato.",
+   "simbolo": "falco"
+  },
+  "e_hathor": {
+   "precetto": "Fa’ posto alla musica nelle feste di chi non può pagare.",
+   "simbolo": "corna"
+  },
+  "e_sekhmet": {
+   "precetto": "Soccorri chi hai esposto al contagio.",
+   "simbolo": "leonessa"
+  },
+  "e_ptah": {
+   "precetto": "Porta a termine l’opera prima di apporvi il marchio.",
+   "simbolo": "pilastro"
+  },
+  "e_sobek": {
+   "precetto": "Rispetta i luoghi di cova sulle rive del fiume.",
+   "simbolo": "coccodrillo"
+  },
+  "e_maat": {
+   "precetto": "Non alterare la tara quando pesi la merce.",
+   "simbolo": "piuma"
+  },
+  "e_nefti": {
+   "precetto": "Non lasciare solo chi veglia un familiare morto.",
+   "simbolo": "nibbio"
+  },
+  "c_dagda": {
+   "precetto": "Servi l’ultimo ospite prima di vuotare la pentola.",
+   "simbolo": "calderone"
+  },
+  "c_lugh": {
+   "precetto": "Paga anche il tempo impiegato a insegnare il mestiere.",
+   "simbolo": "lancia"
+  },
+  "c_morrigan": {
+   "precetto": "Non tacere al guerriero il presagio della sua fine.",
+   "simbolo": "corvo"
+  },
+  "c_brigid": {
+   "precetto": "Offri il fuoco della forgia a chi deve scaldare le bende.",
+   "simbolo": "croce"
+  },
+  "c_cernunnos": {
+   "precetto": "Lascia alle mandrie selvatiche un varco tra le recinzioni.",
+   "simbolo": "cervo"
+  },
+  "c_danu": {
+   "precetto": "Custodisci l’accesso alla sorgente da cui dipende il villaggio.",
+   "simbolo": "spirali"
+  },
+  "c_manannan": {
+   "precetto": "Non svelare la rotta di chi ti ha affidato il proprio rifugio.",
+   "simbolo": "onda"
+  }
+ }
+}

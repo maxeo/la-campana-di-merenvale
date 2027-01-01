@@ -1,0 +1,89 @@
+== ospizio | luogo: ospizio | titolo: Venti letti | perla
+! entra renzo temporaneo
+Tea riempie una brocca dopo l’altra.
+? [bivio] [costa 5 mani] Mi siedo e poso le mani su un malato. -> resta {fiducia_hilde+1}
+  Il malato respira. È già una conversazione.
+? [bivio] [costa 5 mani di sera] Chiedo a Sera di farlo lei. -> resta {fiducia_hilde+1}
+? [eco] Prendo una delle brocche. -> resta {+brocca_riga}
+? [bivio] Parlo con Tea. -> confronto_tea
+? [bivio] Aiuto fino a sera. -> aiuto {tea=amica}
+? [bivio] [prova for 10] Sposto il letto che copre la botola. -> giu / aiuto
+
+== confronto_tea | luogo: ospizio | titolo: Tea
+Tea si asciuga le mani, che sono asciutte.
+@confronto tea
+
+=== confronto tea | chi: Tea | luogo: ospizio | pazienza: 2 | vinto: tea_vinta | rinuncia: tea_persa
+sbaglio: Tea: «Questo non c’entra. Ho venti letti.»
+sbaglio: Tea (stanca): «Neanche questo.»
+# prima
+Tea: «Le brocche sono tutte uguali.»
+  incalza: Tea: «Terracotta, un manico, acqua.»
+# posto
+Tea: «Le riempio dove capita.»
+  incalza: Tea: «Alla fontana. O sotto.» {giri=3}
+    Poi si morde un labbro.
+  oppone brocca_riga: Io: «Questa ha una riga nera sul fondo.» -> avanti
+# sotto [se giri=3]
+Tea: «Sotto non ci va nessuno.»
+  oppone moneta: Io: «E questa chi l’ha persa?» -> vinto {tea=smascherata}
+
+== tea_vinta | titolo: Sotto
+Tea indica il pavimento.
+-> giu
+== tea_persa
+Lasci perdere. Tea ti ringrazia riempiendoti un bicchiere.
+-> giu
+
+== aiuto | luogo: sera | titolo: Venti brocche dopo
+! riposo lungo, pf-2 di renzo, mani-1
+Hai portato venti brocche. La ventunesima si porta da sola.
+-> giu
+
+== giu | luogo: cisterna | titolo: Le scale
+! guida attiva
+[se !visto.giu] Sotto è buio, e qualcuno ti chiede di dirgli che cosa fare.
+[se visto.giu] Le scale sono le stesse. Tu un po’ meno.
+@battaglia cisterna -> persa: cisterna_persa | uscita: scale | conca: conca
+
+== scale | luogo: ospizio | titolo: In cima alle scale
+Da quassù si respira.
+? [colore] Torno giù. -> giu
+? [bivio] Basta così. -> brocca
+
+== cisterna_persa | luogo: ospizio
+! esce renzo
+Vi hanno tirati su con una corda.
+-> brocca
+
+== conca | luogo: conca | titolo: La Conca
+L’acqua trema, ma nessuno l’ha toccata.
+@visione fontana
+-> monete
+
+== brocca | luogo: sera | titolo: Una brocca che trema
+L’acqua di una brocca trema da sola.
+@visione fontana
+-> monete
+
+== monete | luogo: sera | titolo: Cinquanta monete | perla
+! monete+50
+Sul tavolo ci sono cinquanta monete.
+? [svolta] Le prendo. -> crescita {reparto=primo}
+? [svolta] [costa 50 monete] Le lascio per il secondo reparto. -> crescita {reparto=secondo}
+
+== crescita | luogo: sera | titolo: Il giorno dopo
+Ti svegli divers{o|a}.
+@livello 2
+-> congedo
+
+== congedo | luogo: sera
+[se liv>=2 & modo=senza_ritorno] Sei ancora qui, ed è già molto.
+[se !(liv>=2) | pf<=1] Non hai imparato niente.
+Restano due strade.
+? [colore] [prova intuizione 12] Le guardo tutte e due. -> resta / fine
+  Una scende. L’altra anche.
+-> fine
+
+== fine | luogo: sera | titolo: Fine del primo pezzo | fine | perla
+La campana non suona. Per ora.

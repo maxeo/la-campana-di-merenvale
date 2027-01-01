@@ -1,0 +1,83 @@
+variabile pietra: attesa, chiusa, minatori, crollata = attesa
+variabile paghe: no, rese, tenute = no
+variabile lettura: 0..1 = 0
+variabile nome_sale: 0..1 = 0
+variabile ritirata: 0..1 = 0
+variabile giuramento: no, saldo, rotto = no
+variabile pg_olio: 0..2 = 1
+variabile pg_turno: no, giorno, notte = no
+variabile pg_visita: no, nascosta, aperta = no
+variabile pg_segnale: no, attesa, risposta = no
+variabile pg_ordine: no, uomini, acqua = no
+variabile pg_ferro: 0..1 = 0
+variabile pg_minatori: chiusi, liberi, fuori = chiusi
+variabile pg_morti: lavoro, allarme, fermi = lavoro
+variabile pg_guardia: ponte, esca, caduta, chiusa = ponte
+variabile pg_sussurro: no, sentito, peso = no
+variabile pg_scarico: aperto, leva, travi = aperto
+variabile pg_via: no, binari, camino = no
+variabile pg_corda: 0..1 = 0
+variabile pg_cassa: no, casa, prova = no
+variabile pg_arma: no, spada, arco, martello = no
+variabile pg_copia: no, clan, corte, paese = no
+variabile pg_fiducia: 0..3 = 0
+variabile pg_regola: no, aiuto, parola, libero = no
+variabile pg_guanto: 0..1 = 0
+variabile pg_maniglia: 0..1 = 0
+variabile pg_data: 0..1 = 0
+variabile pg_polso: 0..1 = 0
+variabile pg_compito: no, firme, ricerca, scorta = no
+variabile peso_colpa: no, divisa, tolta, data = no
+variabile mare: no, cercato = no
+oggetto contratti: Contratti firmati | indizio | O. Vey, per il Duca. Il turno di notte è pagato il doppio.
+oggetto pg_lettera: Lettera di Valdoro | indizio | La nuova offerta per il martello e la scadenza del ballo.
+oggetto pg_ruolo: Foglio dei morti | indizio | Quattro nomi cancellati a matita e leggibili controluce.
+oggetto pg_lampada: Lanterna di Berto | Vetro con crepa a forma di sette, maniglia fasciata di corda.
+oggetto pg_saggio: Fiala di scarto | indizio | Il residuo che scende dal lavaggio del sale.
+oggetto pg_passaggio: Foglio dei passaggi | indizio | Chi ha preso la strada di Brel e dove cambiava carro.
+oggetto pg_anticipo: L’anticipo | Destinato a Ghurla Tanesh. L’involto ha ancora la cucitura intatta.
+oggetto pg_spada: Spada corta +1 | Una guardia di ottone con un’incisione a forma di fiamma.
+oggetto pg_arco: Arco corto +1 | Il legno è ancora caldo della forgia.
+oggetto pg_martello: Martello leggero +1 | Un piccolo martello da cintura, col marchio di Pietragrigia.
+parlante Nella: Nella, figlia di Berto
+parlante Berto: Berto, minatore del turno di notte
+parlante Dino: Dino, addetto ai binari
+parlante Livia: Livia, maestra delle lampade
+parlante Ugo: Ugo, l’anziano della squadra
+parlante Voce: Una voce nella vena
+parlante Ada: Ada, responsabile della pesa di Pietragrigia
+luogo paese: Le case di Pietragrigia
+luogo pesa: Il cortile della pesa
+luogo imbocco: L’ingresso della miniera abbandonata
+luogo rotaie: La galleria dei carrelli
+luogo vena: La vena di sale nero
+luogo ufficio: L’ufficio del sorvegliante
+luogo paratoia: Il pozzo di scarico
+luogo camino: Il camino di ventilazione
+luogo collina: La collina del Verno
+
+tessera pg_chiave | peso: 100 | titolo: Alla pesa
+  [se pietra=minatori] Il primo giorno che tocca a Dino aprire, la squadra lo segue fino a casa. La chiave nuova è nella tasca dei calzoni di ieri.
+  [se pietra=crollata] Sulla strada interrotta hanno montato una carrucola per le provviste. La prima cosa che scende dalle case isolate è una torta ancora calda.
+  Per tutta la settimana Ada ha mandato indietro chi veniva a comprare il sale. Stamattina si è presentata una donna con una cartella di cuoio e il mandato per l’ispezione.
+tessera pg_ferri | peso: 97 | titolo: Il cambio
+  [se lettura=1] Quando sono venuti a chiedere le ore di Darun, Dino ha scritto sul foglio il giorno in cui aveva cominciato il turno. Alla riga di sotto, con la data di oggi, ha potuto scrivere anche l’ora in cui l’ha finito.
+  [se pietra=crollata] Con l’orecchio sulla rotaia che spunta dalle macerie si sentono ancora battere i picconi. Ugo sta cercando un modo per far arrivare una voce fin laggiù.
+  Ugo si è fatto scrivere i nomi su una striscia di tela. Se dalla galleria vengono ancora quei colpi, vuole provare a chiamarli lui.
+tessera pg_buste | peso: 93 | titolo: La paga
+  [se paghe=rese] Alla pesa sono tornate sette buste vuote. Ada le ha fatte aprire lungo il bordo e cucire insieme. Ci stanno le firme di tutti quelli che vogliono presentarsi a corte.
+  Le ottanta monete hanno lasciato il paese. Sulla copia della promessa Ada ha aggiunto il giorno del ballo. A chi viene a chiedere degli arretrati mostra la data.
+tessera pg_destino | peso: 81 | titolo: La copia
+  [se pg_copia=clan] Al confine un cavaliere ha cambiato due volte cavallo per far arrivare il foglio nelle mani di Urga Tanesh. Ora aspetta che lei lo finisca di leggere.
+  [se pg_copia=corte] A palazzo il messo ha dovuto inseguire lo scrivano per mezza scala. Ha la ricevuta. Il numero è scritto sulla manica.
+  [se fe_forni] Alla pesa sono tornate sette ricevute infarinate. La copia passa la notte nel forno più lontano, chiusa fra due taglieri.
+  Accanto ai prezzi di farina e legna c’è una copia del contratto. A sera Ada esce con una lampada per chi è rimasto a leggere.
+tessera pg_luce | peso: 78 | titolo: La finestra
+  [se pg_olio=0] Prima di andare a letto Nella versa nella lampada l’olio che aveva tenuto per la spedizione di soccorso. Stavolta Berto le tiene fermo l’imbuto.
+  Sul vetro nuovo il sette è venuto un po’ storto. Berto lo riconoscerebbe anche dall’altra parte della valle. Stasera può spegnere la lampada dalla sedia, senza neppure alzarsi.
+tessera pg_brel | peso: 77 | titolo: Sotto il tavolo di Bastiano
+  [se perdita=no & mare=cercato] A Brel, sotto il tavolo di Bastiano, Nico ha disegnato il mare oltre Velhaven. Lina e Tito gli hanno fatto lasciare un po’ di spazio per le colline. Appena torna {nome} vogliono sapere chi dei tre aveva ragione.
+  [se perdita=adulto] A Brel i bambini hanno chiesto a Bastiano di tenere da parte il tavolo. Ogni tanto qualcuno si infila lì sotto per aggiungere alla strada una casa che si vede dal porto. Il tratto dopo Velhaven lo lasciano per quando torna {nome}.
+  [se perdita!=no & funerale=si] Bastiano ha ricopiato la strada per chi non l’aveva. In cucina hanno appeso il foglio. A chi chiede fin dove arrivi, mostrano Velhaven. Di quella mattina sulla scogliera ricordano anche la presenza di {nome}.
+  [se perdita!=no] A Brel i vicini hanno rimesso in ordine il sentiero che sale dalla piazza. In cima, sulla scogliera, c’è un posto che {nome} deve ancora visitare. Ci si arriva seguendo i fiori che la gente del mercato porta da casa.
+  Bastiano ha rimesso il tavolo al suo posto. Ogni sera, quando lava i piani e le gambe, si china a guardare se sotto si legge ancora il nome di Velhaven.

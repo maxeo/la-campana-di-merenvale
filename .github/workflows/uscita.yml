@@ -1,0 +1,108 @@
+# Con un tag v1.2.3 prepara una Release in bozza: l’installatore, la sua firma e latest.json, che il launcher legge.
+# La bozza non la vede nessuno finché non la si pubblica a mano. Come si fa: CONTRIBUIRE.md, «Pubblicare una versione».
+name: Uscita
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uscita-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  controlli:
+    name: Versione, chiave e contenuti
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Il tag è la versione, e la chiave non è quella di prova
+        run: node .github/attrezzi/uscita.mjs controlla "$GITHUB_REF_NAME"
+      - name: Gli archivi che il gioco scarica sono già pubblicati
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -r '.gruppi[].archivi[] | [.uscita, .nome, .byte] | @tsv' avventura/contenuti.json | while IFS=$'\t' read -r uscita nome byte; do
+            trovato=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$uscita" | jq -r --arg n "$nome" '.assets[] | select(.name == $n) | .size') || trovato=
+            if [ "$trovato" != "$byte" ]; then echo "::error::Nella Release $uscita manca $nome, o non è quello giusto."; exit 1; fi
+          done
+
+  pacco:
+    name: Pacco per ${{ matrix.nome }}
+    needs: controlli
+    strategy:
+      matrix:
+        include:
+          - nome: windows-x64
+            sistema: windows-latest
+            formato: nsis
+            file: '*-setup.exe'
+            fine: .exe
+          # Linux, Mac e Android si aggiungono qui quando l’app ci funziona, insieme alla riga in SISTEMI di .github/attrezzi/uscita.mjs:
+          #   linux-x64 (ubuntu-22.04, appimage, *.AppImage), macos-arm64 (macos-latest, app, *.app.tar.gz). Android vuole un lavoro suo, con la chiave dell’APK.
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # niente cache: ciò che si pubblica si compila da zero
+      - name: Compila e firma
+        shell: bash
+        working-directory: avventura-rust/app
+        env:
+          FORMATO: ${{ matrix.formato }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then echo '::error::Manca il segreto TAURI_SIGNING_PRIVATE_KEY.'; exit 1; fi
+          npx --yes @tauri-apps/cli@2.13.1 build --bundles "$FORMATO" --config '{"bundle":{"createUpdaterArtifacts":true}}' -- --locked
+      - name: Dà al pacco un nome senza spazi
+        shell: bash
+        env:
+          FORMATO: ${{ matrix.formato }}
+          FILE: ${{ matrix.file }}
+          NOME: la-campana-di-merenvale-${{ github.ref_name }}-${{ matrix.nome }}${{ matrix.fine }}
+        run: |
+          mkdir pacco
+          f=$(find "avventura-rust/app/target/release/bundle/$FORMATO" -maxdepth 1 -name "$FILE")
+          cp "$f" "pacco/$NOME"
+          cp "$f.sig" "pacco/$NOME.sig"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pacco-${{ matrix.nome }}
+          path: pacco/
+          if-no-files-found: error
+          retention-days: 3
+
+  bozza:
+    name: Release in bozza
+    needs: pacco
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pacco-*
+          path: pacchi
+          merge-multiple: true
+      - name: Controlla le firme e scrive latest.json
+        run: node .github/attrezzi/uscita.mjs elenco "$GITHUB_REF_NAME" pacchi
+      - name: Crea la bozza
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" pacchi/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "La campana di Merenvale ${GITHUB_REF_NAME#v}" --generate-notes

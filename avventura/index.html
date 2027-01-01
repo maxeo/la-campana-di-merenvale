@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La campana di Merenvale</title>
+<link rel="icon" href="app/icona-192.png"><link rel="manifest" href="app/manifest.json"><link rel="apple-touch-icon" href="app/icona-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Merenvale"><meta name="theme-color" content="#171310">
+<link rel="stylesheet" href="gioco.css">
+<link rel="stylesheet" href="palco.css">
+<link rel="stylesheet" href="capitolo.css">
+<link rel="stylesheet" href="esplora.css">
+<script type="module" src="gioco.js"></script></head>
+<body>
+<div id="sfondo" aria-hidden="true"><i></i><i></i></div>
+<header id="barra" hidden>
+  <h1 id="titolo"></h1>
+  <div id="gruppetto"></div>
+  <p id="collegamento" role="status" hidden>Il server non risponde: la partita è al sicuro su questo computer.</p>
+  <nav aria-label="Strumenti">
+    <button type="button" data-apri="gruppo"><u>G</u>ruppo</button>
+    <button type="button" data-apri="taccuino"><u>T</u>accuino</button>
+    <button type="button" data-apri="visioni"><u>V</u>isioni</button>
+    <button type="button" data-apri="salvataggi"><u>S</u>alvataggi</button>
+    <button type="button" data-apri="menu">Menu <kbd>Esc</kbd></button>
+  </nav>
+</header>
+<main id="gioco"><div class="attesa"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="onde"><path d="M27 52a34 34 0 0 0 0 34M16 45a48 48 0 0 0 0 48"/><path d="M93 52a34 34 0 0 1 0 34M104 45a48 48 0 0 1 0 48"/></g><path class="trave" d="M32 14h56"/><g class="campana"><circle class="battaglio" cx="60" cy="93" r="6"/><path d="M60 14v10M60 24c-15 0-19 13-20 29-1 15-5 24-11 32h62c-6-8-10-17-11-32-1-16-5-29-20-29Z"/><path class="fregio" d="M41 50h38M37 72h46"/></g></svg><p class="nascosto">Un momento…</p></div></main>
+<dialog id="finestra" aria-labelledby="titolo-finestra"></dialog>
+<dialog id="dado" aria-labelledby="titolo-dado"></dialog>
+<dialog id="conferma" aria-labelledby="testo-conferma"></dialog>
+<div id="avvisi" popover="manual" role="status"></div>
+<div id="annuncio" class="nascosto" aria-live="polite"></div>
+<noscript>Per giocare serve JavaScript.</noscript>
+</body></html>

@@ -1,0 +1,206 @@
+== sp_arco | luogo: banchi | titolo: La piazza di sotto | perla
+Io (tra sé): «Per un attimo avrei giurato che lassù ci fosse la luna. Poi ho visto il timone.»
+Sopra la piazza di Sottoporto galleggia una nave dalla chiglia tonda, incrostata di conchiglie bianche. Dal selciato gli archi di pietra salgono fino alla superficie del mare. Fra i pilastri aspettano i pesci di rame, ritti sulla coda, e un ragazzo con una scala passa a caricarli uno alla volta.
+Sull’arco d’ingresso è inciso «Qui nessuno ha visto niente». Sotto qualcuno ha aggiunto a matita «Ma si può chiedere quanto costa».
+Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al porto la chiamano la Murena.»
+[se sp_via=grata] Un venditore vede arrivare le prime impronte bagnate dalla grata e sposta il cesto delle ostriche all’altro capo del banco.
+[se sp_via=amico] Basta un cenno del buttafuori in cima alla scala perché il ragazzo di guardia si faccia da parte.
+[se sp_allarme=1] Dietro la guardiola un uomo si riallaccia il fazzoletto sul naso e sparisce dietro l’angolo.
+[se sp_perso=1] Il banco degli scaricatori ha già abbassato metà della tenda. Si può ancora entrare piegando la schiena.
+[se sp_perso=0] Al banco degli scaricatori una donna con una treccia rossa sta accendendo le lampade.
+? [colore] Aspetto di veder partire uno dei pesci. -> resta
+  Una donna in grembiule gli infila in bocca un mazzetto di viole. Il pesce punta dritto verso la superficie. La attraversa d’un balzo e sparisce in un turbine di bolle azzurre.
+? [colore] Chiedo dove si trova la Murena. -> resta
+  Dodici persone indicano contemporaneamente il tavolo di una donna che sta spalmando burro sul pane. Quando lei alza gli occhi hanno tutti le mani occupate.
+? [colore] Mi faccio spazio tra i banchi. -> sp_mercato
+? [colore] [se protagonista=pizzik] Provo a entrare senza che mi riconoscano. -> sp_mercato
+  Da tre banchi diversi si alzano voci che ricordano a Pizzik quanto manca alla scadenza dei suoi debiti.
+
+== sp_mercato | luogo: banchi | titolo: Il giro dei banchi
+[se !visto.sp_mercato] Sulla parete della cisterna una grande carta di Orèvia mostra le rotte delle navi lungo la costa. A sud, nel punto in cui il Mare delle Pere si restringe attorno al porto di Brel, il pittore ha lasciato un forellino nella pietra. A ogni onda ne esce uno zampillo.
+[se !visto.sp_mercato] Sul lato asciutto della piazza Bice tiene il banco dei facchini sotto una tenda a righe. Di fronte, fra due venditori di conchiglie, il ricettatore ha aperto un chiosco di ostriche. Su ogni guscio ha legato con lo spago una perla.
+[se visto.sp_mercato] Qualcuno sopra la volta ha gettato una cima in acqua. La sua ombra serpeggia fra i banchi.
+Dal fondo della piazza arriva lo schiocco di una carta buttata sul tavolo. Al banco del pane, intanto, passano di mano foglietti piegati in quattro.
+[se moneta_chi=vendute & !visto.sp_ostriche] Io (tra sé): «Quelle sotto la lampada sono le monete degli annegati. Le ho vendute a dieci e adesso ne vuole trenta.»
+[se sp_prova=facchini] Le due parti della quietanza combaciano anche controluce. Il segno in fondo all’ultima riga è ancora coperto di cera.
+[se visto.sp_occhi] Il ragazzo delle carte ha cambiato posizione a tutti i bicchieri.
+[se sp_pane=avviso] Il pesce che ha preso la via di Panperso ha lasciato una traccia di bollicine sotto lo scafo.
+? [eco] [se !visto.sp_facchini] Vado a cercare Bice al banco dei turni. -> sp_facchini
+? [colore] [se !visto.sp_ostriche] Guardo che cos’ha da vendere oggi il ricettatore. -> sp_ostriche
+? [eco] [se !visto.sp_occhi] Mi fermo dietro a quello che sta perdendo a carte. -> sp_occhi
+? [eco] [se !visto.sp_pane] Cerco di capire perché qui si compra il pane a fogli. -> sp_pane
+? [colore] [se !visto.sp_conchiglia] Accosto all’orecchio una delle conchiglie appese al muro. -> sp_conchiglia
+? [bivio] Vado a sedermi davanti alla Murena. -> sp_burro
+
+== sp_facchini | luogo: banchi | titolo: La squadra scomparsa
+Al banco dei facchini Bice tiene ferma una candela mentre un ragazzo le spalma sulla caviglia una pomata che sa di resina. Ogni volta che lui sfiora un livido, la fiamma si avvicina un po’ di più ai suoi capelli.
+Bice: «Dice che mi devo riposare. Ti va di tirare su quella tenda?»
+Appena si alza la tenda, dall’altra parte del banco compaiono otto persone in fila. Ciascuna ha in mano metà di un foglio.
+Bice: «Ecco il mio riposo. Vieni dentro.»
+Bice si sposta su un lato dello sgabello per far posto.
+Io: «Come fanno a riscuotere la paga con mezzo foglio?»
+Bice: «Quando scarichiamo una cassa strappiamo la ricevuta in due. Metà a noi, metà a chi ritira la merce. Ivo, il contabile, mette insieme le due parti e segna la paga sul registro.»
+
+Io: «Dov’è Ivo?»
+Bice: «Me lo chiedo anch’io da due giorni. È sparito col libro e adesso dicono che il turno in cui abbiamo scaricato la cassa diciassette non c’è mai stato.»
+[se sp_rete=1] Bice apre il pugno. Nella mano ha la metà superiore di un foglio pieno di cifre.
+[se sp_rete=0] Bice aspetta che la tenda sia di nuovo abbassata prima di mostrare la sua metà della ricevuta. La tiene ben coperta col palmo, lontana dagli occhi della fila.
+? [colore] «La cassa cantava anche al ritorno?» -> resta
+  Bice: «Al ritorno era vuota. È lì che abbiamo preso su un vecchio con la febbre. Per quello ci ho messo tanto a riportarla.»
+? [bivio] «Possiamo cercare insieme la seconda metà. A chi l’hai consegnata?» -> sp_pezzi
+? [colore] «Non voglio metterti in difficoltà. Mi basta sapere cosa c’era dentro.» -> sp_culla
+? [colore] [se ha.sp_targa] Appoggio il diciassette al lato strappato del foglio. -> sp_pezzi
+  Bice: «E tu questo dove l’hai trovato? C’era perfino il segno del coltello, qui. Mi sono tagliata per levarlo.»
+
+== sp_pezzi | luogo: banchi | titolo: Il cassetto dei resi
+Bice: «La seconda metà è tornata con la cassa vuota. L’hanno buttata insieme alle altre, in quel cassetto lì. Puoi provare, se hai una giornata.»
+Al primo strappo della maniglia il cassetto scorre fuori dal banco, attraversa il corridoio e continua a uscire. Quando arriva al chiosco delle ostriche, il ricettatore solleva uno sportellino per farlo passare.
+Bice: «Fermalo, che la volta scorsa l’abbiamo dovuto andare a riprendere alla grata.»
+Il cassetto si ferma con un sobbalzo. Fra le ricevute più vecchie, scritte su scorza di betulla, spuntano foglietti coperti di lettere d’argento. Basta un soffio per farle cambiare di posto.
+[se sp_rete=1] Bice si toglie la scarpa e punta il piede sul bordo per tenere fermo il cassetto. «Comincio da questa parte. Tu controlla il fondo.»
+? [bivio] [prova indagare 13] Cerco la stessa filigrana sul rovescio dei fogli. -> sp_unione / sp_culla
+? [bivio] [se presente.fenwald & protagonista!=fenwald] [prova indagare 13 di fenwald] «Professore, ha mai catalogato qualcosa che si muove?» -> sp_unione / sp_culla
+? [colore] [se sp_rete=1 | ha.sp_targa] Sovrappongo il bordo alla pila dei fogli del turno di Bice. -> sp_unione
+? [colore] [se classe=mago | protagonista=fenwald] Cerco sul legno la sigla di chi l’ha costruito. -> resta
+  Sul fondo c’è il timbro della Torre di Cinderwick. Qualcuno ha raschiato via la raccomandazione di inchiodare i mobili al pavimento.
+? [eco] «Ci vorrà un pezzo e ci vedranno tutti. Ma se mi dai una mano li controlliamo uno per uno.» -> sp_unione {sp_perso=1, sp_allarme=1}
+
+== sp_unione | luogo: banchi | titolo: Pagato alla partenza
+Bice accosta i due lembi strappati sul banco. L’inchiostro passa da un foglio all’altro attraverso il taglio, finché le lettere spezzate a metà tornano intere. In fondo, sotto un grumo di cera, si intravede una firma.
+Io: «Fondo di Pietragrigia, turno di notte. Ricevuto alla dispensa del palazzo ducale. Cassa diciassette.»
+Bice: «Leggi dopo. La riga in piccolo.»
+Io: «Trasporto pagato alla partenza.»
+Bice avvicina il lume alla carta. La cera si ammorbidisce e sul bordo della macchia compare il nome di Bice, scritto da una mano diversa dalla sua.
+Bice: «A me hanno detto che pagavano all’arrivo. Ho fatto tutta la strada seduta sul cassone per non perdermi quello che aveva i soldi.»
+[se protagonista=kaelos & firma=corretta] Io (tra sé): «Hanno cambiato la stessa parola che ho corretto sulla quietanza della carovana. Questa volta l’inchiostro è già asciutto.»
+[se presente.renzo] Renzo: «Chi ha firmato per voi?»
+[se presente.renzo] Bice: «Guarda la firma qui in fondo. Hanno messo una croce accanto al mio nome. Io so firmare, non ho bisogno che lo facciano per me.»
+! +sp_quietanza, sp_prova=facchini
+? [colore] «Posso tenerla finché sento l’altra parte?» -> sp_mercato
+  Bice: «Se la perdi mi tocca riaprire quel cassetto. Pensa bene a dove la metti.»
+? [eco] «La porto alla Murena. Ci mettiamo anche la tua firma, se vuoi.» -> sp_mercato {sp_copia=1}
+  Bice firma così vicino alla riga falsa che l’ultima lettera si arrampica sul bordo.
+
+== sp_culla | luogo: banchi | titolo: La cassa da restituire
+[se visto.sp_pezzi] Il cassetto si richiude con una botta. Sul banco rimane un’unica ricevuta per dodici paia di calze da battesimo. Bice la mette da parte e solleva il coperchio di una cassa piena di paglia sotto lo sgabello.
+[se !visto.sp_pezzi] Bice si china e da sotto il banco trascina fuori una cassa col fondo coperto di paglia.
+Sotto la paglia c’è un’imbottitura di velluto con un incavo a forma di goccia. Tutt’attorno minuscoli punti di filo nero disegnano il profilo di una scogliera. Nell’angolo, impresso a fuoco sul legno, c’è il marchio della spedizione.
+[se visto.sp_velluto] Io: «È la costa sotto il santuario. Guardate, hanno ricamato perfino la finestra della cucina di Madre Alba.»
+[se protagonista=sera] Io (tra sé): «La Lacrima va qui dentro con la punta in giù. La prima volta l’avevo messa al contrario e il coperchio non si chiudeva.»
+Bice: «La riprendono stasera. Ho sentito che la rivogliono al palazzo del Duca. Mi fai il piacere di non dire che ci ho fatto sedere dentro uno con la febbre?»
+? [colore] «Come sta adesso?» -> resta
+  Bice: «L’ho portato all’ospizio. Quando sono passata a chiedere di lui dormiva. Anche la ragazza a cui l’ho chiesto.»
+? [eco] «Quello lo tengo per me. Però lasciami prendere l’impronta del marchio sul fondo.» -> sp_mercato {sp_copia=1}
+? [colore] [se visto.sp_pezzi & !ha.sp_quietanza] «Riapriamo il cassetto. Stavolta un foglio alla volta.» -> sp_unione {sp_perso=1, sp_allarme=1}
+? [colore] La aiuto a rimettere la paglia e richiudo il coperchio. -> sp_mercato
+
+== sp_ostriche | luogo: banchi | titolo: Il prezzo esposto
+Ricettatore: «Un’ostrica?»
+Io: «Quale? Quella di stoffa?»
+Ricettatore: «Quella è l’unica che non si vende. Le altre le ho finite da poco.»
+Sul banco del ricettatore ci sono sei valve lucidate a specchio. Da una spunta una linguetta di stoffa rosa e proprio accanto, su un cuscino di velluto, c’è posto per due monete.
+[se protagonista=carico] Ricettatore: «Sei balle di tela. L’hai riavuta, no?»
+[se protagonista=carico] Io: «Sì. Legata a mio nome.»
+[se moneta_chi=vendute] Sul cuscino le due monetine degli annegati stanno appoggiate l’una all’altra. Il ricettatore sposta appena la lampada per illuminare il prezzo. Trenta monete d’oro per la coppia.
+[se moneta_chi=vendute] Ricettatore: «Se le prendi tutte e due te le incarto insieme. Fa un bell’effetto, se è per un regalo.»
+[se moneta_chi!=vendute] Un cartello sopra la cassa offre dieci monete d’oro per una coppia di pezzi di bronzo con una campana. Sul retro del cartello, già pronto per essere girato, il prezzo è trenta.
+? [colore] «Perché proprio in coppia?» -> resta
+  Ricettatore: «Le metto ai due lati della testa, qui sulle orecchie. Chi le prova dice che sente parlare da sotto il mare. Io ci ho provato tutta la notte. Mi è venuto solo male alle braccia.»
+? [bivio] [se moneta_chi=vendute] [costa 30 monete] «Le riprendo. E stavolta mi fai la ricevuta.» -> sp_riprese {moneta_chi=io}
+? [colore] [se moneta_chi=vendute] «Me ne hai date dieci per tutte e due. Come sei arrivato a trenta?» -> resta
+  Ricettatore: «Sono sceso per tre scale con una scarpa piena d’acqua. Il rischio non lo conti?»
+? [colore] «Quella con la stoffa rosa, quanto viene?» -> resta
+  Ricettatore: «Quella è per mia moglie. Ci mette gli aghi.»
+? [colore] Lascio stare la merce e torno in piazza. -> sp_mercato
+? [eco] [se moneta_chi=vendute] «Tienimele finché torno con la paga. Se non torno puoi venderle.» -> sp_mercato {sp_patto=1}
+
+== sp_riprese | luogo: banchi | titolo: Di nuovo in tasca
+Il ricettatore conta il denaro e lo riconta spingendolo con un dito da una valva all’altra.
+Ricettatore: «Ecco qua, due pezzi di bronzo. Se qualcuno ti chiede da dove vengono…»
+Io: «Dalla fontana, lo so.»
+Ricettatore: «Ah. Allora ti ricordi anche di me.»
+Mette la propria impronta sul retro di un biglietto da visita. Il dito lascia sulla carta il profilo di un’ostrica con due gambe sottili. Per un momento l’ostrica cammina, poi si ferma sotto la cifra.
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Trenta. Ti ricordi che quando le abbiamo date via erano dieci, vero?»
+[se presente.sera & protagonista!=sera] Sera: «Se vuole ne porto una io. In due tasche diverse dovrebbero essere più al sicuro.»
+Sotto il banco qualcosa fa un piccolo rumore di passi. Il ricettatore infila la scarpa fra due assi e il rumore cessa.
+? [colore] «Quelle gambe sul marchio le hai inventate tu?» -> resta
+  Ricettatore: «Magari! Se ne vedi una in giro prendila dalla parte del guscio. Le gambe pizzicano.»
+? [colore] Infilo le monetine in due tasche diverse. -> sp_mercato
+? [colore] Provo a sentirle come dice lui prima di andar via. -> sp_mercato
+  Io: «Aspetta, sento un uomo che chiama qualcuno per la cena.»
+  La voce continua anche dopo che le monete sono tornate in tasca. Viene dal banco del pesce.
+
+== sp_occhi | luogo: tavolo | titolo: Il re nel bicchiere
+Un uomo con la faccia da sonno posa un re sul tavolo. Il ragazzo di fronte a lui ha già la mano tesa verso le carte quando si ferma.
+Ghigo: «Scusa, mi fai vedere le altre?»
+«Si scoprono alla fine.»
+Ghigo: «Siamo alla fine.»
+L’uomo lascia cadere le carte. Sono tre re.
+Ghigo: «Perché ne hai buttato via uno?»
+«Non ci ho fatto caso.»
+Ghigo: «Avevi in mano solo quelli.»
+L’uomo si alza per andare a bere, lasciando sul tavolo un bicchiere pieno. Il ragazzo lo ruota di mezzo giro. Sul vetro, fra i riflessi delle lampade, compare il re che ha ancora in mano.
+Ghigo: «Mi chiamo Ghigo. Ti va di fare una prova? Siediti al posto suo e dimmi se da lì vedi la figura.»
+[se protagonista=pizzik] Io (tra sé): «Ghigo. L’ultima volta che l’ho visto doveva stare su due cuscini per arrivare al tavolo. Adesso mi tocca alzare la testa per parlargli.»
+? [colore] Mi siedo al posto dell’uomo e guardo nel bicchiere. -> resta
+  Io: «Da qui vedo perfino il colore della corona. E dal tuo posto si vede la stessa cosa.»
+  Ghigo: «Allora sapeva che gli vedevo le carte. Perché ha giocato lo stesso?»
+? [eco] «Secondo me ti fanno vincere. Con chi hai giocato quando hai perso l’ultima volta?» -> sp_mercato {sp_ghigo=sa}
+  Ghigo: «Con mio padre. Avevo undici anni.»
+  Sposta il bicchiere e lascia sul tavolo un anello bagnato.
+? [eco] «Si vede il re. Vuoi un consiglio? La prossima volta dagli un boccale di legno.» -> sp_mercato {sp_ghigo=sospetta}
+  Ghigo: «E se poi perde lo stesso? Va bene, ci provo.»
+? [colore] «Se te lo dico e poi giochiamo insieme, a me che vantaggio resta?» -> sp_mercato
+  Ghigo sorride e mette da parte un mazzo ancora chiuso.
+
+== sp_pane | luogo: banchi | titolo: Pane da leggere
+Sul banco non c’è una pagnotta. Ci sono foglietti di carta piegati in quattro e un piatto di caramelle. A chi posa un foglietto sul banco danno mezza moneta. Il bambino di una donna in fila allunga la mano verso il piatto. La madre gli abbassa il braccio.
+«Se ne prendi una ci tocca restituirgli il resto.»
+L’impiegato mostra le caramelle col palmo aperto. «Quelle può prenderle. Sono del signor Conto.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Sestilio? Ecco perché non si fa vedere in giro.»
+[se protagonista=pizzik] Io (tra sé): «Sestilio Conto. Una volta mi ha comprato per mezzo soldo una colazione già pagata. Era la mia.»
+
+La donna porge il foglio oltre la spalla del bambino. È la ricevuta per una pagnotta al giorno, pagata in anticipo per tutto l’inverno al Mulino delle Brame.
+Io: «Qui sotto c’è il nome di Nina Mestolo. E dice che chi presenta la ricevuta può parlare in assemblea. Se la vendete, a chi va il voto?»
+«Al signor Conto, per la gilda. Nina sta a Panperso e crede ancora di averci venduto soltanto il pane.»
+? [colore] «Perché cedete la ricevuta se avete già pagato il pane?» -> resta
+  «Perché il mulino è sott’acqua. Se mi danno mezza moneta oggi, per stasera qualcosa da mettere in pentola lo trovo.»
+? [eco] [animo legge] Mando un avviso a Nina con un pesce di rame. La gilda sta comprando anche i voti. -> sp_mercato {sp_pane=avviso}
+  L’impiegato allunga il collo per leggere il messaggio. La donna gli offre una caramella, tenendogliela proprio davanti agli occhi. Il pesce parte per Panperso prima che lui riesca a scostarle la mano.
+? [eco] [animo bene] Tengo fermo il foglio perché la donna possa firmare con una mano sola e portare a casa la cena. -> sp_mercato {sp_pane=vendita}
+  Il bambino prende una caramella. La mette in tasca alla madre.
+
+== sp_conchiglia | luogo: banchi | titolo: Una voce nel muro
+Dalla conchiglia appesa alla parete arriva prima il rumore del mare, poi quello di una sedia trascinata sul pavimento. Quando le gambe della sedia si fermano, una voce parla così vicino che il guscio vibra.
+«Sei ancora lì?»
+Io (tra sé): «Basta staccarla appena dall’orecchio e non sento più niente.»
+Al banco vicino un uomo sta infilando un altro guscio in una crepa della parete. Dalla parte opposta della piazza una donna fa lo stesso, scrive l’ora sul muro e se ne va senza aspettare la risposta.
+[se ascolta=1] Io (tra sé): «Giusto faceva proprio così nel letto dell’ospizio. Teneva l’orecchio contro il cuscino e aspettava.»
+[se protagonista=kaelos] Io (tra sé): «Posso riprendere fiato. La voce del Creditore la riconoscerei alla prima parola.»
+[se presente.kaelos & protagonista!=kaelos] Kaelos: «Se le fa una domanda, non si senta in obbligo di rispondere.»
+? [colore] «Chi cerca?» -> resta
+  «Quello della sedia. Mi aveva promesso che la portava su prima di pranzo.»
+  Segue un lungo fracasso e qualcuno impreca. La voce adesso arriva anche attraverso le assi del soffitto.
+? [colore] Chiedo al venditore perché comprano le conchiglie a coppie. -> resta
+  «Una la lasci in casa. L’altra la porti con te. Finché resti sotto la stessa volta funziona. Se vai più lontano, ogni tanto ti capita la casa di un altro.»
+? [bivio] [animo bene] [se protagonista=kaelos] Rifiuto il modulo che offre tre passaggi in cambio della garanzia personale di tre sconosciuti. -> sp_garanzia
+? [colore] Rimetto la conchiglia nella sua nicchia. -> sp_mercato
+
+== sp_garanzia | luogo: banchi | titolo: Il garante
+Io: «Questi qui che cosa hanno garantito esattamente?»
+Il venditore si sporge dal banco. Alza il bordo del foglio, vede il timbro e si rilassa.
+«Che tornate a restituire le conchiglie. Se vi perdete nel canale, vengono loro a lavorare al vostro posto.»
+Io: «Gliel’ha chiesto?»
+«Sono gli ultimi tre che hanno firmato. Funziona così anche per voi. Quando firmate, il prossimo che passa vi trova già sul foglio.»
+Io (tra sé): «Mi brucia il palmo sinistro. Di solito basta tenerlo aperto sul legno fresco del banco. Stavolta il bruciore non passa.»
+[se firma=pagata] Io (tra sé): «Ho ancora i segni delle monete che ho pagato per il garzone. Qui non dicono nemmeno quanto dovrei sborsare.»
+Io: «Faccia una riga sui nomi. Se rompo qualcosa lo pago io.»
+«Allora dovete lasciarmi le conchiglie.»
+Io: «Le ho già lasciate.»
+Il venditore guarda la nicchia, poi il foglio. Tira una riga. Il calore si ritira fino alle punte delle dita.
+! sp_rifiuto=1
+? [colore] «Mi dia la parte cancellata. Non vorrei che tornasse sul banco.» -> sp_mercato
+  La striscia di carta si stacca con un fruscio.
+  Io (tra sé): «Per un momento ha avuto il colore della sabbia di casa.»
+? [colore] Resto finché anche la copia sotto il foglio è stata corretta. -> sp_mercato
+  Per la seconda copia l’uomo usa il righello. Stavolta la riga è dritta.

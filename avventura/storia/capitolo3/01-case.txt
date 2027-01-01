@@ -1,0 +1,244 @@
+== pg_lume | luogo: paese | titolo: La casa con la luce accesa | perla
+La strada di Pietragrigia finisce davanti a una fila di case addossate alla collina. Già alla prima curva si sente un fracasso di ferraglia e dalla porta di un fienile sbuca un carrello da miniera pieno di bambini. Uno, con un secchio in testa, batte il mestolo su un coperchio di rame. Gli altri urlano di frenare.
+Io: «Attenti al portone!»
+Il carrello entra nella casa di fronte e ne esce due finestre più in là. Una donna che impasta il pane tira una leva col gomito. Le rotaie scattano e il carrello si ferma in salita, sotto la finestra dove una bambina tiene alta una lampada.
+Io: «Credevo che qui avessero chiuso la miniera. A chi stanno facendo segnali?»
+[se visto.sp_conto] Io (tra sé): «La chiave di bronzo ha battuto contro la mia gamba per tutta la salita. È bastato mettere un piede sulla rotaia per farla stare ferma.»
+[se !visto.sp_conto] Fra le case si apre uno scorcio della valle del Verno. A monte del mulino il fiume esce da una galleria scavata sotto le fondamenta del paese.
+[se ha.sp_lenzuolo] Io (tra sé): «La ruota del mulino ha la stessa riga nera che l’acqua ha lasciato sul lenzuolo di Leda.»
+? [colore] [se protagonista!=miniera & privilegio!=minatore_pietragrigia] «Ma le rotaie passano anche in cucina?» -> resta
+  Il bambino col secchio abbassa la voce. «Meglio in cucina. Da mio nonno passano in camera. Se lascia aperto l’armadio, il carrello gli porta via tutti i calzoni.»
+? [eco] [se disegno=copia] Mostro la strada al bambino col secchio in testa. -> resta {pg_fiducia+1}
+  Il bambino si leva il secchio e col dito raddrizza una curva. «Qui adesso c’è il ponte. Se vuoi vedere il mare, prova a salire sulla collina dietro la capanna di Velhaven. Dal basso ci sono di mezzo gli alberi.»
+? [bivio] [prova percezione 12] Seguo il rumore delle ruote per capire quali case sono ancora abitate. -> pg_porte / pg_vuoto
+? [bivio] [prova intuizione 12] Chiedo alla donna del pane a che ora tornano i minatori. Voglio vedere chi smette di giocare. -> pg_porte / pg_vuoto
+? [colore] Raggiungo la bambina alla finestra. Voglio sapere a chi sta facendo segno con la lampada. -> pg_finestra
+
+== pg_porte | luogo: paese | titolo: Le porte sul retro
+Nel vicolo davanti alle case i cardini dei portoni sono arrugginiti e lungo i battenti la vernice è intatta. Per raggiungere le cucine il carrello passa dal cortile interno, dove accanto a ogni gradino c’è una chiazza d’olio fresco.
+Io (tra sé): «Ecco che tornano. Stavolta si fermano a ogni porta.»
+Alla prima fermata un bambino porge una gavetta al ragazzo col secchio. Alla seconda lo aspetta una vecchia coi capelli bianchi. Altre cinque porte si aprono appena, quanto basta a far passare una mano con la cena.
+[se presente.renzo] Renzo: «Sette. E dalle stesse case non è uscito nessuno a vedere chi faceva tutto questo baccano.»
+Quando anche l’ultima gavetta è a bordo, la donna del pane viene a riprendersi il mestolo.
+Livia: «Finché li mando a raccogliere le cene mi lasciano accendere il forno in pace. Io sono Livia. Cercate qualcuno del turno di notte?»
+? [colore] «A dire il vero cercavamo un posto per mangiare.» -> resta
+  Livia: «Allora il pane del turno tocca a voi. Aspettate che lo tiri fuori dal forno. Qui nessuno lo viene a ritirare.»
+? [eco] «Sette cene per sette persone. Da quanto mancano da casa?» -> pg_finestra {pg_fiducia+1, pg_visita=aperta}
+  Livia si asciuga la fronte col polso. «Chiedilo a Nella. Ha fatto un segno sul davanzale per ogni sera.»
+? [colore] Aspetto che siano rientrati tutti e giro dietro alle case. -> pg_cortile {pg_visita=nascosta}
+
+== pg_vuoto | luogo: paese | titolo: La corsa di ritorno
+La donna del pane si volta verso l’interno e chiama a gran voce i bambini. Di finestra in finestra il richiamo arriva fino all’ultima casa della salita. In un attimo la strada è deserta.
+Io: «E il carrello? L’hanno lasciato andare col freno aperto!»
+Dalla cima della strada scende il carrello con una pila di gavette vuote. Al primo scambio le ruote imboccano il binario che porta dritto al cancello.
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Tira quella! Quella che ha mosso lei col gomito!»
+Io: «Provo con la leva della cucina!»
+Le rotaie scattano. Il carrello infila il portone e dal fondo della casa arriva il fracasso delle gavette che rimbalzano una dopo l’altra sulle mattonelle.
+Dopo un bel po’ esce la donna con la gavetta più piccola appesa alla crocchia.
+Livia: «Vi ringrazio. L’altra volta ha buttato giù il cancello.»
+? [colore] «Mi dispiace. Ti ho rotto qualcosa?» -> resta
+  Livia: «Lo saprò quando riuscirò ad aprire il forno. Mi sembra che dentro si sia mosso qualcosa e fino a stamattina c’era solo pane.»
+? [eco] [animo bene] Rimetto insieme le gavette e le porto alla bambina della finestra. -> pg_finestra {pg_visita=aperta}
+? [colore] Aiuto la donna a spingere il carrello fuori dal retro. -> pg_cortile {pg_visita=nascosta}
+
+== pg_cortile | luogo: paese | titolo: Sotto il portico
+Dietro le case due rotaie entrano in un fienile. Dalla porta socchiusa esce un odore di stoppino bruciato. Dentro, un ragazzo tiene ferma una scala mentre la donna del forno svita da una trave l’ultima lampada a olio.
+Io: «Scusa, sai dirmi dove…»
+Il ragazzo lascia la scala e scappa dal retro.
+Io (tra sé): «Presa appena in tempo. Da lassù dev’essere convinta che ci sia ancora lui.»
+Livia: «Se ti dico di venire alle sei è perché prima devo sfornare. E se ti dico di non dirlo a Nella è perché…»
+Una bambina si arrampica sul primo piolo e tira l’orlo della gonna di Livia.
+Nella: «Perché?»
+Livia guarda in basso e per poco non le cade addosso la lampada.
+Livia: «Perché se te lo dico vieni su anche tu. E mi basta avere perso tuo padre.»
+Nella: «Non è perso. È alla miniera.»
+Livia scende gli ultimi gradini con la lampada stretta al petto. Solo allora si accorge che il ragazzo se n’è andato.
+Livia: «Anche questo mi ha piantata qui. Tu sapresti calare una persona con una corda?»
+? [colore] «Se deve tenerci una persona, preferisco fare un nodo in più.» -> resta
+  Livia: «Già meglio di quello che se n’è andato. Gli avevo chiesto soltanto di aspettare.»
+? [eco] [animo bene] «Se preparate una squadra per salire, contate su di me.» -> pg_finestra {pg_corda=1}
+  Livia porge una matassa che profuma ancora di canapa. «Se vedi che si sfilaccia, non tirarla oltre il primo segno rosso.»
+? [colore] «Nella, tuo padre ti ha detto dove andava esattamente?» -> pg_finestra
+
+== pg_finestra | luogo: paese | titolo: Il sette nel vetro
+Nella apre la porta della cucina e sposta uno sgabello per lasciar passare. Sotto la finestra ha sistemato un tavolino da scuola. Su un quaderno aperto, fra due bottiglie d’olio, arde una lampada col vetro incrinato. La crepa ha la forma di un sette.
+Io: «Aspetti qualcuno con quella luce?»
+Nella: «Mio padre. La lampada è sua. Per andare in miniera ne ha presa una che perde olio, perché questa, dice, se cade un’altra volta si rompe.»
+Io: «Come si chiama tuo padre?»
+Nella: «Berto. Se lo chiami forte ti risponde anche se stai giù alla pesa. Vuoi provare?»
+Il dito di Nella si ferma sulla prima di una lunga fila di tacche incise nel davanzale.
+Nella: «Magari oggi non ci sente. È dentro da tutte queste sere. Il primo segno l’ho fatto nove sere prima che riaprissero il guado.»
+[se pg_visita=aperta] I segni sul davanzale sono divisi in gruppi di sette. L’ultimo è stato fatto con un chiodo così grosso che ha lasciato una scheggia sollevata.
+[se presente.hilde] Hilde: «Posso vedere come hai fasciato il manico? Questo lavoro l’hai fatto tu?»
+[se presente.hilde] Nella: «Lui. Io ho tenuto il filo. Se non lo tieni forte poi si molla quando la lampada scotta.»
+Nella avvolge un lembo del grembiule intorno al manico e solleva la lampada con tutte e due le mani.
+Nella: «Se gliela porti, quando la vede viene verso di te. Va bene?»
+? [colore] «Vorrei che la tenessi tu accesa qui. Se torna e non trova nessuno?» -> resta
+  Nella: «Ma dalla miniera si vede solo questa finestra. Se porti via la lampada, qui ci vuole qualcos’altro. Secondo te, nello specchio la luce ci resta un po’?»
+? [eco] [animo legge] «Te la riporto prima che finisca l’olio. Fammi vedere quanto ne abbiamo.» -> pg_olio {+pg_lampada, pg_segnale=attesa}
+? [colore] «Questa la porto io. Per quella finestra cerchiamo una seconda luce vera.» -> pg_doppia {+pg_lampada, pg_segnale=attesa}
+
+== pg_olio | luogo: paese | titolo: Una misura di buio
+Nella versa l’olio da una boccia col collo sottile. Ogni tanto si china per controllare a che punto è arrivato il livello rispetto a un filo nero teso lungo il vetro.
+Io: «Perché hai fatto tutti quei nodi a un dito di distanza l’uno dall’altro?»
+Nella: «Uno per arrivare al cancello. Un altro per scendere. Dopo quello rosso cominci a tornare, anche se non lo trovi.»
+Io: «E se lo sento chiamare quando arrivo al rosso?»
+Nella morde il filo, scioglie il nodo coi denti e lo rifà un po’ più in giù.
+Nella: «Così?»
+La porta sul retro cigola. Livia è apparsa con un pane ancora fumante avvolto in uno straccio. Sentendola entrare, Nella cerca di nascondere la boccia col gomito.
+Livia: «Non serve che la metti via. Il vetro nuovo l’ho già ordinato. Quando scendi, passa a vedere se è arrivato.»
+? [colore] «Tu quanto olio hai, Livia?» -> resta
+  Livia: «Con una ricarica qui in paese ci fai una notte. In galleria, tre ore se va bene. Laggiù la fiamma segue il respiro di chi la porta. Se ti manca il fiato, consuma il doppio.»
+? [eco] [costa 1 moneta] Compro una ricarica al prezzo della bottega. -> pg_paese {pg_olio=2, pg_fiducia+1}
+? [eco] [se classe=chierico | classe=mago | classe=stregone] Uso il riflesso sul metallo lucido per tenere più basso lo stoppino. -> pg_paese {pg_olio=2}
+? [colore] Mi faccio segnare col carbone la posizione del cancello sul fondo del pane. -> pg_paese
+
+== pg_doppia | luogo: paese | titolo: La seconda luce
+Nella: «Se metto uno specchio da questa parte e l’altro davanti alla lampada, quante luci vedi?»
+Io: «Di luce ne vedo una sola. Di bambine col grembiule, invece, ho perso il conto.»
+Nella si sporge fra gli specchi e la fila di bambine si sporge con lei. L’ultima, piccola quanto la capocchia di uno spillo, rimane indietro di un istante.
+Al secondo tentativo il raggio si concentra sul vaso dei gerani. Quando dal vaso comincia a salire un filo di fumo, Livia entra in cucina e lo sposta sul davanzale esterno, tenendolo per i bordi.
+Livia: «C’è un sistema che a me ha sempre funzionato, se volete provare.»
+Prende dalla tasca un mozzicone di candela e lo accende.
+Nella ci pensa un po’, poi le salta al collo.
+[se protagonista=sera] Io (tra sé): «Il modo in cui accosta la mano alla fiamma mi fa pensare ad Alba. Se è sveglia, a quest’ora sarà in cucina.»
+[se presente.fenwald & protagonista!=fenwald] Fenwald resta davanti agli specchi a sventolare un dito finché anche l’ultimo riflesso, con un ritardo sensibile, non ha finito di salutarlo.
+? [colore] «Perché si muove dopo?» -> resta
+  Livia: «Li hanno fatti col vetro delle cave di sale. Se ti guardi quando hai appena fatto una sciocchezza ti tocca vedertela fare un’altra volta.»
+? [eco] Metto la candela davanti allo specchio e mostro a Nella come fare un segnale a suo padre. -> pg_paese {pg_fiducia+1}
+? [colore] Lascio che sia lei a decidere dove si vede meglio dalla strada. -> pg_paese
+
+== pg_paese | luogo: paese | titolo: Prima che chiudano i cancelli
+[se !visto.pg_paese] Nella prende una crosta di pane e si apposta alla finestra più bassa. A ogni bambino che passa dà una briciola e un incarico.
+[se !visto.pg_paese] Livia indica il cortile della pesa oltre i camini. Una donna raccoglie le catene che sbarrano la strada della collina.
+[se protagonista=miniera & !visto.pg_paese] Livia: «E Neri? Non è con te?»
+[se protagonista=miniera & !visto.pg_paese] Io: «È a Brel. Sta bene.»
+[se protagonista=miniera & !visto.pg_paese] Livia: «Meno male. Qui lo davano per sparito con gli altri.»
+[se privilegio=minatore_pietragrigia & protagonista!=miniera & !visto.pg_paese] Livia: «La strada della collina la conosci. Da quando hanno messo la guardia si passa dietro alle stalle.»
+[se !visto.pg_paese] Livia: «Da questa strada sono saliti in sette per il turno di notte. Fra loro c’è mio fratello. Se torni col nome di chi l’ha preso ti do tutto il pane che ho. Se torni con lui, per il pane ci mettiamo d’accordo dopo.»
+[se !visto.pg_paese] Io: «Come si chiama?»
+[se !visto.pg_paese] Livia: «Dino. È capace di farsi licenziare due volte in un giorno. Ma se l’hanno cacciato, voglio saperlo da lui.»
+[se visto.pg_paese] Dal forno arriva il rumore della pala che raschia i mattoni. La strada per la collina è ancora libera.
+[se ha.sp_matrice | ha.sp_quietanza] Io (tra sé): «Sul cancello della pesa c’è il marchio che ho visto sui documenti del trasporto a Brel.»
+[se pg_visita=nascosta] Dietro il fienile un sentiero costeggia gli orti e arriva fino alle stalle al riparo dal cortile della pesa.
+? [colore] [se !visto.pg_pesa] «Voglio vedere come si fa a pesare la merce di una miniera chiusa.» Attraverso il cortile. -> pg_pesa
+? [eco] [se !visto.pg_stalla] Cerco nelle stalle i segni dell’ultimo viaggio. -> pg_stalla
+? [eco] [se !visto.pg_forno] «Prima mi fai vedere da dove prendi l’acqua per il pane?» -> pg_forno
+? [bivio] [se proprio & !visto.pg_nome] Chiedo di poter guardare i fogli di chi è partito per Brel. -> pg_nome
+? [colore] Salgo con la luce del giorno, anche a costo di aspettare l’alba. -> pg_salita {pg_turno=giorno}
+? [colore] Aspetto il cambio della guardia e salgo col buio, come i minatori. -> pg_salita {pg_turno=notte}
+
+== pg_pesa | luogo: pesa | titolo: La bilancia grande
+Una fila di pesi di pietra pende da una trave in mezzo al cortile. Dalla parte opposta della bilancia c’è una gabbia abbastanza grande per un carro. Il fondo è segnato da una polvere nera e lucente.
+Ada: «Pesiamo in entrata o in uscita?»
+Io: «Pensavo che la miniera fosse chiusa.»
+Ada: «Appunto. In uscita niente. Se volete entrare si pesa. Al ritorno, se pesate di più, la differenza la pagate.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «E se uno si mangia una pagnotta mentre è là sotto?»
+[se presente.pizzik & protagonista!=pizzik] Ada: «Se la pagnotta ce l’hai già in tasca, la peso adesso insieme a te.»
+Mentre parla, Ada fa scorrere sulla trave un contrappeso pesante quanto un uomo. La gabbia vuota scende di una spanna.
+La catena sotto la gabbia si tende e dal fondo del pozzo arriva un colpo di piccone.
+Io: «C’è qualcuno che tira da sotto!»
+? [colore] «Hai sentito anche tu il colpo?» -> resta
+  Ada si appoggia con entrambe le mani alla trave. «Tra poco arriva l’altro. Attenti al mento.»
+  Il secondo colpo fa schizzare i pesi fino all’altezza del naso.
+? [bivio] [prova indagare 12] Cerco l’ultima pesata della notte nel libro di Ada. -> pg_sette / pg_tassa
+? [eco] [se ha.sp_matrice | ha.sp_quietanza] «Quanto pesava il carico numero diciassette? Se serve, controlliamo insieme la spesa per il trasporto.» -> pg_sette
+? [colore] «Pago la differenza quando torno. Mi apri il cancello?» -> pg_tassa
+? [colore] [se privilegio=minatore_pietragrigia] Sollevo il fermo della tara come fa chi sale al turno di notte. -> pg_sette
+
+== pg_sette | luogo: pesa | titolo: Il peso delle persone
+Sul foglio non c’è un nome. Una colonna di pesi in entrata, una di pesi in uscita e in mezzo uno spazio per le osservazioni. A margine dell’ultima settimana di lavoro qualcuno ha disegnato sette piccoli cerchi vuoti.
+Ada mette l’indice sul primo.
+Ada: «Qui è entrato Berto. Lo riconosco perché si porta dietro due borracce. Una è di sua figlia, così piccola che non ci stanno due sorsi. Fa finta di averne bisogno perché lei gliela prepara.»
+Ada passa da un cerchio all’altro, ripetendo a memoria i nomi degli altri sei minatori. Sotto l’ultima riga c’è un’ottava pesata in rosso.
+Io: «Aspetta. Questo qui da solo pesa quanto tre uomini.»
+Ada: «Quello è il ferro. L’hanno mandato giù in una cassa. Quando ho tolto la catena ha camminato fino al cancello con le sue gambe.»
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Mi scusi, la cassa ha camminato o il contenuto?»
+[se presente.fenwald & protagonista!=fenwald] Ada: «Il contenuto. La cassa l’ho presa io per le lenzuola.»
+! pg_ferro=1
+? [colore] «Ti ricordi se obbediva a un ordine?» -> resta
+  Ada: «L’uomo che l’accompagnava si è messo di là dalla riga gialla. La cosa di ferro l’ha seguito fin lì. Quando lui ha fatto un altro passo si è fermata.»
+? [eco] [animo legge] Le chiedo di firmare il foglio degli assenti. Lo lascio a Livia. -> pg_paese {pg_fiducia+1}
+? [colore] Chiedo di provare il contrappeso. Voglio capire da che parte tira. -> pg_paese
+  Io: «Prova anche tu, Ada. Più spingo sulla trave, più forte spingono da sotto.»
+
+== pg_tassa | luogo: pesa | titolo: La differenza
+Ada gira il registro dalla propria parte e apre lo sportello della gabbia. Prima di chiuderlo controlla che non sporga neppure un lembo di stoffa fra le sbarre.
+Ada: «Prima di pesare, svuota le tasche. Dobbiamo capire che cosa posso tenere come garanzia.»
+La gabbia cigola e scende sotto il livello della strada. Nel muro umido delle fondamenta, all’altezza del ripiano, c’è un foro scavato a colpi di scalpello. Dall’altra parte compare un occhio, poi la punta di un naso.
+Nella: «Se vuoi salire devi dire che hai il permesso di mia zia.»
+Io: «Chi è tua zia?»
+Nella: «Quella che ti sta pesando.»
+La gabbia torna a livello del cortile. Ada batte il tacco sul pavimento di legno.
+Ada: «Nella, quando sali richiudi il pollaio.»
+[se presente.renzo] Renzo si copre la bocca con una mano. Quando la toglie ha ripreso l’espressione di sempre.
+? [colore] «Ho il permesso di tua nipote. Va bene uguale?» -> resta
+  Ada: «Con quello al massimo puoi prendere una mela. A meno che tu non abbia intenzione di restare a cena, nel qual caso puoi prendere anche l’altra.»
+? [eco] [animo bene] [costa 2 monete] Lascio due monete in garanzia per chi avrà bisogno di portare fuori i ferri. -> pg_paese {pg_fiducia+1}
+? [colore] Scendo dalla gabbia e ripasso dalla strada delle case. -> pg_paese
+  Ada richiude il libro senza aver scritto un nome. Appena il cancello si richiude, chiama sottovoce la nipote.
+
+== pg_stalla | luogo: paese | titolo: La campanella del mulo
+Nella stalla i muli sono legati uno lontano dall’altro. Sotto ogni mangiatoia c’è un cerchio di paglia battuta. Il mulo più vecchio continua a camminarci attorno facendo suonare una campanella fessa ogni volta che passa davanti alla porta.
+Un ragazzo gli cammina accanto reggendo una ciotola piena di fave.
+«Le mangia se gliele do mentre cammina. Se lo fermo per mettergli il basto si butta per terra.»
+[se accanto=hilde & presente.hilde] Hilde: «Quello mio zoppica e mi hanno detto di portarlo proprio qui. Adesso vorrei sapere chi è che lo cura.»
+Io: «Aspetta, fallo passare ancora una volta. Ha un solco sulla spalla dove gli stringeva la cinghia. E ogni volta che gira scopre qualcosa di ferro nella paglia.»
+? [colore] «Da quanto cammina così?» -> resta
+  «Dalla notte che è tornato senza carro. Ho provato a portarlo al prato. Ha fatto il giro largo e ha ricominciato qui.»
+? [bivio] [prova sag 12] Prendo le fave e mi metto al suo passo. -> pg_zoccolo / pg_fieno
+? [eco] [se classe=ranger | classe=druido | privilegio=gente_rete] Tolgo il battaglio dalla campana. Provo a fargli sentire il mio passo al posto del suo. -> pg_zoccolo
+? [colore] Scosto la paglia con un forcone restando fuori dal suo giro. -> pg_fieno
+
+== pg_zoccolo | luogo: paese | titolo: Il freno del vagone
+Il mulo rallenta. Per la prima volta da quando il ragazzo ha riempito la ciotola si ferma a mangiare una fava, poi soffia fra le dita in cerca della successiva.
+Da fuori arriva un piccolo applauso. Nell’apertura della porta ci sono tre ragazzi. Uno tiene in mano un pennello per segnare il punto in cui l’animale si è fermato.
+Nella paglia è rimasta la maniglia di un freno, con due denti di misure diverse.
+Io: «Qui dentro ci sono ancora dei fili rossi. Si è strappata la fune che la teneva legata al carro?»
+[se presente.renzo] Renzo: «Dalla parte più corta si tira. Dall’altra si preme. Sul passo ne avevamo di simili.»
+Il ragazzo infila il dente più corto nell’incastro di una ruota di scorta. La ruota si blocca di colpo. Accanto alla mangiatoia c’è una cima nuova, dello stesso rosso dei fili rimasti sulla maniglia.
+! pg_corda=1
+? [colore] «Perché vuoi segnare dov’è rimasto fermo?» -> resta
+  «Per portargli qui la mangiatoia. Se lo sposto e ricomincia mi tocca dormire un’altra notte con la testa sotto il cuscino.»
+? [eco] Mi faccio prestare la maniglia e la cima di ricambio. -> pg_paese {pg_fiducia+1, pg_maniglia=1}
+? [colore] Do al mulo l’ultima fava. Tengo solo la corda del carro e lascio il ferro ai ragazzi. -> pg_paese
+
+== pg_fieno | luogo: paese | titolo: Il passaggio nel fieno
+Il mulo scarta di lato col posteriore e mette uno zoccolo dentro la cesta delle fave. Il ragazzo allunga le braccia per salvarle. Quando riesce a togliergli la cesta dalla zampa è vuota.
+Sotto la paglia è rimasta una vecchia staffa arrugginita. Il mulo ci passa sopra senza nemmeno voltarsi.
+Io: «Guarda dove ha spinto il fieno a forza di girare. C’è una porta lì dietro.»
+Il ragazzo scosta il mucchio col forcone e apre il passaggio da cui portavano la biada al capannone del turno di notte.
+In fondo al corridoio si vede il cartello della miniera. Sul retro hanno appeso una fila di cappotti, tutti della stessa misura, tutti con un numero cucito sulla spalla.
+[se classe=ladro] Io (tra sé): «Con quei passanti larghi posso tenere i ferri abbastanza distanti perché non battano l’uno contro l’altro.»
+? [colore] Controllo le tasche del primo cappotto. -> resta
+  In fondo alla tasca c’è un biglietto di una bambina che chiede al padre di ricordarsi di salutare il mulo. Sotto ha disegnato il mulo col muso grande il doppio del corpo.
+? [eco] Rimetto la staffa al suo posto. Avverto Livia del passaggio per quando ci sarà da far uscire qualcuno. -> pg_paese {pg_visita=nascosta}
+? [colore] Ripulisco il corridoio e torno di fuori. -> pg_paese
+
+== pg_forno | luogo: paese | titolo: L’acqua per il pane
+Livia prende l’acqua da una botte che tiene contro il muro più freddo della casa. Sotto la gronda, dove dovrebbe finire il tubo che raccoglie la pioggia, ha sistemato un imbuto di latta. È abbastanza grande per farci il bagno a un bambino.
+Livia: «Con quella del Verno mi viene il pane grigio. Adesso faccio come mia nonna. Aspetto la pioggia. Se non piove vendo biscotti.»
+Livia spezza una pagnotta piccola e dura che aveva messo da parte. Sotto la crosta intatta una vena nera attraversa tutta la mollica e si divide in rami sempre più sottili.
+[se ha.polvere_nera] Io: «Appoggiala su questa tela. Qui c’è la polvere che ho raccolto alla fontana di Brel. Vedi dove finisce quella e dove cominciano le briciole? Io no.»
+[se presente.hilde] Hilde: «Questa me la porto. Se la metto davanti a quello del pozzo forse si decide a chiudere la pompa.»
+? [colore] «E prima di questa settimana, com’era?» -> resta
+  Livia: «Un puntino qua e là, da un anno buono. Credevo fosse il fondo del forno che perdeva. Ho fatto rifare il piano due volte.»
+? [eco] Riempio una fiala al rubinetto vecchio. Al pozzo voglio poter confrontare i due depositi. -> pg_paese {+pg_saggio}
+? [colore] «Mi insegni a trovare la cisterna se qui salta la luce?» -> pg_paese
+  Livia mostra una corda annodata sotto la grondaia. Seguendola con la mano si arriva fino al rubinetto della botte.
+
+== pg_nome | luogo: paese | titolo: La lista delle partenze
+Nell’androne della pesa c’è una rastrelliera di tavolette di legno. Per ogni persona che prende il carro si sposta una tavoletta dal lato della montagna a quello del mare. Quando arriva la ricevuta di chi ha fatto l’ultima parte del viaggio, la tavoletta torna al suo posto.
+Ada: «Se cerchi qualcuno non guardare in alto. Lì tengo quelli che sono arrivati e mi devono ancora il prezzo del passaggio.»
+Io: «E gli altri?»
+Ada indica una scatola chiusa con un laccio di cuoio.
+Ada: «Quelli avrei bisogno anch’io che qualcuno li cercasse. Sai scrivere il tuo nome?»
+Io: «{nome}. Vuoi anche l’indirizzo dove mi fermo a Brel?»
+Ada: «Se ti dispiace metterlo per iscritto me lo dici a voce. Qui c’è chi i fogli li compra.»
+[se sp_pegno=privato & al_molo=tessa] Io (tra sé): «A Brel Tessa ha cucito il mio messaggio nella fodera del grembiule. Meglio lasciare anche qui solo il nome.»
+[se sp_pegno=privato & al_molo=figli] Io (tra sé): «A Brel il figlio di Tessa tiene il mio messaggio nella fodera del berretto. Meglio lasciare anche qui solo il nome.»
+[se background=personalizzato] [adatta] Io (tra sé): «È strano vedere il mio nome sotto quelli di tanta gente che ha preso la mia stessa strada.»
+! +pg_passaggio
+? [eco] [animo legge] «Mi faccio dare una firma a ogni fermata. Poi ti mando il foglio indietro.» -> pg_paese {pg_compito=firme}
+? [eco] «Comincio da chi è sparito fra una sosta e l’altra. In miniera ci sarà qualcuno che se lo ricorda.» -> pg_paese {pg_compito=ricerca}
+? [eco] [animo bene] «Per adesso mi impegno ad accompagnare chi torna dalla miniera. Gli altri li cerchiamo insieme.» -> pg_paese {pg_compito=scorta}

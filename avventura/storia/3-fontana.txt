@@ -1,0 +1,454 @@
+// Il rintocco, la fontana e quello che resta quando finisce.
+
+== rintocco | luogo: piazza | titolo: Il primo rintocco | perla
+Sul bordo della fontana Tessa Ago interrompe il rammendo. L’ago che ha appena posato sulla pietra si è messo a girare. Tessa lo ferma fra due dita. Quando lo lascia andare, la punta descrive lentamente un altro mezzo giro e si ferma in direzione del mare.
+
+Al banco dell’oste i bicchieri vibrano così forte che scivolano sul canovaccio bagnato. Il primo della fila si rompe sul selciato. Prima che Bastiano possa afferrare gli altri, un rintocco lungo e profondo riempie la piazza. Un cane si rifugia sotto un carro.
+[se proprio & protagonista=campana] Io (tra sé): «È la nota che ho sentito prima delle cinque. Ora so che la sentono anche gli altri.»
+[se proprio & protagonista=corsia] Io (tra sé): «Anche all’ospizio il vetro è su un ripiano sopra i letti. Spero che qualcuno lo tolga di lì.»
+[se proprio & protagonista=miniera] Io (tra sé): «Quella manica che spunta dal carro… Per un momento ho creduto che fosse Neri.»
+[se proprio & protagonista=tetti] Io (tra sé): «Quando l’ago gira, guardo verso il cortile. La rete tagliata è ancora appesa a un chiodo.»
+[se proprio & protagonista=carico] Io (tra sé): «Fra i banchi che si svuotano cerco quello delle ostriche. Il secchio è sparito.»
+[se proprio & protagonista=commilitone] Io (tra sé): «Sono già passate le dieci. Davanti alla porta vedo la sedia di Lupo rovesciata.»
+[se ronzio=mare] Io (tra sé): «Il rintocco è durato quattordici secondi. Tanto quanto la deviazione del filo.»
+[se ronzio=orecchio] Io (tra sé): «È il brusio della maniglia. Ora lo sento in tutta la piazza.»
+[se bicchieri=1] Io (tra sé): «Mi giro prima degli altri. Mi aspettavo di sentire il mio nome.»
+
+Per un istante dalla fontana non cade più una goccia. Nella vasca sale una nuvola di fango grigio e, in mezzo al fango, spunta una mano. Le dita si aggrappano alla pietra proprio dove Tessa tiene il piede.
+[se protagonista!=fenwald & !presente.fenwald] Fenwald: «È lo stesso suono che ho sentito alla porta del magazzino delle reti. Mi faccia passare, vorrei capire da dove viene.»
+[se protagonista!=sera & !presente.sera] Sera: «Mi aiuta ad allontanare la gente? Sono troppo vicini alla vasca.»
+[se protagonista!=pizzik & !presente.pizzik] Pizzik: «Da questa parte! Dietro la vasca ci sono ancora dei bambini!»
+[se classe!=ladro & classe!=chierico & !presente.hilde & (protagonista=sera | protagonista=fenwald | protagonista=pizzik) & !presente.kaelos] Hilde: «Ti copro io le spalle. Se qualcuno si fa male ho qui le bende.»
+[se (classe=ladro | classe=chierico) & !presente.renzo & (protagonista=sera | protagonista=fenwald | protagonista=pizzik) & !presente.kaelos] Renzo: «Vai avanti, ti tengo libero il passaggio.»
+[se classe!=ladro & classe!=chierico & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos)] Hilde: «Voi andate alla vasca. Io porto i bambini dietro i carri e resto con loro.»
+[se (classe=ladro | classe=chierico) & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos)] Renzo: «Voi andate alla vasca. Io porto i bambini dietro i carri e resto con loro.»
+[se privilegio=campanaro] Io (tra sé): «La nota dura anche quando il vetro si rompe. Provo a seguirla a bocca chiusa e mi vibra il naso.»
+[se privilegio=mandriano] Io (tra sé): «Il cane ha la coda fra le gambe, ma tiene il muso fuori da sotto il carro. Seguo il suo sguardo fino all’acqua.»
+? [colore] [se privilegio=soldato] «Ai lati dei carri! Lasciate libero il centro!» -> resta
+  Due carrettieri spostano le stanghe e in mezzo alla piazza si apre un passaggio.
+? [eco] [animo bene] [se privilegio=imbiancatetti] Salgo sulla traversa di un carro e cerco il gatto del cordaio fra i comignoli. -> resta {gatto=1}
+  Io: «È sul campanile! Lasciatelo dov’è, lassù sta meglio di noi.»
+? [eco] [se classe!=ladro & classe!=chierico] Grido «Via dalla vasca!» per far scappare chi è più vicino. Gli annegati verranno da me. -> fontana {primo=voce, entra fenwald, entra sera, entra pizzik, entra hilde}
+  Metà della piazza obbedisce. L’altra metà si volta a vedere chi ha gridato.
+? [eco] [se classe=ladro | classe=chierico] Grido «Via dalla vasca!» per far scappare chi è più vicino. Gli annegati verranno da me. -> fontana {primo=voce, entra fenwald, entra sera, entra pizzik, entra renzo}
+  Metà della piazza obbedisce. L’altra metà si volta a vedere chi ha gridato.
+? [eco] [se classe!=ladro & classe!=chierico] Mando ogni compagno accanto a una persona diversa, cominciando dalle più esposte. -> fontana {primo=conto, entra fenwald, entra sera, entra pizzik, entra hilde}
+  Io (tra sé): «Vicino alla vasca ne conto sette, tutti separati. Gli altri figli e nipoti sono già dietro i carri.»
+? [eco] [se classe=ladro | classe=chierico] Mando ogni compagno accanto a una persona diversa, cominciando dalle più esposte. -> fontana {primo=conto, entra fenwald, entra sera, entra pizzik, entra renzo}
+  Io (tra sé): «Vicino alla vasca ne conto sette, tutti separati. Gli altri figli e nipoti sono già dietro i carri.»
+? [eco] [se classe!=ladro & classe!=chierico] Sfodero le armi e li attacco mentre si arrampicano sul bordo della vasca. -> fontana {primo=armi, entra fenwald, entra sera, entra pizzik, entra hilde}
+  Io (tra sé): «Sento dei passi anche al mio fianco.»
+? [eco] [se classe=ladro | classe=chierico] Sfodero le armi e li attacco mentre si arrampicano sul bordo della vasca. -> fontana {primo=armi, entra fenwald, entra sera, entra pizzik, entra renzo}
+  Io (tra sé): «Sento dei passi anche al mio fianco.»
+? [colore] [se protagonista=fenwald] Annoto l’ora esatta. -> resta
+  Io (tra sé): «Le dieci e sette. Mi trema la matita. La mano è ferma.»
+? [colore] [se protagonista=sera] Dico il nome di Santa Maren. -> resta
+  Io: «Santa Maren.»
+  L’acqua si solleva nel mezzo della vasca.
+? [colore] [se classe=guerriero] Guardo dove metterei dieci uomini, se li avessi. -> resta
+  Io (tra sé): «Due al vicolo, tre ai banchi, il resto davanti alla vasca. Tre si muovono già da quella parte.»
+? [colore] [se classe=ladro] Guardo da che parte si scappa. -> resta
+  Io (tra sé): «Venti passi al vicolo del cordaio. È libero e asciutto.»
+? [colore] [se protagonista=kaelos] Guardo i bordi della fontana prima di muovermi. -> resta
+  Io (tra sé): «Stamattina, quando ho ascoltato l’acqua, non si muoveva niente. Dieci giorni di silenzio e adesso spunta una mano.»
+
+== fontana | luogo: piazza | titolo: La fontana
+[se ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos)] ! esce hilde
+[se ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos)] ! esce renzo
+Due figure si issano sul bordo della vasca e scavalcano la sponda. Indossano abiti come se ne portavano tre secoli fa, abbottonati fino al collo. Dalle maniche cola acqua a fiotti. Qualcuno grida ed entrambe si voltano di scatto verso la voce.
+@battaglia fontana -> vinta: fontana_dopo | persa: fontana_persa
+
+== fontana_dopo | luogo: piazza | titolo: Dopo il rintocco | memorabile | evento: fontana
+// Chi manca e chi resta. Ogni riga ha la condizione intera: non conta l’ordine.
+[se ((protagonista=sera & salvata.tessa!=sera & salvata.tessa!=no) | (protagonista=fenwald & salvata.tessa!=fenwald & salvata.tessa!=no) | (protagonista=pizzik & salvata.tessa!=pizzik & salvata.tessa!=no) | (protagonista=kaelos & salvata.tessa!=kaelos & salvata.tessa!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.tessa=sera | salvata.tessa=fenwald | salvata.tessa=pizzik | salvata.tessa=hilde | salvata.tessa=renzo | salvata.tessa=kaelos))) | ((protagonista=sera & salvata.elio!=sera & salvata.elio!=no) | (protagonista=fenwald & salvata.elio!=fenwald & salvata.elio!=no) | (protagonista=pizzik & salvata.elio!=pizzik & salvata.elio!=no) | (protagonista=kaelos & salvata.elio!=kaelos & salvata.elio!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.elio=sera | salvata.elio=fenwald | salvata.elio=pizzik | salvata.elio=hilde | salvata.elio=renzo | salvata.elio=kaelos)))] ! da_tessa=altri
+[se ((protagonista=sera & salvata.tessa=sera) | (protagonista=fenwald & salvata.tessa=fenwald) | (protagonista=pizzik & salvata.tessa=pizzik) | (protagonista=kaelos & salvata.tessa=kaelos) | (salvata.tessa!=no & salvata.tessa!=sera & salvata.tessa!=fenwald & salvata.tessa!=pizzik & salvata.tessa!=hilde & salvata.tessa!=renzo & salvata.tessa!=kaelos)) | ((protagonista=sera & salvata.elio=sera) | (protagonista=fenwald & salvata.elio=fenwald) | (protagonista=pizzik & salvata.elio=pizzik) | (protagonista=kaelos & salvata.elio=kaelos) | (salvata.elio!=no & salvata.elio!=sera & salvata.elio!=fenwald & salvata.elio!=pizzik & salvata.elio!=hilde & salvata.elio!=renzo & salvata.elio!=kaelos))] ! da_tessa=io
+[se bambini_morti=0 & morti>=1] ! perdita=adulto
+[se bimbo.tessa=morto & sorte.tessa!=morta] ! perdita=bambino, casa=tessa
+[se bimbo.tessa=morto & sorte.tessa=morta] ! perdita=tutti, casa=tessa
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio!=morta] ! perdita=bambino, casa=cordaio
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio=morta] ! perdita=tutti, casa=cordaio
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia!=morta] ! perdita=bambino, casa=fornaia
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia=morta] ! perdita=tutti, casa=fornaia
+[se bambini_morti=0 & sorte.tessa=morta] ! casa=tessa
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio=morta] ! casa=cordaio
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia=morta] ! casa=fornaia
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia!=morta & sorte.pescatore=morta] ! casa=pescatore
+[se sorte.tessa=morta | bimbo.tessa=morto] ! al_molo=figli
+[se bimbo.tessa=morto & sorte.tessa!=morta & ((protagonista=sera & salvata.tessa=sera) | (protagonista=fenwald & salvata.tessa=fenwald) | (protagonista=pizzik & salvata.tessa=pizzik) | (protagonista=kaelos & salvata.tessa=kaelos) | (salvata.tessa!=no & salvata.tessa!=sera & salvata.tessa!=fenwald & salvata.tessa!=pizzik & salvata.tessa!=hilde & salvata.tessa!=renzo & salvata.tessa!=kaelos))] ! scampato=io
+[se bimbo.tessa=morto & sorte.tessa!=morta & ((protagonista=sera & salvata.tessa!=sera & salvata.tessa!=no) | (protagonista=fenwald & salvata.tessa!=fenwald & salvata.tessa!=no) | (protagonista=pizzik & salvata.tessa!=pizzik & salvata.tessa!=no) | (protagonista=kaelos & salvata.tessa!=kaelos & salvata.tessa!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.tessa=sera | salvata.tessa=fenwald | salvata.tessa=pizzik | salvata.tessa=hilde | salvata.tessa=renzo | salvata.tessa=kaelos)))] ! scampato=altri
+[se bambini_morti=0 & sorte.tessa=morta & ((protagonista=sera & salvata.elio=sera) | (protagonista=fenwald & salvata.elio=fenwald) | (protagonista=pizzik & salvata.elio=pizzik) | (protagonista=kaelos & salvata.elio=kaelos) | (salvata.elio!=no & salvata.elio!=sera & salvata.elio!=fenwald & salvata.elio!=pizzik & salvata.elio!=hilde & salvata.elio!=renzo & salvata.elio!=kaelos))] ! scampato=io
+[se bambini_morti=0 & sorte.tessa=morta & ((protagonista=sera & salvata.elio!=sera & salvata.elio!=no) | (protagonista=fenwald & salvata.elio!=fenwald & salvata.elio!=no) | (protagonista=pizzik & salvata.elio!=pizzik & salvata.elio!=no) | (protagonista=kaelos & salvata.elio!=kaelos & salvata.elio!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.elio=sera | salvata.elio=fenwald | salvata.elio=pizzik | salvata.elio=hilde | salvata.elio=renzo | salvata.elio=kaelos)))] ! scampato=altri
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio!=morta & ((protagonista=sera & salvata.cordaio=sera) | (protagonista=fenwald & salvata.cordaio=fenwald) | (protagonista=pizzik & salvata.cordaio=pizzik) | (protagonista=kaelos & salvata.cordaio=kaelos) | (salvata.cordaio!=no & salvata.cordaio!=sera & salvata.cordaio!=fenwald & salvata.cordaio!=pizzik & salvata.cordaio!=hilde & salvata.cordaio!=renzo & salvata.cordaio!=kaelos))] ! scampato=io
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio!=morta & ((protagonista=sera & salvata.cordaio!=sera & salvata.cordaio!=no) | (protagonista=fenwald & salvata.cordaio!=fenwald & salvata.cordaio!=no) | (protagonista=pizzik & salvata.cordaio!=pizzik & salvata.cordaio!=no) | (protagonista=kaelos & salvata.cordaio!=kaelos & salvata.cordaio!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.cordaio=sera | salvata.cordaio=fenwald | salvata.cordaio=pizzik | salvata.cordaio=hilde | salvata.cordaio=renzo | salvata.cordaio=kaelos)))] ! scampato=altri
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio=morta & ((protagonista=sera & salvata.lina=sera) | (protagonista=fenwald & salvata.lina=fenwald) | (protagonista=pizzik & salvata.lina=pizzik) | (protagonista=kaelos & salvata.lina=kaelos) | (salvata.lina!=no & salvata.lina!=sera & salvata.lina!=fenwald & salvata.lina!=pizzik & salvata.lina!=hilde & salvata.lina!=renzo & salvata.lina!=kaelos))] ! scampato=io
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio=morta & ((protagonista=sera & salvata.lina!=sera & salvata.lina!=no) | (protagonista=fenwald & salvata.lina!=fenwald & salvata.lina!=no) | (protagonista=pizzik & salvata.lina!=pizzik & salvata.lina!=no) | (protagonista=kaelos & salvata.lina!=kaelos & salvata.lina!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.lina=sera | salvata.lina=fenwald | salvata.lina=pizzik | salvata.lina=hilde | salvata.lina=renzo | salvata.lina=kaelos)))] ! scampato=altri
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia!=morta & ((protagonista=sera & salvata.fornaia=sera) | (protagonista=fenwald & salvata.fornaia=fenwald) | (protagonista=pizzik & salvata.fornaia=pizzik) | (protagonista=kaelos & salvata.fornaia=kaelos) | (salvata.fornaia!=no & salvata.fornaia!=sera & salvata.fornaia!=fenwald & salvata.fornaia!=pizzik & salvata.fornaia!=hilde & salvata.fornaia!=renzo & salvata.fornaia!=kaelos))] ! scampato=io
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia!=morta & ((protagonista=sera & salvata.fornaia!=sera & salvata.fornaia!=no) | (protagonista=fenwald & salvata.fornaia!=fenwald & salvata.fornaia!=no) | (protagonista=pizzik & salvata.fornaia!=pizzik & salvata.fornaia!=no) | (protagonista=kaelos & salvata.fornaia!=kaelos & salvata.fornaia!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.fornaia=sera | salvata.fornaia=fenwald | salvata.fornaia=pizzik | salvata.fornaia=hilde | salvata.fornaia=renzo | salvata.fornaia=kaelos)))] ! scampato=altri
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia=morta & ((protagonista=sera & salvata.tito=sera) | (protagonista=fenwald & salvata.tito=fenwald) | (protagonista=pizzik & salvata.tito=pizzik) | (protagonista=kaelos & salvata.tito=kaelos) | (salvata.tito!=no & salvata.tito!=sera & salvata.tito!=fenwald & salvata.tito!=pizzik & salvata.tito!=hilde & salvata.tito!=renzo & salvata.tito!=kaelos))] ! scampato=io
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia=morta & ((protagonista=sera & salvata.tito!=sera & salvata.tito!=no) | (protagonista=fenwald & salvata.tito!=fenwald & salvata.tito!=no) | (protagonista=pizzik & salvata.tito!=pizzik & salvata.tito!=no) | (protagonista=kaelos & salvata.tito!=kaelos & salvata.tito!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.tito=sera | salvata.tito=fenwald | salvata.tito=pizzik | salvata.tito=hilde | salvata.tito=renzo | salvata.tito=kaelos)))] ! scampato=altri
+[se (protagonista=sera & salvata.pescatore=sera) | (protagonista=fenwald & salvata.pescatore=fenwald) | (protagonista=pizzik & salvata.pescatore=pizzik) | (protagonista=kaelos & salvata.pescatore=kaelos) | (salvata.pescatore!=no & salvata.pescatore!=sera & salvata.pescatore!=fenwald & salvata.pescatore!=pizzik & salvata.pescatore!=hilde & salvata.pescatore!=renzo & salvata.pescatore!=kaelos)] ! da_pescatore=io
+[se classe!=ladro & classe!=chierico & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos)] ! entra hilde
+[se (classe=ladro | classe=chierico) & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos)] ! entra renzo
+Quando l’ultimo annegato cade sul selciato, l’acqua ricomincia a gocciolare nella vasca. La prima striscia di acqua limpida compare lungo il bordo, poi si allarga fino al centro. In mezzo galleggia una pera.
+[se salve=4 & !(salvata.tessa=no & salvata.cordaio=no & salvata.fornaia=no & salvata.pescatore=no & salvata.elio=no & salvata.lina=no & salvata.tito=no) & perdita=no] Intorno alla fontana la gente si conta due volte per essere sicura. Ci sono tutti.
+[se perdita=no & ferite>=1 & ferite<=2 & !(salvata.tessa=no & salvata.cordaio=no & salvata.fornaia=no & salvata.pescatore=no & salvata.elio=no & salvata.lina=no & salvata.tito=no)] La gente cerca i propri familiari. Qualcuno comincia a piangere quando li vede arrivare.
+[se perdita=no & salvata.tessa=no & salvata.cordaio=no & salvata.fornaia=no & salvata.pescatore=no & salvata.elio=no & salvata.lina=no & salvata.tito=no] Le famiglie si sono salvate da sole, dietro i carri e sotto i banchi. Adesso guardano la vasca da lì, senza uscire.
+[se ferite=1 & (sorte.tessa=ferita | sorte.fornaia=ferita)] Staccano un’imposta da una bottega per trasportare chi è ferito.
+[se ferite=1 & (sorte.cordaio=ferita | sorte.pescatore=ferita)] Qualcuno è rimasto a terra con un braccio rotto. Lo portano via su un’imposta, e lui dà indicazioni ai portatori.
+[se ferite=2] Staccano due imposte dalle botteghe per trasportare i feriti.
+[se ferite=3] Staccano tre imposte dalle botteghe per trasportare i feriti.
+[se ferite=4] Le imposte dei negozi servono da barelle. Ne staccano quattro, e il cartolaio resta senza.
+[se ferite>=2] Mentre passano le barelle, i feriti indicano i forestieri e raccontano a chi li porta cosa hanno visto fare a ciascuno.
+
+[se bambini_morti>=1] Dal fondo della piazza una voce chiama un nome. Lo chiama ancora una volta, poi smette. Anche ai banchi più lontani hanno capito. Nessuno guarda più la vasca.
+
+
+[se classe!=ladro & classe!=chierico & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos) & bambini_morti=0] Hilde esce da dietro i carri con un bambino per mano e altri due attaccati al grembiule. Cerca subito con gli occhi chi ha bisogno di una fasciatura.
+[se classe!=ladro & classe!=chierico & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos) & bambini_morti>=1] Hilde esce da dietro i carri coi bambini. Li riaccompagna dai genitori uno alla volta. Stavolta, mentre li conta, le si muovono appena le labbra.
+[se (classe=ladro | classe=chierico) & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos) & bambini_morti=0] Renzo esce da dietro i carri con un bambino in braccio e altri due attaccati al mantello. Cerca fra la gente della fontana chi ha bisogno di soccorso.
+[se (classe=ladro | classe=chierico) & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos) & bambini_morti>=1] Renzo prende per mano i bambini che erano dietro i carri e li riporta ai genitori, uno per uno. Ogni volta che ne consegna uno chiude un dito della mano libera.
+[se caduto.hilde & presente.hilde & bambini_morti=0] Hilde si rimette in piedi da sola e proibisce a chiunque di commentare.
+[se caduto.sera & presente.sera] Sera è in piedi, appoggiata al bordo della vasca. Sta chiedendo a tutti se stanno bene.
+[se caduto.fenwald & presente.fenwald] Fenwald riapre gli occhi, chiede l’ora e la segna sul polsino.
+[se caduto.pizzik & presente.pizzik & bambini_morti=0] Pizzik giura che era una finta. Continua a sostenerlo anche da seduto, massaggiandosi la testa.
+[se caduto.renzo & presente.renzo & bambini_morti=0] Renzo si rialza dicendo che era inciampato. Il segno sulla fronte ha la forma del bordo della fontana.
+[se caduto.kaelos & presente.kaelos] Kaelos controlla la custodia delle mappe prima di alzarsi. Ringrazia con un cenno e non aggiunge altro.
+[se scommessa=primo & perdita=no] Bastiano attraversa i cocci con una moneta in mano.
+[se scommessa=primo & perdita=no] Bastiano (di malavoglia): «È caduto il primo della fila. Ecco la moneta.»
+[se scommessa=primo & perdita=no] ! monete+1
+[se scommessa=ultimo & perdita=no] Bastiano si china sui cocci. L’ultimo bicchiere è ancora in piedi, da solo, in fondo al banco. Bastiano tende la mano per riscuotere.
+[se scommessa=ultimo & perdita=no] ! monete-1
+? [eco] [animo bene] Vado a vedere chi ha bisogno di aiuto tra le famiglie. -> famiglie {dopo=vivi}
+? [eco] [animo bene] Mi metto fra gli annegati a terra e le famiglie. Se uno si rialza, lo vedo subito. -> famiglie {dopo=morti}
+? [colore] Mi siedo per terra dove sono. -> famiglie
+  [se bambini_morti=0] Io (tra sé): «Potevo anche scegliere un posto asciutto. Adesso però chi si alza più?»
+? [colore] [se ha.dote_creditore & bambini_morti=0] [costa pozzo] Immergo due dita nella vasca e ascolto l’ultima frase detta qui vicino. -> resta
+  Io (tra sé): «“Lasciami, che la pera è mia.” Un bambino. L’ha detto un attimo prima del rintocco.»
+? [colore] [se classe=ladro] Controllo di avere ancora tutto in tasca. -> resta
+  [se bambini_morti=0] Io (tra sé): «C’è tutto. E questo cucchiaio quando l’ho preso?»
+
+== famiglie | luogo: piazza | titolo: Le quattro famiglie | perla
+
+[se perdita=no] Nico sbuca da sotto un banco e si butta contro il grembiule di Tessa. Lei gli gira il colletto per vedere quanto si è scucito.
+[se perdita=no] Tessa: «Guarda un po’ dove ha ceduto. E sì che lì ci avevo dato due passate.»
+
+[se perdita=no] Il cordaio e Lina si cercano ai due capi della stessa fila di banchi. Quando si incontrano lui le spiega che stava per intervenire. Lina gli chiede se per favore può smettere di stringerla così forte.
+
+[se perdita=no & !(salvata.fornaia=no & salvata.tito=no)] La fornaia riconosce Tito da dietro, per la farina che ha sui calzoni. Lo abbraccia e poi dà da distribuire il pane a lui e agli altri nipoti. «Tito, quello che hai morso lo tieni tu.»
+
+[se casa=tessa & perdita=bambino] Tessa ha l’ago in mano. Uno dei figli le porge il filo e lei gli chiede di andare a prendere Nico. Il ragazzo resta dov’è.
+[se casa=tessa & perdita=bambino] Tessa: «Lo so, lo so. È che se mi serve il filo chiamo sempre lui.»
+[se casa=tessa & perdita=bambino] Si copre la bocca col grembiule e si piega sulle ginocchia.
+
+[se casa=tessa & perdita=bambino & scampato=io] Tessa: «Mi ricordo che mi ha preso per il grembiule. Perché ha preso me? Non lo vedeva Nico?»
+
+[se casa=cordaio & perdita=bambino] Il cordaio fa un nodo in fondo alla gomena. Lo disfa coi denti e lo rifà nello stesso punto. «Era questo che non riusciva a fare Lina.» La moglie aspetta che finisca. Quando lui ricomincia, gli leva la corda di mano e lo accompagna a casa.
+
+[se casa=cordaio & perdita=bambino & scampato=io] Il cordaio guarda {nome}. «È lei che mi ha tirato via. Perché ha preso me e non Lina?»
+
+[se casa=fornaia & perdita=bambino] La fornaia taglia il pane per i nipoti. Quando hanno avuto tutti la loro parte, le resta in mano una fetta. «A Tito piace il fondo del filone. Glielo tengo sempre.» Si siede sulla cesta rovesciata e piange con la fetta in mano.
+
+[se casa=fornaia & perdita=bambino & scampato=io] La fornaia riconosce {nome}. «Quando mi ha preso per il braccio, Tito era ancora in piazza. Perché non ha preso lui?»
+
+[se casa=tessa & perdita=tutti] Dei quattro fratelli ne restano tre. Un vicino chiede dove deve portare la rete di Tessa. Il maggiore si volta per chiedere a sua volta, poi risponde che va bene a casa. Per strada il più piccolo gli cammina così vicino che ogni tanto gli pesta un piede.
+
+[se casa=cordaio & perdita=tutti] La moglie del cordaio conta le chiavi e ne sfila una dal mazzo. «Mi chiude lei il banco? Devo mettere a letto gli altri figli.» Il vicino prende la chiave. Sotto il banco trova lo spago di Lina e lo avvolge sulla gomena del padre.
+
+[se casa=fornaia & perdita=tutti] Uno dei nipoti della fornaia dice che a casa la chiave la teneva la nonna e Tito sapeva dove. Bastiano chiede chi c’è ad aspettarli. Si guardano fra loro.
+[se casa=fornaia & perdita=tutti] Bastiano: «Allora venite a dormire da me. Per la chiave ci pensiamo domani.»
+
+[se bambini_morti=2 & bimbo.fornaia=salvo] Anche a casa del cordaio stasera mancherà Lina.
+[se bambini_morti=2 & bimbo.fornaia=morto] Anche a casa della fornaia stasera mancherà Tito.
+[se bambini_morti=3] Anche a casa del cordaio e a casa della fornaia preparano la cena senza Lina e senza Tito.
+
+[se sorte.tessa=morta & bimbo.tessa=salvo] I quattro figli di Tessa si sono seduti insieme. Nico tiene il rocchetto della madre e il più piccolo gli regge il capo del filo. Il maggiore raccoglie il rammendo dalla vasca. «Dove lo mettiamo?» Nico fa un po’ di posto sulle ginocchia.
+
+[se casa=tessa & perdita=adulto & scampato=io] Nico si rivolge a {nome}. «Quando mi ha portato via lei, mamma era rimasta indietro. Credevo che ci raggiungesse al banco.»
+
+[se sorte.cordaio=morta & bimbo.cordaio=salvo] Lina vuole portare a casa la gomena del padre. Riesce a sollevarne un giro, poi un altro. Al terzo le scivolano tutti e due. La madre se la carica sulla spalla e le lascia in mano il capo. Aspetta che sia Lina a partire.
+
+[se casa=cordaio & perdita=adulto & scampato=io] Lina indica a {nome} il vicolo. «Mi ha portata fin là, si ricorda? Papà era rimasto indietro. Continuavo a girarmi per vedere se arrivava.»
+
+[se sorte.fornaia=morta & bimbo.fornaia=salvo] Tito vuole accendere lui il forno della nonna. Per quanto si alzi sulle punte non arriva al chiavistello. Bastiano lo solleva. Tito apre lo sportello e guarda dentro per un po’. «Adesso mi può mettere giù.»
+
+[se casa=fornaia & perdita=adulto & scampato=io] Tito si avvicina a {nome}. «Quando mi ha preso in braccio lei, la nonna era rimasta indietro. Le tenevo il posto vicino a me.»
+
+[se da_tessa=io & sorte.tessa!=morta & perdita!=no & bimbo.tessa=salvo] Tessa mette i quattro figli in fila per altezza. Anche se li ha già contati, li conta un’altra volta.
+[se da_tessa=io & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «Se le si strappa qualcosa, me lo porti. Anche fra dieci anni, per quel che ha fatto oggi.»
+[se da_tessa=altri & salvata.tessa=pizzik & presente.pizzik & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa tiene Pizzik per una spalla per farlo stare fermo mentre gli ricuce il panciotto senza farglielo togliere.
+[se da_tessa=altri & salvata.tessa=pizzik & presente.pizzik & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «Pizzik mi ha presa per un orecchio e mi ha tirata via dalla vasca. Guardi com’è conciato il panciotto.»
+[se da_tessa=altri & salvata.tessa=pizzik & !presente.pizzik & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa stringe fra le mani il panciotto di Pizzik. Continua a raccontare a chi passa come il goblin l’abbia tirata via dalla vasca.
+[se da_tessa=altri & salvata.tessa!=pizzik & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «Uno dei vostri è arrivato in tempo. I colletti li rifaccio volentieri.»
+[se da_tessa=nessuno & sorte.tessa!=morta & bimbo.tessa=salvo] I figli di Tessa si sono messi in salvo da soli. Il più piccolo zoppica. Tessa fa un cenno di saluto, l’ago stretto fra i denti.
+[se segno.rete & da_tessa!=nessuno & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «Dopo sono tornati a darmi una mano con la rete. Era da una settimana che non ci prendevamo niente.»
+
+[se salvata.cordaio=pizzik & protagonista!=pizzik & sorte.cordaio!=morta & bimbo.cordaio=salvo] Il cordaio racconta di essere stato spinto in un vicolo da un goblin che contava ad alta voce quanto gli sarebbe costato.
+[se salvata.cordaio=kaelos & protagonista!=kaelos & sorte.cordaio!=morta & bimbo.cordaio=salvo] Il cordaio giura che il dragonide con una mano gli indicava il vicolo e con l’altra contava i passi che gli mancavano.
+[se salvata.cordaio=no & gatto=1 & sorte.cordaio=salva & bimbo.cordaio=salvo] In cima al campanile spunta la coda del gatto. Il cordaio è già pronto con la scala, ma la moglie gliela sfila di mano prima che metta il piede sul primo piolo.
+[se salvata.cordaio=no & gatto=0 & sorte.cordaio!=morta & bimbo.cordaio=salvo] Il cordaio cerca il gatto con la voce rotta. La moglie, seduta su un barile, gli ricorda che il gatto è stato l’unico ad accorgersi in tempo di quello che stava succedendo.
+[se perdita!=no & salvata.fornaia!=no & sorte.fornaia!=morta & bimbo.fornaia=salvo] La fornaia distribuisce pane ai nipoti, che non hanno fame, e poi a chiunque passi.
+[se salvata.fornaia=no & salvata.tito=no & sorte.fornaia!=morta & bimbo.fornaia=salvo] La fornaia ha perso la cesta e il grembiule. Per cinque minuti ha cercato anche il nipote, che nel frattempo si era nascosto nel forno spento.
+[se da_pescatore=io & sorte.pescatore=salva] Io (tra sé): «Il vecchio pescatore mi fa segno. Sta ancora arrotolando la lenza.»
+[se salvata.pescatore=no & sorte.pescatore=salva] Il vecchio pescatore non si è mai mosso dal suo sgabello. Ha un livido e la lenza ancora in acqua.
+? [eco] [se (salvata.fornaia!=no | (perdita=no & salvata.tito!=no)) & sorte.fornaia!=morta & bimbo.fornaia=salvo] Accetto il pane. -> indizi {pane=1}
+  Io (tra sé): «È ancora caldo. Lo tengo sotto il braccio.»
+? [eco] [animo bene] [se salvata.cordaio=no & gatto=0 & sorte.cordaio!=morta & bimbo.cordaio=salvo] Do una mano a cercare il gatto. -> indizi {gatto=1}
+  Io: «Il gatto è sul campanile. Guarda il mare. Muove solo la punta della coda.»
+? [colore] [animo bene] [se da_tessa=io & sorte.tessa!=morta & bimbo.tessa=salvo] «Tessa, per quello che è successo alla vasca non mi deve niente.» -> resta
+  Tessa: «Lo faccio volentieri. Mi porti il vestito quando le cede una manica.»
+? [colore] [se da_tessa=nessuno & sorte.tessa!=morta & bimbo.tessa=salvo] «Tessa, mi dispiace che il più piccolo si sia fatto male.» -> resta
+  Tessa: «Domenica c’è il ballo. Vediamo se per sabato riesco a fargli tenere quel piede alzato un po’.»
+? [colore] [se ferite>=1] «Dove portano i feriti?» -> resta
+  [se sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «All’ospizio. I letti sono finiti ieri, ma Tea un angolo glielo trova.»
+  [se sorte.tessa=morta | bimbo.tessa=morto] Bastiano: «All’ospizio. I letti sono finiti ieri, ma Tea un angolo glielo trova.»
+? [colore] Mi chino a guardare gli annegati. -> indizi
+
+// Chi perde alla fontana si sveglia all'ospizio e poi torna in piazza.
+== fontana_persa | luogo: ospizio | titolo: Un letto occupato | memorabile | evento: fontana
+! persa_fontana=1
+// Chi manca e chi resta. Ogni riga ha la condizione intera: non conta l’ordine.
+[se ((protagonista=sera & salvata.tessa!=sera & salvata.tessa!=no) | (protagonista=fenwald & salvata.tessa!=fenwald & salvata.tessa!=no) | (protagonista=pizzik & salvata.tessa!=pizzik & salvata.tessa!=no) | (protagonista=kaelos & salvata.tessa!=kaelos & salvata.tessa!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.tessa=sera | salvata.tessa=fenwald | salvata.tessa=pizzik | salvata.tessa=hilde | salvata.tessa=renzo | salvata.tessa=kaelos))) | ((protagonista=sera & salvata.elio!=sera & salvata.elio!=no) | (protagonista=fenwald & salvata.elio!=fenwald & salvata.elio!=no) | (protagonista=pizzik & salvata.elio!=pizzik & salvata.elio!=no) | (protagonista=kaelos & salvata.elio!=kaelos & salvata.elio!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.elio=sera | salvata.elio=fenwald | salvata.elio=pizzik | salvata.elio=hilde | salvata.elio=renzo | salvata.elio=kaelos)))] ! da_tessa=altri
+[se ((protagonista=sera & salvata.tessa=sera) | (protagonista=fenwald & salvata.tessa=fenwald) | (protagonista=pizzik & salvata.tessa=pizzik) | (protagonista=kaelos & salvata.tessa=kaelos) | (salvata.tessa!=no & salvata.tessa!=sera & salvata.tessa!=fenwald & salvata.tessa!=pizzik & salvata.tessa!=hilde & salvata.tessa!=renzo & salvata.tessa!=kaelos)) | ((protagonista=sera & salvata.elio=sera) | (protagonista=fenwald & salvata.elio=fenwald) | (protagonista=pizzik & salvata.elio=pizzik) | (protagonista=kaelos & salvata.elio=kaelos) | (salvata.elio!=no & salvata.elio!=sera & salvata.elio!=fenwald & salvata.elio!=pizzik & salvata.elio!=hilde & salvata.elio!=renzo & salvata.elio!=kaelos))] ! da_tessa=io
+[se bambini_morti=0 & morti>=1] ! perdita=adulto
+[se bimbo.tessa=morto & sorte.tessa!=morta] ! perdita=bambino, casa=tessa
+[se bimbo.tessa=morto & sorte.tessa=morta] ! perdita=tutti, casa=tessa
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio!=morta] ! perdita=bambino, casa=cordaio
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio=morta] ! perdita=tutti, casa=cordaio
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia!=morta] ! perdita=bambino, casa=fornaia
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia=morta] ! perdita=tutti, casa=fornaia
+[se bambini_morti=0 & sorte.tessa=morta] ! casa=tessa
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio=morta] ! casa=cordaio
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia=morta] ! casa=fornaia
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia!=morta & sorte.pescatore=morta] ! casa=pescatore
+[se sorte.tessa=morta | bimbo.tessa=morto] ! al_molo=figli
+[se bimbo.tessa=morto & sorte.tessa!=morta & ((protagonista=sera & salvata.tessa=sera) | (protagonista=fenwald & salvata.tessa=fenwald) | (protagonista=pizzik & salvata.tessa=pizzik) | (protagonista=kaelos & salvata.tessa=kaelos) | (salvata.tessa!=no & salvata.tessa!=sera & salvata.tessa!=fenwald & salvata.tessa!=pizzik & salvata.tessa!=hilde & salvata.tessa!=renzo & salvata.tessa!=kaelos))] ! scampato=io
+[se bimbo.tessa=morto & sorte.tessa!=morta & ((protagonista=sera & salvata.tessa!=sera & salvata.tessa!=no) | (protagonista=fenwald & salvata.tessa!=fenwald & salvata.tessa!=no) | (protagonista=pizzik & salvata.tessa!=pizzik & salvata.tessa!=no) | (protagonista=kaelos & salvata.tessa!=kaelos & salvata.tessa!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.tessa=sera | salvata.tessa=fenwald | salvata.tessa=pizzik | salvata.tessa=hilde | salvata.tessa=renzo | salvata.tessa=kaelos)))] ! scampato=altri
+[se bambini_morti=0 & sorte.tessa=morta & ((protagonista=sera & salvata.elio=sera) | (protagonista=fenwald & salvata.elio=fenwald) | (protagonista=pizzik & salvata.elio=pizzik) | (protagonista=kaelos & salvata.elio=kaelos) | (salvata.elio!=no & salvata.elio!=sera & salvata.elio!=fenwald & salvata.elio!=pizzik & salvata.elio!=hilde & salvata.elio!=renzo & salvata.elio!=kaelos))] ! scampato=io
+[se bambini_morti=0 & sorte.tessa=morta & ((protagonista=sera & salvata.elio!=sera & salvata.elio!=no) | (protagonista=fenwald & salvata.elio!=fenwald & salvata.elio!=no) | (protagonista=pizzik & salvata.elio!=pizzik & salvata.elio!=no) | (protagonista=kaelos & salvata.elio!=kaelos & salvata.elio!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.elio=sera | salvata.elio=fenwald | salvata.elio=pizzik | salvata.elio=hilde | salvata.elio=renzo | salvata.elio=kaelos)))] ! scampato=altri
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio!=morta & ((protagonista=sera & salvata.cordaio=sera) | (protagonista=fenwald & salvata.cordaio=fenwald) | (protagonista=pizzik & salvata.cordaio=pizzik) | (protagonista=kaelos & salvata.cordaio=kaelos) | (salvata.cordaio!=no & salvata.cordaio!=sera & salvata.cordaio!=fenwald & salvata.cordaio!=pizzik & salvata.cordaio!=hilde & salvata.cordaio!=renzo & salvata.cordaio!=kaelos))] ! scampato=io
+[se bimbo.tessa=salvo & bimbo.cordaio=morto & sorte.cordaio!=morta & ((protagonista=sera & salvata.cordaio!=sera & salvata.cordaio!=no) | (protagonista=fenwald & salvata.cordaio!=fenwald & salvata.cordaio!=no) | (protagonista=pizzik & salvata.cordaio!=pizzik & salvata.cordaio!=no) | (protagonista=kaelos & salvata.cordaio!=kaelos & salvata.cordaio!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.cordaio=sera | salvata.cordaio=fenwald | salvata.cordaio=pizzik | salvata.cordaio=hilde | salvata.cordaio=renzo | salvata.cordaio=kaelos)))] ! scampato=altri
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio=morta & ((protagonista=sera & salvata.lina=sera) | (protagonista=fenwald & salvata.lina=fenwald) | (protagonista=pizzik & salvata.lina=pizzik) | (protagonista=kaelos & salvata.lina=kaelos) | (salvata.lina!=no & salvata.lina!=sera & salvata.lina!=fenwald & salvata.lina!=pizzik & salvata.lina!=hilde & salvata.lina!=renzo & salvata.lina!=kaelos))] ! scampato=io
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio=morta & ((protagonista=sera & salvata.lina!=sera & salvata.lina!=no) | (protagonista=fenwald & salvata.lina!=fenwald & salvata.lina!=no) | (protagonista=pizzik & salvata.lina!=pizzik & salvata.lina!=no) | (protagonista=kaelos & salvata.lina!=kaelos & salvata.lina!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.lina=sera | salvata.lina=fenwald | salvata.lina=pizzik | salvata.lina=hilde | salvata.lina=renzo | salvata.lina=kaelos)))] ! scampato=altri
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia!=morta & ((protagonista=sera & salvata.fornaia=sera) | (protagonista=fenwald & salvata.fornaia=fenwald) | (protagonista=pizzik & salvata.fornaia=pizzik) | (protagonista=kaelos & salvata.fornaia=kaelos) | (salvata.fornaia!=no & salvata.fornaia!=sera & salvata.fornaia!=fenwald & salvata.fornaia!=pizzik & salvata.fornaia!=hilde & salvata.fornaia!=renzo & salvata.fornaia!=kaelos))] ! scampato=io
+[se bimbo.tessa=salvo & bimbo.cordaio=salvo & bimbo.fornaia=morto & sorte.fornaia!=morta & ((protagonista=sera & salvata.fornaia!=sera & salvata.fornaia!=no) | (protagonista=fenwald & salvata.fornaia!=fenwald & salvata.fornaia!=no) | (protagonista=pizzik & salvata.fornaia!=pizzik & salvata.fornaia!=no) | (protagonista=kaelos & salvata.fornaia!=kaelos & salvata.fornaia!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.fornaia=sera | salvata.fornaia=fenwald | salvata.fornaia=pizzik | salvata.fornaia=hilde | salvata.fornaia=renzo | salvata.fornaia=kaelos)))] ! scampato=altri
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia=morta & ((protagonista=sera & salvata.tito=sera) | (protagonista=fenwald & salvata.tito=fenwald) | (protagonista=pizzik & salvata.tito=pizzik) | (protagonista=kaelos & salvata.tito=kaelos) | (salvata.tito!=no & salvata.tito!=sera & salvata.tito!=fenwald & salvata.tito!=pizzik & salvata.tito!=hilde & salvata.tito!=renzo & salvata.tito!=kaelos))] ! scampato=io
+[se bambini_morti=0 & sorte.tessa!=morta & sorte.cordaio!=morta & sorte.fornaia=morta & ((protagonista=sera & salvata.tito!=sera & salvata.tito!=no) | (protagonista=fenwald & salvata.tito!=fenwald & salvata.tito!=no) | (protagonista=pizzik & salvata.tito!=pizzik & salvata.tito!=no) | (protagonista=kaelos & salvata.tito!=kaelos & salvata.tito!=no) | (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos & (salvata.tito=sera | salvata.tito=fenwald | salvata.tito=pizzik | salvata.tito=hilde | salvata.tito=renzo | salvata.tito=kaelos)))] ! scampato=altri
+[se (protagonista=sera & salvata.pescatore=sera) | (protagonista=fenwald & salvata.pescatore=fenwald) | (protagonista=pizzik & salvata.pescatore=pizzik) | (protagonista=kaelos & salvata.pescatore=kaelos) | (salvata.pescatore!=no & salvata.pescatore!=sera & salvata.pescatore!=fenwald & salvata.pescatore!=pizzik & salvata.pescatore!=hilde & salvata.pescatore!=renzo & salvata.pescatore!=kaelos)] ! da_pescatore=io
+[se classe!=ladro & classe!=chierico & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos)] ! entra hilde
+[se (classe=ladro | classe=chierico) & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos)] ! entra renzo
+All’ospizio del porto una crepa attraversa il soffitto da una parete all’altra. Sotto, un letto scricchiola.
+Io (tra sé): «L’ultima cosa che ricordo è la fontana. Chi mi ha portato qui? Non riesco neanche a sollevare la testa.»
+[se protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos] Io (tra sé): «Che mal di testa. Devo chiedere se sono usciti tutti dalla piazza.»
+[se protagonista=fenwald] Io (tra sé): «Mi fa male anche solo seguire quella crepa con gli occhi. Quanto tempo è passato?»
+[se protagonista=pizzik] Io (tra sé): «Che botta. Aspetta. La borsa ce l’ho ancora?»
+[se protagonista=kaelos] Io (tra sé): «Prima di perdere i sensi c’era ancora gente in piazza. Quanti sono riusciti a uscire?»
+[se classe!=ladro & classe!=chierico & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos)] Al letto accanto Hilde alza la testa dalla fasciatura che sta rifacendo. Fa un cenno di saluto e finisce il nodo.
+[se (classe=ladro | classe=chierico) & ((protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) | presente.kaelos | caduto.kaelos)] Renzo è seduto vicino alla porta. Appena {nome} apre gli occhi, si alza in piedi.
+Tea: «Mi sente? Provi a mettersi a sedere, piano. Appena può alzarsi ho bisogno del letto.»
+Io: «Che fine hanno fatto quelli che sono usciti dalla fontana?»
+[se sorte.tessa!=morta & sorte.cordaio=salva & bimbo.tessa=salvo & bimbo.cordaio=salvo] Tea: «I figli di Tessa hanno buttato la rete addosso a tutti. Il cordaio l’ha stretta con la gomena e Bastiano l’ha tenuta giù con una panca. Finché si sentiva la campana hanno continuato a dibattersi. Poi si sono fermati.»
+[se sorte.tessa=morta | sorte.cordaio!=salva | bimbo.tessa=morto | bimbo.cordaio=morto] Tea: «La gente del mercato ha gettato una rete sugli annegati. Bastiano ci ha messo sopra una panca e l’ha tenuta ferma finché la campana ha smesso di suonare. Solo allora hanno smesso di dibattersi.»
+[se sorte.cordaio=ferita | sorte.pescatore=ferita] Nel letto accanto un uomo col braccio steccato volta la faccia appena incrocia lo sguardo.
+[se (caduto.hilde & !presente.hilde) | (caduto.renzo & !presente.renzo) | (caduto.fenwald & !presente.fenwald) | (caduto.sera & !presente.sera) | (caduto.pizzik & !presente.pizzik) | (caduto.kaelos & !presente.kaelos)] Tea dice chi non si è svegliato. Pronuncia ogni nome piano, poi aspetta in silenzio.
+[se bambini_morti>=1 & casa=tessa] Io: «Chi c’era ancora alla fontana?»
+[se bambini_morti>=1 & casa=tessa] Tea: «La famiglia di Tessa è ancora in piazza.»
+[se bambini_morti>=1 & casa=tessa] Tea tira su la coperta al malato del letto accanto.
+[se bambini_morti>=1 & casa=cordaio] Io: «Chi c’era ancora alla fontana?»
+[se bambini_morti>=1 & casa=cordaio] Tea: «La famiglia del cordaio è ancora in piazza.»
+[se bambini_morti>=1 & casa=cordaio] Tea tira su la coperta al malato del letto accanto.
+[se bambini_morti>=1 & casa=fornaia] Io: «Chi c’era ancora alla fontana?»
+[se bambini_morti>=1 & casa=fornaia] Tea: «I nipoti della fornaia sono ancora in piazza.»
+[se bambini_morti>=1 & casa=fornaia] Tea tira su la coperta al malato del letto accanto.
+? [eco] Mi alzo e rifaccio il letto. -> indizi {letto=rifatto}
+  Tea corregge un angolo del lenzuolo.
+? [colore] «Chi mi ha portato qui?» -> resta
+  [se sorte.tessa=salva & bimbo.tessa=salvo] Tea: «Tessa. Per trascinarla fuori dalla piazza l’ha presa per uno stivale. Se lo cerca è sotto lo sgabello. L’altro ce l’ha ancora al piede.»
+  [se sorte.tessa!=salva | bimbo.tessa=morto] Tea: «Bastiano. Per trascinarla fuori dalla piazza l’ha presa per uno stivale. Se lo cerca è sotto lo sgabello. L’altro ce l’ha ancora al piede.»
+? [eco] Mi alzo e barcollo fuori. Il letto lo rifarà qualcun altro. -> indizi {letto=sfatto}
+  Tea fa subito sdraiare un altro malato.
+? [colore] «Ha qualcosa per la testa?» -> resta
+  Tea: «Posso darle il cuscino ancora un momento. Poi mi serve per il letto.»
+
+== indizi | luogo: piazza | titolo: Sotto la vela | una | perla
+[se persa_fontana=1 & !visto.indizi] Dall’ospizio alla piazza ci sono poche case. Alla fontana gli annegati sono ancora per terra, coperti con una vela. In tutto il quartiere nessuno ha voluto toccarli per paura che portasse sfortuna.
+[se persa_fontana=1 & !visto.indizi] Io (tra sé): «Ecco perché guardano tutti da questa parte. A chi viene da fuori la sfortuna la lasciano volentieri.»
+[se persa_fontana=0 & !visto.indizi] Qualcuno ha steso una vela sugli annegati. La gente che ha trovato riparo sotto i banchi è rimasta lì a guardare. Anche i più curiosi si fermano a parecchi passi dai piedi che spuntano da sotto la tela.
+
+[se bambini_morti>=1 & !visto.indizi] Fra la vela e la prima fila di banchi c’è spazio per far passare un carro. Alla porta della bottega la gente si stringe per far entrare chi arriva dalla piazza.
+
+[se persa_fontana=1 & !visto.indizi & perdita=bambino] Sulla soglia della bottega qualcuno si è seduto ad aspettare. «A quest’ora mi veniva sempre a cercare qui.» Un vicino si siede sul gradino accanto.
+[se persa_fontana=1 & !visto.indizi & perdita=tutti] Alla porta della bottega i vicini si dividono le cose rimaste in piazza. Uno prende le chiavi di casa e chiede chi dei ragazzi ha un posto dove dormire.
+[se persa_fontana=1 & !visto.indizi & perdita=adulto & casa!=pescatore] Sotto il tavolo di Bastiano una mano passa e ripassa il gesso sullo stesso tratto di strada. Ogni tanto si ferma per asciugare una guancia.
+[se persa_fontana=1 & !visto.indizi & bambini_morti=2 & bimbo.fornaia=salvo] Anche a casa del cordaio stasera mancherà Lina.
+[se persa_fontana=1 & !visto.indizi & bambini_morti=2 & bimbo.fornaia=morto] Anche a casa della fornaia stasera mancherà Tito.
+[se persa_fontana=1 & !visto.indizi & bambini_morti=3] Anche a casa del cordaio e a casa della fornaia preparano la cena senza Lina e senza Tito.
+
+[se visto.indizi & polvere=no] Un lembo della vela si solleva al vento.
+[se visto.indizi & polvere=no] Io (tra sé): «Controllo che sotto sia tutto fermo.»
+[se visto.indizi & polvere!=no] Qualcuno ha messo due candele accanto alla vela. Il vento le spegne, e un bambino le riaccende.
+[se !visto.indizi] Sotto la vela gli annegati indossano abiti di buona stoffa, cuciti a mano. Al collo di due di loro, in mezzo alle pieghe del colletto, c’è una monetina di bronzo appesa a un cordino. Su entrambe è impressa la stessa campana. Un altro ha soltanto il cordino, strappato.
+[se proprio & protagonista=rete & !visto.indizi & sorte.tessa!=morta & bimbo.tessa=salvo] Io (tra sé): «Il più giovane dei figli di Tessa ha il fodero vuoto. Mi vede guardare e ci posa sopra la mano.»
+[se proprio & protagonista=tetti & !visto.indizi] Io (tra sé): «Sotto la vela spuntano le scarpe degli annegati. Dietro di me sento qualcuno strofinarsi le mani con la sabbia.»
+[se moneta_sa!=no & polvere=no] Io (tra sé): «Devo ancora capire quando e come sono morti.»
+? [colpa morte lieve] [bivio] [se privilegio=criminale & moneta_sa=no & !visto.moneta_no] Faccio vedere il bronzo al banco delle ostriche per venderlo al miglior offerente. -> moneta_occhi {ira_fatto=stima}
+? [bivio] [animo caos] [se privilegio=teatrante & moneta_sa=no & !visto.moneta_no] [prova inganno 12 con vantaggio] Alzo la moneta e comincio un discorso sulle sue origini. Intanto guardo chi si agita. -> moneta_occhi / moneta_no
+? [bivio] [se privilegio=becchino & polvere=no] Sostengo la nuca con la tela e allento il colletto per vedere se ha ancora acqua in bocca. -> polvere_si
+? [eco] [se proprio & protagonista=tetti & seguito=0 & sorte.tessa!=morta & bimbo.tessa=salvo] Torno al cortile e chiedo a Tessa di aiutarmi a staccare la rete dal chiodo. -> resta {seguito=1}
+  Dal risvolto cade una striscia di lino con la calce ancora umida dentro. Tessa la apre e riconosce i punti che ha fatto lei.
+? [eco] [se proprio & protagonista=rete & seguito=0 & sorte.tessa!=morta & bimbo.tessa=salvo] Mostro al più giovane la fettuccia a fiori. «Ha visto chi ha buttato in acqua lo sgabello?» -> resta {seguito=1}
+  Il ragazzo fa strada fino alla tettoia. Nel varco fra due assi passa appena uno sgabello messo di costa. Con le mani mostra come l’ha girato per farlo cadere in acqua.
+? [bivio] [se moneta_sa=no & !visto.moneta_no] [prova storia 12] Esamino il bordo e il conio della moneta per capire da dove viene. -> moneta_si / moneta_no
+? [bivio] [se moneta_sa=no & !visto.moneta_no & (classe=paladino | classe=chierico)] [prova religione 12] Guardo la campana sulla moneta. A chi era rivolto il voto? -> moneta_voto / moneta_no
+? [bivio] [animo caos] [se moneta_sa=no & !visto.moneta_no & classe=ladro] [prova inganno 12] La mostro in giro come se sapessi che cos’è, e guardo chi abbassa gli occhi. -> moneta_occhi / moneta_no
+? [bivio] [se moneta_sa=no & !visto.moneta_no & protagonista=kaelos] [prova persuasione 12] Mostro la moneta ai vicini. «A chi devo chiedere il saldo?» -> moneta_occhi / moneta_no
+? [bivio] [se moneta_sa=no & !visto.moneta_no] [prova storia 12 di fenwald] La passo a Fenwald, che la sta già fissando. -> moneta_si / moneta_no
+? [bivio] [se moneta_sa=no & !visto.moneta_no] [prova religione 12 di sera] Chiedo a Sera a quale santo sia dedicata la campana sulla moneta. -> moneta_voto / moneta_no
+? [bivio] [se moneta_sa=no & !visto.moneta_no & classe=guerriero] [prova intimidire 12] La alzo in mezzo alla piazza. «Di chi è questa?» -> moneta_occhi / moneta_no
+? [colore] [se moneta_sa=no & visto.moneta_no & sorte.pescatore=salva] Mostro la moneta al vecchio pescatore che tossisce sullo sgabello. «La riconosce?» -> pescatore
+? [bivio] [se moneta_sa=no & visto.moneta_no & sorte.pescatore!=salva] Porto la moneta al banco della bottonaia. «Ha mai visto una campana come questa?» -> leggenda {moneta_sa=leggenda}
+? [bivio] [se moneta_sa=no & visto.moneta_no & privilegio=sapiente] [prova storia 12] Riguardo la moneta con calma. Un disegno così l’ho già visto su qualche libro. -> moneta_si / moneta_no
+? [bivio] [se polvere=no] [prova medicina 10] Apro il colletto a uno di loro e guardo com’è morto. -> polvere_si / polvere_no
+? [bivio] [se polvere=no & privilegio=minatore_pietragrigia] Guardo le labbra. Riconosco la polvere di miniera nelle pieghe della pelle. -> polvere_si
+? [bivio] [se polvere=no] [prova medicina 10 di hilde] «Hilde, puoi controllare di che cosa sono morti?» -> polvere_si / polvere_no
+? [bivio] [se polvere=no] [prova medicina 10 di fenwald] «Fenwald, lei ha studiato medicina?» «Ho letto dei libri.» -> polvere_si / polvere_no
+? [colore] [se classe=chierico] Recito la preghiera lunga per chi è morto in mare. -> resta
+  A metà della preghiera si uniscono altre voci.
+  [se sorte.tessa!=morta & bimbo.tessa=salvo] Tessa la sa a memoria e continua a occhi chiusi.
+? [colore] Raccolgo le due monete. Bisogna decidere che cosa farne. -> moneta_tenere
+
+== moneta_si | luogo: piazza | titolo: La moneta di Merenvale
+! moneta_sa=storia
+Io (tra sé): «Sul bordo manca metà del nome. Ma se seguo le lettere a partire dalla campana…»
+[se protagonista=fenwald] Io (tra sé): «Riconosco il nome sulla moneta. È Merenvale, la città del Tomo delle Maree, sprofondata tre secoli fa a dieci miglia da qui. A Cinderwick ho visto le carte nautiche di corte. Dove c’era la città resta un rettangolo più chiaro. Hanno raschiato via Merenvale dalla carta.»
+[se protagonista!=fenwald & presente.fenwald] Fenwald: «Qui c’era scritto “Merenvale”. È una città affondata tre secoli fa. L’hanno cancellata dalle carte di corte. Cioè, hanno raschiato la pergamena proprio dove c’era la città.»
+[se protagonista!=fenwald & !presente.fenwald] Io (tra sé): «Quel nome sulla moneta dev’essere Merenvale, la città sprofondata delle storie. Le nonne le raccontavano per far rientrare i bambini. Non sapevo che la città fosse esistita davvero.»
+? [colore] «Perché quei morti sono usciti dalla fontana proprio oggi, con le monete di Merenvale al collo?» -> indizi
+  Nessuno risponde. Dal banco di Bastiano viene ancora un breve tintinnio.
+? [colore] Dico «Merenvale» ad alta voce per vedere chi si gira. -> indizi
+  Si gira una donna con la spesa. Fa un gesto con le dita, di quelli che si imparano prima di parlare, e cambia strada.
+
+== moneta_voto | luogo: piazza | titolo: Un voto
+! moneta_sa=voto
+[se protagonista=sera] Io (tra sé): «Al santuario ce n’è una uguale in un cassetto. Sulla busta Madre Alba ha scritto “chiedere”. Tutte le volte che l’ho aperta ho pensato di domandarle a chi.»
+[se protagonista!=sera & presente.sera] Sera: «Al santuario ne abbiamo una uguale. Sta in un cassetto, in una busta con scritto “chiedere”. Io non ho mai chiesto.»
+[se protagonista=kaelos] Io (tra sé): «Sembra una ricevuta appesa al collo. Non c’è la data di chiusura.»
+Io (tra sé): «Riconosco la campana di Merenvale, la città sprofondata tre secoli fa. Santa Maren veniva da lì. Nelle prediche di Brel si dice solo che veniva dal largo.»
+? [colore] «Che cosa promettevano, con questa al collo?» -> indizi
+  Io: «Qui dietro c’è scritto “ascolto”. Sarà una promessa o un ordine?»
+? [colore] Richiudo la mano sulla moneta e dico due parole per i morti. -> indizi
+  Un paio di persone si tolgono il cappello. Bastiano, che non ce l’ha, si toglie il grembiule.
+
+== moneta_occhi | luogo: piazza | titolo: Il ricettatore
+! moneta_sa=occhi
+[se protagonista=kaelos] Io (tra sé): «Ogni volta che chiedo di chi sia il debito, quello delle ostriche abbassa gli occhi e si strofina il pollice. Vediamo se parla.»
+[se protagonista!=kaelos] Io (tra sé): «Quello delle ostriche ha riconosciuto la moneta. Appena gliel’ho mostrata ha abbassato gli occhi e adesso continua a strofinarsi il pollice.»
+[se !proprio] Ricettatore: «È una moneta di Merenvale. La città è sott’acqua da tre secoli. Mettila via, {nome}, che la gente guarda.»
+[se proprio] Ricettatore: «È una moneta di Merenvale. La città è sott’acqua da tre secoli. Mettila via, che la gente guarda.»
+? [colore] «Quanto vale?» -> indizi
+  Ricettatore: «Se vuoi che te la compri, passa più tardi. Qui siamo in mezzo al mercato.»
+? [colore] «Chi la compra?» -> indizi
+  Ricettatore: «Io. Quando avrai smesso di sventolarla.»
+
+== moneta_no | luogo: piazza | titolo: Bronzo
+Io (tra sé): «È bronzo. Vedo una campana, ma il bordo è troppo consumato. Non capisco da dove venga.»
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «L’ho già vista. Cioè, ho visto il disegno. Se avessi qui il mio libro potrei dirle dove.»
+[se protagonista=fenwald] Io (tra sé): «Di quel disegno ho letto in fondo a una pagina a sinistra. Stavo mangiando una mela. Il titolo del libro non mi viene.»
+[se sorte.pescatore=salva] Il vecchio pescatore, sul suo sgabello, tossisce.
+? [colore] [se sorte.pescatore=salva] Chiedo al pescatore se riconosce la moneta. -> pescatore
+? [bivio] [se sorte.pescatore!=salva] Chiedo alla bottonaia se sa da dove viene la moneta con la campana. -> leggenda {moneta_sa=leggenda}
+? [colore] Prima finisco qui. -> indizi
+
+== pescatore | luogo: piazza | titolo: Il prezzo di una leggenda
+[se da_pescatore=io] Il vecchio si sposta su un angolo dello sgabello.
+Pescatore: «La riconosco, sì. Le racconto la storia per una pera. Mio padre le raccontava gratis ed è morto povero.»
+Io (tra sé): «Gli mancano cinque denti. Dall’altro lato può ancora mordere una pera.»
+? [bivio] [se privilegio=gente_banco & perdita=no] [costa 1 monete] Compro una pera al prezzo che si fanno fra loro quelli dei banchi. -> leggenda {moneta_sa=leggenda}
+? [bivio] [animo caos] [se privilegio=gente_rete] «Le dico a che ora tornare al molo per trovare le pere senza pagarle. Ci sta?» -> leggenda {moneta_sa=leggenda}
+  Pescatore: «Mi scriva l’ora qui sul polsino. A casa dirò che me lo ha detto il medico.»
+? [bivio] [costa pera] Gli do la pera che ho in tasca. -> leggenda {moneta_sa=leggenda}
+? [bivio] [se perdita=no & privilegio!=gente_banco] [costa 1 monete] Compro una pera dai bambini. Visto che alla fontana si sono salvati tutti, a noi la danno a metà prezzo. -> leggenda {moneta_sa=leggenda}
+? [bivio] [se bambini_morti>=1] [costa 2 monete] Compro una pera al banco della frutta e la porto al pescatore. -> leggenda {moneta_sa=leggenda}
+? [bivio] [se perdita=adulto] [costa 2 monete] Compro una pera dai bambini, che hanno appena alzato i prezzi. -> leggenda {moneta_sa=leggenda}
+? [bivio] «E se invece di una pera le dessi una storia?» -> leggenda {moneta_sa=mezza}
+  Io (tra sé): «Gli ho raccontato di quella volta che ho avuto paura. Ha ascoltato fino in fondo.»
+  Pescatore: «Questa vale mezza pera. Le racconto metà di quello che so.»
+? [colore] [se da_pescatore=io] «Alla fontana le ho salvato la vita.» -> resta
+  Pescatore: «E io sono vivo, no? Siamo pari. La pera è a parte.»
+
+== leggenda | luogo: piazza | titolo: La città che vendette i morti
+[se sorte.pescatore=salva] Pescatore: «Quella moneta viene da Merenvale. Era la città più ricca della costa. Aveva i tetti di rame e neanche un cimitero. Chi veniva da fuori pensava che laggiù non morisse nessuno. Invece i morti li vendevano.»
+[se moneta_sa=leggenda & sorte.pescatore=salva] Pescatore: «Quando suonava la campana i morti restavano in città, e le famiglie che li avevano venduti si tenevano l’oro. Una notte di tre secoli fa il mare ha sommerso Merenvale con tutti quelli che ci abitavano. Mia nonna diceva che così avevano pagato anche i vivi.»
+[se moneta_sa=mezza] Pescatore: «Mia nonna mi diceva anche a chi li vendevano. Ma questo è nell’altra metà.»
+[se sorte.pescatore!=salva] Bottonaia: «Vede la campana? Questa è di Merenvale. Era la città più ricca della costa, coi tetti di rame. E sa quanti cimiteri avevano? Neanche uno. A chi veniva da fuori pareva che lì non morisse mai nessuno. Invece i morti li vendevano.»
+[se sorte.pescatore!=salva] Bottonaia: «Le famiglie si tenevano l’oro della vendita e al suono della campana i morti restavano in città. Poi una notte, tre secoli fa, il mare ha coperto Merenvale con tutti quelli che ci abitavano.»
+[se sorte.pescatore=salva] Il pescatore torna a guardare la lenza.
+? [colore] «E lei ci crede?» -> indizi
+  [se sorte.pescatore=salva] Pescatore: «Fino a stamattina la raccontavo per le pere.»
+  [se sorte.pescatore!=salva] Bottonaia: «Fino a stamattina no.»
+? [colore] [se sorte.pescatore=salva] «Sua nonna l’ha saputo da chi?» -> indizi
+  Pescatore: «Dalla sua. In casa mia se la raccontano da allora. Se cerca qualcuno che l’abbia messa per iscritto, non saprei aiutarla.»
+
+== polvere_si | luogo: piazza | titolo: La polvere nera
+! polvere=vista, +polvere_nera
+Il primo bottone del colletto cede appena si solleva il mento dell’annegato.
+Io (tra sé): «Se premo qui sotto le costole dovrebbe uscire l’acqua… Sento passare soltanto aria.»
+[se presente.hilde] Hilde: «Trent’anni di porto e non ne avevo mai visto uno asciutto.»
+Io: «Aspetta, sulle labbra c’è della polvere nera. È uscita insieme all’aria. Luccica e sa di sale. Ne raccolgo un po’ in questa tela.»
+? [colore] «Questa polvere l’ha respirata.» -> indizi
+  Io: «Dove stavano, c’era aria.»
+? [colore] Gli richiudo il colletto, bottone per bottone. -> indizi
+  Io (tra sé): «Nove bottoni. Chi l’ha chiuso l’ultima volta ne ha saltato uno.»
+
+== polvere_no | luogo: piazza | titolo: Dita nere
+! polvere=mani
+Dal petto dell’annegato esce un soffio così brusco che sembra un colpo di tosse. Sulla tela accanto alla bocca si sparge una polvere fine.
+Io: «Ho le mani piene di polvere nera.»
+Io (tra sé): «Sa di sale. Anche dopo averle lavate alla fontana e strofinate sul grembiule di Bastiano, ho ancora le dita nere nelle pieghe.»
+Bastiano: «Ehi, era pulito stamattina. Aspetti, per le mani le do uno straccio.»
+? [colore] Nascondo le dita macchiate e torno a esaminare le monete. -> indizi
+? [colore] [se protagonista=fenwald] Le confronto con le mie macchie d’inchiostro. -> indizi
+  Io (tra sé): «Le macchie d’inchiostro sono opache. Questa polvere luccica.»
+? [colore] Me ne farò una ragione. -> indizi
+
+== moneta_tenere | luogo: piazza | titolo: Due monete di bronzo | perla
+Io (tra sé): «Le due monete sono leggere. Mi aspettavo il bronzo freddo. È tiepido.»
+[se moneta_sa!=occhi] Un uomo si fa largo fra i curiosi con un secchio di ostriche. A guardarle da vicino hanno tutte la stessa scheggiatura sul guscio. Sono copie fatte con uno stampo.
+[se moneta_sa=occhi] Si fa avanti il ricettatore del banco delle ostriche.
+Ricettatore: «Dieci monete d’oro per tutte e due. Ho visto da dove le hai prese. Dieci giorni fa da noi è passato un altro pezzo di bronzo. Quello faceva un ronzio che si sentiva attraverso la cassa.»
+[se proprio & protagonista=carico] Io (tra sé): «Dal secchio delle ostriche spunta un capo di tela con la cimosa del mio carico.»
+[se proprio & protagonista=commilitone] Io (tra sé): «Mentre il venditore di ostriche parla di dieci giorni fa mi torna in mente la guardia di Lupo al magazzino.»
+[se guanti=scala] Io (tra sé): «“Da noi.” Le tre rampe dietro il magazzino delle reti. La cassa è scesa di lì dieci giorni fa.»
+[se protagonista=pizzik] Io (tra sé): «“Da noi” vuol dire Sottoporto. Si ricorda che sono della gilda quando gli fa comodo.»
+[se protagonista=kaelos] Io (tra sé): «Non sembra un ricordo di viaggio. Sembra la prova di un debito pagato a metà.»
+? [colore] [se privilegio=criminale] «Quanto te ne resta, tolta la parte di chi ti tiene la porta?» -> resta
+  Ricettatore: «A te posso dirlo. Una su dieci, e se la roba scotta devo portarmela giù da me.»
+? [colore] [se privilegio=teatrante] Fingo di lanciare una moneta al venditore, ma la tengo fra le dita. -> resta
+  Il venditore tende la mano per afferrare la moneta. Quando si accorge che è rimasta fra le dita di {nome} si mette a ridere.
+? [colore] [se privilegio=becchino] Controllo il segno dei cordini sul collo per capire da quanto li portavano. -> resta
+  Io (tra sé): «La pelle sotto il nodo è liscia. Devono averli portati abbastanza a lungo da consumare anche la cucitura del colletto.»
+? [eco] [se proprio & protagonista=commilitone & seguito=0] Chiedo al venditore di portare a Lupo uno dei miei dadi, così saprà che sono qui. -> resta {seguito=1}
+  Lo fa rotolare sul bordo della vasca prima di darlo a un facchino. Il facchino lo porta alla porticina delle spugne.
+? [eco] [se proprio & protagonista=carico & seguito=0] «Prima delle monete mi fa vedere a chi ha consegnato sei balle di tela?» -> resta {seguito=1}
+  Dal secchio spunta un foglio unto. Prima che il venditore riesca a rimetterlo via, la carta si strappa a metà.
+  Io: «Questa parte la tengo io. Qui ci sono il numero delle balle e la sua firma.»
+? [eco] Le tengo io. -> ospizio_arrivo {moneta_chi=io}
+  Io (tra sé): «Le ho messe in due tasche diverse. Dopo dieci passi ho ancora una mano su ciascuna.»
+? [eco] [se presente.fenwald & protagonista!=fenwald] «Fenwald, le studi lei.» -> ospizio_arrivo {moneta_chi=fenwald, fiducia_fenwald+1}
+  Fenwald: «Le metto nel quaderno. Su due pagine diverse, voglio dire, così posso segnare quale viene da quale corpo.»
+? [eco] [se presente.sera & protagonista!=sera] «Sera, sono più al sicuro con te.» -> ospizio_arrivo {moneta_chi=sera, fiducia_sera+1}
+  Sera prende le monete con un fazzoletto.
+  Sera (in fretta): «Di solito le cose che mi affidano non finiscono bene.»
+? [eco] [se presente.kaelos & protagonista!=kaelos] «Kaelos, le tenga in custodia lei.» -> ospizio_arrivo {moneta_chi=kaelos, fiducia_kaelos+1}
+  Kaelos: «Le segno come deposito, non come proprietà. Quando le rivuole, me le chieda pure.»
+? [eco] [se sorte.tessa!=morta & bimbo.tessa=salvo] Affido tutte e due le monete a Tessa. -> ospizio_arrivo {moneta_chi=tessa}
+  Tessa infila le monete nell’orlo del grembiule e ripassa due volte la cucitura.
+? [svolta] [animo bene] Le rimetto al collo dei due morti. -> ospizio_arrivo {moneta_chi=morti}
+  Io (tra sé): «Rifaccio i nodi. Il ricettatore si è girato dall’altra parte.»
+? [colpa morte grave] [svolta] [animo male 2] Accetto le dieci monete d’oro per entrambe. -> ospizio_arrivo {moneta_chi=vendute, monete+10, ira_fatto=bronzi}
+  Il ricettatore conta l’oro in fretta. Quando lascia cadere le due monetine di bronzo nel secchio, tutte le ostriche fanno un salto.
+  [se presente.sera & protagonista!=sera] Sera (gelida): «Erano al collo di qualcuno.»
+  [se presente.hilde] Hilde (cupa): «Una coperta costa due monete. Così, per farti i conti.»
+  [se presente.renzo] Renzo: «Mai vendere una cosa che il compratore ha paura di toccare.»
+  [se presente.kaelos & protagonista!=kaelos] Kaelos: «Dieci monete per due ricevute di bronzo. Non sappiamo ancora chi le riscuoterà.»
+? [colore] «Che cos’è passato da voi dieci giorni fa? Quella roba di bronzo che ronzava.» -> resta
+  Ricettatore: «Era una cassa chiusa. Io la merce chiusa la lascio com’è. C’è una signora a Sottoporto che ricorda dov’è finita, ma per parlare chiede favori, non monete.»

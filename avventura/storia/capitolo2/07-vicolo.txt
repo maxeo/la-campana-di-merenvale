@@ -1,0 +1,340 @@
+== sp_conto | luogo: tavolo | titolo: La porta del pane | perla
+[se sp_favore=libro & sp_debito=1 & visto.sp_ruota] Murena: «Lasci asciugare quei fogli qui sul tavolo. Il falegname mi ha già mandato il conto della ruota. Quando avrò bisogno di una mano la vengo a cercare.»
+[se sp_favore=libro & sp_debito=1 & !visto.sp_ruota] Murena: «Ivo è tornato sul ponte fradicio e per poco non ci rimetto il contabile. Mi deve ancora un favore. Quando avrò bisogno di una mano la vengo a cercare.»
+[se sp_favore=libro & sp_debito=0] La Murena ripone il registro sotto la sedia e ci appoggia sopra i piedi. A ogni passaggio del cameriere controlla con l’alluce che sia ancora al suo posto.
+[se sp_favore=carte & sp_grazia=0] Murena: «Mi è costata parecchio, quella partita. Prima o poi cercherò il modo di rifarmi. Con lei.»
+[se sp_grazia=1 & sp_ghigo=fiducia] Murena: «Le avevo chiesto che lui non lo capisse.»
+[se sp_grazia=1 & sp_ghigo=fiducia] Io: «Alla fine della partita non l’aveva capito. Dopo gliel’ho detto io.»
+[se sp_grazia=1 & sp_ghigo=fiducia] Murena: «È vero. E io ho già pagato. Mi toccherà imparare a spiegarmi meglio.»
+[se sp_grazia=1 & protagonista!=pizzik & presente.pizzik] Pizzik: «Ha visto cosa ha scritto? Saldato. Posso abbracciarla? Le giuro che stavolta le mani le tengo lontane dalle tasche.»
+[se sp_segreto!=no] La Murena ripulisce il coltello sulla crosta del pane. Nel piatto, del segreto scritto nel burro non è rimasta una briciola.
+[se sp_prova=entrambi] Io: «Ecco la quietanza accanto alla copia del fattorino. Le cifre coincidono fino all’ultimo soldo.»
+[se sp_prova=facchini | sp_prova=tallone] Murena: «Leggo la stessa cosa che ha letto lei. Adesso le dico quello che sul foglio non c’è.»
+Murena: «La cassa è entrata a Rocca Veyra dalla porta del pane, dove si lasciano le suppliche per il Duca. In questi giorni di preparativi per il ballo passano di lì tanti carri di provviste che nessuno bada a una cassa in più.»
+Io: «Chi ha firmato alla consegna?»
+Murena: «Il capodispensa ha ritirato la Lacrima a nome del palazzo. Il viaggio l’ha pagato la miniera di Pietragrigia coi soldi del turno di notte.»
+Io: «Ha aperto la cassa davanti a voi?»
+Murena: «Sì. Ha preso la pietra in mano e l’acqua è uscita da tutti i barili. Da allora in dispensa tengono la farina appesa alle travi.»
+
+Dal grembiule la Murena estrae una chiave di bronzo lunga un palmo. Ha due tacche sul dente e una sola sulla canna. La donna la posa di traverso sul piatto, bloccandola col coltello appena comincia a muoversi.
+Murena: «L’hanno trovata addosso a un annegato finito nelle reti. Appena hanno messo la cassa vuota sul molo ha provato a entrarci.»
+Io: «L’annegato?»
+Murena: «La chiave. La prenda dal lato tondo.»
+! +sp_chiave
+? [colore] L’appoggio sul tavolo e le lascio spazio. -> resta
+  La chiave avanza a piccoli scatti, col dente proteso. Arrivata al bordo punta in basso, verso l’acqua nera fra le assi del pavimento.
+  Io: «Presa! Per poco non finiva nel canale.»
+? [colore] «Lei sa a che cosa serve la Lacrima?» -> resta
+  Murena: «Fino all’arrivo della cassa ero convinta che facesse tornare i mariti dal mare. Poi ho visto in che stato tornavano. Spero di essermi sbagliata.»
+? [colore] «Perché mi regala la chiave?» -> sp_voto
+  Murena: «Perché ho provato tutte le porte e mi sta venendo un gran nervoso. Se trova quella giusta, mandi a dirmelo.»
+? [eco] «La chiave la porto io. Lei mi tenga da parte qualcosa per respirare là sotto, se dovessi seguirla.» -> sp_voto {sp_patto=1}
+  Murena: «Dica all’uomo delle spugne quante fiale vi occorrono. Le trova anche se io non ci sono.»
+
+== sp_voto | luogo: banchi | titolo: Chi tiene il libro
+[se sp_grazia=1 & sp_ghigo=sospetta] Ghigo racconta ancora la partita agli scaricatori quando il capoturno gli mette in mano il suo chiodo per il voto.
+[se !visto.sp_occhi & !visto.sp_carte] Bice: «Stasera si sceglie chi tiene il libro dei turni. O la Murena, come sempre, o suo nipote Ghigo. È quello là, col mazzo di carte.»
+Al centro della sala Bice appende due secchi ai bracci di una bilancia e distribuisce ai facchini i chiodini d’ottone con cui si vota.
+Bice: «Chi vuole lasciare i turni alla Murena metta il chiodo nel secchio della farina. Chi vuole Ghigo al banco e me alla cassa lo metta in quello del sale. Prima però chiederei alla Murena di aspettare fuori.»
+[se sp_ghigo=fiducia] Ghigo si aggiusta il colletto e si avvicina alla zia. «Puoi uscire un momento? Se li guardi mentre votano finisce come con le carte.»
+[se sp_ghigo!=fiducia & !(sp_grazia=1 & sp_ghigo=sospetta)] Ghigo resta sulla soglia senza avvicinarsi ai secchi. Tiene il mazzo sotto il braccio così stretto che le carte in mezzo si sono incurvate.
+Murena: «E se mi manca il sale per la cena?»
+Bice: «Ti porto fuori la saliera.»
+
+La Murena guarda la fila in attesa. Una alla volta le mani si chiudono sui chiodi. Alle sue spalle, sul muro, una scritta avverte che tirando la fune rossa si chiudono tutti gli accessi alla piazza e si chiamano le guardie di sopra.
+[se sp_patto=1] Uno scaricatore chiede un controllo dei secchi prima del voto e fa posto a un testimone accanto alla bilancia.
+[se sp_copia=1] Io (tra sé): «Con la copia della ricevuta posso dimostrare alle guardie che qualcuno ha falsificato i conti.»
+[se sp_pane=vendita] La donna delle ricevute si è messa in fila con il bambino in braccio. Tiene il suo chiodo lontano dalle dita del piccolo.
+? [colore] «Da quando si vota per chi comanda qui sotto?» -> resta
+  Bice: «Per chi comanda mai. Per chi ci segna le ore, ogni autunno. Solo che da quando passano tutti dalla porta di terra chi tiene il libro decide anche chi entra.»
+? [svolta] [animo legge] [se sp_ghigo=fiducia | sp_patto=1] «Le porto la sedia fuori, signora. Fra un momento le dico com’è andata.» Chiedo a Bice di contare i voti davanti a tutti. -> sp_pioggia {sp_capo=ghigo}
+  Il secchio del sale scende di due dita. Ghigo chiede di ricontare. La seconda volta vince per un chiodo in più, rimasto attaccato al fondo.
+? [svolta] [animo legge 2] [se sp_copia=1 | ha.sp_matrice | ha.sp_quietanza] Tiro la fune rossa e consegno gli estremi del trasporto alle guardie. Chiuderanno la piazza, anche per chi ci lavora. -> sp_pioggia {sp_capo=guardie}
+  Bice raccoglie i chiodi nel grembiule. Mentre scendono le saracinesche si volta indietro verso il banco dei turni, poi corre alla scala.
+? [eco] Lascio che la Murena assista allo spoglio. Voglio che risponda lei delle paghe, finché la cassa è sua. -> sp_pioggia {sp_capo=murena}
+  I primi quattro mettono il chiodo nel secchio della farina. Il quinto guarda la Murena e lascia cadere il suo nello stesso secchio senza aprire la mano fino all’ultimo.
+
+== sp_pioggia | luogo: pioggia | titolo: Il vicolo dei bottai
+[se sp_capo=guardie] L’ultima saracinesca cade in fondo alla scala. La guardia che ha raccolto la denuncia resta dall’altra parte a tenere indietro la folla.
+[se sp_capo=ghigo] Dalla scala sale la voce di Ghigo che legge il primo turno di domani. Ogni tanto Bice lo interrompe per dirgli come si pronuncia un cognome.
+[se sp_capo=murena] Sul primo pianerottolo il fattorino della Murena avverte gli ultimi facchini che la paga si ritira di sopra, al banco delle spugne.
+La scala sbuca nel vicolo dei bottai. Piove così forte che l’acqua scavalca le grondaie e cade nel mezzo della strada. A metà della salita due uomini coi fazzoletti sul naso stanno sotto lo scroscio senza fare un passo per mettersi al riparo. Un terzo, sotto la tettoia, tiene la mano sull’elsa della spada.
+[se ha.sp_chiave] Io (tra sé): «La chiave si è girata di colpo nella tasca. Ho sentito la punta attraverso la stoffa.»
+[se sp_allarme=1] Sulla porta in cima alla scala c’è una croce di calce fresca. Una uguale segna l’uscio di fronte.
+[se visto.sp_tallone] Io (tra sé): «Ivo ha detto che erano in cinque. Dove si sono messi gli altri due?»
+[se sp_fune=taglio] Io (tra sé): «Nella bocca di scolo si è incastrato un pezzo della rete di Tessa. Riconosco il filo.»
+[se sp_fune=volo] Io (tra sé): «Pensavo fosse un taglio. Con la pioggia la riga rossa sul palmo viene via. Era ruggine del gancio.»
+[se sp_fune=larga] La barca di Tessa è ormeggiata appena oltre il muro basso, dalla parte del canale.
+? [colore] [se presente.renzo & accanto=renzo] «Renzo, come va dopo la notte di guardia?» -> resta
+  Renzo: «Meglio di quello sul tetto. È la terza volta che si strofina gli occhi.»
+? [bivio] [prova percezione 13] Guardo nei riflessi delle pozzanghere, senza alzare la testa. -> sp_baffo / sp_cerchio
+? [bivio] [se presente.renzo] [prova percezione 13 di renzo] Lascio a Renzo il tempo di contare le persone sotto le gronde. -> sp_baffo / sp_cerchio
+? [colore] [se sp_allarme=0 & (passivo.percezione>=13 | visto.sp_tallone)] Mi fermo prima della tettoia e aspetto che si scoprano. -> sp_baffo
+? [colore] Faccio cenno di stringere le file e vado avanti. -> sp_cerchio
+
+== sp_baffo | luogo: pioggia | titolo: Mezzo travestimento
+L’uomo sotto la tettoia tiene il fazzoletto premuto sulla bocca e la spada sguainata lungo la gamba. Una goccia gli scivola dalla punta del naso. Nel tentativo di asciugarla si tira via anche metà dei baffi.
+Il baffo finto gli resta attaccato al pollice.
+[se visto.sp_pedaggio] Io (tra sé): «Il fazzoletto è ancora pieno di briciole. Era lui al tavolo di Bastiano.»
+Baffo: «Se avete finito di guardare, mi servono i fogli della cassa. Poi vi lascio andare.»
+Io: «E se non ne abbiamo?»
+Baffo: «Allora vi tocca venire a dirlo di persona a quello che mi paga. Per me è uguale.»
+Sul tetto un uomo fa rotolare una botte fino al bordo. In fondo al vicolo una ragazza sta prendendo la mira con una balestra.
+Io (tra sé): «Se riesco a farla spostare di un passo, fra lei e me ci sarà tutta l’acqua della grondaia.»
+[se presente.sera & protagonista!=sera] Sera: «Mi dica dove vuole lo scudo. A quelli dietro posso pensarci io.»
+? [colore] «Aspetti. Il baffo ce l’ha ancora sul dito.» -> resta
+  Senza abbassare la spada, l’uomo si porta il pollice al labbro e tenta di riattaccarsi il baffo. Sul tetto qualcuno ride e la botte avanza ancora un palmo.
+? [bivio] [animo male] [prova intimidire 14 con vantaggio] «La Murena sa che siamo usciti di qui. Vuole che vada a dirle chi le porta via i clienti?» -> sp_resa / sp_cerchio
+? [bivio] [animo caos] [prova inganno 14 con vantaggio] «La Murena mi paga per trovare chi ha fatto la firma falsa. Se le faccio il suo nome, chi la paga dirà che non l’ha mai vista.» -> sp_resa / sp_cerchio
+? [eco] [se !fe_ago & sp_fune=larga] Salto nella barca di Tessa e aggancio a prua la fune dell’argano. Faccio forza col remo per rovesciargli addosso la tettoia. -> sp_resa {sp_manovra=1}
+? [colore] Do una spallata alla pila delle botti prima che riescano a chiuderci in mezzo. -> sp_scontro
+
+== sp_cerchio | luogo: pioggia | titolo: Il cerchio si stringe
+Un barile si sfascia contro il muro accanto all’uscita di Sottoporto. Dal fondo rotola fuori una matassa di corda bagnata. I due uomini sotto la pioggia ne afferrano un capo ciascuno e in un attimo la corda tesa sbarra la ritirata.
+In alto, sul tetto, uno si sporge per vedere dove è caduto il barile. La quinta persona è una ragazza con una balestra. Continua a spostarsi per trovare uno spiraglio fra i suoi.
+Baffo: «Ultima volta. Chi mi porta la carta di quel viaggio?»
+[se !ha.sp_matrice & !ha.sp_quietanza] Io: «Ha sbagliato persone. Di quel viaggio non ho un foglio da darle.»
+[se !ha.sp_matrice & !ha.sp_quietanza] Baffo: «Allora venite a spiegare al procuratore perché da stamattina tutti chiedono dei soldi di Pietragrigia.»
+[se ha.sp_matrice | ha.sp_quietanza] Io (tra sé): «Tiene gli occhi sulla sacca. Ogni volta che la sposto, lui la segue con la punta della spada.»
+[se presente.hilde] Hilde: «Quella lassù ha le dita viola. Se aspettiamo ancora, la freccia le parte anche se non vuole.»
+Sul lato della strada le botti vuote sono trattenute da una zeppa. Sotto il peso dell’acqua comincia a cedere.
+? [bivio] [animo caos] [prova inganno 14] «Della cassa abbiamo parlato tutti con la guardia. Vi conviene passare dalla caserma.» -> sp_resa / sp_scontro
+? [bivio] [animo male] [prova intimidire 14] «Guarda dove hai messo i piedi. Se tiro via quel legno arrivi al porto prima di me.» -> sp_resa / sp_scontro
+? [bivio] [animo caos] [se presente.pizzik & protagonista!=pizzik] [prova inganno 14 di pizzik con vantaggio] «Pizzik, perché non gli spieghi cosa fa la Murena a chi deruba i suoi?» -> sp_resa / sp_scontro
+? [colore] Sfilo la zeppa e mi lancio contro l’uomo con la spada. -> sp_scontro
+? [eco] [animo bene] Lascio la borsa da viaggio in mezzo alla strada per dare a tutti il tempo di uscire. -> sp_fuga {sp_banda=fuga}
+
+== sp_scontro | luogo: pioggia | titolo: Tutto in discesa
+[se visto.sp_baffo & !visto.sp_cerchio] La pila di botti oscilla sotto il colpo e la zeppa salta via.
+[se visto.sp_cerchio] L’acqua trascina via la zeppa e le botti cominciano a rotolare.
+La prima botte sfonda il parapetto. Le altre le rimbalzano contro, cambiano direzione e piombano su quelli della corda. Uno molla la presa per saltarci sopra. L’altro si tuffa sotto un carro. Il viottolo è libero per pochi istanti.
+Il capo avanza al riparo del coperchio di un barile. Al primo affondo la punta della spada striscia contro il muro e fa saltare una scheggia di pietra.
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Mi liberi la vista di quel canale, per cortesia!»
+[se presente.renzo] Renzo: «Quello col coperchio! Gli altri guardano lui!»
+[se presente.kaelos & protagonista!=kaelos] Kaelos si mette di traverso sotto la gronda. Per un istante le sue scaglie rimandano la luce di una distesa di sabbia al sole. La ragazza con la balestra chiude gli occhi.
+[se sp_rete=1] Dal muro di cinta arriva un fischio. Bice lancia in strada un lembo della rete del molo, tenendosi stretta all’altro capo. I piombi schioccano sulla pietra davanti ai piedi dell’uomo con la spada.
+[se guida_tono=fischio] Io (tra sé): «Provo col fischio della cisterna. Se lo sentono anche dal molo, sapranno dove siamo.»
+? [bivio] [prova atletica 13] Afferro il bordo del coperchio e lo tiro giù insieme al capo. -> sp_resa / sp_fuga
+? [bivio] [prova acrobazia 13] Scivolo sotto il colpo e gli porto via l’appoggio dietro il ginocchio. -> sp_resa / sp_fuga
+? [bivio] [se presente.fenwald & protagonista!=fenwald] [prova arcano 12 di fenwald] «Ora!» Gli libero la visuale perché geli l’acqua sotto i piedi del capo. -> sp_resa / sp_fuga
+? [bivio] [se classe=mago | classe=stregone | classe=warlock] [prova arcano 12] Punto alla catena che regge il telo inzuppato sopra il capo. Lo voglio sotto quel peso. -> sp_resa / sp_fuga
+? [eco] [se sp_rete=1] Passo i piombi dietro al coperchio. «Bice, adesso tira!» -> sp_resa {sp_manovra=1}
+? [colore] [animo bene] Mi ritrovo contro il muro. Lancio la borsa oltre la corda e porto via gli altri finché quelli si voltano. -> sp_fuga
+
+== sp_resa | luogo: pioggia | titolo: Il soldo di Valdoro
+[se visto.sp_scontro] Il coperchio finisce nel canale. L’uomo mette un ginocchio a terra, lascia la spada e alza le mani. Il primo a gettare le armi dopo di lui è quello sul tetto. La sua mazza atterra a un dito dal piede del capo.
+[se !visto.sp_scontro & sp_manovra=0] L’uomo cerca con gli occhi la ragazza della balestra. Lei scuote il capo e allenta la corda. Dopo un lungo sospiro anche lui abbassa la spada.
+[se !visto.sp_scontro & sp_manovra=1] Quando la fune si tende a prua, la tettoia si inclina e tutta l’acqua raccolta sul telo si rovescia addosso al capo della banda. L’uomo si rialza a fatica, posa la spada sul muretto e la gira col manico verso la barca.
+Baffo: «Dieci minuti, mi ha detto. La prossima volta viene lui.»
+Io: «Chi le aveva promesso dieci minuti?»
+Baffo: «Il procuratore degli appalti di palazzo. Quello che ha segnato il viaggio. Se scoprono che si tiene le paghe dei facchini, lo mandano a processo.»
+Tira fuori un soldo col profilo del Duca. Sulla fronte è stato battuto un corvo.
+[se presente.renzo] Renzo: «Valdoro. Li accetta Alda alla locanda. Vi hanno pagati tutti con quei soldi?»
+[se !presente.renzo] Io: «E questo dove lo spende?»
+Baffo: «Questi sono per vitto e alloggio da Alda Cinta, a Valdoro. Il resto lo prendiamo nella gola quando torniamo dal nostro capo, Corvo. Se ci lasciate tornare.»
+! +sp_corvo
+? [colore] «Con un travestimento così chi sperava di ingannare?» -> resta
+  Baffo: «Mia madre. Vende le scope nella via accanto.»
+? [eco] [animo bene] «Tornate da Corvo. Avvisatelo che voglio parlargli di chi paga a palazzo.» -> sp_premio {sp_banda=libera}
+  La ragazza si mette la balestra a tracolla e gli toglie anche l’altro baffo, con un gesto quasi affettuoso.
+? [bivio] [animo legge] Li faccio sedere sotto il portico fino all’arrivo della ronda. Voglio che facciano quel nome anche al capitano. -> sp_premio {sp_banda=presa}
+  Il capo chiede un pezzo di carta per scrivere a sua madre. La ragazza gli offre il retro del mandato.
+
+== sp_fuga | luogo: pioggia | titolo: Al riparo del carro
+! sp_banda=fuga
+[se monete>=2 & monete<=3] ! monete-1, sp_furto=1
+[se monete>=4 & monete<=5] ! monete-2, sp_furto=1
+[se monete>=6 & monete<=7] ! monete-3, sp_furto=1
+[se monete>=8 & monete<=9] ! monete-4, sp_furto=1
+[se monete>=10 & monete<=11] ! monete-5, sp_furto=1
+[se monete>=12 & monete<=13] ! monete-6, sp_furto=1
+[se monete>=14 & monete<=15] ! monete-7, sp_furto=1
+[se monete>=16 & monete<=17] ! monete-8, sp_furto=1
+[se monete>=18 & monete<=19] ! monete-9, sp_furto=1
+[se monete>=20 & monete<=21] ! monete-10, sp_furto=1
+[se monete>=22 & monete<=23] ! monete-11, sp_furto=1
+[se monete>=24 & monete<=25] ! monete-12, sp_furto=1
+[se monete>=26 & monete<=27] ! monete-13, sp_furto=1
+[se monete>=28 & monete<=29] ! monete-14, sp_furto=1
+[se monete>=30 & monete<=31] ! monete-15, sp_furto=1
+[se monete>=32 & monete<=33] ! monete-16, sp_furto=1
+[se monete>=34 & monete<=35] ! monete-17, sp_furto=1
+[se monete>=36 & monete<=37] ! monete-18, sp_furto=1
+[se monete>=38 & monete<=39] ! monete-19, sp_furto=1
+[se monete>=40 & monete<=41] ! monete-20, sp_furto=1
+[se monete>=42 & monete<=43] ! monete-21, sp_furto=1
+[se monete>=44 & monete<=45] ! monete-22, sp_furto=1
+[se monete>=46 & monete<=47] ! monete-23, sp_furto=1
+[se monete>=48 & monete<=49] ! monete-24, sp_furto=1
+[se monete>=50 & monete<=51] ! monete-25, sp_furto=1
+[se monete>=52 & monete<=53] ! monete-26, sp_furto=1
+[se monete>=54 & monete<=55] ! monete-27, sp_furto=1
+[se monete>=56 & monete<=57] ! monete-28, sp_furto=1
+[se monete>=58 & monete<=59] ! monete-29, sp_furto=1
+[se monete>=60 & monete<=61] ! monete-30, sp_furto=1
+[se monete>=62 & monete<=63] ! monete-31, sp_furto=1
+[se monete>=64 & monete<=65] ! monete-32, sp_furto=1
+[se monete>=66 & monete<=67] ! monete-33, sp_furto=1
+[se monete>=68 & monete<=69] ! monete-34, sp_furto=1
+[se monete>=70 & monete<=71] ! monete-35, sp_furto=1
+[se monete>=72 & monete<=73] ! monete-36, sp_furto=1
+[se monete>=74 & monete<=75] ! monete-37, sp_furto=1
+[se monete>=76 & monete<=77] ! monete-38, sp_furto=1
+[se monete>=78 & monete<=79] ! monete-39, sp_furto=1
+[se monete>=80 & monete<=81] ! monete-40, sp_furto=1
+[se monete>=82 & monete<=83] ! monete-41, sp_furto=1
+[se monete>=84 & monete<=85] ! monete-42, sp_furto=1
+[se monete>=86 & monete<=87] ! monete-43, sp_furto=1
+[se monete>=88 & monete<=89] ! monete-44, sp_furto=1
+[se monete>=90 & monete<=91] ! monete-45, sp_furto=1
+[se monete>=92 & monete<=93] ! monete-46, sp_furto=1
+[se monete>=94 & monete<=95] ! monete-47, sp_furto=1
+[se monete>=96 & monete<=97] ! monete-48, sp_furto=1
+[se monete>=98 & monete<=99] ! monete-49, sp_furto=1
+[se monete>=100 & monete<=101] ! monete-50, sp_furto=1
+[se monete>=102 & monete<=103] ! monete-51, sp_furto=1
+[se monete>=104 & monete<=105] ! monete-52, sp_furto=1
+[se monete>=106 & monete<=107] ! monete-53, sp_furto=1
+[se monete>=108 & monete<=109] ! monete-54, sp_furto=1
+[se monete>=110 & monete<=111] ! monete-55, sp_furto=1
+[se monete>=112 & monete<=113] ! monete-56, sp_furto=1
+[se monete>=114 & monete<=115] ! monete-57, sp_furto=1
+[se monete>=116 & monete<=117] ! monete-58, sp_furto=1
+[se monete>=118 & monete<=119] ! monete-59, sp_furto=1
+[se monete>=120 & monete<=121] ! monete-60, sp_furto=1
+[se monete>=122 & monete<=123] ! monete-61, sp_furto=1
+[se monete>=124 & monete<=125] ! monete-62, sp_furto=1
+[se monete>=126 & monete<=127] ! monete-63, sp_furto=1
+[se monete>=128 & monete<=129] ! monete-64, sp_furto=1
+[se monete>=130 & monete<=131] ! monete-65, sp_furto=1
+[se monete>=132 & monete<=133] ! monete-66, sp_furto=1
+[se monete>=134 & monete<=135] ! monete-67, sp_furto=1
+[se monete>=136 & monete<=137] ! monete-68, sp_furto=1
+[se monete>=138 & monete<=139] ! monete-69, sp_furto=1
+[se monete>=140 & monete<=141] ! monete-70, sp_furto=1
+[se monete>=142 & monete<=143] ! monete-71, sp_furto=1
+[se monete>=144 & monete<=145] ! monete-72, sp_furto=1
+[se monete>=146 & monete<=147] ! monete-73, sp_furto=1
+[se monete>=148 & monete<=149] ! monete-74, sp_furto=1
+[se monete>=150 & monete<=151] ! monete-75, sp_furto=1
+[se monete>=152 & monete<=153] ! monete-76, sp_furto=1
+[se monete>=154 & monete<=155] ! monete-77, sp_furto=1
+[se monete>=156 & monete<=157] ! monete-78, sp_furto=1
+[se monete>=158 & monete<=159] ! monete-79, sp_furto=1
+[se monete>=160 & monete<=161] ! monete-80, sp_furto=1
+[se monete>=162 & monete<=163] ! monete-81, sp_furto=1
+[se monete>=164 & monete<=165] ! monete-82, sp_furto=1
+[se monete>=166 & monete<=167] ! monete-83, sp_furto=1
+[se monete>=168 & monete<=169] ! monete-84, sp_furto=1
+[se monete>=170 & monete<=171] ! monete-85, sp_furto=1
+[se monete>=172 & monete<=173] ! monete-86, sp_furto=1
+[se monete>=174 & monete<=175] ! monete-87, sp_furto=1
+[se monete>=176 & monete<=177] ! monete-88, sp_furto=1
+[se monete>=178 & monete<=179] ! monete-89, sp_furto=1
+[se monete>=180 & monete<=181] ! monete-90, sp_furto=1
+[se monete>=182 & monete<=183] ! monete-91, sp_furto=1
+[se monete>=184 & monete<=185] ! monete-92, sp_furto=1
+[se monete>=186 & monete<=187] ! monete-93, sp_furto=1
+[se monete>=188 & monete<=189] ! monete-94, sp_furto=1
+[se monete>=190 & monete<=191] ! monete-95, sp_furto=1
+[se monete>=192 & monete<=193] ! monete-96, sp_furto=1
+[se monete>=194 & monete<=195] ! monete-97, sp_furto=1
+[se monete>=196 & monete<=197] ! monete-98, sp_furto=1
+[se monete>=198 & monete<=199] ! monete-99, sp_furto=1
+[se monete>=200 & monete<=201] ! monete-100, sp_furto=1
+[se monete>=202] ! monete-100, sp_furto=1
+La borsa va a sbattere contro una ruota e si apre. Quelli della corda le saltano addosso. Una manciata di fibbie rotola giù per la discesa fino a una grata che le inghiotte una dopo l’altra.
+Baffo: «Tornatevene a casa! E dite a quello che vi manda che da domani per un viaggio così ne voglio il doppio!»
+Sotto il carro c’è appena lo spazio per ripararsi. La pioggia batte sul pianale tanto forte da coprire le grida della banda.
+Io (tra sé): «Da qui vedo solo gli stivali. Finché non passano tutti e cinque non mi muovo.»
+Quando anche l’ultimo paio sparisce dietro l’angolo, accanto alla ruota compare una scarpa sola.
+Bice: «Puoi uscire. L’altra me la sono tolta io, mi stringeva troppo.»
+
+Bice appoggia la borsa sul mozzo della ruota. Nella mano aperta ha un soldo col disegno di un corvo.
+Bice: «I nostri li hanno seguiti fino al deposito del sale. Hanno buttato la borsa dietro il muro e a uno di loro è caduto questo.»
+[se monete>=1 & sp_furto=1] Io: «Si sono presi una bella parte dei soldi. Almeno il resto è ancora qui.»
+[se sp_furto=0] Io: «Con quel poco che c’era non si sono nemmeno presi la briga di rubare. Ma quel soldo col corvo non è mio.»
+Bice: «Questo è di Valdoro. Lo fa segnare così Alda Cinta per chi arriva dalla gola. Se ci andate, chiedetele chi è che manda i suoi a rubare qui.»
+! +sp_corvo
+? [colore] «Della borsa non importa. Ci siamo tutti?» -> sp_premio
+  Bice conta le persone che escono dai ripari. Quando arriva all’ultima si siede sul mozzo della ruota per rimettersi la scarpa.
+? [colore] «Avete visto chi li aspettava?» -> sp_premio
+  Bice: «Il messo del procuratore degli appalti. È lui che ci porta a firmare le ricevute. Domani gli faccio una bella accoglienza.»
+
+== sp_premio | luogo: molo | titolo: La paga della scorta
+Al banco delle spugne il buttafuori ha arrotolato la tenda per far scolare la pioggia. Sulla sola mensola rimasta asciutta ci sono due pacchi legati con lo spago. Per tenerli fermi sotto le raffiche di vento l’uomo ci ha posato sopra un sacchetto di monete.
+Buttafuori: «Da parte di Bice. Finché quelli tenevano gli occhi su di voi, ha fatto uscire tutta la squadra dal canale. Avete scortato otto persone senza nemmeno saperlo.»
+[se !fe_cintura & sp_banda=libera] Buttafuori: «Quello coi baffi è già andato a chiedere un passaggio sul carro per Valdoro. Ha detto che al passo vi fanno entrare da davanti.»
+[se sp_banda=presa] Buttafuori: «Ho visto passare la ronda con cinque persone legate insieme. Per fare il giro dell’angolo hanno dovuto mettersi d’accordo a voce alta.»
+[se sp_banda=fuga] Buttafuori: «La prossima volta tieni il denaro di qua dalla cintura. Così, se ti cade la borsa, ci rimetti solo il pranzo.»
+Buttafuori: «Sessanta monete per la scorta. In più potete scegliere fra il mantello elfico e il rotolo degli arnesi da scasso.»
+[se sp_debito=1] Buttafuori: «Per le fiale, quando vi servono, c’è da restituire un favore a testa. La signora ha lasciato detto che potete pagare al ritorno.»
+[se sp_debito=0] Buttafuori: «Se dovete andare sott’acqua ho già le fiale in deposito. Una a testa, non dovete niente.»
+[se visto.sp_pedaggio & sp_via=scala & !visto.sp_fatica] Buttafuori: «Ho sistemato le altre quote. Il giro al canale per coprire la ritirata dei ragazzi vale il turno che mi dovevate.»
+[se !fe_guscio & !fe_resa] ! monete+60
+[se fe_guscio & !fe_resa] ! monete+45
+[se !fe_guscio & fe_resa] ! monete+40
+[se fe_guscio & fe_resa] ! monete+25
+? [colore] Apro il pacco più grande e mi tiro il cappuccio sulla faccia per provarlo. -> resta
+  Buttafuori: «Ehi, dov’è che…»
+  Io: «Davanti a lei. E se abbasso il cappuccio?»
+  Buttafuori: «Viene bene, vero? L’ho provato con mia moglie. Ha fatto finta di non vedermi anche dopo.»
+? [eco] [se !fe_guscio & moneta_chi=vendute & visto.sp_ostriche] [costa 30 monete] «Mi fa portare su le due monete dal banco delle ostriche?» -> resta {moneta_chi=io}
+  Il buttafuori manda un ragazzo. Torna con le monete incartate insieme.
+? [bivio] Scelgo il mantello elfico. Voglio poter passare senza farmi vedere. -> sp_partenza {+sp_mantello, sp_dono=mantello}
+? [bivio] Prendo il rotolo degli arnesi da scasso. Prima o poi troverò una porta che quella chiave non apre. -> sp_partenza {+sp_arnesi, sp_dono=arnesi}
+? [bivio] [se !visto.sp_latte] Prendo il mantello. Dopo una notte da Bastiano voglio salire da Madre Alba. -> sp_bivio {+sp_mantello, sp_dono=mantello, sp_notte=1}
+? [bivio] [se !visto.sp_latte] Scelgo gli arnesi. Domattina, dopo una notte da Bastiano, porto al santuario le notizie sulla Lacrima. -> sp_bivio {+sp_arnesi, sp_dono=arnesi, sp_notte=1}
+
+== sp_partenza | luogo: uscita | titolo: Gli ultimi passi a Brel | perla
+Alla porta di terra, dove i carrettieri si fermano a far controllare il carico prima di lasciare Brel, Tea aspetta con una cesta di panni sul fianco. Ogni volta che un carro scoperto le passa accanto si alza in punta di piedi per guardare sotto il sedile.
+[se visto.sp_guado] Io: «Ho parlato con Leda al guado. Per i panni dell’ospizio ha promesso di venire lei col battello.»
+[se visto.sp_guado] Tea: «Bene, allora smetto di cercare il carro. Questi sono i panni di oggi. Per quelli di ieri mi metterò d’accordo con lei.»
+[se !visto.sp_guado] Io: «Hanno mandato il carro a caricare ghiaccio prima del lavaggio. Bice dice che hanno tagliato un turno.»
+[se !visto.sp_guado] Tea: «Allora faccio venire Leda col battello. Vuole un lenzuolo buono per ogni viaggio, ma almeno arriva.»
+[se sp_pegno=copia & tea=amica & al_molo=tessa] Tea: «Tessa mi ha dato il foglio con il tuo nome. L’ho messo nel cassetto dei conti, dove nessuno si azzarda a guardare.»
+[se sp_pegno=copia & tea=amica & al_molo=figli] Tea: «I figli di Tessa mi hanno portato il foglio col tuo nome. L’ho messo nel cassetto dei conti. Lì non ci guarda nessuno.»
+[se sp_pegno=copia & tea!=amica & al_molo=tessa] Tea: «Tessa mi ha dato il foglio con il suo nome. L’ho messo nel cassetto dei conti, dove nessuno si azzarda a guardare.»
+[se sp_pegno=copia & tea!=amica & al_molo=figli] Tea: «I figli di Tessa mi hanno portato il foglio col suo nome. L’ho messo nel cassetto dei conti. Lì non ci guarda nessuno.»
+[se sp_pegno=voce & al_molo=tessa] Dalla piazza arriva la voce di Tessa, già a metà del racconto. Si interrompe per offrire la parola alla persona di cui sta raccontando le imprese.
+[se sp_pegno=voce & al_molo=figli] Dalla piazza si sente il maggiore dei figli di Tessa. Sta raccontando a chi si è fermato al banco quello che ha fatto {nome} al molo.
+[se sp_pegno=privato & al_molo=figli] Il maggiore dei figli di Tessa passa con la lanterna schermata. Appena vede {nome} si tocca il berretto, nel punto dove ha nascosto il foglio.
+[se sp_pegno=privato & al_molo=tessa] Tessa passa con la lanterna schermata e si tocca la cucitura del grembiule. Il messaggio è ancora lì.
+[se protagonista=miniera & !visto.pg_paga] Sul carro delle colline Neri ha steso la camicia di traverso sulla panca, per tenere libero un secondo posto accanto al suo.
+[se protagonista=commilitone] Lupo aspetta accanto alla porta. Prima di tornare di guardia raccomanda la locanda di Alda Cinta, dove mangia tutta la compagnia quando passa da Valdoro.
+[se protagonista=rete & al_molo=tessa] Il più giovane dei figli di Tessa ha portato un ago da rete di scorta. Perché la punta non buchi la sacca l’ha avvolto in uno straccio.
+
+[se bambini_morti>=1 & casa=tessa & funerale=si] Il maggiore dei figli di Tessa raggiunge {nome} per salutare. Il carrettiere della veglia gli fa spazio. Tea li vede e continua a guardare sotto i sedili.
+[se bambini_morti>=1 & casa=tessa & funerale=no] Il maggiore dei figli di Tessa vede {nome} dalla porta di terra. Rimane dov’è, accanto al carrettiere della veglia. Tea se ne accorge e non dice niente.
+[se bambini_morti>=1 & casa=cordaio & funerale=si] La moglie del cordaio è venuta a salutare {nome}. Il carrettiere della veglia ferma il carro per lasciarla passare. Tea aspetta in silenzio.
+[se bambini_morti>=1 & casa=cordaio & funerale=no] La moglie del cordaio riconosce {nome} e resta dall’altra parte della strada. Il carrettiere della veglia le si ferma accanto. Tea vede e non dice niente.
+[se bambini_morti>=1 & casa=fornaia & funerale=si] Uno dei nipoti della fornaia corre a salutare {nome}. Il carrettiere della veglia trattiene i cavalli. Tea li guarda senza dire niente.
+[se bambini_morti>=1 & casa=fornaia & funerale=no] Uno dei nipoti della fornaia si sporge dal carro per vedere {nome}, ma non scende. A cassetta c’è il carrettiere della veglia. Tea li guarda in silenzio.
+
+[se alba=detto] Nella cesta c’è una bottiglia di latte con un foglietto legato al collo. «Per la strada. E ricordati il cancello di sotto.»
+[se alba=taciuto] Io (tra sé): «Da qui si vede la luce nella cucina del santuario. Madre Alba starà cercando ancora qualcuno per il turno di stanotte.»
+[se sp_dono=mantello & ha.sp_mantello & tea=amica] Tea: «Quel mantello lì tiralo su solo quando sei fuori. Poco fa ho visto un paio di gambe camminare da sole e ho dovuto sedermi.»
+[se sp_dono=mantello & ha.sp_mantello & tea!=amica] Tea: «Quel mantello lo tiri su solo quando è fuori. Poco fa ho visto un paio di gambe camminare da sole e ho dovuto sedermi.»
+[se sp_dono=arnesi & ha.sp_arnesi] Tea: «Sono arnesi da scasso, quelli? Al ritorno ci sarebbe da aprire il cassetto della biancheria. La chiave ce l’ha il falegname, che è partito per sposarsi.»
+[se ha.sp_corvo] Nel palmo il soldo di Valdoro è già asciutto. La chiave invece continua a stillare acqua di mare.
+? [colore] [se sp_pane=avviso] «Se arriva una risposta da Panperso, posso passare a ritirarla qui?» -> resta
+  Tea: «Se è un altro pesce lo lascio a Bastiano. Uno mi ha già mangiato tutti i bottoni del polsino.»
+? [colore] [se sp_pane=vendita] «C’è una donna che ha venduto il pane dell’inverno. Se viene qui col bambino…» -> resta
+  Tea: «Quello con la caramella? Hanno mangiato entrambi. C’è del filo per ricucirgli una tasca?»
+? [colore] [se sp_rifiuto=1] Racconto a Tea del tentativo di far lavorare una persona al posto di un’altra. -> resta
+  Tea: «Che vengano qui, se gli riesce così bene. Stanotte ho due turni di fila.»
+? [colore] [se visto.sp_guado & !visto.pg_paga] Cerco sulla carta la Via delle Brocche. Vorrei evitare il guado, stavolta. -> sp_alba
+? [colore] [se !visto.sp_guado & !visto.pg_paga] Apro la carta alla porta di terra. Voglio vedere quali strade portano a Pietragrigia. -> sp_alba
+? [colore] [se visto.pg_paga] Per la miniera siamo già passati. Cerco Velhaven sulla carta. -> pg_campo
+
+== sp_alba | luogo: uscita | titolo: Le luci nel fiume
+Poco fuori Brel, all’ultima ansa del Verno prima dei campi, una fila di luci si muove a pelo d’acqua. Dalla strada sembrano i lumi di una processione sulla riva opposta, finché la prima luce attraversa il fiume e si ferma fra le canne.
+Io: «Venite a vedere. C’è un uomo là dentro.»
+Nella luce un minatore è chino sulla roccia col piccone alzato. Appena cala il colpo, la figura si spezza in mille riflessi e si ricompone un poco più a monte.
+
+Dietro di lui risalgono la corrente altri minatori. Uno regge il manico di una lampada che non c’è più. Un altro batte sulla pietra con un piccone senza punta. L’ultimo si ferma a guardare la strada e si leva il berretto, come per chiedere un passaggio.
+[se presente.hilde] Hilde: «Lo conosco. È venuto a farsi togliere un dente l’inverno scorso.»
+[se presente.renzo] Renzo: «Fermi un momento. Voglio vedere dove va quando finisce l’acqua.»
+L’uomo si rimette il berretto e fa un passo verso la sponda. Per un momento le suole dei suoi stivali poggiano sui ciottoli asciutti. Poi un’onda gli bagna i piedi e la corrente lo riporta in mezzo al fiume.
+Io: «Adesso li vedo di nuovo tutti insieme. Vanno a monte, verso Pietragrigia.»
+-> pg_lume

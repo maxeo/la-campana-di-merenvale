@@ -1,0 +1,166 @@
+== pg_uncini | luogo: paratoia | titolo: Un passo sopra l’acqua
+[se visto.pg_lama & !visto.pg_crepa] Sulla grata di ferro il colpo al ginocchio si sente fin sulla passerella. La guardia infila la spada tra le assi e cerca di colpire di punta, ma la fessura è troppo stretta per girare il polso.
+[se !visto.pg_lama | visto.pg_crepa] La grata vibra sotto il primo passo. Appena più sotto, il Verno scorre così vicino alle sbarre che a ogni giro della pompa l’acqua schizza fra le maglie.
+Due scheletri lavorano in ginocchio a ripulire lo scolo. Hanno un uncino al posto della mano e un rocchetto per avvolgere le erbacce che tirano su dal fiume.
+Io: «Ehi, quella è la mia manica!»
+[se lettura=1] Io (tra sé): «Questi hanno i polsi ribattuti come i denti della pompa. E nessuna traccia del filo bianco che teneva al lavoro i minatori.»
+[se presente.hilde] Hilde: «Lasciagli la manica! Se ti prendono le dita ci tocca smontare tutto per riaverle.»
+Io (tra sé): «Sono incatenati alla grata. Se riesco a farli girare l’uno intorno all’altro, voglio vedere fin dove arrivano con quegli uncini.»
+? [bivio] [prova acrobazia 12] Passo fra i due scheletri e giro intorno al più piccolo. -> pg_nodi / pg_straccio
+? [bivio] [se presente.pizzik & protagonista!=pizzik] [prova rapidita 12 di pizzik] «Pizzik, infila il fermo nel primo anello. Io li tengo girati!» -> pg_nodi / pg_straccio
+? [colore] [se pg_corda=1] Infilo la cima della corda nel rocchetto. Che si prendano quella. -> pg_nodi
+? [colore] Strappo la manica e passo sotto la grata per arrivare alla ruota. -> pg_straccio
+
+== pg_nodi | luogo: paratoia | titolo: Il lavoro dei ganci
+Il più piccolo dei due scheletri si gira per liberare l’uncino dalla catena del compagno. Così facendo ci avvolge intorno anche la sua. Quando l’altro prova ad allontanarsi, tutti e due finiscono a sedere sulla grata, schiena contro schiena.
+Il rocchetto continua a girare. Dal fondo del pozzo risale una vecchia scarpa con un bottone di madreperla impigliato nel laccio.
+[se visto.pg_domanda] Io (tra sé): «Per un attimo ho creduto che fosse il mio, quello che nascondevo sotto il mattone.»
+Io: «Ecco a cosa servivano quei due. Il filtro è già pieno di foglie e l’acqua è salita fino al secondo gradino.»
+[se pg_guardia=caduta] Della guardia è rimasta mezza corazza incastrata fra le assi della passerella.
+[se pg_guardia!=caduta] Oltre il getto compare la punta della spada. La guardia saggia a una a una le fessure fra le assi, sempre più vicino alla ruota.
+? [colore] Provo a chiudere la paratoia prima che l’acqua copra la scala. -> pg_leva
+? [bivio] Scendo a vedere se si può far crollare la volta soltanto sullo scarico. -> pg_travi
+? [colore] [se !ritirata] Risalgo a riprendere fiato. Intanto gli scarti continueranno a finire nel Verno. -> pg_rinuncia
+
+== pg_straccio | luogo: paratoia | titolo: Dalla parte del fiume
+La manica si strappa all’altezza del gomito. Sotto la passerella c’è appena lo spazio per restare appesi al bordo con le punte dei piedi nell’acqua. A ogni scarica della pompa la corrente arriva alle ginocchia.
+Io (tra sé): «Devo arrivare alla staffa sotto la ruota. Se allungo la mano adesso…»
+Un uncino batte sul ferro proprio accanto alla staffa. Per arrivare fin lì lo scheletro si è infilato fra le sbarre fino al bacino. L’altro lo tira per un braccio nel tentativo di disincastrarlo.
+[se presente.renzo] Renzo: «Adesso! Finché gli tengo quest’asse sul collo non si gira.»
+[se !presente.renzo] Un ramo si mette di traverso fra le sbarre. Appena l’uncino si alza per agganciarlo, la via è libera.
+Io: «Finalmente un posto dove mettere i piedi. E da qui si vede bene anche la trave di mezzo. È spaccata per il lungo… Se cede quella, col peso della vasca vengono giù tutte.»
+! pg_olio-1
+? [bivio] Mi tiro su fino alla ruota. Voglio salvare la galleria anche a costo di fare rumore. -> pg_leva
+? [colore] Resto sotto il ponte e passo dalla staffa al sostegno centrale. -> pg_travi
+? [eco] [se !ritirata] Risalgo a riprendere fiato. Ogni giro della pompa manda altri scarti verso Brel. -> pg_rinuncia {ritirata=1}
+
+== pg_rinuncia | luogo: imbocco | titolo: L’acqua non aspetta
+Fuori dalla miniera il vento porta fino alla garitta l’odore della legna che brucia sotto il paiolo di Livia.
+Io: «Livia, me ne daresti un po’ anche qui per terra? Ho paura che se provo ad alzarmi adesso mi debba raccogliere tu.»
+[se pg_regola=parola] Dino: «Se vuoi ti lascio la sedia. Me l’ha portata qui mia sorella, io da dove m’hai detto di aspettare non ho fatto un passo.»
+[se pg_regola!=parola] Livia: «Prima fammi vedere se riesci a tenere in mano la scodella. Al cucchiaio ci pensiamo dopo.»
+Per il tempo che ci vuole a mangiare e a preparare la discesa, la pompa continua a girare. Dal piazzale si vede una macchia nera allargarsi nel fiume all’altezza del mulino.
+[se soldi=argano] Livia: «Da quando c’è l’argano, Tea l’acqua la prende alla cisterna. Ma guarda laggiù al guado. Corrono tutte a tirar su i panni prima che arrivi lo sporco.»
+[se soldi!=argano] Livia: «E quando quest’acqua arriva a Brel e la gente la beve, dove li mettono gli altri malati? All’ospizio son già finiti i letti.»
+Berto stende sulle ginocchia una carta unta e segue col dito un cunicolo che passa sotto l’impianto.
+Berto: «Di qua salti il ponte. Alla fine del cunicolo se guardi in su vedi la ruota della paratoia. Se guardi di sotto, i sostegni.»
+! ritirata=1, riposo breve, pg_olio=2
+? [colore] Seguo il cunicolo fino alla ruota. -> pg_leva
+? [bivio] Prendo a prestito corda e cunei dal forno. Se faccio crollare le travi, la miniera chiude per un anno. -> pg_travi {pg_corda=1}
+
+== pg_leva | luogo: paratoia | titolo: La ruota dal dente rotto
+La ruota che comanda la paratoia è grande quanto la macina di un mulino. Ai capi dei raggi ci sono maniglie di legno, lisce e consumate dove le mani fanno presa. Basta lasciarne andare una perché la spinta dell’acqua riporti di colpo la ruota al punto di partenza.
+Io: «Per poco non ci lascio la mano! Come facevano a tenerla ferma?»
+Io (tra sé): «Qui c’era un dente. Si vede ancora il segno del perno sul ferro. Qualcuno l’ha tolto apposta per impedire al fermo di far presa.»
+[se pg_regola=aiuto] Dino: «Quando vuoi! Dalla mia parte ho ancora una catena!»
+[se pg_morti=fermi] Nella galleria dove lavoravano i morti è tornato il silenzio.
+[se pg_morti!=fermi] Io (tra sé): «Da qui sento battere i picconi. Se lascio stridere la ruota, dalla galleria sentono anche me.»
+? [colore] Controllo se riesco a trattenere la ruota col peso del corpo. -> resta
+  Io (tra sé): «Se mi appendo qui, arrivo alla prima tacca senza fatica. Per arrivare alla seconda devo trovare il modo di spingere anche con i piedi.»
+? [bivio] [prova atletica 14] Mi tiro la maniglia contro il petto e spingo col piede su quella sotto. Se scivolo, la paratoia si chiuderà di colpo. -> pg_silenzio / pg_stridio
+? [bivio] [se presente.renzo] [prova atletica 14 di renzo] «Renzo, al mio segnale tutta la forza sulla seconda maniglia!» -> pg_silenzio / pg_stridio
+? [bivio] [se pg_regola=aiuto | pg_corda=1] [prova atletica 14 con vantaggio] Uso il rinvio della catena per tirare dalla parte del muro. -> pg_silenzio / pg_stridio
+? [eco] [se ha.sp_arnesi & pg_ferro=1] Metto l’asta più robusta dei miei arnesi al posto del dente. La lascio lì finché Ugo non ne fa uno nuovo. -> pg_silenzio {pg_corda=1}
+? [colore] Uso il carrello di scarto come contrappeso. Il colpo si sentirà fino al paese. -> pg_stridio
+
+== pg_silenzio | luogo: paratoia | titolo: Un palmo alla volta
+La paratoia scende di un dito appena e già la pressione sulla ruota diminuisce. Ora la seconda maniglia si lascia spingere senza sforzo. Manca una spanna alla chiusura quando dal fondo dello scarico spunta il manico di una lampada.
+Io: «Aspetta, aspetta… Se la schiaccio là sotto rimane uno spiraglio.»
+[se pg_regola=aiuto] Dal capannone Dino mette in tensione la catena. La ruota si ferma.
+[se pg_regola!=aiuto] Io (tra sé): «Con un piede contro il muro e il ginocchio sotto la maniglia dovrei reggere il tempo che ci vuole a spostarla.»
+Basta un colpetto con la punta dello stivale per far rotolare la lampada fuori dalla guida.
+La paratoia si posa sul fondo e il getto si interrompe. Ora, fra un soffio e l’altro dei mantici, si sentono perfino i ciottoli che il Verno trascina sul fondo.
+! pg_scarico=leva
+? [colore] Recupero la vecchia lampada. Voglio sapere di chi era. -> pg_chiuso
+  Io: «La vernice è la stessa di quella di Berto. Dev’essere quella che perdeva olio. E dentro… chi ci ha messo una barchetta di carta?»
+? [eco] Faccio passare nella staffa un perno tolto dal carrello. Voglio che per riaprirla ci voglia un fabbro. -> pg_chiuso {pg_ferro=1}
+
+== pg_stridio | luogo: paratoia | titolo: Il richiamo della ruota
+Le maniglie sfuggono alla presa e la ruota gira di scatto. L’ultimo quarto di giro produce uno stridio che si sente fino in fondo alla galleria. La paratoia batte sul fondo e per qualche istante gli spruzzi nascondono lo scarico.
+Io: «È chiusa!»
+[se pg_morti!=fermi] Di colpo i picconi smettono di battere. Da dietro la curva si sente il rumore di passi che si avvicinano e di ferri trascinati sulla pietra.
+[se pg_morti=fermi] L’eco si spegne nella galleria dove i minatori hanno appeso i ferri. Da quella parte non arriva nessuno.
+[se pg_guardia=caduta] I guanti rimasti appesi alla passerella si chiudono di scatto. La corazza scende ancora di un palmo e si ferma.
+[se pg_guardia!=caduta] La guardia si volta verso lo scarico. Puntando la spada a terra si lascia scivolare a sedere contro il muro.
+[se presente.hilde] Hilde: «A me fischiano le orecchie. L’acqua si è fermata, vero?»
+! pg_scarico=leva
+? [bivio] [se pg_morti!=fermi] Apro l’elenco del turno. Provo a fermare i minatori chiamandoli per nome. -> pg_richiamo
+? [eco] [se pg_morti!=fermi] Per evitarli prendo la via più lunga. Risalgo dal camino. -> pg_chiuso {pg_via=camino, pg_morti=allarme}
+? [colore] [se pg_morti=fermi] Controllo la tenuta della paratoia prima di risalire. -> pg_chiuso
+? [colore] [se pg_morti=fermi] Riprendo fiato con la schiena appoggiata al muro. -> pg_chiuso
+
+== pg_richiamo | luogo: paratoia | titolo: Il turno in ritardo
+Il primo a sbucare da dietro il pilastro trascina la gamba sinistra. A ogni passo la punta del piccone rimbalza sulla pietra. Sull’elenco del turno il suo nome si legge anche da lontano, scritto a lettere grandi in cima al foglio.
+[se !visto.pg_elenco] Io (tra sé): «E gli altri? Hanno cancellato le tre righe sotto… Alla luce della lampada si vedono ancora i solchi della matita.»
+Io: «Lauro Filza. Fine del turno.»
+Lauro si toglie il casco. Quelli dietro gli finiscono addosso e per un po’ si danno di gomito nel tentativo di mettersi in fila.
+Io: «Mila Rame. Oddo.»
+Al nome di Oddo uno dei minatori dà una spinta al vicino per farlo uscire dalla fila. Oddo sorride a testa bassa.
+Io: «Darun Tanesh. Il cambio è arrivato.»
+Nessuno si muove. Dalla schiena di ogni minatore parte un filo bianco che si perde nel buio della galleria. Sono tutti tesi.
+Io (tra sé): «Cosa manca? Ho letto i nomi, ho detto che è arrivato il cambio… Sul registro però non c’è la firma di chi entra in servizio.»
+[se presente.sera & protagonista!=sera] Sera: «Se serve qualcuno che firmi, posso farlo io.»
+? [colore] [animo bene] «Presente.» Scrivo il mio nome sotto i loro e strappo l’ordine di continuare a scavare. -> pg_chiuso {lettura=1, pg_morti=fermi}
+  I fili si allentano e i minatori fanno insieme un passo indietro. Sulla pietra restano quattro paia di stivali pieni di polvere.
+? [eco] [animo bene] [se (presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Passo il foglio a chi mi sta vicino e chiedo di rispondere insieme a me per dar loro il cambio. -> pg_chiuso {lettura=1, pg_morti=fermi, pg_fiducia+1}
+  Dal tubo della pesa arriva un ultimo «Presente!» con la voce di Dino. I fili si afflosciano e gli stivali dei minatori restano vuoti.
+
+== pg_travi | luogo: paratoia | titolo: La struttura della volta
+Sotto la passerella il soffitto si abbassa tanto che per arrivare alle travi bisogna chinare la testa. Tre grossi tronchi di quercia reggono la roccia che sporge sopra lo scarico. In quello di mezzo si apre una fessura larga un pugno.
+[se pg_minatori=fuori] Dal condotto di servizio si vede la garitta. Gli ultimi sette minatori sono già fuori.
+Io (tra sé): «Se pianto un cuneo qui, la roccia viene giù proprio sull’imbocco del canale. Per riaprire la miniera dovranno scavare un altro ingresso. Berto dice che ci vorrà almeno un anno.»
+[se presente.renzo] Renzo: «Prima vediamo da dove si esce. Se le travi cedono tutte insieme, alla scala non ci arriviamo.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Un anno senza lavoro è lungo. Magari intanto si riesce a fargli avere la paga del mese scorso.»
+? [colore] Esamino il punto in cui il camino passa al di sopra delle travi. -> resta
+  Io (tra sé): «Sopra la scala sporge un ripiano di roccia. Se assicuro una corda lassù, al primo cedimento posso salire al camino senza ripassare dal ponte.»
+? [bivio] Mi metto al riparo e batto un cuneo nella spaccatura. La miniera chiuderà per almeno un anno. -> pg_crollo {pg_scarico=travi, pietra=crollata, pg_via=camino}
+? [bivio] Torno alla ruota. Voglio chiudere lo scarico e salvare la galleria. -> pg_leva
+? [bivio] [se !ritirata] Prima di decidere, torno all’aperto a prendere fiato. Intanto la pompa continuerà a scaricare. -> pg_rinuncia
+
+== pg_crollo | luogo: camino | titolo: Quando cade la montagna
+Al primo colpo di martello la fessura si allarga. Al secondo comincia a piovere polvere dalle assi della passerella. Il terzo colpo spinge il cuneo fino alla testa e dall’altra parte del ponte si spengono tutte le luci.
+Io (tra sé): «La trave è aperta in due. Come fa a reggere ancora?»
+Nel silenzio si sente il cuneo cadere a terra.
+Un’intera parete di roccia scivola nel canale. Scende così piano che per qualche istante si distingue ancora una radice che pende dalla pietra. Poi l’acqua del Verno, respinta dal crollo, schizza fino alla volta e torna indietro verso la scala.
+[se visto.pg_soffitto] Io: «Anche il sale va in su! Fa gli stessi giri che faceva sopra il carrello!»
+[se (presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] L’onda strappa via la scala. L’ultima persona della fila resta appesa con tutte e due le mani all’orlo del ripiano.
+[se !(presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Io (tra sé): «Ho perso l’appoggio… È venuta via tutta la scala! Devo arrivare al ripiano.»
+[se pg_corda=1] Alla cintura c’è ancora la matassa di corda, assicurata con un nodo che si scioglie con uno strattone.
+? [eco] [animo bene] [se pg_corda=1 & (presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Lancio la corda a chi è rimasto indietro e tiro finché siamo tutti sul ripiano. -> pg_chiuso {pg_fiducia+1}
+? [bivio] [animo bene] [se (presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] [prova acrobazia 12] Scivolo sotto il braccio teso e faccio leva con la spalla per tirare su l’ultima persona. -> pg_chiuso / pg_buio
+? [eco] [se pg_corda=1 & !(presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Lancio la corda oltre una trave e mi tiro su. -> pg_chiuso
+? [bivio] [se !(presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] [prova acrobazia 12] Mi do la spinta contro il muro e afferro il bordo del ripiano. -> pg_chiuso / pg_buio
+? [colore] Sfilo la cinghia dalla sacca e la aggancio a una sporgenza. Perderò tutto l’olio che mi resta. -> pg_buio
+
+== pg_buio | luogo: camino | titolo: Senza il sette
+[se (presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Sul bordo del ripiano spunta finalmente un ginocchio e le mani dei compagni afferrano la persona rimasta appesa. C’è appena il tempo di schiacciarsi contro la pietra prima che l’acqua passi sopra le teste di tutti. Una seconda ondata per fortuna non arriva.
+[se !(presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Sul ripiano c’è posto appena per un ginocchio. L’acqua passa sopra la sporgenza e per un momento copre la roccia fino in cima. Quando si ritira, in basso il canale è ormai del tutto sepolto.
+Io: «La lampada! Dev’essersi aperto lo sportello. Ho tutto l’olio addosso.»
+Nel buio risuonano sette colpi in rapida successione. L’eco risale dal pozzo così forte da coprire quasi del tutto la seconda serie di colpi, che viene dall’alto del camino.
+Io: «Dino?»
+Voce: «No!»
+La risposta arriva acuta e indignata, con la voce di una bambina.
+Nella: «La lampada è intera?»
+Io (tra sé): «La crepa sul vetro la sento ancora col dito. Finisce qui, proprio come prima… E io che faccio di sì con la testa. Mica può vedermi da lassù.»
+Io: «È intera!»
+Dal camino scende una candela in una gabbietta da uccelli. Livia l’ha fissata al fondo con un po’ di grasso del forno. Per seguire la discesa della gabbia Nella si sporge tanto che a metà strada una mano la prende per il colletto.
+! pg_olio=0
+? [colore] Uso la candela per ritrovare i primi pioli e salgo tenendo la lanterna sotto il braccio. -> pg_chiuso
+? [eco] [animo bene] [se (presente.hilde | presente.renzo | presente.sera & protagonista!=sera | presente.fenwald & protagonista!=fenwald | presente.pizzik & protagonista!=pizzik | presente.kaelos & protagonista!=kaelos)] Lascio salire gli altri. Alla bambina chiedo di contare le persone che escono. -> pg_chiuso {pg_segnale=risposta}
+  La voce di Nella si fa più sicura a ogni numero. Per l’ultimo, da lassù le danno una mano tutti quanti.
+
+== pg_chiuso | luogo: collina | titolo: La prima acqua pulita
+[se pg_scarico=travi] All’uscita del camino la polvere imbianca perfino i capelli. A metà della collina, dove prima il pendio scendeva diritto, ora c’è una conca con un filare di castagni tutti storti.
+[se pg_scarico=leva & pg_via=camino] La scala del camino gira più volte intorno al pozzo. A metà salita già non si sente più la pompa e in cima, oltre gli ultimi pioli, si sente il vento tra i castagni.
+[se pg_scarico=leva & pg_via=binari] Il binario di servizio risale fino alla garitta. Per tutto il tragitto la rotaia rimane ferma. Dalla miniera non arriva più un solo carrello.
+Ai piedi della collina l’acqua che filtra dal fango comincia a scorrere limpida. Un uomo si china con le mani a coppa e Livia gli pianta uno stivale in mezzo al rivolo.
+Livia: «Aspetta a bere! Se ti ammali anche tu, chi mi aiuta a portare a casa mio fratello?»
+Dino: «Guarda che ci arrivo anche da solo.»
+Al primo gradino della garitta Dino barcolla e porge il braccio alla sorella.
+[se presente.hilde] Hilde: «Livia ha ragione. Ci vorrà qualche giorno perché il fiume porti via tutto lo sporco. E per chi ha già la febbre ci servono le erbe del Cerchio delle Querce.»
+[se !presente.hilde] Livia: «Per la febbre mia madre mandava a prendere le erbe al Cerchio delle Querce. Bisogna passare da Velhaven. Se parti prima del caldo ti accompagno al bivio.»
+? [colore] Cerco Nella per restituirle la lampada. -> pg_vetro
+? [colore] [se pg_regola=parola] «Dino, hai tenuto la parola?» -> resta
+  Dino: «Anche quando ho dovuto andare dietro al capanno mi sono portato la sedia.»
+  Livia: «Non è vero. Ci ha provato, però.»
+? [eco] Per la deposizione raccolgo due campioni d’acqua, uno a monte e uno a valle dello scarico. -> pg_vetro {+pg_saggio}

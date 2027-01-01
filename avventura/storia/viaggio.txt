@@ -1,0 +1,902 @@
+// I nodi che aprono la carta. Non hanno testo: se se ne scrive, compare come scena prima della carta. Le strade e gli incontri sono in viaggi.json; quali scelte portano qui è detto in agganci.txt.
+// Tutti gli incontri aggiunti rientrano sulla carta tramite vg_strada.
+
+// Da Brel, dopo la colazione del secondo giorno.
+== vg_mattino | luogo: uscita
+@viaggio brel | capitolo 2 | giorno 2
+@meta sottoporto -> sp_arrivo
+[se !visto.sp_latte] @meta santa_maren -> sp_latte
+[se !visto.pg_lume] @meta pietragrigia -> pg_lume
+
+// Chi è rimasto al funerale e scende subito al porto arriva a cose fatte. Il nodo non ha testo: si attraversa da solo.
+== sp_arrivo | luogo: molo
+[se funerale=si & !visto.sp_latte & !visto.sp_via & !visto.pg_lume] -> sp_tardi
+-> sp_banchina
+
+// Dal santuario: al porto se manca ancora, se no a Brel.
+== vg_discesa | luogo: scogliera
+@viaggio santa_maren | capitolo 2 | giorno 2
+[se !visto.sp_conto] @meta sottoporto -> sp_banchina
+[se visto.sp_conto] @meta brel -> sp_partenza
+
+// Dopo il porto, per chi dorme da Bastiano e sale al santuario la mattina.
+== vg_notte | luogo: uscita
+[se !ira_sonno] ! riposo lungo
+! ira_sonno=0
+@viaggio brel | capitolo 2 | giorno 2
+@meta santa_maren -> sp_latte
+
+// Dalla porta di terra di Brel, finito il porto.
+== vg_sera | luogo: uscita
+@viaggio brel | capitolo 2 | giorno 2
+[se !visto.sp_latte] @meta santa_maren -> sp_latte
+[se !visto.pg_paga] @meta pietragrigia -> pg_lume
+[se visto.pg_paga] @meta velhaven -> pg_campo
+
+// Da Pietragrigia, dopo la paga.
+== vg_ritorno | luogo: collina
+@viaggio pietragrigia | capitolo 3 | giorno 3
+[se !visto.sp_conto] @meta sottoporto -> sp_banchina
+[se visto.sp_conto] @meta velhaven -> pg_campo
+
+// Il rientro viene intercettato dalla carta.
+== vg_strada | luogo: brocche
+-> vg_mattino
+
+== vg_lupi | luogo: brocche | titolo: Il sacco che perde
+Da un buco nella bisaccia spunta la punta di una salsiccia. Il lupo che segue la strada da un pezzo ha aspettato che cadesse la prima fetta per farsi vedere. Ora si ferma a fiutarla e dall’erba spuntano altre orecchie.
+Io: «Se faccio un passo indietro, loro ne fanno due avanti. Ecco cosa sentivo camminare dietro di me.»
+? [bivio] [prova intimidire 13] Batto il mestolo sul fondo della pentola e avanzo gridando. -> vg_strada / vg_lupi_lotta
+? [bivio] [se razioni>=2] Lancio due razioni nell’erba e mi allontano mentre se le contendono. -> vg_strada {razioni-2}
+? [bivio] Lascio cadere lo zaino per avere le braccia libere e mi preparo a combattere. -> vg_lupi_lotta
+
+== vg_lupi_lotta | luogo: brocche | titolo: Lupi
+@battaglia strada_lupi -> vinta: vg_lupi_fine | persa: vg_persa | fuga: vg_fuga
+
+== vg_lupi_fine | luogo: brocche | titolo: La bisaccia
+! razioni+2
+Fra le erbe calpestate dai lupi c’è un secondo sacco col fondo strappato. In una tasca interna sono rimasti due involti di carne secca, ancora chiusi nella tela cerata.
+Io: «Questi bastano per due pasti. Prima di rimetterli nello zaino, però, voglio ricucire quel buco.»
+-> vg_strada
+
+== vg_banditi | luogo: brocche | titolo: Il pedaggio
+Un carro di traverso chiude la strada. A chi domanda quanto manca per passare, l’uomo seduto a cassetta mostra le cinque dita di una mano. Con l’altra indica la ciotola delle monete. I suoi compagni aspettano dietro le ruote, con le armi in pugno.
+Io: «Cinque monete per passare? E la ricevuta me la fa lei o quello che mi punta la lama alla schiena?»
+? [bivio] [costa 5 monete] Metto cinque monete nella ciotola. «Adesso sposti il carro.» -> vg_strada
+? [colpa viaggio grave] [bivio] [animo caos] [prova persuasione 14] «Se mi lascia passare adesso, alla prossima pattuglia dirò che la strada era libera.» -> vg_strada / vg_banditi_lotta {ira_fatto=banditi}
+? [bivio] Estraggo l’arma prima che mi chiudano la ritirata. -> vg_banditi_lotta
+
+== vg_banditi_lotta | luogo: brocche | titolo: La strada è chiusa
+@battaglia strada_banditi -> vinta: vg_banditi_fine | persa: vg_persa | fuga: vg_fuga
+
+== vg_banditi_fine | luogo: brocche | titolo: Sotto il sedile
+! monete+8, razioni+1
+La ciotola è rotolata sotto il sedile. Lì i banditi tenevano anche una pagnotta ripiena di formaggio, avvolta in un foglio pieno di cifre.
+Io: «Otto monete in tutto. A giudicare dai conti sul foglio, prima di me c’è già chi ha tirato sul prezzo.»
+-> vg_strada
+
+== vg_ossa | luogo: brocche | titolo: Un posto a tavola
+Al campo una scodella di latta batte contro la pentola. Una mano cerca di servirsi del fondo della cena, ma il cucchiaio le sfugge ogni volta che prova a stringerlo. Alla luce delle braci si vede il perché. Delle dita sono rimaste solo le ossa.
+Io: «Ce ne sono altri dietro. Se stanno aspettando che qualcuno dica la preghiera prima di cena, ne conosco una per i defunti.»
+? [bivio] [prova religione 13] Apparecchio un posto e recito la preghiera fino all’ultimo verso. -> vg_strada / vg_ossa_lotta
+? [bivio] Do l’allarme e impugno l’arma prima che arrivino alle coperte. -> vg_ossa_lotta
+
+== vg_ossa_lotta | luogo: brocche | titolo: Rumori al campo
+@battaglia campo_ossa -> vinta: vg_ossa_fine | persa: vg_persa | fuga: vg_fuga
+
+== vg_ossa_fine | luogo: brocche | titolo: Il conto
+! monete+4
+Attorno al fuoco le ossa sono di nuovo immobili. Il cucchiaio è caduto nell’erba. Sul fondo della scodella, dove prima c’era soltanto un po’ di brodo freddo, luccicano quattro monete.
+Io: «E adesso chi ha voglia di finire la cena?»
+-> vg_strada
+
+== vg_persa | luogo: brocche | titolo: Quello che resta
+! monete/2, razioni-3
+La prima cosa che torna a fuoco è una fibbia spezzata, a due dita dal naso di {nome}. Intorno, sulla terra battuta, ci sono le sacche aperte e quello che resta delle provviste.
+Io: «Piano. Prima vediamo se riesco a sedermi. Poi conto quello che manca… Metà dei soldi. E del cibo se n’è andato abbastanza per tre pasti.»
+-> vg_strada
+
+== vg_fuga | luogo: brocche | titolo: Fiato corto
+! razioni-1
+Dietro la curva c’è una scarpata abbastanza alta da nascondere chi si ferma a riprendere fiato. Per un po’ dall’altra parte si sentono ancora passi. Poi anche quelli si allontanano.
+Io: «Ecco perché la sacca mi sembrava più leggera. Ho perso un pasto per strada. Per stavolta lo lascio dov’è.»
+-> vg_strada
+
+== vg_rottura | luogo: scogliera | titolo: Il gradino sospeso
+Il gradino si stacca dalla rupe proprio sotto il piede di {nome}. Prima di finire in mare rimbalza due volte contro la parete. In alto, un pescatore che stava stendendo le reti si butta a pancia in giù per guardare oltre il bordo. A vedere le dita aggrappate alla pietra si sfila la corda dalla vita e la cala lungo la parete. La cima arriva appena al polso.
+Viandante: «Non la tiri ancora! Ho l’altro capo in mano. Aspetti che lo leghi all’argano.»
+Io: «Faccia presto, mi sta scivolando anche l’altro piede! Come posso sdebitarmi?»
+Viandante: «Una giornata a tirare le reti. Col braccio che ha lei, il mio ragazzo può stare a casa a curarsi la tosse.»
+? [bivio] Accetto il lavoro e mi passo la cima sotto le ascelle. -> vg_rottura_uno
+? [bivio] Cerco un appiglio nella fessura. Preferisco graffiarmi le braccia che impegnarmi per un giorno. -> vg_rottura_due
+
+== vg_rottura_uno | luogo: scogliera | titolo: Il gradino sospeso
+! +vg_debito
+A ogni giro dell’argano il pescatore si affaccia per controllare che la corda non sfreghi contro la roccia. Una volta in cima, tocca a {nome} aiutarlo a riavvolgerla.
+Viandante: «Quando torna da queste parti chieda di me al molo delle reti. All’alba, mi raccomando. Il ragazzo lo lascio a letto.»
+-> vg_strada
+
+== vg_rottura_due | luogo: scogliera | titolo: Il gradino sospeso
+! pf-4
+Nella fessura entra un gomito alla volta. Quando finalmente le mani del pescatore afferrano il bavero di {nome}, dalle maniche cola sangue fino alla punta delle dita.
+Viandante: «Si tenga almeno questo straccio. Se la vedono tornare così, al porto diranno che l’ho tirata su con gli ami.»
+-> vg_strada
+
+== vg_cedimento | luogo: brocche | titolo: Sotto il carro
+Un carro carico di mattoni passa accanto a {nome} su un tratto di strada che suona a vuoto. La ruota di dietro sfonda la volta di una galleria e il carro si mette di traverso. Il carrettiere riesce a saltare a terra. Nel cadere, però, la sponda del carro ha preso una cinghia dello zaino. Dal fondo della buca arriva il rumore dei mattoni che si rompono uno dopo l’altro.
+Viandante: «Si sfili lo zaino! Se viene giù anche l’altra ruota se la porta dietro!»
+Io: «La cinghia mi stringe il collo. Mi passi quel coltello, col manico dalla mia parte.»
+? [bivio] [se razioni>=3] Taglio la cinghia e lascio cadere la sacca del cibo col denaro che ci ho nascosto. -> vg_cedimento_uno
+? [bivio] Punto il ginocchio sotto la sponda e provo a liberare lo zaino intero, rischiando che il carro mi schiacci la gamba. -> vg_cedimento_due
+
+== vg_cedimento_uno | luogo: brocche | titolo: Sotto il carro
+! razioni-3, monete/2, pf-1
+La cinghia scatta all’indietro e apre un taglio sulla guancia di {nome}. Il carrettiere fa appena in tempo a tirare via il resto dello zaino prima che la strada ceda del tutto.
+Io: «Laggiù c’è da mangiare per tre pasti. E metà dei miei soldi.»
+Viandante: «Quelli che ha salvato li tenga in tasca. Da qui in avanti le gallerie passano tutte sotto la strada.»
+-> vg_strada
+
+== vg_cedimento_due | luogo: brocche | titolo: Sotto il carro
+! pf-4, peso des
+La sponda si alza appena. Il carrettiere sfila il cuoio con uno strattone e cade seduto sullo zaino. Quando prova ad aiutare {nome} a rialzarsi, il ginocchio cede sotto il peso.
+Io: «Mi dia un minuto. Per piegarlo lo piego. È a rimetterlo dritto che vedo le stelle.»
+-> vg_strada
+
+== vg_piena | luogo: brocche | titolo: Il letto asciutto
+In mezzo ai sassi del greto si è formata una pozza. Quando l’acqua arriva sotto la coperta di {nome}, la prima cosa che porta via è una scarpa. Poi tocca al ceppo su cui era appoggiata la pentola. A monte ha piovuto tanto che fra il campo e la riva c’è già un braccio di fiume. Una mugnaia scende di corsa sull’argine e allunga il manico di una vanga.
+Contadina: «Prenda qui, dalla parte liscia! Se prova ad alzarsi, la corrente le piega le gambe.»
+Io: «La sento già alle ginocchia. E lei come fa a reggere anche il mio peso?»
+Contadina: «Ho i piedi contro il salice. Domani, quando mi tocca liberare il canale del mulino, ci si mette lei al mio posto.»
+? [bivio] [animo legge] Afferro la vanga e prometto alla mugnaia una giornata nel canale. -> vg_piena_uno
+? [bivio] [se razioni>=2] Lascio andare il sacco con due pasti per avere le mani libere e risalgo fra i rovi. -> vg_piena_due
+
+== vg_piena_uno | luogo: brocche | titolo: Il letto asciutto
+! +vg_debito
+La mugnaia arretra un palmo alla volta finché la punta della vanga si pianta nel fango. Al riparo del salice aspetta che {nome} riprenda fiato, poi indica una ruota ferma fra i rami trascinati dalla piena.
+Contadina: «Vede quella? Se non riparte, il paese resta senza farina. Si ricordi della promessa quando si ritira l’acqua.»
+-> vg_strada
+
+== vg_piena_due | luogo: brocche | titolo: Il letto asciutto
+! pf-3, razioni-2
+Le spine tengono anche quando la corrente strappa via l’ultimo lembo della coperta. Sulla riva la mugnaia usa il coltellino per tagliare i rovi rimasti impigliati nelle maniche. Sotto, le braccia sono tutte graffiate.
+Io: «Le ho lasciato due pasti nel fiume. Se li trova fra i rami del mulino se li tenga pure.»
+-> vg_strada
+
+== vg_brace | luogo: brocche | titolo: La coperta in fiamme
+Un odore di lana bruciata sveglia {nome}. Il vento ha portato una scintilla sul lembo della coperta più vicino alle braci e ora tutto il bordo va a fuoco. Le fiamme hanno già raggiunto la sacca delle provviste. Proprio accanto al campo scorre un fosso pieno d’acqua. Dall’altra parte un contadino di ritorno dal turno al frantoio salta giù dal carro.
+Viandante: «La coperta è impigliata nella fibbia! Se tira le viene dietro anche il sacco.»
+Io: «Lo vedo. Mi porti un po’ di terra con quella pala, prima che prenda fuoco anche l’erba!»
+? [bivio] [se razioni>=4] Spingo tutto nel fosso con un ramo. Sacrifico quattro pasti per spegnere subito le fiamme. -> vg_brace_uno
+? [bivio] Strappo la coperta dalla fibbia a mani nude per salvare il cibo. Rischio di bruciarmi i palmi. -> vg_brace_due
+
+== vg_brace_uno | luogo: brocche | titolo: La coperta in fiamme
+! razioni-4
+Dalla coperta sale una gran nuvola di vapore. Il contadino pesca il sacco con la pala e lo apre sul carro. La farina dei prossimi quattro pasti è diventata un impasto grigio che sa di cenere.
+Viandante: «La lana però è buona. Le presto due pali. Ci avvolgiamo la coperta e la strizziamo insieme. Fra un’ora potrà stenderla ad asciugare.»
+-> vg_strada
+
+== vg_brace_due | luogo: brocche | titolo: La coperta in fiamme
+! pf-4
+La fibbia rovente lascia un rettangolo rosso su ciascun palmo. Mentre il contadino seppellisce la coperta sotto la terra umida, {nome} tiene le mani a bagno nel fosso. Ci vuole un’ora prima di riuscire a piegare le dita.
+Io: «Il pane si è salvato tutto. Me ne spezza un pezzo lei, per favore?»
+-> vg_strada
+
+== vg_briglia | luogo: brocche | titolo: Un cavallo senza cavaliere
+Da dietro la curva spunta un cavallo al galoppo con la sella di traverso. Una redine è rimasta impigliata nella staffa e a ogni passo gli tira la testa di lato. Il ragazzo che gli corre dietro ormai ha il fiato solo per gridare. Dall’altra parte della curva si sente arrivare un carro.
+Ragazzo: «Lo fermi! Da quell’occhio non ci vede, non si accorge del carro!»
+Io: «Allora gli vado incontro dall’altra parte. Tu resta vicino al muro.»
+? [bivio] [animo bene] [prova natura 12] Lo chiamo dal lato buono e provo a liberare le redini senza farmi colpire. -> vg_briglia_si / vg_briglia_no
+? [bivio] Mi riparo dietro il muretto e avviso il carrettiere. Lascio al ragazzo il compito di riprendere il cavallo. -> vg_briglia_due
+
+== vg_briglia_si | luogo: brocche | titolo: Un cavallo senza cavaliere
+Il cavallo rallenta al suono della voce. Appena la redine scivola fuori dalla staffa, abbassa la testa e appoggia il muso sulla spalla di {nome}.
+Ragazzo: «Guardi che lo fa per cercare le mele. Non gli dia niente, se ne è mangiate sei.»
+-> vg_strada
+
+== vg_briglia_no | luogo: brocche | titolo: Un cavallo senza cavaliere
+! pf-2
+La staffa colpisce {nome} alla spalla e il braccio resta intorpidito lungo il fianco. Per fortuna il carrettiere sente il colpo e accosta in tempo.
+Ragazzo: «Provi a muovere le dita. Mio padre dopo un colpo così ha tenuto il braccio al collo per una settimana.»
+-> vg_strada
+
+== vg_briglia_due | luogo: brocche | titolo: Un cavallo senza cavaliere
+Il carro si stringe contro il muro e il cavallo passa a un soffio dal mozzo. Il ragazzo lo raggiunge quando si ferma davanti a un melo.
+Io: «E adesso prima di risalire controlla la cinghia. Ti si vede la sella da sotto la pancia.»
+-> vg_strada
+
+== vg_sentinella | luogo: brocche | titolo: La sentinella
+Un ragazzo seduto fra i rami di un olmo fischia due volte. In mezzo alla strada si tende una corda all’altezza delle caviglie. Chi la tiene si è nascosto bene, ma da dietro un tronco spunta la punta di un dardo. Il ragazzo si sporge per vedere se {nome} ha già messo il piede nella trappola.
+Ragazzo: «Per il ponte si passa di qui! Venga avanti, le faccio vedere.»
+Io: «Da lassù dev’esserci una bella vista. Quanti sono quelli che aspettano di sotto?»
+? [bivio] [prova furtivita 12] Mi calo nel fosso e cerco di passare senza farmi vedere. -> vg_sentinella_si / vg_banditi_lotta
+? [bivio] Sguaino l’arma e vado verso il balestriere prima che gli altri mi circondino. -> vg_banditi_lotta
+? [bivio] [animo caos] [costa 2 monete] Offro al ragazzo due monete per indicarmi un passaggio alle spalle dei banditi. -> vg_sentinella_tre
+
+== vg_sentinella_si | luogo: brocche | titolo: La sentinella
+Nel fosso l’erba cresce abbastanza alta da nascondere anche lo zaino. Quando il ragazzo fischia per la terza volta, la corda è già lontana.
+Io: «Adesso voglio vedere come gli spiega che fine ho fatto.»
+-> vg_strada
+
+== vg_sentinella_tre | luogo: brocche | titolo: La sentinella
+Il ragazzo si lascia scivolare lungo il tronco e intasca le due monete. Sotto la prima radice c’è un varco nella siepe che sbuca oltre la curva.
+Ragazzo: «Se le chiedono chi gliel’ha fatto vedere, dica che ha seguito un coniglio.»
+-> vg_strada
+
+== vg_vespe | luogo: scogliera | titolo: Il favo
+Una pietra si sfila dal muretto proprio mentre passa {nome}. Dietro c’è un favo grande quanto una scodella, appeso per un peduncolo alla pietra di sopra. Dalla fessura escono vespe a decine. Una si posa sul polsino, un’altra entra nella piega della manica.
+Io: «E io che davo la colpa alla frutta. Adesso devo liberarmi la mano senza schiacciarne una.»
+? [bivio] [prova natura 11] Aspetto che escano dalla manica e mi allontano senza agitare le braccia. -> vg_vespe_si / vg_vespe_no
+? [bivio] [se razioni>=1] Poso una porzione di frutta matura sul muro per attirarle lontano dalla manica. -> vg_vespe_due
+
+== vg_vespe_si | luogo: scogliera | titolo: Il favo
+L’ultima vespa risale la cucitura fino al gomito e da lì spicca il volo. Sotto il polsino è rimasto un seme appiccicoso.
+Io: «La prossima volta che apro una pesca mi rimbocco le maniche.»
+-> vg_strada
+
+== vg_vespe_no | luogo: scogliera | titolo: Il favo
+! pf-2
+Al primo passo il polsino scivola sul dorso della mano e la vespa punge. La pelle intorno al pollice si gonfia a vista d’occhio.
+Io: «Meglio sfilare l’anello adesso, finché passa ancora sulla nocca.»
+-> vg_strada
+
+== vg_vespe_due | luogo: scogliera | titolo: Il favo
+! razioni-1
+Una pera aperta sul muro basta a far scendere le prime vespe. Le altre le seguono e in poco tempo della frutta per la prossima sosta restano soltanto i torsoli.
+Io: «A giudicare da quanto in fretta l’hanno finita, era buona.»
+-> vg_strada
+
+== vg_tana | luogo: brocche | titolo: La tana
+Un cucciolo di lupo rotola giù dalla scarpata e finisce fra gli stivali di {nome}. Cerca di risalire per la stessa via, ma a ogni tentativo la ghiaia gli cede sotto le zampe. All’imbocco della tana la lupa scopre i denti. Fra i cespugli alle sue spalle si muove il resto del branco.
+Io: «Calma, piccolo. Se continui a nasconderti fra i miei piedi tua madre dovrà passare sopra di me per venirti a prendere.»
+? [bivio] [animo bene] [prova sopravvivenza 12] Cerco un punto dove arretrare senza smuovere i sassi sopra il cucciolo. -> vg_tana_si / vg_lupi_lotta
+? [bivio] [se razioni>=1] Lancio una razione di carne oltre la tana per distrarre il branco e mi sposto di lato. -> vg_tana_due
+? [bivio] Mi preparo a respingere il branco con le armi. -> vg_lupi_lotta
+
+== vg_tana_si | luogo: brocche | titolo: La tana
+Sotto l’erba spunta una lastra di roccia. Basta poggiarci un piede per lasciare libero il passaggio. La lupa scende, afferra il cucciolo per la collottola e risale senza voltarsi.
+Io: «E pensare che a lui sembrava così ripida.»
+-> vg_strada
+
+== vg_tana_due | luogo: brocche | titolo: La tana
+! razioni-1
+Il primo lupo prende al volo la carne e scappa fra i cespugli con gli altri alle calcagna. La madre approfitta dello spazio libero per riprendersi il piccolo.
+Io: «Addio alla mia cena. Almeno adesso posso camminare senza che qualcuno mi morda i lacci.»
+-> vg_strada
+
+== vg_ferro | luogo: brocche | titolo: Il ferro sotto terra
+Durante la veglia il picchetto della tenda si solleva fino a uscire dal terreno. Al suo posto spunta una mano d’osso con un anello di ferro. Tasta la terra finché trova la lastra piatta che regge la pentola. Sotto la fuliggine si distinguono lettere incise nella pietra.
+Io: «Ci abbiamo acceso il fuoco sopra. Se quella è una lapide, sotto le altre coperte cosa c’è?»
+[se presente.hilde & presente.fenwald & protagonista!=fenwald]{
+Hilde: «Maestro, riesce a leggere il nome sotto la pentola?»
+Fenwald: «Se mi aiuta a spostarla, sì. A quanto pare c’è anche chi può confermarmelo.»
+}
+? [bivio] [prova religione 12] Provo a placare i morti rimettendo in piedi le lapidi coi nomi a oriente. -> vg_ferro_si / vg_ossa_lotta
+? [bivio] Impugno l’arma e faccio spazio per affrontare gli scheletri lontano dal fuoco. -> vg_ossa_lotta
+
+== vg_ferro_si | luogo: brocche | titolo: Il ferro sotto terra
+Rimessa in piedi l’ultima pietra, il dito con l’anello segue il solco del nome fino all’ultima lettera. Poi la mano si ritira sotto la zolla.
+Io: «Per il resto della notte mi sistemo dall’altra parte del sentiero. Anche se è in pendenza.»
+-> vg_strada
+
+== vg_ululo | luogo: brocche | titolo: La pentola rovesciata
+Una pentola rotola fra le coperte e si ferma contro lo zaino di {nome}. Sul bordo sono rimasti i segni dei denti di un lupo. La bestia si è ritirata appena fuori dal cerchio di luce, dove altre paia d’occhi guardano verso il sacco della carne.
+Io: «Ecco chi ha leccato il fondo. Se si fanno avanti tutti insieme non basta una pentola per tenerli lontani.»
+[se presente.renzo & presente.kaelos & protagonista!=kaelos]{
+Renzo: «Io tengo d’occhio quello vicino al fuoco. Tu quanti ne vedi oltre le sacche?»
+Kaelos: «Per ora tre. Aspetta che si sposti quello in mezzo.»
+}
+? [bivio] [prova intimidire 12] Batto il coperchio contro una pietra e grido per mettere in fuga il branco. -> vg_ululo_si / vg_lupi_lotta
+? [bivio] [se razioni>=2] Lego due razioni di carne a uno spago e le lancio oltre il campo per attirare i lupi lontano. -> vg_ululo_due
+? [bivio] Mi metto fra le provviste e i lupi, con l’arma pronta. -> vg_lupi_lotta
+
+== vg_ululo_si | luogo: brocche | titolo: La pentola rovesciata
+Al primo colpo i lupi drizzano le orecchie. Al secondo la pentola salta giù dallo zaino con un fracasso che mette in fuga tutto il branco.
+Io: «Adesso che ho svegliato mezza valle posso anche finire il mio turno di guardia.»
+-> vg_strada
+
+== vg_ululo_due | luogo: brocche | titolo: La pentola rovesciata
+! razioni-2
+Il lupo più vicino afferra lo spago e trascina i due pezzi di carne al riparo di una siepe. Gli altri gli corrono dietro. Per un po’ si sentono soltanto i ringhi dei lupi che si contendono le due razioni.
+Io: «Quello che ha preso lo spago è lo stesso della pentola. E ha ancora fame.»
+-> vg_strada
+
+== vg_cinghia | luogo: brocche | titolo: Le orme nere
+Un carrettiere si è messo di spalle al cavallo e tira la briglia con tutte e due le mani. Il cavallo punta gli zoccoli davanti a una fila di orme nere che attraversa la strada. Ogni volta che prova a fare un passo, la cinghia del sottopancia gli sfrega una piaga sul fianco.
+Viandante: «È un’ora che siamo qui. Si spaventa di quelle orme, e dire che sono le sue. Le abbiamo lasciate all’andata.»
+Io: «Mi lasci vedere sotto la fibbia. Forse ha un buon motivo per non voler camminare.»
+? [bivio] [animo bene] Strappo un pezzo della mia camicia per imbottire la cinghia e medicare la piaga. -> vg_cinghia_uno
+? [bivio] Chiedo di togliere i finimenti e conduco il cavallo sulle sue orme per vedere se ha davvero paura. -> vg_cinghia_due
+? [bivio] [animo bene] Mi carico un sacco sulle spalle e aiuto il carrettiere a spingere il carro senza il cavallo. -> vg_cinghia_tre
+
+== vg_cinghia_uno | luogo: brocche | titolo: Le orme nere
+! razioni+1
+Il cavallo si lascia stringere la fibbia e attraversa le orme senza esitare. Il carrettiere apre un sacco e taglia una fetta di formaggio abbastanza spessa da farci un pasto.
+Viandante: «Per la camicia. E per avermi risparmiato un altro viaggio a piedi.»
+-> vg_strada
+
+== vg_cinghia_due | luogo: brocche | titolo: Le orme nere
+Senza i finimenti il cavallo abbassa il muso fino a sfiorare la prima orma. Quando lo rialza ha le narici nere. Il carrettiere si china e strofina un dito sulla terra.
+Viandante: «Polvere di carbone. All’andata abbiamo attraversato il piazzale della carbonaia. E io che volevo coprire le orme, con quella piaga sotto la cinghia.»
+-> vg_strada
+
+== vg_cinghia_tre | luogo: brocche | titolo: Le orme nere
+Liberato dal peso, il cavallo segue il carro fino al prato e comincia a brucare. Il carrettiere posa il timone e si siede sul sacco.
+Viandante: «Per oggi ci fermiamo qui. Domani gli metto la cinghia di scorta, quella foderata.»
+-> vg_strada
+
+== vg_co_filo | luogo: scogliera | titolo: Il filo delle nasse
+Fra due pali sulla rupe un filo sale e scende al ritmo delle onde. Da lontano si vede appena. A un passo dal bordo, quando il filo si tende all’altezza della gola di {nome}, dal basso arriva una voce.
+Vecchio: «Non lo tagli! C’è appesa la mia nassa e dentro ci sono i granchi per tutta la settimana.»
+Io: «Se la tira ancora un po’ mi porta giù con loro. Riesce a tenerla ferma?»
+? [bivio] [animo bene] Tengo alto il filo con un ramo e aiuto il pescatore a sollevare la nassa. -> vg_co_filo_uno
+? [bivio] Aspetto al riparo del muro finché la nassa arriva in cima. Voglio vedere cosa pesa tanto. -> vg_co_filo_due
+? [bivio] Mi sdraio sulla pietra e striscio sotto il filo per passare subito. -> vg_co_filo_tre
+
+== vg_co_filo_uno | luogo: scogliera | titolo: Il filo delle nasse
+! razioni+1
+Il ramo si piega, ma regge finché la nassa supera il bordo. Il vecchio si mette a ridere e passa a {nome} la focaccia che aveva portato per pranzo.
+Vecchio: «Tenga. Io oggi mangio granchio. A giudicare da quanti sono, anche domani.»
+-> vg_strada
+
+== vg_co_filo_due | luogo: scogliera | titolo: Il filo delle nasse
+Dal bordo spunta uno stivale di cuoio con la punta piena di granchi. Il vecchio lo stacca dalla nassa e lo accosta al piede scalzo.
+Vecchio: «L’ho perso domenica. Guardi se per caso nella rete c’è anche il calzino.»
+-> vg_strada
+
+== vg_co_filo_tre | luogo: scogliera | titolo: Il filo delle nasse
+Il filo passa a due dita dallo zaino. Quando {nome} si rialza dall’altra parte, il vecchio ha già ricominciato a tirare.
+Vecchio: «Se incontra mio figlio gli dica che qui ci vuole una carrucola. A me ormai non dà più retta.»
+-> vg_strada
+
+== vg_ruota | luogo: scogliera | titolo: Il barile di acciughe
+All’imbocco di un passaggio fra due muri un barile si è incastrato fra i pali di un banco. La venditrice lo spinge con la schiena, e a ogni spinta dal fondo esce un’acciuga. Dall’altra parte si è già formata una fila di gente con le ceste in mano.
+Contadina: «A chi me lo libera intero do due monete. Se salta il fondo mi tocca vendere il pesce a manciate.»
+Io: «Allora per prima cosa tolga il piede da lì. Quella tavola mi serve per fare leva.»
+? [bivio] Provo a sollevare il barile intero con la tavola per guadagnarmi le due monete. -> vg_ruota_uno
+? [bivio] Le propongo di vendere subito le acciughe. Mi metto a riempire le ceste di chi aspetta. -> vg_ruota_due
+? [bivio] Chiedo a chi aspetta di smontare con me il banco intorno al barile. -> vg_ruota_tre
+
+== vg_ruota_uno | luogo: scogliera | titolo: Il barile di acciughe
+! monete+2
+Il fondo scricchiola mentre il barile supera il primo palo. La venditrice lo accoglie fra le ginocchia e posa sul coperchio le due monete promesse.
+Contadina: «Prenda anche l’acciuga che ha sullo stivale. Ormai chi me la compra?»
+-> vg_strada
+
+== vg_ruota_due | luogo: scogliera | titolo: Il barile di acciughe
+Alla prima manciata la fila avanza. Alla quarta la venditrice ha già venduto metà del barile e riesce a girarlo da sola.
+Contadina: «Se le serve lavoro, il giorno che arrivano le sardine mi trova qui.»
+-> vg_strada
+
+== vg_ruota_tre | luogo: scogliera | titolo: Il barile di acciughe
+In quattro il banco viene via senza fatica. La venditrice sposta il barile e mette mano alla borsa, ma dalla fila si fanno avanti in tanti che si ferma a metà.
+Contadina: «Sentite, facciamo che vi offro un assaggio a testa.»
+-> vg_strada
+
+== vg_gregge | luogo: scogliera | titolo: La prima capra
+Una capra in testa al gregge si ferma di colpo davanti a un lenzuolo steso fra due case. Dal bianco spunta l’ombra di un paio di corna e la capra abbassa le sue. Dietro di lei le altre si stringono fra i muri finché nessuno riesce più a passare.
+Ragazzo: «È da stamattina che cerca di dare una testata a quella dall’altra parte. Mi aiuta prima che mia madre veda il lenzuolo?»
+Io: «Tieni fermo il gregge. A quella dall’altra parte ci penso io.»
+[se presente.fenwald & protagonista!=fenwald & presente.pizzik & protagonista!=pizzik]{
+Fenwald: «Pizzik, dove sarà finita la capra col campanaccio?»
+Pizzik: «Dietro di lei, maestro. Sta mangiando la carta che le esce dalla tasca.»
+}
+? [bivio] Arrotolo il lenzuolo per far sparire l’ombra e aspetto che passi il gregge. -> vg_gregge_uno
+? [bivio] Prendo in prestito il campanaccio e lo agito in fondo al vicolo per farmi seguire. -> vg_gregge_due
+
+== vg_gregge_uno | luogo: scogliera | titolo: La prima capra
+! razioni+1
+Quando il lenzuolo si alza, la capra guarda dietro al palo per controllare dove sia finita la rivale. Il pastorello la spinge avanti e offre a {nome} una fetta di cacio col pane.
+Ragazzo: «Lo tenga in alto. Se lo vede quella, torna indietro.»
+-> vg_strada
+
+== vg_gregge_due | luogo: scogliera | titolo: La prima capra
+Alla prima scampanata la capra parte di corsa. Il gregge si infila nel vicolo dietro a {nome} e per restituire il campanaccio al ragazzo bisogna aspettare che passi anche l’ultimo capretto.
+Io: «La prossima volta dimmi prima dove vuoi portarle.»
+-> vg_strada
+
+== vg_solco | luogo: brocche | titolo: La passerella
+Una ruota ha sfondato la passerella sopra il fosso. Il carro è passato, ma la trave di mezzo pende nell’acqua e fra le assi c’è un buco largo due passi. Sull’altra sponda un ragazzo gira una corda sopra la testa per lanciarla a {nome}.
+Ragazzo: «L’altra estremità è legata alla trave. Se tira lei, io posso inchiodarla.»
+Io: «E se il nodo si scioglie?»
+Ragazzo: «Allora tiri su me, che sono quello col martello.»
+? [bivio] [prova atletica 12] Punto i piedi contro il parapetto e tiro la trave verso di me. -> vg_solco_si / vg_solco_no
+? [bivio] Lascio la corda al ragazzo e risalgo il fosso in cerca di un guado sicuro. -> vg_solco_due
+
+== vg_solco_si | luogo: brocche | titolo: La passerella
+Il primo chiodo entra storto. Il ragazzo lo piega col martello e ne pianta un secondo per traverso. Quando {nome} posa il piede sulla passerella, la trave regge.
+Ragazzo: «Adesso lo voglio vedere quello del carro, al ritorno. Gli faccio pagare i chiodi.»
+-> vg_strada
+
+== vg_solco_no | luogo: brocche | titolo: La passerella
+! pf-2
+La corda prende di colpo tutto il peso della trave. Il fianco di {nome} sbatte sul parapetto con tanta forza da spezzare un listello. Il ragazzo blocca la trave col manico del martello.
+Ragazzo: «Aspetti lì che la raggiungo io. Per oggi il ponte ha fatto abbastanza danni.»
+-> vg_strada
+
+== vg_solco_due | luogo: brocche | titolo: La passerella
+Due curve più avanti il fosso si divide in tre rigagnoli. Bastano tre passi lunghi per ritrovarsi dalla parte del ragazzo.
+Io: «Vieni via da quel buco. Con un paio di frecce dipinte sulle assi possiamo indicare a tutti dove si passa.»
+-> vg_strada
+
+== vg_pi_posto | luogo: brocche | titolo: Il posto di cambio
+Alla stazione di posta il cancello è chiuso con un catenaccio. Il vecchio stalliere passa da un’orma all’altra con un ferro di cavallo in mano. Ogni volta che trova un’impronta della misura giusta la segue fino al muro, dove la pista sparisce sotto una vite.
+Vecchio: «Finché non ritrovo la cavalla qui nessuno porta fuori un animale. Il padrone ha promesso due monete a chi la vede.»
+Io: «E quel rumore di qualcuno che mastica dietro la sua finestra?»
+? [bivio] Gli mostro il muso fra le foglie e chiedo la ricompensa. -> vg_pi_posto_uno
+? [bivio] Rinuncio ai soldi e mi offro di riportare la cavalla alla stalla in cambio del pranzo. -> vg_pi_posto_due
+? [bivio] Chiedo al vecchio di aprire soltanto il passaggio per chi va a piedi. -> vg_pi_posto_tre
+
+== vg_pi_posto_uno | luogo: brocche | titolo: Il posto di cambio
+! monete+2
+Lo stalliere solleva un tralcio e si trova col naso contro quello della cavalla. Dalla finestra del piano di sopra cadono due monete avvolte in un fazzoletto.
+Vecchio: «Il padrone paga subito. Lo fa per avere il piacere di raccontarlo a cena.»
+-> vg_strada
+
+== vg_pi_posto_due | luogo: brocche | titolo: Il posto di cambio
+! razioni+1
+La cavalla torna al suo posto seguendo una mela tenuta nel palmo. Il vecchio ne aggiunge altre due a un panino con la frittata.
+Vecchio: «La prima era per lei. Le altre se le mangi prima che quella torni a cercarla.»
+-> vg_strada
+
+== vg_pi_posto_tre | luogo: brocche | titolo: Il posto di cambio
+Il vecchio apre uno sportello nel battente. La cavalla allunga il muso dalla vite e tenta di passare per prima.
+Vecchio: «Ah, adesso ho capito da dove esci. Aspetta che ci metto il chiavistello.»
+-> vg_strada
+
+== vg_telo | luogo: brocche | titolo: La pioggia di traverso
+Una goccia fredda cade nell’orecchio di {nome}. La seconda arriva prima che ci sia tempo di girarsi. La pioggia entra da un angolo strappato del telo e segue la cucitura fino alla giacca arrotolata sotto la testa.
+Io: «Mi sembrava di aver sentito uno strappo. Se lascio che il vento ci entri sotto, fra poco mi vola via anche il resto.»
+[se presente.renzo & presente.sera & protagonista!=sera]{
+Renzo: «Le do il cambio prima. Ieri mi ha lasciato dormire un’ora in più.»
+Sera: «Allora tenga la mia giacca. Dalla parte del collo è ancora asciutta.»
+}
+[se razioni=0] Io (tra sé): «Ho già rivoltato la sacca due volte. A stomaco vuoto sento ogni goccia che cade sul telo.»
+? [bivio] Rinuncio a un po’ di sonno per ricucire lo strappo finché è piccolo. -> vg_telo_uno
+? [bivio] Mi avvolgo nella parte asciutta del telo. Preferisco dormire subito anche se domattina avrò il collo a pezzi. -> vg_telo_due
+
+== vg_telo_uno | luogo: brocche | titolo: La pioggia di traverso
+La punta dell’ago manca due volte il bordo del telo prima di prendere entrambi i lembi. Quando l’ultimo punto tiene, la pioggia scorre finalmente fuori dalla tenda.
+Io: «E adesso che potrei dormire mi viene da contare le gocce.»
+-> vg_strada
+
+== vg_telo_due | luogo: brocche | titolo: La pioggia di traverso
+! pf-1
+La parte asciutta basta appena a coprire le spalle. Per tenere fuori l’acqua bisogna dormire col mento sul petto e al mattino il collo è così rigido che per guardare di lato {nome} deve girarsi con tutto il corpo.
+Io: «Per la prossima notte voglio quell’ago a portata di mano.»
+-> vg_strada
+
+== vg_terra | luogo: brocche | titolo: Un palmo più in là
+La pentola della cena sembra essersi allontanata dalle braci. Poi la luce del fuoco illumina una crepa fra il focolare e le coperte, e la fessura si allarga di un dito sotto gli occhi di {nome}. Tutta la zolla su cui è montata la tenda sta scivolando verso il fosso.
+Io: «Sulla ghiaia, presto! Prima le persone. Alle coperte ci penso io.»
+[se presente.sera & protagonista!=sera & presente.fenwald & protagonista!=fenwald]{
+Sera: «Le ho portato il mantello. Riesce a dormire su quei sassi?»
+Fenwald: «Fra poco glielo dico. Sto cercando di capire se si muovono anche questi.»
+}
+? [bivio] Trascino i giacigli sulla ghiaia e passo il resto della notte sui sassi. -> vg_terra_uno
+? [bivio] [se razioni>=1] Sfilo il sacco delle provviste da sotto il telo e lo uso come slitta per portare tutto all’asciutto. Rischio di schiacciare un pasto. -> vg_terra_due
+
+== vg_terra_uno | luogo: brocche | titolo: Un palmo più in là
+Sotto il mantello c’è un sasso appuntito. Ogni volta che {nome} lo toglie ne spunta un altro. Al primo chiarore la tenda è ancora in piedi, tre passi più in basso.
+Io: «Ho passato la notte a spostare ghiaia. Adesso capisco perché nessuno si accampa quassù.»
+-> vg_strada
+
+== vg_terra_due | luogo: brocche | titolo: Un palmo più in là
+! razioni-1
+Il sacco scorre bene sul fango. Al primo sasso la tela si apre e il pane per un pasto finisce sotto i piedi di {nome}.
+Io: «Se non altro la coperta è asciutta. Per quel che resta della notte mi basta.»
+-> vg_strada
+
+== vg_impronta | luogo: brocche | titolo: La scarpa in più
+Sul margine umido della strada, accanto all’orma lasciata da {nome}, se ne stampa una lunga appena mezzo palmo. Prima affonda il tacco, poi la punta, proprio come se un bambino camminasse lì accanto. Per ogni passo lungo ne compaiono due corti. Quando {nome} si ferma, le piccole impronte fanno ancora mezzo giro e tornano indietro.
+Io: «Se hai bisogno di un passaggio fino al bivio, mi basta sapere da che parte vai.»
+? [bivio] Accorcio il passo per fare un pezzo di strada in compagnia. -> vg_impronta_uno
+? [bivio] Disegno col tacco le caselle della campana per invitare a giocare chi lascia le orme. -> vg_impronta_due
+? [bivio] Mi fermo e lascio che le orme mi precedano. Voglio vedere dove finiscono. -> vg_impronta_tre
+
+== vg_impronta_uno | luogo: brocche | titolo: La scarpa in più
+Per un tratto la scarpa piccola riesce a tenere il passo senza correre. Al bivio le due impronte si mettono una accanto all’altra, rivolte verso {nome}. Poi le punte si alzano e restano impressi soltanto i tacchi.
+Io: «Arrivederci anche a te.»
+-> vg_strada
+
+== vg_impronta_due | luogo: brocche | titolo: La scarpa in più
+Nella prima casella compare il segno di un piede solo. La seconda, occupata da un sasso, rimane vuota. Nelle due caselle affiancate si stampano insieme due suole. Al ritorno il sasso si solleva da terra e cade sulla punta dello stivale di {nome}.
+Io: «Ho capito, tocca a me. Ma le mie scarpe nelle tue caselle non ci stanno.»
+-> vg_strada
+
+== vg_impronta_tre | luogo: brocche | titolo: La scarpa in più
+Le piccole impronte deviano verso il fosso e si fermano davanti a due zoccoli di legno appaiati sull’erba. Gli zoccoli si inclinano in avanti e partono di corsa sulla strada asciutta.
+Io: «E io che pensavo avessi perso le scarpe.»
+-> vg_strada
+
+== vg_co_vetro | luogo: scogliera | titolo: Il vetro verde
+La risacca ha lasciato fra i sassi un pezzo di vetro verde levigato ai bordi. Quando {nome} lo alza contro il cielo, sul mare compare una fila di case con le finestre aperte. Basta abbassare il vetro per veder passare un gabbiano nel punto esatto dove prima c’era un balcone.
+Io: «Alla finestra di mezzo si è affacciata una donna. Sta cercando di farsi vedere da qui?»
+? [bivio] Tengo il vetro puntato sulla casa e saluto la donna con la mano libera. -> vg_co_vetro_uno
+? [bivio] Mi volto verso terra per vedere che cosa mostra il vetro al posto della strada. -> vg_co_vetro_due
+? [bivio] Poso il vetro in una pozza fra le rocce per vedere la città da vicino. -> vg_co_vetro_tre
+
+== vg_co_vetro_uno | luogo: scogliera | titolo: Il vetro verde
+La donna rientra in casa e torna con un fazzoletto. Si sporge a sventolarlo finché a ogni finestra si affaccia qualcuno con un panno bianco.
+Io: «Adesso mi vedono tutti. E se provassi a chiamarli?»
+Dal vetro arriva soltanto il grido del gabbiano.
+-> vg_strada
+
+== vg_co_vetro_due | luogo: scogliera | titolo: Il vetro verde
+Al posto della strada c’è una distesa di sabbia chiara percorsa da piccoli granchi. Fra le loro tracce si distinguono le suole degli stivali di {nome}. Quando un piede si alza, dal fondo dell’orma salgono nell’acqua tre bolle d’aria.
+Io: «Allora da quella finestra mi vedono camminare sul fondo del mare.»
+-> vg_strada
+
+== vg_co_vetro_tre | luogo: scogliera | titolo: Il vetro verde
+Nella pozza il vetro ingrandisce il balcone fino a mostrare le mollette del bucato. Una camicia verde si stacca dal filo e cade fra i sassi della pozza. {nome} la raccoglie sulla punta di un dito e la rimette ad asciugare su un filo d’erba.
+-> vg_strada
+
+== vg_orti | luogo: scogliera | titolo: Una fila di cipolle
+Dal primo orto lungo la strada arriva un fischio sottile. Ogni volta che il vento cambia direzione la nota passa da una fila di cipolle all’altra. Un vecchio con le forbici in mano ascolta, sceglie una foglia cava e ne taglia via la punta.
+Vecchio: «Ecco, adesso è salita troppo. Lei sa come continua la canzone dopo la strofa del mulino?»
+Io: «Se mi fa sentire le prime battute magari mi torna in mente.»
+[se presente.sera & protagonista!=sera & presente.kaelos & protagonista!=kaelos]{
+Sera: «Sente anche lei una campana in fondo alla melodia?»
+Kaelos: «A me sembra il fischio con cui al porto si dà il cambio. Mi fa venire voglia di sedermi.»
+}
+? [bivio] Canto la strofa del mulino e lascio al vento il ritornello. -> vg_orti_uno
+? [bivio] Gli indico la cipolla che stona e gli chiedo se è buona per la zuppa. -> vg_orti_due
+
+== vg_orti_uno | luogo: scogliera | titolo: Una fila di cipolle
+Il vecchio batte il tempo con le forbici sul bordo del secchio. Alla fine della strofa si alza una folata e tutto l’orto ripete le ultime quattro note.
+Vecchio: «L’anno scorso andava meglio. Avevo ancora due file di porri per le note basse.»
+-> vg_strada
+
+== vg_orti_due | luogo: scogliera | titolo: Una fila di cipolle
+! razioni+1
+Il vecchio sradica la cipolla, la pulisce sul grembiule e l’avvolge in una fetta di pane. È una porzione abbondante per la prossima sosta.
+Vecchio: «La mangi cruda. In pentola fischia fino a che bolle.»
+-> vg_strada
+
+== vg_lettera | luogo: brocche | titolo: La posta del Verno
+Nell’acqua bassa di un ruscello un barattolo di latta avanza a piccoli scatti controcorrente. A ogni sasso si ferma, arretra e riprova un po’ più a destra. Sul coperchio, sotto uno strato di cera, qualcuno ha scritto di aprire soltanto se si hanno notizie del mare.
+Io: «Del mare qualcosa so. Ma se continua a salire finisce in una sorgente.»
+? [bivio] Scrivo su una foglia come raggiungere il mare seguendo il Verno e la infilo sotto il coperchio. -> vg_lettera_uno
+? [bivio] Sollevo il barattolo senza aprirlo per scoprire che cosa lo spinge controcorrente. -> vg_lettera_due
+? [bivio] Apro il barattolo per leggere la posta prima di decidere cosa rispondere. -> vg_lettera_tre
+
+== vg_lettera_uno | luogo: brocche | titolo: La posta del Verno
+La foglia entra appena nella fessura. Il barattolo si ferma fra due pietre, gira lentamente su se stesso e riparte verso valle.
+Io: «Adesso sì che vai per il verso giusto. Attento alla cascata!»
+-> vg_strada
+
+== vg_lettera_due | luogo: brocche | titolo: La posta del Verno
+Dal fondo del barattolo pende una briglia di filo rosso. All’altro capo, una trota lunga un dito batte la coda a mezz’aria. Appena torna in acqua riprende a trainare la latta fra i sassi.
+Io: «Piano che te la libero. O preferisci tenerla?»
+La trota tira il filo e sparisce sotto un ciuffo d’erba col suo carico.
+-> vg_strada
+
+== vg_lettera_tre | luogo: brocche | titolo: La posta del Verno
+Sul foglio c’è una domanda scritta con una grafia da bambino. Vuole sapere se al mare arriva ancora l’acqua della sua fontana.
+Io: «Gli scrivo di sì. E gli faccio un disegno del fiume con tutte le barche che ci galleggiano sopra.»
+Il barattolo riparte verso monte con la risposta.
+-> vg_strada
+
+== vg_lumi | luogo: brocche | titolo: Le luci nelle scarpe
+Una luce gialla fa il giro del fuoco, rasoterra. Sosta davanti alle scarpe lasciate ad asciugare e si infila in ciascuna fino al tacco. Quando arriva allo stivale di {nome}, dalla punta chiusa nel cuoio filtra un lampo. La luce di fuori si ferma e lampeggia a sua volta.
+Io: «Una volta tu, due volte quella dentro. È così che vi chiamate?»
+[se presente.sera & protagonista!=sera & presente.pizzik & protagonista!=pizzik]{
+Sera: «Se ha sonno faccio io il resto della guardia.»
+Pizzik: «Adesso che si sono accese le scarpe? Mi sono perso già l’inizio.»
+}
+? [colore] Mi copro un occhio e poi l’altro per controllare che sia tutto vero. -> resta
+  Io (tra sé): «Ero quasi sul punto di addormentarmi. Ora vedo benissimo tutte e due le luci, anche con un occhio solo.»
+? [bivio] Rovescio lo stivale sul palmo per liberare la luce rimasta in fondo. -> vg_lumi_uno
+? [bivio] Metto le scarpe in fila, con le punte verso il buio, per vedere se le luci trovano da sole l’uscita. -> vg_lumi_due
+? [bivio] Rispondo con la lanterna coprendo il vetro due volte. -> vg_lumi_tre
+
+== vg_lumi_uno | luogo: brocche | titolo: Le luci nelle scarpe
+Nella mano cade un piccolo disco luminoso, freddo come una moneta. La luce di fuori gli gira intorno finché il dischetto si alza dal palmo. Si allontanano alla stessa altezza sopra l’erba.
+Io: «Chissà da quante miglia la portavo a spasso.»
+-> vg_strada
+
+== vg_lumi_due | luogo: brocche | titolo: Le luci nelle scarpe
+Dalla cucitura di ogni punta esce un puntino giallo. I puntini si dispongono a coppie e si allontanano a balzi nell’erba. Dietro di loro i lacci si stringono da soli, una scarpa legata all’altra.
+Io: «Ecco perché aspettavano che mi togliessi gli stivali.»
+-> vg_strada
+
+== vg_lumi_tre | luogo: brocche | titolo: Le luci nelle scarpe
+La luce gialla sale all’altezza della lanterna. Dietro il vetro la fiamma si divide in tre fiammelle che rispondono in ordine, dalla più alta alla più bassa.
+Io: «Mi sa che ho appena dato il cambio a qualcuno.»
+-> vg_strada
+
+== vg_cava | luogo: collina | titolo: La cava addormentata
+La parete della cava ripara il campo dal vento. A metà della notte, dalla pietra arriva il rumore di un cucchiaio che raschia il fondo di una pentola. Seguono due starnuti e il fracasso di un coperchio caduto a terra. È tutto quello che si è sentito a cena, nello stesso ordine, con ore di ritardo.
+Io: «Fra un momento dovrei sentire la mia voce che chiede dov’è finito il sale.»
+Dalla parete arriva la domanda, seguita da un terzo starnuto.
+[se presente.kaelos & protagonista!=kaelos & presente.fenwald & protagonista!=fenwald]{
+Kaelos: «Se la parete ripete tutto, preferirei parlare del mio contratto altrove.»
+Fenwald: «Benissimo. Le interessa sapere come si rilega un libro in pelle di razza?»
+}
+? [bivio] Lascio all’eco un promemoria per quando farà giorno. «Ricordati del bucato!» -> vg_cava_uno
+? [bivio] Chiedo alla parete chi ha dormito qui prima di me e aspetto in silenzio. -> vg_cava_due
+
+== vg_cava_uno | luogo: collina | titolo: La cava addormentata
+All’alba, mentre si arrotolano le coperte, dalla cava risuona l’avvertimento. Sul ramo più basso del salice pendono ancora due calze.
+Io: «Per fortuna almeno uno di noi si ricorda le cose.»
+-> vg_strada
+
+== vg_cava_due | luogo: collina | titolo: La cava addormentata
+Prima che torni la domanda, dalla roccia esce la voce stanca di un uomo.
+Viandante: «Se qualcuno trova un paio di calze sul salice, le lasci lì che torno domani.»
+Io: «Domani a partire da quando?»
+-> vg_strada
+
+== vg_rane | luogo: brocche | titolo: Le prove del coro
+Nel fosso accanto al campo una rana ripete le prime note della canzone che ha accompagnato la cena. Arrivata al ritornello si ferma. Dal canneto le rispondono altre voci, ciascuna un po’ più bassa della precedente. Nessuna riesce ad andare oltre lo stesso punto.
+Io: «È lì che a cena ho dimenticato le parole. Se fischio la melodia se la cavano da sole?»
+[se presente.hilde & presente.sera & protagonista!=sera]{
+Hilde: «Si ricorda le parole, Sera? È da cena che ci penso.»
+Sera: «La seconda strofa sì. Se mi aiuta con la prima, forse riusciamo a farle dormire.»
+}
+[se razioni=0] Io (tra sé): «Con la pancia vuota è inutile provare a dormire. Tanto vale tenere compagnia alle rane.»
+? [bivio] Fischio il ritornello fino in fondo, a costo di tener sveglio il campo. -> vg_rane_uno
+? [bivio] Provo a insegnare alle rane una ninnananna per poter dormire. -> vg_rane_due
+
+== vg_rane_uno | luogo: brocche | titolo: Le prove del coro
+La rana più vicina azzecca l’attacco al secondo tentativo. Quando il coro arriva all’ultima nota, dal fosso di fronte qualcuno ricomincia da capo.
+Io: «Va bene, ho capito. Per stanotte faccio io la prima guardia.»
+-> vg_strada
+
+== vg_rane_due | luogo: brocche | titolo: Le prove del coro
+Alla terza strofa il canneto tace. Una sola rana continua a provare sottovoce le note più basse. Per sentirla bisogna appoggiare la testa sulla coperta, e dopo poco anche {nome} chiude gli occhi.
+-> vg_strada
+
+== vg_ombre | luogo: brocche | titolo: L’ombra del cucchiaio
+Sul telo del campo l’ombra di un cucchiaio si alza e si abbassa. Il cucchiaio è ancora nella mano di {nome}, lontano dalla luce. Eppure sulla stoffa si vede il mestolo pescare dal fondo e versare la cena in una fila di scodelle. L’ultima resta vuota.
+Io: «Questa la conosco. È quella col manico scheggiato che ho qui sulle ginocchia.»
+[se presente.kaelos & protagonista!=kaelos & presente.pizzik & protagonista!=pizzik]{
+Kaelos: «Pizzik, alzi il cucchiaio un momento. Vorrei vedere se si muove anche quello sul telo.»
+Pizzik: «Ho già provato. Quello là ha persino il manico più lungo del mio.»
+}
+? [colore] Passo la mano davanti alla lanterna per provare a prendere il mestolo. -> resta
+  La mano si chiude sul manico, ma l’ombra del mestolo le scivola fra le dita e continua a servire la cena.
+? [bivio] Avvicino la mia scodella alla lanterna per far combaciare le due ombre. -> vg_ombre_uno
+? [bivio] Sposto la lanterna lungo il telo per scoprire chi sta servendo la cena. -> vg_ombre_due
+
+== vg_ombre_uno | luogo: brocche | titolo: L’ombra del cucchiaio
+Appena i due manici si sovrappongono, il mestolo si inclina. La scodella fra le mani di {nome} si scalda e sale un profumo di porri.
+Io: «E se provo col cucchiaio?»
+Sul fondo asciutto resta un granello di sale.
+-> vg_strada
+
+== vg_ombre_due | luogo: brocche | titolo: L’ombra del cucchiaio
+All’estremità del telo compare il profilo di una cuoca col grembiule annodato sotto il petto. Posa il mestolo e indica il mucchio dei piatti da lavare.
+Io: «D’accordo. Ma per asciugarli mi dà una mano lei.»
+L’ombra si rimbocca le maniche.
+-> vg_strada
+
+== vg_forno | luogo: brocche | titolo: Il forno comune
+Davanti al forno comune la fila delle donne con la tavola del pane arriva fino alla strada. La donna di turno ha già messo dentro le sue pagnotte, ma tiene aperto lo sportello col gomito e fa cenno a {nome} di avvicinarsi. Fra le forme che cominciano a gonfiarsi resta uno spazio largo quanto la pala.
+Contadina: «Ha della farina? Se si sbriga ci sta una focaccia. Io ho le braccia che mi cascano, è da prima dell’alba che inforno.»
+Io: «Mi dia la pala. Intanto mi spiega come faccio a non bruciare quelle in fondo.»
+[se presente.hilde & presente.pizzik & protagonista!=pizzik]{
+Hilde: «Pizzik, da che parte si gira la pala per prendere il pane in fondo?»
+Pizzik: «La dia a me, Hilde. Lei mi tenga per la cintura, che per arrivarci mi devo sporgere un po’.»
+}
+[se razioni=0] Io (tra sé): «Ho raschiato gli angoli della sacca per tirar fuori quella farina. Con la fame che ho mi mangerei la pasta cruda.»
+? [bivio] Impasto la farina rimasta negli angoli della sacca per portarmi via due pasti. -> vg_forno_uno
+? [bivio] Lascio lo spazio a chi aspetta e mi offro di finire il turno per qualche moneta. -> vg_forno_due
+? [bivio] Chiedo alla donna di insegnarmi a riconoscere il pane cotto dal suono. -> vg_forno_tre
+
+== vg_forno_uno | luogo: brocche | titolo: Il forno comune
+! razioni+2
+La donna stende la pasta tanto sottile che per cuocerla basta il tempo di ripulire la ciotola. Appena fuori dal forno divide la focaccia in due e ripiega ciascuna metà ancora calda.
+Contadina: «Una per oggi e una per domani. Se aspetta che diventi dura le tocca portarsela sotto il braccio.»
+-> vg_strada
+
+== vg_forno_due | luogo: brocche | titolo: Il forno comune
+! monete+3
+Quando esce l’ultima infornata la donna si è già addormentata sulla panca. Una vicina raccoglie tre monete fra le altre e le mette nella mano infarinata di {nome}.
+Io: «Piano con quella porta. Prima che si svegli voglio lasciarle tutto in ordine.»
+-> vg_strada
+
+== vg_forno_tre | luogo: brocche | titolo: Il forno comune
+La prima pagnotta, battuta sul fondo con le nocche, fa un rumore sordo. Dopo un altro giro in forno, alla stessa prova sembra vuota.
+Contadina: «Ecco, se sente questo rumore la tiri fuori. Ora provi con le altre, che io mi siedo.»
+-> vg_strada
+
+== vg_scala | luogo: scogliera | titolo: La cesta sulla rupe
+Sul ciglio della rupe una cesta sale nel vuoto, appesa a una fune. Il marinaio che gira la manovella la ferma a livello del sentiero e indica lo zaino di {nome}. Fra il ripiano e la curva successiva la strada si stringe tanto che chi porta un carico deve passare di fianco.
+Viandante: «Lo metta qui, glielo faccio trovare all’altro capo. Mi dica solo se dalla curva si vede ancora la casa con la persiana azzurra.»
+Io: «Si vede perfino il gatto sul tetto.»
+Viandante: «Bene. Vuol dire che mia moglie è tornata. Quel gatto esce solo quando c’è lei.»
+? [bivio] Gli affido lo zaino per dare riposo alle spalle lungo la strettoia. -> vg_scala_uno
+? [bivio] [animo bene] Gli do il cambio alla manovella perché possa andare a salutare sua moglie. -> vg_scala_due
+
+== vg_scala_uno | luogo: scogliera | titolo: La cesta sulla rupe
+! pf+3
+Senza il peso degli spallacci il respiro si allarga. Quando la cesta raggiunge il ripiano dall’altra parte, il dolore alla base del collo è quasi passato.
+Io: «Per il ritorno prende anche passeggeri?»
+-> vg_strada
+
+== vg_scala_due | luogo: scogliera | titolo: La cesta sulla rupe
+! razioni+1
+Il marinaio torna di corsa con un involto ancora caldo. Sotto il tovagliolo c’è un pasticcio di pesce che basta per un pasto.
+Viandante: «Mia moglie dice che se ripassa all’ora di cena può venire direttamente a casa.»
+-> vg_strada
+
+== vg_erbe | luogo: scogliera | titolo: La cesta delle erbe
+Una raccoglitrice di erbe posa la cesta sul muretto e indica gli stivali di {nome}. Dal modo in cui si consuma la suola ha capito dove sfrega la cucitura. Si sfila una scarpa per mostrare la cicatrice che le ha lasciato sul tallone un paio identico.
+Contadina: «Al terzo giorno comincia a zoppicare. Al quarto è capace di buttarli in mare e proseguire a piedi nudi.»
+Io: «E lei come ha fatto a portarli fino a consumare la suola?»
+? [bivio] Mi siedo sul muro e le chiedo di sistemarmi il tallone prima di ripartire. -> vg_erbe_uno
+? [bivio] Le chiedo qualcosa da tenere in serbo per una ferita più grave. -> vg_erbe_due
+
+== vg_erbe_uno | luogo: scogliera | titolo: La cesta delle erbe
+! pf+2
+La donna avvolge un pugno di lana in un rettangolo di lino e lo cuce sopra la pelle dura dello stivale. Ai primi passi il piede appoggia di nuovo per intero senza bruciare.
+Io: «Adesso capisco perché teneva tutto quel filo nella cesta.»
+-> vg_strada
+
+== vg_erbe_due | luogo: scogliera | titolo: La cesta delle erbe
+! pozioni+1
+La raccoglitrice pesca una boccetta da sotto i mazzetti di timo. Prima di consegnarla controlla il tappo coi denti.
+Contadina: «È una pozione di guarigione. Per le vesciche segua il mio consiglio e ci metta un po’ di lana.»
+-> vg_strada
+
+== vg_mola | luogo: brocche | titolo: La mola dell’arrotino
+A ogni giro della mola il vecchio arrotino si massaggia un ginocchio e il pedale rallenta. Davanti al banco aspettano ancora tre persone con le forbici in mano. La prima, che ha fretta di tornare al lavoro, offre una moneta a chi riesce a tenere in movimento la ruota.
+Vecchio: «Se mi tiene il passo finché finisco queste tre paia, le faccio avere lo stesso da tutti e tre.»
+Io: «Mi faccia sentire quanto va veloce prima che mi metta a pestare.»
+[se presente.renzo & presente.fenwald & protagonista!=fenwald]{
+Renzo: «Maestro, secondo lei quel pedale regge il peso di uno stivale come il mio?»
+Fenwald: «Temo di sì, capitano. Speravo che mi lasciasse provare.»
+}
+? [bivio] Chiedo qualcosa da mangiare al posto del denaro. -> vg_mola_uno
+? [bivio] Accetto la moneta di ogni cliente e tengo il ritmo che mi dà il vecchio. -> vg_mola_due
+
+== vg_mola_uno | luogo: brocche | titolo: La mola dell’arrotino
+! razioni+2
+Al primo cambio di forbici arriva un pezzo di pane. Al secondo una forma di formaggio, al terzo una manciata di fichi. Il vecchio divide tutto in due involti da un pasto ciascuno.
+Vecchio: «Questi li tenga lontani dalla mola. La polvere di ferro fra i denti si sente per giorni.»
+-> vg_strada
+
+== vg_mola_due | luogo: brocche | titolo: La mola dell’arrotino
+! monete+3
+Il vecchio batte il tempo col tacco sano. Quando il pedale si ferma, sul banco ci sono tre monete e tre strisce sottilissime di carta.
+Vecchio: «Con quelle provo il filo. La prossima volta si porti un coltello, che glielo faccio gratis.»
+-> vg_strada
+
+== vg_coperta | luogo: brocche | titolo: Il lato asciutto
+La nebbia sale dal prato e bagna le coperte dalla parte che tocca terra. Una pastora di ronda si avvicina al fuoco con un rotolo di lana sulle spalle. Ne sfila una coperta e la stende sotto il giaciglio di {nome}.
+Contadina: «Al ricovero ne ho quante ne vuole. Si corichi sopra un momento e mi dica se sente ancora il freddo.»
+Io: «E io che continuavo ad aggiungere roba sopra. Come faccio a restituirle il favore?»
+[se presente.hilde & presente.kaelos & protagonista!=kaelos]{
+Hilde: «Kaelos, provane una prima di portarle tutte qui.»
+Kaelos: «L’ho già fatto. Se mi dà una mano ad alzarmi vado a prendere le altre.»
+}
+? [colore] [animo bene] [se razioni>=1] Offro alla pastora un pezzo del mio pane. -> resta
+  Contadina: «Grazie, ho già mangiato. Lo tenga lontano dal cane, se vuole ritrovarlo domattina.»
+? [bivio] [animo bene] Vado al ricovero a prendere coperte asciutte per tutti e riporto quelle bagnate. -> vg_coperta_uno
+? [bivio] [animo bene] Prendo il suo posto di guardia al gregge mentre si scalda e mangia. -> vg_coperta_due
+? [bivio] Le chiedo di insegnarmi a fare un letto asciutto con l’erba del prato. -> vg_coperta_tre
+
+== vg_coperta_uno | luogo: brocche | titolo: Il lato asciutto
+! pf+3 di tutti
+Al secondo viaggio la pastora accompagna {nome} per sistemare gli angoli sotto i piedi di chi dorme già. Il tepore scioglie i muscoli indolenziti e al risveglio nessuno ha più male alle spalle.
+Contadina: «La prossima volta che passa le voglio tutte piegate così.»
+-> vg_strada
+
+== vg_coperta_due | luogo: brocche | titolo: Il lato asciutto
+! razioni+2
+Il gregge dorme fino al cambio della guardia. Al ritorno la pastora ha appeso al bastone due fagotti di pane e ricotta, un pasto per ciascuna delle prossime due soste.
+Contadina: «Il cane ha già avuto la sua parte. Se le dice il contrario non gli creda.»
+-> vg_strada
+
+== vg_coperta_tre | luogo: brocche | titolo: Il lato asciutto
+La pastora sceglie i ciuffi secchi rimasti sotto la siepe e li lega in piccoli fasci. Distesi di traverso sotto il telo, tengono la lana un palmo sopra il prato.
+Io: «Se lo sapevo ieri, mi risparmiavo una notte a tremare.»
+-> vg_strada
+
+== vg_caldaia | luogo: brocche | titolo: Il turno dei vasai
+Poco oltre il campo, dalle fessure di una fornace esce una luce rossa. Ogni volta che si apre lo sportello, sulla parete del capanno compaiono le ombre dei vasai che passano i ceppi di mano in mano. Il più giovane arriva al fuoco di {nome} con una pentola di zuppa che deve reggere con entrambe le mani.
+Ragazzo: «Per quanti devo apparecchiare? Ho fatto da mangiare per il turno intero e metà sono tornati a casa. Se riporto la pentola piena domani mi levano dalla cucina.»
+Io: «Appoggiala qui. E dimmi dove tenete la legna, che finché mangiate posso pensarci io.»
+[se presente.pizzik & protagonista!=pizzik & presente.renzo]{
+Pizzik: «Capitano, come faccio a fargli riportare la pentola vuota?»
+Renzo: «Tu riempi le scodelle. Io vado a chiamare quelli della fornace.»
+}
+[se razioni=0] Io: «Non è che nel frattempo potrei avere un mestolo di zuppa? Appena ho sentito l’odore mi hanno cominciato a tremare le mani.»
+? [bivio] Divido la zuppa al campo e metto via il pane che avanza per domani. -> vg_caldaia_uno
+? [bivio] Mi accordo per portare la legna alla fornace fino alla fine della pausa. -> vg_caldaia_due
+
+== vg_caldaia_uno | luogo: brocche | titolo: Il turno dei vasai
+! razioni+3
+Il ragazzo raschia il fondo col mestolo per dimostrare agli altri che della zuppa non è rimasta una goccia. Sulla tavola avanzano tre pagnotte farcite, ciascuna abbastanza grande per un pasto.
+Ragazzo: «Queste se le porti via. Se le vedono domattina mi fanno preparare anche la colazione.»
+-> vg_strada
+
+== vg_caldaia_due | luogo: brocche | titolo: Il turno dei vasai
+! monete+5
+All’ultimo viaggio i vasai fanno posto a {nome} sulla panca calda accanto alla fornace. Il ragazzo raccoglie una moneta da ciascuno e le fa tintinnare nella pentola vuota.
+Ragazzo: «Cinque in tutto. Tocca a lei contarle, che a me coi numeri oggi è andata male.»
+-> vg_strada
+
+== vg_balena | luogo: scogliera | titolo: La balena dei Giardini
+Al largo della rupe la punta di un albero maestro affiora dall’acqua. Seguono due vele scure e un uomo aggrappato alle sartie. La barca continua a salire finché fra la chiglia e le onde si vede la schiena lucida di una balena. Sulla riva un ragazzo lascia cadere il secchio dei granchi. Riconosce le vele che sua madre ha ricucito l’inverno scorso e corre sugli scogli a chiamare suo padre.
+Ragazzo: «È lui! È la barca di mio padre! Per un anno ho tenuto libera la sua bitta e stamattina ci hanno legato la barca del sale!»
+Viandante: «Prendete la cima! La bestia si sta già girando per tornare al largo!»
+Io: «Ragazzo, mostrami dov’è la bitta. Tu resta qui dove tuo padre ti vede.»
+? [bivio] Fermo la cima intorno allo scoglio e aiuto il marinaio a scendere prima che la balena si immerga. -> vg_balena_uno
+? [bivio] Corro al molo e chiamo i pescatori per liberare il posto e salvare anche la barca. -> vg_balena_due
+
+== vg_balena_uno | luogo: scogliera | titolo: La balena dei Giardini
+! +vg_nodo, pozioni+1
+Il marinaio salta sulla roccia appena in tempo per afferrare il figlio che gli corre incontro. Un colpo di coda solleva un’onda che li bagna dalla testa ai piedi. Il padre ride e dalla giacca tira fuori una pozione di guarigione avvolta in una corda rossa.
+Viandante: «Questa la prenda per oggi. Il nodo lo conservi. Se un giorno le serve un passaggio, lo mostri ai miei figli e la portano dove vuole. Glielo dobbiamo.»
+-> vg_strada
+
+== vg_balena_due | luogo: scogliera | titolo: La balena dei Giardini
+! +vg_nodo, monete+12
+Quando la balena si immerge, dal molo sono già partite tre cime. La barca scivola al suo vecchio posto e il ragazzo sale a bordo senza aspettare la passerella. Fra i pescatori passa un berretto in cui si raccolgono dodici monete per {nome}.
+Viandante: «Ci metto anch’io qualcosa. Questo nodo rosso lo fanno solo a casa mia. Lo mostri al molo e la prima barca che esce la prende a bordo a spese nostre.»
+-> vg_strada
+
+== vg_frutteto | luogo: brocche | titolo: Il ramo in viaggio
+Un’ombra rotonda passa sul sentiero e un vecchio che ripara la siepe alza gli occhi al cielo. Da una delle isole dei Giardini Erranti si è staccata una zolla con un giovane pero. Scende tanto piano che il vecchio ha il tempo di togliere la carriola. Al contatto con la terra i rami si coprono di fiori e sotto ogni fiore cresce una pera. All’ultimo picciolo è legato un nodo di corda rossa.
+Vecchio: «Quando lavoravo lassù ci mettevamo quel nodo per far sapere a chi trovava la pianta che il giardiniere gli doveva un favore.»
+Io: «E come faccio a riscuoterlo se il giardiniere vola a quell’altezza?»
+Vecchio: «Alle fiere d’autunno scendiamo tutti. Io, per esempio, sono qui da quarant’anni.»
+? [bivio] Raccolgo le pere per il viaggio e pianto i semi lungo il fosso per far crescere un filare. -> vg_frutteto_uno
+? [bivio] Trapianto il pero dietro la siepe prima che un carro gli spezzi il tronco. -> vg_frutteto_due
+
+== vg_frutteto_uno | luogo: brocche | titolo: Il ramo in viaggio
+! +vg_nodo, razioni+6
+Il vecchio mostra come aprire la terra col pollice e sistemare i semi a una spanna di distanza. Quando l’ultimo è coperto, dal primo spunta già una foglia. Nella carriola ci sono abbastanza pere per sei pasti.
+Vecchio: «Si porti via la frutta e il nodo. Per ringraziarla, alla prima fiera le farò scegliere una pianta dal mio vivaio.»
+-> vg_strada
+
+== vg_frutteto_due | luogo: brocche | titolo: Il ramo in viaggio
+! +vg_nodo, pozioni+2
+Fra le radici il vecchio trova due ampolle di vetro legate insieme. Le libera dalla terra e passa il nodo rosso dal picciolo al collo delle due pozioni di guarigione.
+Vecchio: «Queste le mettiamo sempre nella zolla, per chi si fa male a scavare. Il favore per avermi salvato l’albero glielo devo ancora. Mi cerchi alla fiera.»
+-> vg_strada
+
+== vg_pozzo | luogo: brocche | titolo: Le stelle nel pozzo
+Al cambio della guardia un vecchio si avvicina al pozzo accanto al campo e chiede di poter usare il secchio. Nell’acqua si riflette un cielo tanto limpido che si distinguono persino le stelle più piccole. Con l’aiuto di {nome} il vecchio cala il secchio, aspetta che una stella si trovi proprio al centro e tira. Mentre il secchio sale, sul fondo resta un punto di luce. Sopra il pozzo, fra le altre stelle, ora si vede un buco nero.
+Vecchio: «Per sessant’anni ho tirato su acqua da qui e questa è la prima volta che qualcuno resta sveglio a reggermi la corda fino in fondo.»
+Io: «Se la beviamo, quella stella come fa a tornare al suo posto?»
+Vecchio: «La guardi domattina, prima che faccia chiaro. Intanto mi lasci fare un nodo da mostrare ai miei figli. Devono sapere chi mi ha aiutato.»
+[se presente.hilde & presente.pizzik & protagonista!=pizzik]{
+Hilde: «Pizzik, mi pare che la stella si sposti ogni volta che tiri.»
+Pizzik: «Provi a tenere ferma la corda, Hilde. Se si sposta ancora, è lei che nuota.»
+}
+? [bivio] Distribuisco l’acqua nelle tazze del campo per curare subito le ferite di tutti. -> vg_pozzo_uno
+? [bivio] Riempio due ampolle per avere una cura da portare in viaggio. -> vg_pozzo_due
+
+== vg_pozzo_uno | luogo: brocche | titolo: Le stelle nel pozzo
+! +vg_nodo, pf+10 di tutti
+La luce si divide fra le tazze. A ogni sorso una ferita si richiude e una goccia luminosa si solleva verso il cielo. Prima dell’alba sopra il pozzo brilla di nuovo la stella intera.
+Vecchio: «Tenga questo nodo rosso. I miei figli custodiscono i pozzi della valle. Se le manca acqua, a qualunque ora le apriranno il cancello.»
+-> vg_strada
+
+== vg_pozzo_due | luogo: brocche | titolo: Le stelle nel pozzo
+! +vg_nodo, pozioni+2
+Nelle due pozioni di guarigione galleggiano due mezze lune di luce. Il vecchio le accosta per un istante perché combacino, poi assicura le ampolle alla sacca di {nome} con un nodo rosso.
+Vecchio: «Quando le avrà bevute, guardi in alto. E quando avrà sete, mostri il nodo ai miei figli. Per l’aiuto di stanotte le terranno aperti i pozzi della valle.»
+-> vg_strada
+
+== vg_telaio | luogo: brocche | titolo: La tessitrice dell’alba
+Nell’ultima ora di guardia una donna si siede al margine del campo e apre sulle ginocchia una scatola da cucito. Dentro c’è un ago lungo un palmo e nemmeno una spoletta. Per infilarlo la donna pizzica fra le dita la prima striscia di luce sull’orizzonte. Ne tira un filo sottile fino a farlo passare nella cruna. Poi chiede a {nome} di tenerle aperto il coperchio, dove c’è uno specchio rivolto a oriente.
+Contadina: «Così, lo tenga fermo. Da sola devo scegliere se tenere lo specchio o cucire. Oggi grazie a lei posso finire un lavoro prima che il sole si alzi.»
+Io: «Quanta stoffa riesce a rammendare con quel filo?»
+Contadina: «Dipende. Vuole stare al caldo stanotte o avere di che pagarsi un letto?»
+? [bivio] Le mostro gli strappi nelle coperte e le chiedo di dare un po’ di calore a tutto il campo. -> vg_telaio_uno
+? [bivio] Le porgo la borsa con la fodera strappata. Preferisco poter pagare una stanza. -> vg_telaio_due
+
+== vg_telaio_uno | luogo: brocche | titolo: La tessitrice dell’alba
+! +vg_nodo, pf+8 di tutti
+L’ago passa da una coperta all’altra senza mai spezzare il filo. Al contatto con la lana calda i lividi si schiariscono e le ferite smettono di bruciare. La donna chiude l’ultimo punto con un nodo rosso che si sfila senza disfare la cucitura.
+Contadina: «Questo è per avermi tenuto lo specchio. Lo porti alla casa delle tessitrici. Le mie sorelle le devono una coperta nuova.»
+-> vg_strada
+
+== vg_telaio_due | luogo: brocche | titolo: La tessitrice dell’alba
+! +vg_nodo, monete+15
+Al primo punto cade nella borsa una moneta d’oro. Al quindicesimo il sole supera il bordo dello specchio e la donna taglia il filo coi denti. Dalla scatola prende un nodo di corda rossa e lo infila nella tasca appena riparata.
+Contadina: «Quindici monete per il letto. Il nodo lo mostri alle mie sorelle quando le servirà un vestito. Il prossimo lavoro glielo dobbiamo noi.»
+-> vg_strada

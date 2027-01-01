@@ -1,0 +1,964 @@
+{
+ "umano": {
+  "versatile": {
+   "nome": "Versatile",
+   "nomi": {
+    "m": "Umano versatile",
+    "f": "Umana versatile",
+    "n": "Umano versatile"
+   },
+   "testo": "Avete provato più di un mestiere, e da ognuno avete tenuto qualcosa. Se serve una mano, di solito sapete già da dove cominciare.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "olivastra",
+     "tinta": "#b98d5f"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "umano_versatile",
+    "viste_tante"
+   ],
+   "tratti": [
+    "Versatile umano: un’altra abilità, quella che vuoi: due in tutto.",
+    "Ne hai viste tante: +1 a tutti i tiri salvezza, anche a quelli contro la morte."
+   ],
+   "abilitaInPiu": 1,
+   "stirpe": {
+    "ts": 1
+   }
+  },
+  "intraprendente": {
+   "nome": "Intraprendente",
+   "nomi": {
+    "m": "Umano intraprendente",
+    "f": "Umana intraprendente",
+    "n": "Umano intraprendente"
+   },
+   "testo": "Se una cosa non riesce, ci riprovate subito in un altro modo. Spesso è il secondo tentativo quello buono.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "olivastra",
+     "tinta": "#b98d5f"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "ispirazione_eroica"
+   ],
+   "tratti": [
+    "Ispirazione eroica: quando fallisci un attacco, una prova o un tiro salvezza, il d20 si ritira da solo se puoi ancora farcela. Una volta, poi serve un riposo lungo. In battaglia puoi spegnerla per tenerla da parte."
+   ],
+   "ris": {
+    "eroica": 1
+   }
+  }
+ },
+ "elfo": {
+  "alto": {
+   "nome": "Alto",
+   "nomi": {
+    "m": "Elfo alto",
+    "f": "Elfa alta",
+    "n": "Elfo alto"
+   },
+   "testo": "Alti e sottili, con capelli chiari o scurissimi. In casa vostra si studia: la magia si impara da piccoli, come leggere.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "magia_elfi_alti"
+   ],
+   "tratti": [
+    "Magia di casa: conosci due trucchetti da mago: Raggio di gelo e Prestidigitazione."
+   ],
+   "trucchetti": [
+    "raggio_gelo",
+    "prestidigitazione"
+   ],
+   "stirpe": {}
+  },
+  "boschi": {
+   "nome": "Dei boschi",
+   "nomi": {
+    "m": "Elfo dei boschi",
+    "f": "Elfa dei boschi",
+    "n": "Elfo dei boschi"
+   },
+   "testo": "Pelle color rame e capelli castani o verdi scuri. Siete cresciuti all’aperto, dormendo poco e camminando molto.",
+   "pelle": [
+    {
+     "nome": "rame",
+     "tinta": "#b0603c"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "passo_boschi",
+    "voce_bosco"
+   ],
+   "tratti": [
+    "Passo dei boschi: ti muovi di 1,5 metri in più a turno.",
+    "Voce del bosco: conosci il trucchetto Artificio druidico."
+   ],
+   "vel": 1,
+   "trucchetti": [
+    "artificio_druidico"
+   ],
+   "stirpe": {}
+  },
+  "drow": {
+   "nome": "Drow",
+   "nomi": {
+    "m": "Drow",
+    "f": "Drow",
+    "n": "Drow"
+   },
+   "testo": "Pelle grigia o nera azzurrata e capelli bianchi. Venite da città scavate sottoterra, dove la luce si accende solo per gli ospiti.",
+   "pelle": [
+    {
+     "nome": "cenere",
+     "tinta": "#8f8b92"
+    },
+    {
+     "nome": "ardesia",
+     "tinta": "#5c6070"
+    },
+    {
+     "nome": "nera azzurrata",
+     "tinta": "#34374a"
+    },
+    {
+     "nome": "lavanda",
+     "tinta": "#8d80a3"
+    }
+   ],
+   "id_tratti": [
+    "vista_drow",
+    "luci_drow"
+   ],
+   "tratti": [
+    "Scurovisione superiore: al buio vedi fino a 36 metri.",
+    "Luci della città di sotto: conosci il trucchetto Luci danzanti."
+   ],
+   "scuro": 24,
+   "trucchetti": [
+    "luci_danzanti"
+   ],
+   "stirpe": {}
+  }
+ },
+ "nano": {
+  "colline": {
+   "nome": "Delle colline",
+   "nomi": {
+    "m": "Nano delle colline",
+    "f": "Nana delle colline",
+    "n": "Nano delle colline"
+   },
+   "testo": "Spalle larghe, viso cotto dal sole, barbe corte. Vivete fra orti e botteghe e vi ammalate di rado.",
+   "pelle": [
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "robustezza_nanica"
+   ],
+   "tratti": [
+    "Robustezza nanica: 1 punto ferita in più per livello."
+   ],
+   "robusto": true,
+   "stirpe": {}
+  },
+  "montagne": {
+   "nome": "Delle montagne",
+   "nomi": {
+    "m": "Nano delle montagne",
+    "f": "Nana delle montagne",
+    "n": "Nano delle montagne"
+   },
+   "testo": "Più alti degli altri nani, con barbe e trecce lunghe. Nelle vostre fortezze tutti fanno un turno di guardia, anche i cuochi.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "grigio pietra",
+     "tinta": "#77736d"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "addestramento_montagne"
+   ],
+   "tratti": [
+    "Turni di guardia: sai parare e portare bene le protezioni: +1 alla Classe Armatura, con o senza armatura."
+   ],
+   "stirpe": {
+    "ca": 1
+   }
+  }
+ },
+ "halfling": {
+  "piedelesto": {
+   "nome": "Piedelesto",
+   "nomi": {
+    "m": "Halfling piedelesto",
+    "f": "Halfling piedelesto",
+    "n": "Halfling piedelesto"
+   },
+   "testo": "Gente magra e svelta, coi capelli ricci. Cambiate casa spesso e fate amicizia in fretta.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "furtivita_innata"
+   ],
+   "tratti": [
+    "Furtività innata: puoi nasconderti anche in piena luce, se hai accanto un compagno più grande di te."
+   ],
+   "stirpe": {
+    "dietro": true
+   }
+  },
+  "tozzo": {
+   "nome": "Tozzo",
+   "nomi": {
+    "m": "Halfling tozzo",
+    "f": "Halfling tozza",
+    "n": "Halfling tozzo"
+   },
+   "testo": "Robusti, col collo corto e le guance rosse. A tavola provate tutto, e di solito vi va bene.",
+   "pelle": [
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "stomaco_forte"
+   ],
+   "tratti": [
+    "Stomaco forte: hai vantaggio ai tiri salvezza contro il veleno e ne subisci metà danni."
+   ],
+   "resiste": [
+    "veleno"
+   ],
+   "stirpe": {
+    "veleno": true
+   }
+  }
+ },
+ "gnomo": {
+  "foreste": {
+   "nome": "Delle foreste",
+   "nomi": {
+    "m": "Gnomo delle foreste",
+    "f": "Gnoma delle foreste",
+    "n": "Gnomo delle foreste"
+   },
+   "testo": "Minuti, con pelle bruna e capelli arruffati. Vivete in case che dall’esterno sembrano radici.",
+   "pelle": [
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    },
+    {
+     "nome": "verde salvia",
+     "tinta": "#94a07a"
+    }
+   ],
+   "id_tratti": [
+    "inganno_foglie",
+    "amici_piccoli"
+   ],
+   "tratti": [
+    "Illusionista nato: conosci il trucchetto Illusione minore.",
+    "Parlare con le piccole bestie: lanci Parlare con gli animali senza spendere slot, due volte. Poi serve un riposo lungo."
+   ],
+   "trucchetti": [
+    "illusione_minore"
+   ],
+   "ris": {
+    "animali": 2
+   },
+   "stirpe": {
+    "propri": {
+     "parlare_animali": "animali"
+    }
+   }
+  },
+  "rocce": {
+   "nome": "Delle rocce",
+   "nomi": {
+    "m": "Gnomo delle rocce",
+    "f": "Gnoma delle rocce",
+    "n": "Gnomo delle rocce"
+   },
+   "testo": "Mani macchiate d’olio e capelli tirati indietro perché non finiscano negli ingranaggi. In casa vostra niente si butta: si smonta.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "grigio pietra",
+     "tinta": "#77736d"
+    }
+   ],
+   "id_tratti": [
+    "mani_bottega"
+   ],
+   "tratti": [
+    "Mani da bottega: conosci due trucchetti: Riparare e Prestidigitazione."
+   ],
+   "trucchetti": [
+    "riparare",
+    "prestidigitazione"
+   ],
+   "stirpe": {}
+  }
+ },
+ "mezzelfo": {
+  "fiume": {
+   "nome": "Di fiume",
+   "nomi": {
+    "m": "Mezzelfo di fiume",
+    "f": "Mezzelfa di fiume",
+    "n": "Mezzelfo di fiume"
+   },
+   "testo": "Pelle segnata dal sole e mani dure di corda. Siete cresciuti sulle chiatte, dove il pavimento non sta mai fermo.",
+   "pelle": [
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "passo_guado",
+    "sangue_freddo"
+   ],
+   "tratti": [
+    "Passo da guado: l’acqua bassa non ti rallenta.",
+    "Bagni d’inverno: subisci metà danni da freddo."
+   ],
+   "resiste": [
+    "freddo"
+   ],
+   "stirpe": {
+    "guado": true
+   }
+  },
+  "citta": {
+   "nome": "Di città",
+   "nomi": {
+    "m": "Mezzelfo di città",
+    "f": "Mezzelfa di città",
+    "n": "Mezzelfo di città"
+   },
+   "testo": "Abiti rammendati bene e occhi che contano le uscite. In strada avete imparato a muovervi prima degli altri.",
+   "pelle": [
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "olivastra",
+     "tinta": "#b98d5f"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "riflessi_strada"
+   ],
+   "tratti": [
+    "Riflessi di strada: +3 all’iniziativa."
+   ],
+   "stirpe": {
+    "iniziativa": 3
+   }
+  }
+ },
+ "mezzorco": {
+  "cava": {
+   "nome": "Di cava",
+   "nomi": {
+    "m": "Mezzorco di cava",
+    "f": "Mezzorca di cava",
+    "n": "Mezzorco di cava"
+   },
+   "testo": "Pelle grigia come la polvere che respirate da bambini e spalle fatte a forza di massi. Alla cava si parla poco e si pranza presto.",
+   "pelle": [
+    {
+     "nome": "grigia",
+     "tinta": "#8a8f8c"
+    },
+    {
+     "nome": "grigio pietra",
+     "tinta": "#77736d"
+    },
+    {
+     "nome": "grigio verde",
+     "tinta": "#7c8a74"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "attacchi_selvaggi",
+    "schiena_cava"
+   ],
+   "tratti": [
+    "Attacchi selvaggi: i tuoi colpi critici in mischia fanno un dado di danni in più.",
+    "Schiena da cava: conosci l’abilità Atletica."
+   ],
+   "comp": [
+    "atletica"
+   ],
+   "stirpe": {
+    "selvaggio": true
+   }
+  },
+  "banchina": {
+   "nome": "Di banchina",
+   "nomi": {
+    "m": "Mezzorco di banchina",
+    "f": "Mezzorca di banchina",
+    "n": "Mezzorco di banchina"
+   },
+   "testo": "Pelle verde grigia e voce abituata a coprire il vento. Scaricate navi: quando una cassa cade, siete già spostati.",
+   "pelle": [
+    {
+     "nome": "grigio verde",
+     "tinta": "#7c8a74"
+    },
+    {
+     "nome": "verde salvia",
+     "tinta": "#94a07a"
+    },
+    {
+     "nome": "verde muschio",
+     "tinta": "#647a3f"
+    },
+    {
+     "nome": "olivastra",
+     "tinta": "#b98d5f"
+    }
+   ],
+   "id_tratti": [
+    "scarica_adrenalina"
+   ],
+   "tratti": [
+    "Scarica di adrenalina: scatti con l’azione bonus e ricevi 2 punti ferita temporanei. Due volte, poi serve un riposo."
+   ],
+   "ris": {
+    "adrenalina": 2
+   },
+   "stirpe": {}
+  }
+ },
+ "tiefling": {
+  "abissale": {
+   "nome": "Abissale",
+   "nomi": {
+    "m": "Tiefling abissale",
+    "f": "Tiefling abissale",
+    "n": "Tiefling abissale"
+   },
+   "testo": "Corna storte, denti appuntiti e pelle dai colori strani. Le zanzare vi pungono una volta sola.",
+   "pelle": [
+    {
+     "nome": "viola",
+     "tinta": "#76508a"
+    },
+    {
+     "nome": "verde palude",
+     "tinta": "#7a8b4f"
+    },
+    {
+     "nome": "rosso scuro",
+     "tinta": "#7a2a2c"
+    },
+    {
+     "nome": "cenere",
+     "tinta": "#8f8b92"
+    }
+   ],
+   "id_tratti": [
+    "sangue_abissale",
+    "fiato_abissale"
+   ],
+   "tratti": [
+    "Sangue abissale: subisci metà danni da veleno.",
+    "Fiato velenoso: conosci il trucchetto Spruzzo velenoso."
+   ],
+   "resiste": [
+    "veleno"
+   ],
+   "trucchetti": [
+    "spruzzo_velenoso"
+   ],
+   "stirpe": {}
+  },
+  "ctonio": {
+   "nome": "Ctonio",
+   "nomi": {
+    "m": "Tiefling ctonio",
+    "f": "Tiefling ctonia",
+    "n": "Tiefling ctonio"
+   },
+   "testo": "Pelle pallida o grigia, occhi senza pupilla e mani sempre fredde. Dormite bene anche vicino ai cimiteri.",
+   "pelle": [
+    {
+     "nome": "pallida",
+     "tinta": "#d9d3d6"
+    },
+    {
+     "nome": "cenere",
+     "tinta": "#8f8b92"
+    },
+    {
+     "nome": "ardesia",
+     "tinta": "#5c6070"
+    },
+    {
+     "nome": "lavanda",
+     "tinta": "#8d80a3"
+    }
+   ],
+   "id_tratti": [
+    "sangue_ctonio",
+    "mano_ctonia"
+   ],
+   "tratti": [
+    "Sangue ctonio: subisci metà danni necrotici.",
+    "Mano fredda: conosci il trucchetto Tocco gelido."
+   ],
+   "resiste": [
+    "necrotico"
+   ],
+   "trucchetti": [
+    "tocco_gelido"
+   ],
+   "stirpe": {}
+  },
+  "infernale": {
+   "nome": "Infernale",
+   "nomi": {
+    "m": "Tiefling infernale",
+    "f": "Tiefling infernale",
+    "n": "Tiefling infernale"
+   },
+   "testo": "Pelle rossa, corna lisce e coda lunga. Prendete la pentola dal fuoco senza cercare lo strofinaccio.",
+   "pelle": [
+    {
+     "nome": "rosso mattone",
+     "tinta": "#a8453a"
+    },
+    {
+     "nome": "rosso scuro",
+     "tinta": "#7a2a2c"
+    },
+    {
+     "nome": "terracotta",
+     "tinta": "#b5694a"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "resistenza_infernale",
+    "fuoco_infernale"
+   ],
+   "tratti": [
+    "Resistenza infernale: subisci metà danni da fuoco.",
+    "Fuoco in mano: conosci il trucchetto Dardo di fuoco."
+   ],
+   "resiste": [
+    "fuoco"
+   ],
+   "trucchetti": [
+    "dardo_fuoco"
+   ],
+   "stirpe": {}
+  }
+ },
+ "aasimar": {
+  "alba": {
+   "nome": "Dell’alba",
+   "nomi": {
+    "m": "Aasimar dell’alba",
+    "f": "Aasimar dell’alba",
+    "n": "Aasimar dell’alba"
+   },
+   "testo": "Occhi dorati e pelle che al mattino sembra scaldare la stanza. Da piccoli vi portavano vicino ai malati, senza spiegarvi perché.",
+   "pelle": [
+    {
+     "nome": "perla dorata",
+     "tinta": "#ecd2a4"
+    },
+    {
+     "nome": "rosata",
+     "tinta": "#eec3a8"
+    },
+    {
+     "nome": "dorata",
+     "tinta": "#d9a878"
+    },
+    {
+     "nome": "ambrata",
+     "tinta": "#c68a55"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    }
+   ],
+   "id_tratti": [
+    "mano_luce",
+    "pelle_alba"
+   ],
+   "tratti": [
+    "Mano di luce: tocchi qualcuno e gli ridai 1d8 punti ferita, più 1 per livello. Poi serve un riposo lungo.",
+    "Pelle dell’alba: subisci metà danni radiosi."
+   ],
+   "resiste": [
+    "radioso"
+   ],
+   "ris": {
+    "mano_luce": 1
+   },
+   "stirpe": {
+    "propri": {
+     "mano_luce": "mano_luce"
+    }
+   }
+  },
+  "vespro": {
+   "nome": "Del vespro",
+   "nomi": {
+    "m": "Aasimar del vespro",
+    "f": "Aasimar del vespro",
+    "n": "Aasimar del vespro"
+   },
+   "testo": "Occhi d’argento e capelli chiari anche da bambini. Chiudete voi le porte la sera, e controllate due volte.",
+   "pelle": [
+    {
+     "nome": "grigio perla",
+     "tinta": "#b9b7c4"
+    },
+    {
+     "nome": "azzurrina",
+     "tinta": "#a9b8c9"
+    },
+    {
+     "nome": "avorio",
+     "tinta": "#f3e3d3"
+    },
+    {
+     "nome": "bruna",
+     "tinta": "#8a5a3b"
+    },
+    {
+     "nome": "scura",
+     "tinta": "#5a3825"
+    }
+   ],
+   "id_tratti": [
+    "fiamma_vespro",
+    "pelle_vespro"
+   ],
+   "tratti": [
+    "Fiamma del vespro: conosci il trucchetto Fiamma sacra.",
+    "Pelle del vespro: subisci metà danni necrotici."
+   ],
+   "resiste": [
+    "necrotico"
+   ],
+   "trucchetti": [
+    "fiamma_sacra"
+   ],
+   "stirpe": {}
+  }
+ },
+ "goblin": {
+  "vicoli": {
+   "nome": "Dei vicoli",
+   "nomi": {
+    "m": "Goblin dei vicoli",
+    "f": "Goblin dei vicoli",
+    "n": "Goblin dei vicoli"
+   },
+   "testo": "Pelle verde scura, orecchie tagliuzzate e tasche profonde. Conoscete ogni porta di servizio e chi la lascia aperta.",
+   "pelle": [
+    {
+     "nome": "verde palude",
+     "tinta": "#7a8b4f"
+    },
+    {
+     "nome": "verde muschio",
+     "tinta": "#647a3f"
+    },
+    {
+     "nome": "grigio verde",
+     "tinta": "#7c8a74"
+    },
+    {
+     "nome": "giallo verde",
+     "tinta": "#a9a552"
+    }
+   ],
+   "id_tratti": [
+    "passo_sotto"
+   ],
+   "tratti": [
+    "Passo sotto: passi attraverso lo spazio di chi è più grande di te. Dopo averlo fatto con un nemico, il tuo prossimo attacco nello stesso turno ha vantaggio. Una volta per riposo."
+   ],
+   "ris": {
+    "sotto": 1
+   },
+   "stirpe": {
+    "attraversa": true
+   }
+  },
+  "tetti": {
+   "nome": "Dei tetti",
+   "nomi": {
+    "m": "Goblin dei tetti",
+    "f": "Goblin dei tetti",
+    "n": "Goblin dei tetti"
+   },
+   "testo": "Pelle chiara tirata dal vento, braccia lunghe e piedi che si aggrappano. Per voi una strada è solo il vuoto fra due case.",
+   "pelle": [
+    {
+     "nome": "giallo verde",
+     "tinta": "#a9a552"
+    },
+    {
+     "nome": "verde salvia",
+     "tinta": "#94a07a"
+    },
+    {
+     "nome": "verde palude",
+     "tinta": "#7a8b4f"
+    },
+    {
+     "nome": "olivastra",
+     "tinta": "#b98d5f"
+    }
+   ],
+   "id_tratti": [
+    "passo_tetti",
+    "salto_tetti"
+   ],
+   "tratti": [
+    "Passo da tetto: ti muovi di 1,5 metri in più a turno.",
+    "Da un tetto all’altro: salti 1,5 metri più lontano."
+   ],
+   "vel": 1,
+   "stirpe": {
+    "salto": 1
+   }
+  }
+ }
+}

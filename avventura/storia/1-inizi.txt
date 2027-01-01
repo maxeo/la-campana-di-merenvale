@@ -1,0 +1,320 @@
+// Inizi personali, uno per ruolo. Il ruolo è la vicenda (protagonista=), il corpo e il mestiere possono essere di chiunque.
+// sera: ha aperto la porta del santuario. fenwald: ha insegnato la serratura del Tomo. pizzik: deve soldi alla gilda. kaelos: ha un patto da chiudere.
+
+// ---------- CHI HA APERTO LA PORTA ----------
+== inizio_sera | luogo: piazza | titolo: Due ore a piedi | memorabile | evento: origine
+! monete+6
+[se !proprio] Dalla scalinata che scende al porto di Brel si vede tutta la piazza del mercato. È quasi l’alba e per ora, fra i banchi chiusi, c’è un solo pellegrino. {nome}, che custodisce la porta del santuario di Santa Maren, sperava di trovarci una donna.
+[se proprio] La scalinata che scende al porto di Brel finisce nella piazza del mercato. È quasi l’alba e fra i banchi chiusi c’è un solo pellegrino, un vecchio seduto sul bordo della fontana.
+Io (tra sé): «“Custodisco la porta del santuario di Santa Maren. Cerco una pellegrina coi guanti neri.” In due ore di strada ho trovato il modo di dire solo questo. E quando mi chiedono perché?»
+
+Io (tra sé): «Dieci giorni fa l’ho vista pregare davanti alla reliquia. Mi ricordo che prima di andarsene ha chiesto a Madre Alba quando compiva gli anni. Che strana domanda da fare a una sconosciuta.»
+Io (tra sé): «Quella notte è tornata sotto la pioggia. Voleva accendere una candela per sua madre. Madre Alba dormiva e le ho aperto io.»
+[se !proprio] Io (tra sé): «Ho giurato di dare riparo a chi viene in pellegrinaggio.»
+[se proprio & classe=paladino] [adatta] Io (tra sé): «Ho giurato di proteggere chi bussa alla porta.»
+[se proprio & classe=chierico] [adatta] Io (tra sé): «La regola dice di aprire a chi viene ad accendere una candela. La so a memoria.»
+
+Io (tra sé): «Al mattino la teca era vuota. Ho provato la serratura tre volte. Era ancora chiusa a chiave.»
+Io (tra sé): «A Madre Alba ho raccontato del furto. Quando stavo per dirle della visita, si è alzata a scaldarmi il latte. Sono dieci sere che mi siedo a bere quel latte in cucina con lei e ancora non gliel’ho detto.»
+? [eco] La chiave del santuario la porto al collo, sotto la tunica. -> sera_pellegrino {chiave=collo}
+  Io (tra sé): «La chiave mi batte sul petto a ogni gradino.»
+? [eco] La chiave è in fondo alla sacca, dentro un calzino. -> sera_pellegrino {chiave=sacca}
+? [eco] La chiave la tengo in mano. Non ho ancora deciso dove metterla. -> sera_pellegrino {chiave=mano}
+  Io (tra sé): «Mi sono rimasti i denti della chiave sul palmo.»
+
+== sera_pellegrino | luogo: piazza | titolo: Sei giorni di cammino
+Il vecchio seduto alla fontana sta finendo di fasciarsi un piede. Al rumore di passi alza gli occhi dalla benda e per vedere meglio si tira in piedi, facendo forza con entrambe le mani sul bordo della vasca.
+[se !proprio] Pellegrino: «Quel sole cucito lì è di Santa Maren, vero?»
+[se proprio & razza!=tiefling] Pellegrino: «La medaglia è di Santa Maren, vero?»
+[se proprio & razza=tiefling] Pellegrino: «Oh. Scusi, ho visto prima le corna. Quella è la medaglia di Santa Maren, vero?»
+Pellegrino: «Mi sa dire quanta strada rimane? Sono in cammino da sei giorni. Mia moglie Ida ci teneva tanto a toccare la teca, ma con quelle ginocchia… Alla fine mi ha mandato a farlo per tutti e due.»
+? [eco] [animo caos] «Due ore. La porta è sempre aperta.» Della teca non dico niente. -> sera_bottoni {pellegrino=taciuto}
+  Pellegrino: «Grazie. Mi dia la mano, così la ringrazio come si deve.»
+  Io: «Mi scusi, devo andare. Buon cammino.»
+? [eco] [animo legge] «La teca è vuota. Dieci giorni fa hanno rubato la reliquia.» -> sera_bottoni {pellegrino=verita}
+  Pellegrino: «Ah. Be’, tocco il vetro lo stesso. A Ida avevo promesso di arrivare fin lì.»
+? [eco] [animo bene] Mi inginocchio e gli rifaccio la fasciatura. La risposta può aspettare. -> sera_bottoni {pellegrino=fasciato}
+  Pellegrino: «Così tiene, sì. L’ultima volta me la sono fatta da me e si è sciolta alla prima salita.»
+? [colore] «E se trovasse chiuso?» -> resta
+  Pellegrino: «Ho aspettato sei mesi che Ida si decidesse a mandarmi. Una porta non mi spaventa.»
+
+== sera_bottoni | luogo: piazza | titolo: La bottonaia
+Dall’altra parte della fontana la bottonaia è la prima ad aprire il banco. Tira fuori da sotto il telo una scatola di guanti e ne infila uno su una mano di legno. Il pollice si piega all’indietro. Lei lo raddrizza e si guarda intorno per vedere se qualcuno se n’è accorto.
+Bottonaia: «Se cerca dei guanti, oggi ho solo quelli di lana. Questi qui li faccio io.»
+Io: «Posso dare un’occhiata?»
+? [bivio] [prova persuasione 12] «Cerco una donna che portava guanti neri. Di velluto.» -> bottoni_si / bottoni_no
+? [bivio] [se privilegio!=gente_banco] [costa 2 monete] Compro sei bottoni per attaccare discorso, poi le chiedo dei guanti. -> bottoni_si
+? [bivio] [se privilegio=gente_banco] [costa 1 monete] Tra gente di mercato ci si fa lo sconto. Prendo sei bottoni e le chiedo dei guanti. -> bottoni_si
+? [colore] «Chi compra guanti, con questo tempo?» -> resta
+  Bottonaia: «Per dirne uno, quello che imbianca i tetti. La calce gli spacca le mani.»
+? [colore] «Sto solo dando un’occhiata.» Mi allontano dal banco. -> mercato
+  Bottonaia: «Se cambia idea, i guanti di lana ce li ho qui.»
+
+== bottoni_si | luogo: piazza | titolo: Velluto
+! guanti=scala
+Bottonaia: «Di velluto nero? Una signora con quei guanti mi ha fermata al porto. Sa cosa voleva sapere? Quando compio gli anni. Era tanto che non me lo chiedeva nessuno. Gliel’ho detto senza neanche pensarci.»
+
+Io: «Si ricorda che giorno era?»
+Bottonaia: «Dieci giorni fa, all’alba. Aveva due facchini con sé che le portavano una cassa. Ho dovuto spostarmi per farli passare.»
+Io: «Da che parte andavano?»
+Bottonaia: «Ha presente il magazzino delle reti? Sul retro c’è una porticina. Lei è scesa dietro ai facchini. Ci sono tre rampe di scale per arrivare in fondo. Io mi sono fermata sulla soglia.»
+? [colore] «Quelle scale portano a Sottoporto, vero?» -> mercato
+  Bottonaia: «Sì, e parli piano, per favore. Uno di quei facchini viene qui tutte le mattine a comprarsi le uova.»
+? [eco] «E quando compie gli anni?» -> mercato {compleanno=1}
+  Bottonaia: «Il nove di marzo. Perché? L’ha chiesto anche a lei?»
+? [colore] Ringrazio e me ne vado prima che le domande le faccia lei. -> mercato
+
+== bottoni_no | luogo: piazza | titolo: La bottonaia non risponde
+! guanti=voce
+Bottonaia: «Scusi, ma come mai la cerca? Le deve dei soldi o è lei che ha motivo di preoccuparsi?»
+Io (tra sé): «Ecco, lo sapevo che me l’avrebbe chiesto.»
+La bottonaia aspetta una risposta. Poi si sporge verso il banco accanto e domanda alla donna delle uova se per caso conosce una signora coi guanti neri.
+? [colore] Torno indietro. «Nessuna delle due.» -> mercato
+  Bottonaia: «Va bene. Mi basta sapere che qui non ci sono debiti di mezzo.»
+? [colore] Tiro dritto. -> mercato
+  Al banco delle uova le voci si spengono.
+
+// ---------- CHI HA INSEGNATO LA SERRATURA ----------
+== inizio_fenwald | luogo: piazza | titolo: La porta sbagliata | memorabile | evento: origine
+! monete+6
+[se !proprio] Quando il carro si ferma nella piazza del mercato di Brel, il sole sta appena spuntando dal mare. {nome} ha fatto il viaggio dalla Torre di Cinderwick per recuperare un libro rubato alla biblioteca. La strada per il porto è rimasta un bel pezzo indietro.
+[se proprio] All’alba il carro che viene dalla Torre di Cinderwick si ferma fra i banchi del mercato di Brel. Il carrettiere indica la strada per il porto, un bel pezzo indietro, e riparte prima che qualcuno possa chiedergli un passaggio per il ritorno.
+[adatta] Io (tra sé): «Dovevo scendere alla porta della città. Ma aveva una serratura magnifica e per capire come girasse il chiavistello ho perso la fermata.»
+Io (tra sé): «Alla Torre mi hanno chiesto perché vengo a cercare proprio a Brel il Tomo delle Maree che ci hanno rubato. Basta leggere il capitolo sulla città sprofondata qui al largo. Ci sono le istruzioni per riportarla a galla.»
+
+Io (tra sé): «A dire il vero, se mi chiedessero come faccio a sapere che cosa c’è scritto in quel capitolo, sarei in imbarazzo.»
+[se !proprio] Io (tra sé): «Da bibliotecario ho scritto di mio pugno il divieto di aprire il Tomo. Poi una sera l’ho aperto.»
+[se proprio] Io (tra sé): «Una notte, quando insegnavo alla Torre, ho aperto il Tomo. Il regolamento diceva fin dove potevo leggere, ma ho continuato fino alla fine del capitolo.»
+
+[se !proprio] Io (tra sé): «In trent’anni alla Torre ho insegnato a una sola persona come aprire la serratura dello scaffale. Era la mia allieva migliore. Quando studiava teneva un vaso di menta sul tavolo.»
+[se proprio] Io (tra sé): «Al corso sui sigilli ho insegnato ad aprire la serratura dello scaffale soltanto alla mia allieva migliore. Studiava sempre con un vaso di menta sul tavolo.»
+Io (tra sé): «E al posto del libro ho trovato un vaso di menta ancora verde. Vorrei chiederle se è stata lei a prenderlo. Ho cominciato la lettera tre volte e ce l’ho ancora in tasca.»
+? [eco] Tengo la lettera in tasca finché non ho qualcosa di concreto da scrivere. -> fenwald_maniglia {lettera=tasca}
+? [eco] Aggiungo una riga: «Come sta la menta?» -> fenwald_maniglia {lettera=menta}
+  [adatta] Io (tra sé): «Messa così, sembra un’accusa. Ormai l’ho scritta. Aspetto che l’inchiostro asciughi.»
+? [eco] Strappo la lettera. Non voglio accusarla senza prove. -> fenwald_maniglia {lettera=strappata}
+  I pezzi della lettera tornano in tasca.
+? [colore] Rileggo i tre inizi. -> resta
+  Io (tra sé): «“Gentile allieva.” Poi “Cara collega.” Alla terza ho scritto solo il nome. Ho premuto tanto che la penna ha bucato il foglio.»
+
+== fenwald_maniglia | luogo: piazza | titolo: Quattordici secondi
+Sul fianco del magazzino delle reti, lungo la strada che riporta al porto, c’è una porta con una maniglia di bronzo. A intervalli regolari la placchetta intorno alla serratura si mette a ronzare.
+Io (tra sé): «Meno male che ho fatto una sosta qui. Con tutto il chiasso dei carri, per poco non mi sfuggiva.»
+Io (tra sé): «La maniglia vibra sotto le dita. Certi sigilli della Torre fanno lo stesso rumore e attirano il metallo. Se questo è uno di quelli, c’è un modo semplice per scoprirlo.»
+? [bivio] [prova arcano 12] Appendo il mio anello a un filo e lo tengo accanto alla maniglia. Voglio vedere se qualcosa lo attira. -> maniglia_si / maniglia_no
+? [bivio] [se privilegio=campanaro] [prova percezione 12] Appendo il mio anello a un filo e lo avvicino alla maniglia. Se batte sul bronzo, ascolto la nota come facevo con le campane. -> maniglia_si / maniglia_no
+? [bivio] [costa 2 monete] Compro un piombo da lenza. Lo appendo a un filo accanto alla maniglia per vedere da che parte si sposta. -> maniglia_si
+? [eco] Appoggio l’orecchio alla maniglia per capire se fa rumore. -> mercato {ronzio=orecchio}
+  Un facchino si ferma accanto alla porta e chiede se va tutto bene.
+  Io: «Sto bene, grazie. Dall’altra parte sento delle voci, ma dalla maniglia non distinguo le parole.»
+? [colore] Annoto il ronzio, l’ora e il tempo. -> resta
+  Io (tra sé): «Il ronzio è debole. Sono quasi le nove e il tempo è bello, se può avere qualche importanza.»
+  Io (tra sé): «Ah, la matita ce l’avevo già in mano.»
+
+== maniglia_si | luogo: piazza | titolo: Due dita verso il mare
+! ronzio=mare
+Io (tra sé): «Il peso si sposta di due dita verso il mare. Resta lì per quattordici secondi, torna al centro e poi si sposta di nuovo. Anche stavolta conto quattordici secondi.»
+Io (tra sé): «Con certi sigilli succedeva quando qualcuno posava una mano dall’altra parte della porta.»
+? [colore] Lo scrivo. Poi cancello «qualcuno» e scrivo «qualcosa». -> mercato
+? [colore] Rifaccio la misura altre tre volte. -> mercato
+  Io (tra sé): «Ho rifatto la misura tre volte: sempre due dita. Nel frattempo hanno aperto i banchi.»
+  Un cane si accuccia sopra le scarpe.
+  Io: «Scusi, signor cane. Mi servono i piedi.»
+
+== maniglia_no | luogo: piazza | titolo: Una moneta a bicchiere
+! ronzio=rotto
+Il filo si tende di colpo e si spezza. L’anello schizza verso il banco di Bastiano, l’oste, e finisce dentro un bicchiere con tanta forza da mandarlo in pezzi.
+Bastiano: «Il bicchiere costa una moneta. Se vuole spiegarmi com’è successo, aspetti che spazzi i cocci.»
+? [colore] [animo legge] [costa 1 monete] Pago il bicchiere. -> mercato
+  Bastiano: «Grazie. La prossima volta faccia l’esperimento un po’ più in là.»
+? [eco] [animo legge] [costa 2 monete] Pago per due. «Dunque. Lei sa che cos’è una risonanza?» -> mercato {ronzio=lezione, monete+1}
+  Bastiano: «Tenga, le ridò una moneta. Quando ha fatto la prima pausa credevo che avesse finito.»
+? [colore] Riprendo l’anello e mi scuso con i bicchieri superstiti. -> mercato
+  Bastiano: «Guardi che il banco è mio. Da lei mi aspettavo almeno delle scuse.»
+
+// ---------- CHI HA UN DEBITO ----------
+== inizio_pizzik | luogo: piazza | titolo: Duecento monete | memorabile | evento: origine
+! monete+3
+[se classe=guerriero] ! entra hilde
+[se !proprio] All’alba, al mercato di Brel, i primi a mettere mano alla borsa sono i marinai che scendono dalle navi per fare colazione. {nome} cerca fra la folla una persona che preferirebbe evitare. Oggi la gilda di Sottoporto, che presta denaro al porto, rivuole i suoi soldi.
+[se proprio] Al mercato di Brel i primi a pagare in contanti sono i marinai che sbarcano all’alba e si fermano a fare colazione. Tra i banchi si aggira già il buttafuori della gilda di Sottoporto. A quest’ora di solito cerca chi ha un debito da saldare.
+[se classe!=guerriero]{
+[adatta] Io (tra sé): «Le tasche spalancate le lascio stare. C’è chi ci mette una trappola per topi per prendere chi ci allunga le dita.»
+
+[se !proprio] Io (tra sé): «Alla gilda di Sottoporto dovevo cinquanta monete d’oro. Con due scommesse dovevo rifarmi, invece adesso ne vogliono duecento. Io ne ho tre. Il loro buttafuori sa dove trovarmi.»
+[se proprio] Io (tra sé): «Alla gilda di Sottoporto dovevo cinquanta monete d’oro. Con due scommesse dovevo rifarmi, invece adesso ne vogliono duecento. Io non arrivo a dieci. Il loro buttafuori sa dove trovarmi.»
+
+Un uomo dalle spalle larghe si china a esaminare la merce. Ha una cicatrice sul sopracciglio e una borsa alla cintura fissata con un laccio solo.
+Io (tra sé): «Quattro secondi per sciogliere il nodo. Ecco fatto. Vediamo quanto mi manca per arrivare a duecento.»
+Io (tra sé): «Dal peso mi aspettavo di più. Due monete, una fibbia d’ottone con una tacca e undici conti d’osteria da pagare. Li ha anche piegati in ordine di data.»
+}
+[se classe=guerriero]{
+Io (tra sé): «Il mulo zoppicava. Così da Valdoro a Brel ho portato il forziere in spalla per tre giorni. La nana ha parlato quasi per tutta la strada.»
+[adatta] Io (tra sé): «La spada è ancora pulita. Nessuno ha provato a derubarci.»
+
+Io (tra sé): «Alla gilda di Sottoporto dovevo cinquanta monete d’oro. Nel retro di una pescheria ho scommesso su di me. Al quarto scambio l’altro ha detto “scusa”. Dopo, buio.»
+Io (tra sé): «Ora la gilda ne vuole duecento e io non arrivo a dieci. Il loro buttafuori sa dove trovarmi.»
+
+Hilde Brunagor, fondatrice dell’ospizio del porto, apre il forziere sul bordo della fontana.
+[se presente.hilde] Hilde: «Undici monete e una poesia per l’ospizio del porto. Di queste, due sono per te. È la paga che avevamo detto.»
+}
+? [eco] [animo legge] [se classe!=guerriero] Gliela riporto. «L’hai persa.» -> pizzik_buttafuori {borsa=resa, fiducia_renzo+1}
+  Renzo: «Aspetta. L’avevo legata alla cintura.»
+  Io: «Sarà che le cinghie si sciolgono, ogni tanto.»
+? [bivio] [animo legge] [se classe!=guerriero] [prova rapidita 13] Gli rimetto la borsa alla cintura, conti compresi. -> borsa_si / borsa_no
+? [eco] [animo caos, male] [se classe!=guerriero] Tengo le due monete e gli riattacco alla cintura la borsa con tutto il resto. -> pizzik_buttafuori {borsa=vuota, monete+2}
+  [adatta] Io (tra sé): «Mi viene già da fischiare. Mi hanno preso due volte proprio per questo.»
+? [colore] [se classe!=guerriero] Leggo i conti. -> resta
+  Io (tra sé): «Tre stufati, vino e una sedia. Firma sempre “R. Calvani, capitano”. Nell’ultimo conto ha cancellato “capitano” con la stessa penna.»
+? [eco] [se classe=guerriero] Accetto le due monete che avevamo pattuito. -> pizzik_buttafuori {paga=presa, monete+2}
+  [se presente.hilde] Hilde: «Bene. La paga l’avevamo decisa a Valdoro e mi fa piacere che tu la prenda.»
+? [eco] [animo bene] [se classe=guerriero] «Le tenga per le coperte.» -> pizzik_buttafuori {paga=lasciata, fiducia_hilde+1}
+  [se presente.hilde] Hilde: «Allora vieni a mangiare all’ospizio. Ti metto da parte una scodella.»
+? [eco] [animo bene] [se classe=guerriero] Ne prendo una. L’altra gliela rimetto nel forziere quando si volta. -> pizzik_buttafuori {paga=meta, monete+1}
+  [se presente.hilde] Hilde: «Ho sentito la moneta. Se qualcuno chiede, non ho sentito niente.»
+? [colore] [se classe=guerriero] «Tutto qui, da tutta Valdoro?» -> resta
+  [se presente.hilde] Hilde: «Poca roba, sì. Però il forziere è di buon legno, quello lo teniamo.»
+
+== borsa_si | luogo: piazza | titolo: Lavoro pulito
+! borsa=rimessa
+L’uomo con la cicatrice si tasta il fianco. Apre la borsa e conta.
+[se razza=goblin | razza=gnomo | razza=halfling | razza=nano] Io (tra sé): «L’uomo con la cicatrice guarda in faccia quelli alti come lui. Da quaggiù gli vedo appena la cintura.»
+[se razza!=goblin & razza!=gnomo & razza!=halfling & razza!=nano] Io (tra sé): «Mi ha guardato senza riconoscermi. Ora fissa un ragazzino con le mani in tasca, che già giura di non aver fatto niente.»
+? [colore] Mi godo la scena da sotto il banco delle rape. -> pizzik_buttafuori
+  Io (tra sé): «Quasi un minuto qua sotto. A chi lo racconto, alle rape?»
+? [eco] Gli dico che gli ho rimesso la borsa alla cintura. Voglio vedere che faccia fa. -> pizzik_buttafuori {borsa=vantata, fiducia_renzo+1}
+  Renzo: «La borsa l’hai presa tu. Hai letto i conti? Ti ha preso il rimorso?»
+  Io: «Ho letto i conti. Poi ho deciso di riportartela.»
+
+== borsa_no | luogo: piazza | titolo: Renzo ti scopre
+! borsa=scoperta, fiducia_renzo-1
+La borsa è quasi al suo posto quando l’uomo con la cicatrice, Renzo, si volta e stringe una mano intorno al polso che regge il laccio.
+Renzo: «Prima me la sfili dalla cintura e adesso me la riporti?»
+? [colore] «Era leggera. Tieni, te la ridò.» -> pizzik_buttafuori
+  Renzo: «Fatti gli affari tuoi. E stai lontano dalla mia cintura.»
+? [colore] «Te la lascio qui.» -> pizzik_buttafuori
+  Renzo apre la mano un dito alla volta.
+? [eco] [costa 1 monete] Ci metto dentro una moneta delle mie. -> pizzik_buttafuori {borsa=aggiunta, fiducia_renzo+2}
+  Renzo: «E questa?»
+  Io: «Una moneta perché lasci il polso. Ci stai?»
+
+== pizzik_buttafuori | luogo: piazza | titolo: Spugne
+Dietro il magazzino delle reti, la gilda di Sottoporto tiene un uomo di guardia a una porticina. Per dare l’impressione che sia lì a vendere spugne, il buttafuori ne ha messe in mostra tre.
+Buttafuori: «Ti salutano, giù.»
+Io (tra sé): «Sono quattro anni che tiene lì quelle spugne senza venderne neanche una. Da quando, poi, tutto questo riguardo?»
+? [eco] [animo legge] «Di’ giù che pago. Tutto, con gli interessi.» -> mercato {gilda=promessa}
+  Buttafuori: «Glielo riferisco. Poi vorranno sapere quando.»
+? [eco] [animo caos] «Di’ giù che sto preparando un colpo che racconteranno per anni.» -> mercato {gilda=vanto}
+  Buttafuori: «Quelli si ricordano ancora il colpo dell’anno scorso. Se vuoi, gli dico che questa volta ti servono un paio di giorni.»
+? [eco] [costa 1 monete] «Quanto viene una spugna?» -> mercato {gilda=spugna}
+  Il buttafuori aspetta di vedere la moneta. Incarta la spugna e lega il pacchetto con un fiocco.
+? [colore] «Che aria tira?» -> resta
+  Buttafuori: «Male. Dieci giorni fa è passata di qui una cassa che ronzava. Da allora basta alzare la voce e si girano tutti.»
+
+// ---------- L’ULTIMA FIRMA ----------
+== inizio_kaelos | luogo: piazza | titolo: L’ultima firma | memorabile | evento: origine
+! monete+6
+La carovana entra a Brel all’alba e si ferma nella piazza del mercato. Per {nome}, che ha garantito la consegna del carico, il viaggio finisce qui. Mentre i mercanti scaricano le casse davanti alla fontana, c’è tempo per ascoltare l’acqua senza che nessuno faccia domande.
+Io (tra sé): «Di solito a quest’ora so già per chi lavorerò domani. Stavolta prima di firmare un altro contratto vorrei liberarmi di quello che ho col Creditore.»
+Io (tra sé): «Lungo la strada mi bastava chinarmi su un pozzo per sentirlo parlare. Dal tono della voce capivo se la scadenza del patto era vicina.»
+
+Io (tra sé): «Sono dieci giorni che provo a ogni sosta e non mi risponde più.»
+Io (tra sé): «Deve pur esserci qualcuno a Brel che sa come si scioglie un patto prima della scadenza. Intanto proviamo anche qui.»
+Sul bordo della fontana, sotto il palmo della mano destra, la pietra è fredda. Dall’acqua non arriva una voce.
+Un mercante si stacca dal carro con un foglio piegato e una penna.
+Mercante: «Mi serve la sua firma sulla quietanza prima che tolgano il dazio del mattino.»
+? [colore] Guardo ancora un attimo l’acqua della fontana. -> resta
+  Io (tra sé): «È acqua ferma. Sotto si vede solo una moneta vecchia e un po’ di ghiaia.»
+? [colore] «Vengo subito.» Raccolgo la custodia delle mappe e vado al carro. -> kaelos_ricevuta
+  Io (tra sé): «Dieci giorni di silenzio. Meglio chiudere almeno le carte che capisco.»
+
+== kaelos_ricevuta | luogo: piazza | titolo: La riga in fondo
+Sul coperchio della quarta cassa c’è una tavola spaccata di traverso. Accanto, un ragazzo raccoglie una cinghia fradicia.
+Mercante: «Tutto scaricato, tutto intero tranne quella lì. L’ho segnata sotto. Una firma e siamo pari.»
+Io (tra sé): «Prima di firmare leggo sempre le righe scritte in piccolo. Ce n’è una fin quasi sul bordo del foglio.»
+Io: «Qui dice due monete scalate dalla paga del ragazzo.»
+Mercante: «Con la tavola rotta il compratore mi paga meno il sale. E quelle due monete chi me le ridà?»
+Garzone: «Io l’ho detto il primo giorno che il telone perdeva. Era già crepata nel cortile.»
+Mercante: «Stai zitto e lega la cinghia. Non eri tu a rispondere del carico.»
+Io (tra sé): «Mi si scalda appena il palmo sinistro, proprio mentre il ragazzo guarda dritto il padrone.»
+Io (tra sé): «Adesso non mi serve questo.»
+? [bivio] [animo bene] [prova persuasione 12] Leggo la riga ad alta voce, abbastanza perché la sentano i banchi vicini. -> firma_voce_si / firma_voce_no
+? [colpa legge grave] [bivio] [animo caos, bene] [prova inganno 13] «Mi presti la penna.» Mentre firmo, sostituisco «garzone» con «vettore». -> firma_corretta_si / firma_corretta_no {ira_fatto=quietanza}
+? [bivio] [animo bene] [costa 2 monete] Firmo il foglio com’è e poso due monete sulla cassa. -> firma_pagata
+? [colore] «Lei quanto ci rimette su una cassa di sale?» -> resta
+  Mercante: «Un carro pieno di tasse, ecco cosa ci rimetto. E se resto qui a fare conti col garante, ci rimetto anche il banco.»
+  Garzone: «Mi paghi le due monete che mancano, mastro. Io a casa ci devo arrivare.»
+
+== firma_voce_si | luogo: piazza | titolo: Davanti a tutti
+! firma=voce
+Io: «“Danni da viaggio alla quarta cassa: due monete trattenute al garzone.” È corretto?»
+Un pescatore smette di sistemare la cesta. Anche la bottonaia alza la testa.
+Mercante: «Abbassi la voce, per piacere. Qui ci sono compratori.»
+Io: «Sto leggendo ciò che mi chiede di garantire. Data: due giorni fa. Pioggia dal mattino. Telone bucato segnalato alla partenza.»
+Mercante: «Me la sta facendo pagare cara.»
+Il mercante tira un tratto secco sulla riga, spinge due monete verso il ragazzo e ripiega il foglio in tasca.
+Mercante: «Ecco. Contenta tutta la piazza. La prossima volta cerchi un altro carro.»
+Garzone: «Io il conto lo so fare da me, ma grazie. Se ripasso da Brel, le porto una cinghia nuova per la custodia.»
+Io (tra sé): «Il palmo brucia ancora un poco. Lo chiudo sulla cinghia della custodia.»
+Io: «Non serve. Buona strada.»
+? [colore] Aspetto che il mercante si allontani, poi entro tra i banchi. -> mercato
+  Io (tra sé): «Il ragazzo ha riavuto le sue due monete. Adesso vorrei capire perché mi brucia ancora la mano.»
+
+== firma_voce_no | luogo: piazza | titolo: La clausola del garante
+Mercante: «Bene. Già che legge forte, legga anche la riga sopra. “In mancanza di copertura, il garante risponde del danno.”»
+Dai banchi nessuno si volta a guardare. Un uomo sposta due casse di mele più in là e basta.
+Mercante: «O paga il ragazzo, o paga lei. Scelga prima che tolga il carro.»
+Io (tra sé): «Ha ragione sulla forma. Ho corso troppo senza rileggere il secondo capoverso.»
+Io (tra sé): «Quando mi prendono in fallo mi vengono in mente le date esatte.»
+Io: «Secondo capoverso, riga nove: risponde il garante salvo vizio di partenza. La cassa era segnata alla porta di levante, il giorno della partenza, prima dell’alba.»
+Mercante: «Allora lo racconti a un giudice. Se oggi non mi dà due monete, domani lo sanno tutti che la sua firma non vale niente.»
+? [bivio] [animo bene] [costa 2 monete] «Tenga. Chiudiamo la quietanza adesso.» -> firma_pagata
+? [eco] [animo legge] «Non pago io e non paga lui. Se vuole, metto a verbale giorno e ora.» -> mercato {firma=voce}
+  Mercante: «Si tenga il suo verbale. All’osteria dirò che lei cambia idea dopo la partenza.»
+  Il mercante sfila le due monete dalla cassa del ragazzo e sale sul carro. Il ragazzo resta a terra con le mani vuote.
+  Io: «Mi dia il suo nome. Alla scadenza gliele porto io.»
+  Garzone: «Non so dove sarà lei fra un mese. Comunque, grazie del tentativo.»
+
+== firma_corretta_si | luogo: piazza | titolo: Due parole in più
+! firma=corretta
+Io: «Mi manca il sigillo sul retro. Regga un attimo la ceralacca?»
+Il mercante si volta a prendere il bastoncino di ceralacca dal carro.
+Io (tra sé): «Basta una riga di penna su “garzone”. Adesso scrivo “vettore” con lo stesso inchiostro. Il danno lo pagherà chi ha trasportato la cassa.»
+Sotto la correzione resta l’impronta del sigillo di bronzo. Pochi granelli di sabbia asciugano l’inchiostro fresco.
+Io: «Ecco. Quietanza chiusa, in fede.»
+Mercante: «Bene. Almeno uno che non fa teatro.»
+Il mercante infila il foglio nella cintura senza rileggere.
+Mercante: «Tu, prendi la paga e sparisci.»
+Garzone: «Mi ha dato tutto? Due e quattro, sei?»
+Io: «Sì. Conti bene prima di andare.»
+Io (tra sé): «Quando il mercante riaprirà la quietanza si accorgerà della correzione. Non oggi.»
+? [colore] Raccolgo la balestra e vado verso il mercato. -> mercato
+  Io (tra sé): «Il ragazzo ha la paga intera. Il resto lo vedremo.»
+
+== firma_corretta_no | luogo: piazza | titolo: Inchiostro fresco
+Mercante: «Fermi la mano. Quello che ha scritto è ancora lucido.»
+Il mercante prende il foglio dall’angolo e lo inclina contro la luce.
+Mercante: «“Vettore”? Ma questa è una truffa!»
+Io (tra sé): «Mi si asciuga la bocca. Devo stare sui fatti.»
+Io: «È una rettifica. La quarta cassa imbarcava acqua già alla porta di levante, prima dell’alba. Lei l’ha vista prima del peso.»
+Mercante: «Non mi interessa chi ha visto cosa. O mi lascia il foglio pulito e due monete sue, o faccio girare voce da Bastiano che lei falsifica le bolle.»
+Garzone: «Mastro, non serve. Mi tolga pure le due monete dalla settimana, basta che finisca qui.»
+Io (tra sé): «Il ragazzo rinuncia alla paga per tirarmi fuori dai guai. Per la seconda volta mi si scalda il palmo.»
+? [bivio] [animo bene] [costa 2 monete] «Ecco due monete. Scriva saldo chiuso e basta.» -> firma_pagata
+? [eco] «Tenga pure il foglio così. Da Bastiano ci vado io, prima di lei.» -> mercato {firma=corretta}
+  Mercante: «Faccia pure. Voglio vedere chi le affida il prossimo carico.»
+  Il ragazzo raccoglie la cinghia e si avvia in silenzio verso il porto.
+
+== firma_pagata | luogo: piazza | titolo: Saldo chiuso
+! firma=pagata
+Accanto alla firma, sul legno asciutto della cassa, ci sono le due monete che il mercante ha chiesto.
+Il mercante batte una moneta sull’anello, poi raccoglie entrambe e piega il foglio.
+Mercante: «Garante serio. Ce ne fossero.»
+Il carro si muove. Il ragazzo non sale subito.
+Garzone: «Non le dovevo niente. Perché ha pagato lei?»
+Io: «Perché se firmavo così, quei soldi li toglievano a lei. Col mercante siamo pari.»
+Garzone: «A me non piace avere debiti con chi non conosco.»
+Io (tra sé): «Il palmo sinistro si scalda di colpo. Chiudo la mano.»
+Io: «Non è un debito. In fede, buona strada.»
+? [colore] Lascio il ragazzo alla fontana e vado verso i banchi del mercato. -> mercato
+  Io (tra sé): «Quattro monete in tasca, dieci giorni senza risposta. Almeno questo conto è finito.»

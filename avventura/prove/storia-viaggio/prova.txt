@@ -1,0 +1,58 @@
+// Le partenze della storia di prova: il resto è in storia/.
+
+== inizio_sera | luogo: uscita
+! monete+6, entra fenwald, entra pizzik
+-> vg_inizio
+
+== inizio_fenwald | luogo: uscita
+! monete+6, entra sera, entra pizzik
+-> vg_inizio
+
+== inizio_pizzik | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_kaelos | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_campana | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_rete | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_corsia | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_miniera | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_tetti | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_carico | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== inizio_commilitone | luogo: uscita
+! monete+6, entra sera, entra fenwald
+-> vg_inizio
+
+== vg_inizio | luogo: uscita | titolo: Prova dei viaggi
+DA SCRIVERE: storia di prova. Da qui si entra nei capitoli 2 e 3 nel punto che serve.
+? [colore] Il mattino del secondo giorno. -> sp_mattino
+? [colore] Subito la carta, a Brel. -> vg_mattino
+? [colore] La sera della partenza da Brel. -> sp_partenza
+? [colore] A Pietragrigia, prima di scendere. -> pg_ritorno
+? [colore] A Brel, con una scadenza vicina. -> vg_scadenza
+
+// Per provare l’avviso: a Pietragrigia si arriva il giorno 4, o il 3 per le vie più svelte.
+== vg_scadenza | luogo: uscita
+@viaggio brel | capitolo 2 | giorno 2 | scadenza 3
+@meta pietragrigia -> pg_lume

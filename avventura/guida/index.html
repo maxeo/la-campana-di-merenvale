@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="darkreader-lock"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guida · La campana di Merenvale</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="guida.css">
+<script defer src="fontana.js"></script>
+<script defer src="viaggiare.js"></script>
+<script defer src="difficolta.js"></script>
+<script defer src="fede.js"></script>
+<script defer src="tempi.js"></script>
+<script type="module" src="guida.js"></script></head>
+<body>
+<div id="sfondo" aria-hidden="true"><i></i><i></i></div>
+<header>
+  <h1><small id="capitolo"></small><span id="titolo"></span></h1>
+  <nav aria-label="Strumenti">
+    <button type="button" data-apri="indice"><svg viewBox="0 0 16 16"><path d="M2 3h2v2H2zM6 3h8v2H6zM2 7h2v2H2zM6 7h8v2H6zM2 11h2v2H2zM6 11h8v2H6z"/></svg><span>Indice</span></button>
+    <button type="button" data-apri="mappa"><svg viewBox="0 0 16 16"><path d="M8 1a4.6 4.6 0 0 0-4.6 4.6C3.4 9 8 15 8 15s4.6-6 4.6-9.4A4.6 4.6 0 0 0 8 1zm0 6.4a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6z"/></svg><span>Mappa</span></button>
+    <button type="button" data-apri="partita"><svg viewBox="0 0 16 16"><path d="M3 1h10v14l-5-3.4L3 15z"/></svg><span>La mia partita</span></button>
+    <button type="button" data-apri="voce"><svg viewBox="0 0 16 16"><path/></svg><span>Voce</span></button>
+  </nav>
+</header>
+<main>
+  <section id="palco" aria-label="Scena">
+    <div id="figure" aria-hidden="true"></div>
+    <div id="tessa" aria-hidden="true"></div>
+    <button type="button" id="mappina" data-apri="mappa" aria-label="Apri la mappa"></button>
+    <div id="tavolo" hidden></div>
+  </section>
+  <section id="carta" aria-label="Tessa racconta">
+    <p class="chi"><strong><img alt="">Tessa</strong><span id="passato" hidden></span></p>
+    <p id="testo" aria-hidden="true"></p><span id="conta"></span>
+  </section>
+  <div id="comandi" role="group" aria-label="Comandi della guida">
+    <button type="button" id="indietro" aria-label="Indietro" title="Indietro (freccia sinistra)"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+    <button type="button" id="via" class="pri"><svg viewBox="0 0 16 16"><path/></svg><span></span></button>
+    <button type="button" id="avanti" aria-label="Avanti" title="Avanti (freccia destra)"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
+    <div id="percorso"><svg aria-hidden="true"></svg><input type="range" min="0" step="1" aria-label="Passo della guida"><output id="cartellino" hidden></output></div>
+    <span id="numero"></span>
+  </div>
+</main>
+<dialog id="finestra" aria-labelledby="titolo-finestra"></dialog>
+<dialog id="avviso" aria-labelledby="titolo-avviso"></dialog>
+<div id="avvisi" popover="manual" role="status"></div>
+<div id="annuncio" class="nascosto" aria-live="polite"></div>
+<noscript>Per sfogliare la guida serve JavaScript.</noscript>
+</body></html>

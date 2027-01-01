@@ -1,0 +1,258 @@
+{
+ "umano": {
+  "nome": "Umano",
+  "nomi": {
+   "m": "Umano",
+   "f": "Umana",
+   "n": "Umano"
+  },
+  "vel": 6,
+  "scuro": 0,
+  "tratti": [
+   "Abilità in più: una, quella che vuoi."
+  ],
+  "narrati": [
+   "Una lingua in più."
+  ],
+  "tipici": [],
+  "abilitaInPiu": 1
+ },
+ "elfo": {
+  "nome": "Elfo",
+  "nomi": {
+   "m": "Elfo",
+   "f": "Elfa",
+   "n": "Elfo"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Sensi acuti: competenza in Percezione.",
+   "Scurovisione 18 m."
+  ],
+  "narrati": [
+   "Trance: riposi in quattro ore, senza dormire.",
+   "Retaggio fatato: difficile da ammaliare."
+  ],
+  "comp": [
+   "percezione"
+  ],
+  "tipici": [
+   "des",
+   "int"
+  ]
+ },
+ "nano": {
+  "nome": "Nano",
+  "nomi": {
+   "m": "Nano",
+   "f": "Nana",
+   "n": "Nano"
+  },
+  "vel": 6,
+  "scuro": 24,
+  "tratti": [
+   "Resilienza nanica: vantaggio ai tiri salvezza contro il veleno e metà danni dal veleno.",
+   "Passo pesante: l’armatura pesante non ti rallenta.",
+   "Scurovisione superiore: al buio vedi fino a 36 metri."
+  ],
+  "narrati": [
+   "Esperto minatore: conosci la pietra e chi l’ha lavorata."
+  ],
+  "resiste": [
+   "veleno"
+  ],
+  "passoPesante": true,
+  "tipici": [
+   "cos",
+   "sag"
+  ]
+ },
+ "halfling": {
+  "nome": "Halfling",
+  "nomi": {
+   "m": "Halfling",
+   "f": "Halfling",
+   "n": "Halfling"
+  },
+  "vel": 6,
+  "scuro": 0,
+  "tratti": [
+   "Fortuna: quando il d20 fa 1 lo ritiri, e tieni il secondo tiro. Vale per attacchi, prove e tiri salvezza.",
+   "Agilità halfling: passi attraverso lo spazio di chi è più grande di te, ma non puoi fermartici."
+  ],
+  "narrati": [
+   "Coraggio: ti spaventi meno degli altri."
+  ],
+  "tipici": [
+   "des",
+   "car"
+  ],
+  "stirpe": {
+   "fortuna": true,
+   "attraversa": true
+  }
+ },
+ "gnomo": {
+  "nome": "Gnomo",
+  "nomi": {
+   "m": "Gnomo",
+   "f": "Gnoma",
+   "n": "Gnomo"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Astuzia gnomesca: vantaggio ai tiri salvezza su Intelligenza, Saggezza e Carisma contro la magia.",
+   "Scurovisione 18 m."
+  ],
+  "narrati": [
+   "Inventore: costruisci piccoli congegni."
+  ],
+  "astuzia": true,
+  "tipici": [
+   "int",
+   "cos"
+  ]
+ },
+ "mezzelfo": {
+  "nome": "Mezzelfo",
+  "nomi": {
+   "m": "Mezzelfo",
+   "f": "Mezzelfa",
+   "n": "Mezzelfo"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Versatile: due abilità in più.",
+   "Scurovisione 18 m."
+  ],
+  "narrati": [
+   "Retaggio fatato: difficile da ammaliare."
+  ],
+  "abilitaInPiu": 2,
+  "tipici": [
+   "car"
+  ]
+ },
+ "mezzorco": {
+  "nome": "Mezzorco",
+  "nomi": {
+   "m": "Mezzorco",
+   "f": "Mezzorca",
+   "n": "Mezzorco"
+  },
+  "vel": 6,
+  "scuro": 24,
+  "tratti": [
+   "Minaccioso: competenza in Intimidire.",
+   "Resistenza implacabile: quando cadi a 0 punti ferita resti in piedi con 1. Poi serve un riposo lungo.",
+   "Scurovisione superiore: al buio vedi fino a 36 metri."
+  ],
+  "narrati": [
+   "Tenacia: non sai arrenderti."
+  ],
+  "comp": [
+   "intimidire"
+  ],
+  "tipici": [
+   "for",
+   "cos"
+  ],
+  "ris": {
+   "implacabile": 1
+  }
+ },
+ "tiefling": {
+  "nome": "Tiefling",
+  "nomi": {
+   "m": "Tiefling",
+   "f": "Tiefling",
+   "n": "Tiefling"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Presenza ultraterrena: conosci il trucchetto Taumaturgia.",
+   "Scurovisione 18 m."
+  ],
+  "narrati": [
+   "Retaggio infernale: le candele si piegano verso di te."
+  ],
+  "tipici": [
+   "car",
+   "int"
+  ],
+  "trucchetti": [
+   "taumaturgia"
+  ]
+ },
+ "dragonide": {
+  "nome": "Dragonide",
+  "nomi": {
+   "m": "Dragonide",
+   "f": "Dragonide",
+   "n": "Dragonide"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Scurovisione 18 m."
+  ],
+  "narrati": [
+   "Il respiro ti fuma, quando fa freddo."
+  ],
+  "resiste": [
+   "fuoco"
+  ],
+  "tipici": [
+   "for",
+   "car"
+  ]
+ },
+ "aasimar": {
+  "nome": "Aasimar",
+  "nomi": {
+   "m": "Aasimar",
+   "f": "Aasimar",
+   "n": "Aasimar"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Lume: conosci il trucchetto Luce.",
+   "Scurovisione 18 m."
+  ],
+  "narrati": [
+   "Portatore di luce: qualcosa in te illumina le stanze."
+  ],
+  "tipici": [
+   "car",
+   "sag"
+  ],
+  "trucchetti": [
+   "luce"
+  ]
+ },
+ "goblin": {
+  "nome": "Goblin",
+  "nomi": {
+   "m": "Goblin",
+   "f": "Goblin",
+   "n": "Goblin"
+  },
+  "vel": 6,
+  "scuro": 12,
+  "tratti": [
+   "Fuga agile: ti disimpegni o ti nascondi con un’azione bonus.",
+   "Scurovisione 18 m."
+  ],
+  "narrati": [],
+  "fuga": true,
+  "tipici": [
+   "des",
+   "cos"
+  ]
+ }
+}

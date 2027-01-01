@@ -1,0 +1,250 @@
+{
+ "spada_lunga": {
+  "nome": "Spada lunga",
+  "dado": "1d8",
+  "car": "for",
+  "tipo": "taglio",
+  "portata": 1,
+  "metallo": true
+ },
+ "spada_due_mani": {
+  "nome": "Spada lunga a due mani",
+  "dado": "1d10",
+  "car": "for",
+  "tipo": "taglio",
+  "portata": 1,
+  "unaMano": "1d8",
+  "metallo": true
+ },
+ "giavellotto": {
+  "nome": "Giavellotto",
+  "dado": "1d6",
+  "car": "for",
+  "tipo": "perforante",
+  "gittata": [
+   6,
+   24
+  ]
+ },
+ "ascia_bipenne": {
+  "nome": "Ascia bipenne",
+  "dado": "1d12",
+  "car": "for",
+  "tipo": "taglio",
+  "portata": 1,
+  "dueMani": true,
+  "metallo": true
+ },
+ "spada_corta": {
+  "nome": "Spada corta",
+  "dado": "1d6",
+  "car": "des",
+  "tipo": "perforante",
+  "portata": 1,
+  "agile": true,
+  "leggera": true,
+  "metallo": true
+ },
+ "arco_corto": {
+  "nome": "Arco corto",
+  "dado": "1d6",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   16,
+   64
+  ],
+  "agile": true,
+  "dueMani": true
+ },
+ "arco_lungo": {
+  "nome": "Arco lungo",
+  "dado": "1d8",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   30,
+   120
+  ],
+  "agile": true,
+  "dueMani": true
+ },
+ "pugnale": {
+  "nome": "Pugnale",
+  "dado": "1d4",
+  "car": "des",
+  "tipo": "perforante",
+  "portata": 1,
+  "agile": true,
+  "leggera": true,
+  "metallo": true
+ },
+ "mazza": {
+  "nome": "Mazza",
+  "dado": "1d6",
+  "car": "for",
+  "tipo": "contundente",
+  "portata": 1,
+  "metallo": true
+ },
+ "balestra": {
+  "nome": "Balestra leggera",
+  "dado": "1d8",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   16,
+   64
+  ],
+  "dueMani": true,
+  "ricarica": true
+ },
+ "spada_lunga_duello": {
+  "nome": "Spada lunga",
+  "dado": "1d8+2",
+  "car": "for",
+  "tipo": "taglio",
+  "portata": 1,
+  "metallo": true
+ },
+ "randello": {
+  "nome": "Randello",
+  "dado": "1d4",
+  "car": "for",
+  "tipo": "contundente",
+  "portata": 1,
+  "legno": true,
+  "leggera": true
+ },
+ "bastone": {
+  "nome": "Bastone ferrato",
+  "dado": "1d6",
+  "car": "for",
+  "tipo": "contundente",
+  "portata": 1,
+  "legno": true
+ },
+ "pugnale_lanciato": {
+  "nome": "Pugnale lanciato",
+  "dado": "1d4",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   4,
+   12
+  ],
+  "agile": true,
+  "base": "pugnale",
+  "metallo": true
+ },
+ "pugno": {
+  "nome": "Colpo senz’armi",
+  "dado": "0d1+1",
+  "car": "for",
+  "tipo": "contundente",
+  "portata": 1
+ },
+ "stocco": {
+  "nome": "Stocco",
+  "dado": "1d8",
+  "car": "des",
+  "tipo": "perforante",
+  "portata": 1,
+  "agile": true,
+  "metallo": true
+ },
+ "scimitarra": {
+  "nome": "Scimitarra",
+  "dado": "1d6",
+  "car": "des",
+  "tipo": "taglio",
+  "portata": 1,
+  "agile": true,
+  "leggera": true,
+  "metallo": true
+ },
+ "dardo": {
+  "nome": "Dardo",
+  "dado": "1d4",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   4,
+   12
+  ],
+  "agile": true
+ },
+ "arti_marziali": {
+  "nome": "Pugni e calci",
+  "dado": "1d4",
+  "car": "des",
+  "tipo": "contundente",
+  "portata": 1
+ },
+ "arti_marziali_d6": {
+  "nome": "Pugni e calci",
+  "dado": "1d6",
+  "car": "des",
+  "tipo": "contundente",
+  "portata": 1
+ },
+ "balestra_pesante": {
+  "nome": "Balestra pesante",
+  "dado": "1d10",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   20,
+   80
+  ],
+  "dueMani": true,
+  "ricarica": true
+ },
+ "spada_corta_1": {
+  "nome": "Spada corta +1",
+  "dado": "1d6",
+  "car": "des",
+  "tipo": "perforante",
+  "portata": 1,
+  "agile": true,
+  "leggera": true,
+  "metallo": true,
+  "magica": 1
+ },
+ "arco_corto_1": {
+  "nome": "Arco corto +1",
+  "dado": "1d6",
+  "car": "des",
+  "tipo": "perforante",
+  "gittata": [
+   16,
+   64
+  ],
+  "agile": true,
+  "dueMani": true,
+  "magica": 1
+ },
+ "martello_leggero_1": {
+  "nome": "Martello leggero +1",
+  "dado": "1d4",
+  "car": "for",
+  "tipo": "contundente",
+  "portata": 1,
+  "leggera": true,
+  "metallo": true,
+  "magica": 1
+ },
+ "martello_leggero_1_lanciato": {
+  "nome": "Martello leggero +1 lanciato",
+  "dado": "1d4",
+  "car": "for",
+  "tipo": "contundente",
+  "gittata": [
+   4,
+   12
+  ],
+  "base": "martello_leggero_1",
+  "metallo": true,
+  "magica": 1
+ }
+}

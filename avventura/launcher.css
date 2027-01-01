@@ -1,0 +1,16 @@
+/* Il launcher del gioco a sé stante. I colori sono quelli di gioco.css. */
+body[data-vista=launcher] #sfondo::after{background:#110d0acc}
+.launcher{width:min(68rem,100%);max-height:100%;margin:auto;padding:1.6rem 1.4rem;overflow:auto;display:grid;gap:1.1rem;align-self:center}
+.launcher header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 2rem}.launcher h1{font-size:2.3rem;line-height:1.1;color:#f6e6c0;text-shadow:0 3px 14px #000}.launcher header p{margin:.3rem 0 0;color:var(--mut)}
+.parti{display:grid;gap:.4rem;justify-items:end;text-align:right;flex:0 1 24rem}.parti p{max-width:24rem}.parti p:empty{display:none}.gioca{font:600 1.5rem Georgia,serif;padding:.7rem 2.6rem;min-width:13rem}
+.carte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.carta-launcher{background:var(--pan);border:1px solid var(--bor);border-radius:10px;padding:.9rem 1.1rem 1.1rem;min-width:0;display:flex;flex-direction:column}.carta-launcher>h2{margin-bottom:.5rem}.carta-launcher>div{flex:1;display:flex;flex-direction:column}.carta-launcher .riga{margin-top:auto;padding-top:.5rem}
+.scarichi li{padding:.15rem 0 .35rem}.scarichi li>div{display:flex;justify-content:space-between;gap:.8rem}.scarichi li span{color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}.scarichi li .stato{margin:.1rem 0}
+.scarichi progress{width:100%;height:.6rem;margin:.2rem 0 .6rem;display:block;accent-color:var(--acc)}
+.novita-uscita h3,.versioni summary{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem}.launcher small{color:var(--mut);font:.86rem "Segoe UI",system-ui,sans-serif}.note{white-space:pre-wrap;overflow-wrap:anywhere;max-height:9rem;overflow:auto;margin:.4rem 0 .7rem}
+.versioni{max-height:11rem;overflow:auto;margin-bottom:.4rem}.versioni summary{cursor:pointer;padding:.25rem 0}.indirizzo{overflow-wrap:anywhere;color:var(--acc)}
+.versioni summary::before{content:"▸";color:var(--acc)}.versioni [open]>summary::before{content:"▾"}.versioni summary small{margin-left:auto}
+.attivita{max-height:13rem;overflow:auto}.attivita li{display:grid;grid-template-columns:auto 1.1rem minmax(0,1fr);gap:.5rem;padding:.2rem 0}.attivita time{color:var(--mut);font-variant-numeric:tabular-nums}.attivita i{font-style:normal;font-weight:700;text-align:center;color:var(--mut)}.attivita .bene i{color:var(--ok)}.attivita .male i{color:var(--err)}.attivita .vuota{display:block;color:var(--mut)}.attivita span{overflow-wrap:anywhere}
+.launcher footer{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}.launcher footer label{display:flex;align-items:center;gap:.5rem;min-height:2rem}.launcher input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--acc)}
+.crediti h3{margin:1.1rem 0 .4rem;color:var(--acc)}.crediti h3:first-child{margin-top:0}.crediti p{overflow-wrap:anywhere}
+@media(max-width:700px){.launcher{padding:1rem .8rem;gap:.9rem}.launcher header,.carte{display:grid;grid-template-columns:minmax(0,1fr)}.launcher h1{font-size:1.75rem}.parti{justify-items:stretch;text-align:left}.carta-launcher{padding:.8rem .9rem .9rem}.launcher button{min-height:44px}.launcher footer{display:grid}.launcher footer label{min-height:44px}}
+.apri-guida{min-width:13rem;font-size:1.05rem;padding:.45rem 1rem}

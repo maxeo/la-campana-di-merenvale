@@ -1,0 +1,190 @@
+== sp_burro | luogo: tavolo | titolo: Una fetta anche per te
+In fondo alla sala la donna che dirige la gilda di Sottoporto sta spalmando il burro su una fetta di pane. Ha i capelli bianchi raccolti in un pettine di tartaruga e un piede sullo scaldino. L’altro, senza scarpa, riposa sulla traversa della sola sedia libera.
+La Murena ritira il piede e con la punta delle dita spinge la sedia fuori da sotto il tavolo.
+[se protagonista!=pizzik] Murena: «Prima mi fa la cortesia di tagliarmi il pane? Mi si è rotto un dente e una fetta spessa non riesco a morderla.»
+[se protagonista=pizzik] Murena: «Prima tagliami il pane, fammi la cortesia. Mi si è rotto un dente e una fetta spessa non riesco a morderla.»
+Accanto alla pagnotta c’è un coltello lungo e sottile. Sul dorso della lama una serie di tacche segna lo spessore esatto delle fette già tagliate.
+[se protagonista=pizzik & soldi=debito] Murena: «Ho ricevuto il sacchetto. Il mio uomo non se lo aspettava. Dovresti tornare a trovarlo più spesso, gli fa bene.»
+[se protagonista=pizzik & soldi!=debito] Murena: «Con te siamo a duecento. Non facciamo confusione fra quello che mi devi e quello che potrei dovere io a te.»
+[se sp_restituito=1] Murena: «Il mio uomo alla scala ha speso due soldi per mandarmi un pesce ad avvertirmi che gliene hanno restituito uno. Dev’essere proprio contento.»
+[se sp_pane=avviso] Murena: «Quante belle notizie per la signora Mestolo. La prossima volta il pesce lo paga lei, però.»
+[se !visto.pg_paga] Io: «Cerco chi ha comprato la cassa diciassette, quella che è passata di qui la notte del furto a Santa Maren.»
+[se visto.pg_paga] Io: «So già chi ha pagato il viaggio da Pietragrigia. Vorrei sapere chi ha comprato la cassa.»
+Murena: «La cassa è ancora mia. Immagino che la domanda riguardi il contenuto. O stiamo parlando del prezzo del viaggio?»
+? [colore] «Che cosa comprendeva il viaggio?» -> resta
+  Murena: «I miei facchini portavano il carico fino a destinazione. Al cambio dei cavalli il carro entrava in un cortile privato. Nessuno aveva il permesso di aprire la cassa.»
+? [bivio] [se ha.sp_quietanza] «Allora perché qualcuno ha messo la firma di Bice sulla vostra ricevuta?» -> sp_confronto
+? [colore] «Mi dica quanto costa il nome.» -> sp_prezzo
+? [colore] [se protagonista=fenwald | classe=mago] Prima le chiedo di mostrarmi il sigillo di una delle sue casse. -> sp_sigillo
+
+== sp_sigillo | luogo: tavolo | titolo: Cera vergine
+A un cenno della Murena un fattorino porta una scatola di legno legata con un filo. La donna lascia cadere sul nodo una goccia di cera azzurra, si sfila il pettine dai capelli e preme i denti nella cera ancora tenera.
+Murena: «Ora provi ad aprirla. E quando me la rende voglio ritrovare il sigillo intatto.»
+[se protagonista=fenwald] Io (tra sé): «Era l’ultima prova prima di lasciar toccare alla mia allieva la serratura del Tomo. A me ci volle quasi un inverno. Lei finì prima di cena.»
+[se protagonista=fenwald & lettera=menta] Io (tra sé): «Quanto tempo è che non le chiedo della sua menta? Chissà se si capisce dalla lettera che vorrei sapere come sta lei.»
+[se protagonista=fenwald & lettera=strappata] Io (tra sé): «Se avessi ancora i pezzi della lettera potrei farle un disegno del sigillo. Capirebbe subito.»
+[se protagonista!=fenwald] Io (tra sé): «I denti del pettine sono tutti diversi. Se rompo la cera, per rifare il sigillo dovrei sfilarle il pettine dai capelli.»
+Io: «Mi presta lo scaldino? Basta scaldare il legno da sotto. Vede come si stacca la cera? Adesso posso sfilare il filo dal lato dei cardini.»
+Il coperchio si solleva. Dentro c’è un biscotto, avvolto in un quadratino di carta.
+Murena: «Adesso capisco perché al ritorno mi mancava una briciola di cera dalla parte di sotto. Lo sanno fare in molti?»
+? [colore] «Abbastanza da non poterle dare un nome.» -> sp_prezzo
+  Murena: «Peccato. Per il nome che interessa a lei, invece, possiamo trattare.»
+? [eco] [animo legge] [se protagonista=fenwald] «Ho insegnato io a farlo. Vorrei che lo mettesse in conto a me se le manca qualcosa.» -> sp_prezzo {sp_copia=1}
+? [colore] Le porgo la scatola. «Il biscotto è compreso?» -> sp_prezzo
+  Murena: «Lo mangi, prima che mio nipote se lo giochi a carte.»
+
+== sp_confronto | luogo: tavolo | titolo: Una firma di troppo
+La Murena stende sul tavolo la ricevuta della cassa diciassette e segue le righe con l’unghia fino al grumo di cera che copre la firma. Dall’altra parte della piazza Bice si è alzata per vedere meglio.
+Murena: «Piano. Se vuole che quella ragazza prenda dei soldi, mi faccia vedere dove avrei sbagliato.»
+@confronto sp_conti
+
+=== confronto sp_conti | chi: Murena | luogo: tavolo | pazienza: 3 | vinto: sp_ammette | rinuncia: sp_prezzo
+sbaglio: Murena: «Questo lo rimetta via. Sta facendo vedere gli affari suoi a tutto il mercato.»
+sbaglio: Murena: «Se lo guardi bene. Le pare che ci sia scritto qui chi ha preso i soldi?»
+sbaglio: Murena: «Chiamiamo Bice quando avremo qualcosa da darle.»
+# turno
+Murena: «I miei hanno fatto il viaggio di andata. Per il ritorno chi l’ha vista, questa squadra?»
+  incalza: Murena: «La cassa vuota me l’hanno rimessa sotto il banco. Può avercela portata chiunque.»
+  oppone sp_quietanza: Io: «Le due metà le ha riunite Bice. Una l’ha staccata qui. L’altra riporta il timbro della dispensa di palazzo. Quel timbro lo mettono solo lassù. Quindi il foglio è tornato indietro con la cassa.» -> avanti
+# firma
+Murena: «Va bene, concediamole il ritorno. Ma con quella firma ha già riscosso tutto alla partenza.»
+  incalza: Murena: «Qui sotto la cera. C’è la croce dei facchini. Chi non sa firmare si fa aiutare dal capoturno.»
+  oppone sp_quietanza: Io: «Guardi da dove parte la croce. Un braccio è sulla metà del porto, l’altro sopra il timbro del palazzo. Alla partenza i fogli erano già separati. La croce l’hanno fatta dopo.» -> vinto
+
+== sp_ammette | luogo: tavolo | titolo: Il segno sotto la cera
+La Murena accosta la ricevuta al lume. La cera si ammorbidisce e scivola lungo la carta in una sola goccia, lasciando scoperto il secondo braccio della croce. Finisce proprio sopra il timbro della dispensa.
+Murena: «Bice, vieni un momento.»
+Bice avanza fra le sedie appoggiandosi agli schienali.
+Murena: «Quanto vi spetta?»
+Bice: «Con la sosta o senza?»
+Murena: «Perché, vi siete fermati?»
+Bice esita. Sotto il tavolo si gratta col piede sano la caviglia coperta di pomata.
+Bice: «Sì. C’era un vecchio sulla strada che non si reggeva in piedi. L’ho fatto salire. La sosta la pago io.»
+
+La Murena chiama il fattorino e gli dà la chiave di un cassetto.
+Murena: «La sosta la metti sul conto di chi si è permesso di fare quella croce. Quando sappiamo chi è. Per ora lo tieni aperto.»
+Bice resta accanto al tavolo finché il fattorino torna con la paga. Prima di rimettersi in piedi conta le monete due volte. Solo allora sorride e fa cenno agli altri di avvicinarsi.
+! sp_copia=1, sp_patto=1
+? [colore] «Vede perché mi serve il nome di chi ha pagato?» -> sp_prezzo
+  Murena: «Io lo vedo benissimo. Quello che non vedo è perché le dovrei regalare il resto della storia.»
+? [colore] «E se quella croce l’avesse fatta uno dei suoi?» -> sp_prezzo
+  Murena: «Mi dispiacerebbe. Mi costa un occhio ogni volta che devo insegnare il mestiere a uno nuovo.»
+
+== sp_prezzo | luogo: tavolo | titolo: La proposta
+La Murena spiana col coltello un panetto di burro. Con la punta della lama ci disegna in mezzo un cerchio, lo divide in due e per un po’ si dedica a correggere il disegno finché le due metà sono uguali.
+Murena: «Da una parte ci metto il posto dove è arrivata la cassa e chi ha messo i soldi. Se ha già una ricevuta, le dico anche a quale porta bussare. Dall’altra parte cosa ci mette lei?»
+Io: «Dipende da cosa le serve.»
+Murena: «Mi serve il registro dei turni. Da due giorni Ivo, il mio contabile, se lo porta in giro sotto la giacca. Adesso è sul ponte delle paghe. Gli è caduta una borsa nel canale.»
+
+La Murena aspetta che dal tavolo delle carte si alzi una risata, poi abbassa la voce.
+Murena: «Oppure c’è mio nipote Ghigo, quello che dà le carte. Vorrei che vincesse una bella partita. La difficoltà sta nel fargli credere di aver vinto per merito suo.»
+[se protagonista=pizzik] Murena: «Se ti riesce, su quello che mi devi ci mettiamo una pietra sopra. Tutto quanto.»
+[se protagonista!=pizzik & presente.pizzik] Pizzik: «Per curiosità, se ci riesce si può parlare anche di quel mio piccolo…»
+[se protagonista!=pizzik & presente.pizzik] Murena: «Sì. Ma stai zitto mentre gioca.»
+? [colore] «E se ci provo e va male?» -> resta
+  Murena: «Lei avrà la sua risposta. Io le manderò una richiesta quando ci sarà un’altra occasione. Potrebbe non piacerle, glielo dico subito.»
+? [colore] «Che cosa le è rimasto da sapere, con tutta questa gente che le racconta tutto?» -> resta
+  Murena: «Di lei? Un mucchio di cose. Se me ne dice una vera e che le preme, vale quanto il libro. Badi che se me la chiedono poi la vendo.»
+? [bivio] «Vado da Ivo. Prima voglio sentire perché si è preso il libro.» -> sp_ponte {sp_favore=libro}
+? [svolta] [animo caos] «Mi porti un mazzo. A suo nipote ci penso io.» -> sp_carte {sp_favore=carte}
+? [bivio] «Una cosa mia, che potrà rivendere. Mi lasci scegliere quale.» -> sp_segreto {sp_favore=segreto}
+? [eco] «Preferisco doverle un favore. Per oggi mi serve la risposta.» -> sp_credito {sp_favore=credito, sp_debito=1}
+
+== sp_carte | luogo: tavolo | titolo: Mare alto
+Ghigo sposta la sedia di traverso perché la luce della lampada cada sulle carte. Sul tavolo, una di fronte all’altra, ci sono due navi a vele spiegate. A metà strada fra le due sta un’isola con un drago addormentato sulla spiaggia.
+Ghigo: «Sai giocare a Mare alto?»
+Io: «Fammi vedere come giochi tu.»
+Ghigo: «A turno mettiamo una carta davanti alla nostra nave. Un vento la fa andare avanti di un posto, un vento doppio di due. Con una secca resti fermo. Vince chi arriva prima all’isola.»
+Io: «E il drago?»
+Ghigo: «Puoi svegliarlo una volta per mano. Con un soffio rimanda tutte e due le navi alla partenza.»
+Prende un mazzetto, lo apre a ventaglio. Il drago dipinto sbadiglia e si gratta un’ala.
+[se sp_ghigo=sa] Ghigo: «Se avevi ragione prima e qui si lasciano battere tutti, tu come pensi di giocare?»
+[se sp_ghigo=sospetta] Ghigo: «Guarda. Mi sono fatto prestare un boccale dalla cucina.»
+[se sp_ghigo=sospetta] Dal banco di fronte il proprietario del boccale di legno guarda con aria afflitta la birra che gli hanno lasciato in un piatto.
+? [colore] «Il drago lo sveglio come?» -> resta
+  Ghigo: «Grattagli qui, dove gli prudono le scaglie. Piano, che è di mio nonno e sotto ha già perso colore.»
+? [eco] «La posta la scegli tu. Una cosa che vuoi davvero.» -> sp_mano {sp_patto=1}
+  Ghigo: «Chi perde domani viene a giocare di nuovo. Anche se mia zia non c’è.»
+? [colore] «Mescola tu. E fammi vedere bene le mani.» -> sp_mano
+  Ghigo si rimbocca le maniche fino alle spalle. Dalla piega di un gomito spunta una carta. La guarda un momento, perplesso, poi la rimette nel mazzo.
+
+== sp_mano | luogo: tavolo | titolo: A un soffio dall’isola
+Ghigo vince la prima mano con due venti di fila. Alla seconda, ogni volta che pesca una secca, passa il pollice avanti e indietro sul bordo della carta.
+Io (tra sé): «Ecco come ho fatto a pareggiare. Adesso però ha smesso. Forse si è accorto che gli guardavo le mani.»
+Attorno al tavolo si è fatto un po’ di vuoto. La Murena, di spalle, discute con una venditrice di bottoni.
+Io (tra sé): «Mi manca un posto per arrivare all’isola. Se gioco il vento ho vinto. Se gioco la secca, Ghigo può ancora battermi con un vento doppio.»
+Ghigo: «Aspetta. Prima di giocare guardami un momento.»
+Ghigo posa le carte coperte e indica con gli occhi la zia.
+Ghigo: «Ti ha detto lei di venire qui?»
+[se protagonista=pizzik & soldi=debito] Io (tra sé): «Centocinquanta monete. Con quelle che ho già dato ci compravo una barca.»
+[se protagonista=pizzik & soldi!=debito] Io (tra sé): «Se riesco a perdere questa mano senza farmi scoprire, la Murena mi cancella duecento monete d’oro di debito.»
+? [colpa fortuna lieve] [svolta] [animo caos] [prova inganno 14] «Vuoi che ti dica anche le carte che ho?» Sveglio il drago fingendo di aver sbagliato il conto. -> sp_grazia / sp_scoperto {ira_fatto=drago}
+? [colpa fortuna lieve] [svolta] [animo caos] [se visto.sp_occhi] [prova inganno 14 con vantaggio] Lascio che veda la secca nel riflesso del cucchiaio. «Tu cos’avresti fatto al mio posto?» -> sp_grazia / sp_scoperto {ira_fatto=cucchiaio}
+? [colpa tenebra grave] [eco] [animo legge] «Sì. Mi ha chiesto di perdere apposta. Se vuoi finiamo per conto nostro.» -> sp_aperte {sp_ghigo=fiducia, sp_debito=1, ira_fatto=murena}
+? [colore] [animo legge] Metto giù il vento che mi fa vincere. Gli devo almeno una partita vera. -> sp_aperte {sp_ghigo=sa, sp_debito=1}
+
+== sp_grazia | luogo: tavolo | titolo: Il drago di carta
+Dall’isola si leva un gran fumo dorato. Il drago scavalca il bordo della carta, mette una zampa nel piatto delle briciole e soffia.
+Il soffio rimanda le navi alla partenza. Ghigo copre il mazzo con entrambe le mani, ma una carta vola sotto la sedia della venditrice di bottoni che la blocca col tacco. Quando il fumo si dirada, la donna la raccoglie e la restituisce a Ghigo.
+
+Ghigo: «Non ci credo. Avevi il vento buono?»
+Ghigo volta la carta appena recuperata.
+Ghigo: «Ce l’avevi! Ti ha fregato il drago!»
+Ghigo ride tanto che gli va la saliva di traverso. Si versa da bere, si bagna la camicia e finisce la mano in piedi, gocciolando sul tavolo. Con un vento doppio e uno semplice arriva all’isola e corre dalla zia a raccontarle la partita.
+Da sopra la spalla del nipote la Murena fa un piccolo cenno d’intesa.
+[se protagonista=pizzik | presente.pizzik] Poi ripiega in quattro il conto di Pizzik, lungo due anni, e lo lascia sul tavolo da gioco. In fondo c’è scritto «Saldato».
+! sp_grazia=1
+? [colore] «Posso tenere il drago un attimo?» -> resta
+  Io: «Pesa poco più di un passero. Che zampe calde!»
+  Il drago si rimette a dormire con un occhio aperto.
+? [svolta] [animo legge] Lo raggiungo prima che vada a vantarsene con gli amici. «Ghigo, devo dirti perché ho giocato quella carta.» -> sp_verita {sp_ghigo=fiducia}
+? [eco] Lo lascio raccontare la partita. È stata questa la promessa. -> sp_conto {sp_ghigo=sospetta}
+
+== sp_scoperto | luogo: tavolo | titolo: La carta in mano
+Ghigo copre con la mano la carta del drago prima che la bestiola si svegli.
+Ghigo: «Fammi vedere.»
+Gira il vento e la secca. Poi, partendo dalla nave avversaria, conta ad alta voce quanti posti mancano all’isola.
+Ghigo: «Uno. Scommetto che lo sapevi.»
+La venditrice di bottoni si allontana con l’aria di chi vorrebbe essere dall’altra parte della piazza. La Murena posa il coltello.
+Ghigo: «Zia, vieni a vedere. Stavolta ho capito come fanno!»
+Ha le guance rosse per l’eccitazione. Mette la secca davanti a sé e spinge dall’altra parte del tavolo il vento buono.
+Ghigo: «Aspetta, lo voglio rifare io. Dimmi quando si vede che sto guardando da un’altra parte.»
+[se protagonista=pizzik] Io (tra sé): «Se la racconta in giro, domani per pagare mi tocca vendere anche le scarpe. E intanto è la prima volta che lo vedo così contento.»
+! sp_debito=1, sp_ghigo=sa
+? [eco] «Te lo faccio vedere. Poi mi dai una mano con una cosa che tua zia non vuole sentirsi dire.» -> sp_verita {sp_ghigo=fiducia}
+? [colore] «Prova con lei. È da un po’ che vi dovete una partita.» -> sp_conto
+  Ghigo fa scivolare il mazzo davanti alla Murena. Lei appoggia il piatto per terra e si siede.
+
+== sp_aperte | luogo: tavolo | titolo: La prima sconfitta
+[se sp_ghigo=fiducia] Ghigo guarda la zia, poi rimette il vento in cima al mazzo avversario.
+[se sp_ghigo=fiducia] Ghigo: «Allora gioca quella che avresti giocato se non ti avesse detto niente.»
+La nave arriva a riva. Il marinaio salta sulla spiaggia, si toglie il cappello e comincia a sventolarlo. Il drago lo scaccia con una zampata e si rimette a dormire.
+Ghigo si china così vicino al tavolo che la punta del naso tocca il bordo dell’isola.
+Ghigo: «E così ho perso.»
+Io: «Tutto bene?»
+Ghigo: «Mi dà un fastidio incredibile.»
+Ghigo si caccia le carte in tasca senza rimetterle nella scatola. Dall’altra tasca tira fuori una matita e scrive il risultato direttamente sul legno, sopra una fila di segni bianchi.
+Ghigo: «Una a zero per te. Da oggi conto solo quelle che faccio con qualcuno che ci prova.»
+[se presente.renzo] Renzo: «Fai una croce di fianco alla prima. Altrimenti fra un mese non sai più da dove hai cominciato.»
+? [eco] «Ti spiego cosa mi aveva offerto tua zia. Poi decidi se la prossima la vuoi giocare con me.» -> sp_verita {sp_ghigo=fiducia}
+? [colore] «La prossima volta mi fai vedere come hai fatto a tenerti i due venti?» -> sp_conto
+  Ghigo: «Uno era una secca. Ho visto che guardavi il pollice.»
+  Si infila la matita dietro l’orecchio e finalmente sorride.
+
+== sp_verita | luogo: tavolo | titolo: Senza la zia
+Io: «Tua zia mi ha offerto uno scambio. Per sapere dove hanno portato la cassa e chi ha messo i soldi, dovevo lasciarti vincere.»
+Ghigo allinea le carte lungo il bordo del tavolo. Alla parola soldi dà una spinta al mazzo e le carte si sparpagliano per terra.
+Ghigo: «Da quanto va avanti questa storia?»
+Io: «Questo lo devi chiedere a lei.»
+Ghigo: «Gliel’ho già chiesto. Ha detto che mio padre, quando era malato, si faceva battere per farmi tornare il giorno dopo. E che dopo, quando lui non c’era più, a lei sembrava brutto che io…»
+
+Ghigo si china per raccogliere le carte. Sotto il tavolo, accanto a un cucchiaio, ci sono anche due re che non appartengono al mazzo di Mare alto.
+Ghigo: «Mi dai una mano?»
+Io: «Tieni, questi due erano sotto la mia sedia.»
+Ghigo: «No, dico dopo. Stasera i facchini scelgono chi tiene il libro dei turni. Mi presento anch’io. E adesso mi è venuto il dubbio che mi lascino vincere anche lì.»
+Io: «Come facciamo a scoprirlo?»
+Ghigo: «La zia deve stare fuori mentre contano. E qualcuno deve avere il coraggio di dirglielo.»
+? [eco] «Quando è il momento, ti faccio da testimone.» -> sp_conto {sp_patto=1}
+  Ghigo: «Allora tieni uno dei re. L’altro lo do a Bice. Se ci perdiamo di vista, mostrale il tuo e ti porta lei al voto.»
+? [colore] «Se vuoi il posto, devi riuscire a dirglielo tu. Io resto a guardare.» -> sp_conto
+  Ghigo prova a bassa voce un paio di inizi. Il secondo gli piace abbastanza da ripeterlo.

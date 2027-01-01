@@ -1,0 +1,50 @@
+/* Il palcoscenico: sta fra lo sfondo e la pagina, finisce dove comincia il riquadro del testo. I movimenti li fa palco.js. */
+#sfondo{overflow:hidden}#sfondo i{transition:none}#sfondo::after{z-index:2}
+#palcoscenico{position:fixed;left:0;right:0;overflow:hidden;pointer-events:none;contain:strict;box-shadow:0 45vh #0b070466/* l’ombra in basso continua ai lati del riquadro */}
+body:not([data-vista=scena]):not([data-vista=confronto]) #palcoscenico{display:none}
+.figura{position:absolute;left:0;transform:translate3d(var(--x,0),0,0) scale(var(--k,1));filter:brightness(1);transition:transform .3s cubic-bezier(.25,.75,.35,1),filter .2s;will-change:transform}
+.figura.ombra{filter:brightness(.85)}.figura.subito,.fermo .figura{transition:none}
+.figura .passo{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 0 9px #0007)}
+.figura img{position:absolute;inset:0;width:100%;height:100%;user-select:none}.figura img.specchio{transform:scaleX(-1)}
+/* accordo col fondale: meno luce al buio, e in basso le figure affondano nell’ombra invece di fermarsi di netto */
+#palcoscenico[data-luce=buio] .passo{filter:drop-shadow(0 0 9px #0007) brightness(.84) saturate(.88)}
+#palcoscenico::after{content:"";position:absolute;inset:auto 0 0;height:18%;z-index:7;background:linear-gradient(#0000,#0b070466)}
+/* riserva: disegno senza ritaglio, o solo l’iniziale */
+.figura .cornice{position:absolute;inset:0;border:3px solid #35271a;border-bottom:0;border-radius:10px 10px 0 0;background:#efe4cf 50% 3%/150% auto no-repeat}.figura .cornice.faccia{width:auto;height:auto;background:#4a3a2a;color:#f1e3c2;font-size:4rem;display:grid;place-items:center}
+
+/* il riquadro del testo: sempre alto uguale; scorrono solo testo e scelte */
+body:is([data-vista=scena],[data-vista=confronto]) .scena{width:min(78rem,100% - 2.4rem);grid-template-rows:minmax(0,1fr) 40%;padding:0 0 .8rem}
+body:is([data-vista=scena],[data-vista=confronto]) .carta{height:100%;min-height:0;max-height:none;overflow:hidden;padding:.75rem 1.3rem .7rem}
+.scena .zona{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.scena .scorre{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8b7048 #0000;margin:-4px -.7rem -4px -4px;padding:4px .7rem 4px 4px;scroll-padding:.4rem 0 2.2rem}
+.scena .scorre.resta{mask-image:linear-gradient(#000 calc(100% - 2.6rem),#0003)}
+.scena .altro-sotto{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:.12rem .9rem;font-size:.88rem;font-weight:600;border-radius:20px;background:#5a3a1a;color:#fff3d6;border-color:#3b2611;box-shadow:0 2px 8px #0006}.scena .altro-sotto:hover{background:#70491f}
+.scena .testo{animation:palco-compare .18s}.scena .testo p{max-width:84ch}
+/* il testo cresce con la finestra; quanti blocchi stanno in una pagina lo misura gioco.js */
+body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora) .testo{font-size:clamp(1.14rem,.72rem + 1.12vh,1.55rem);line-height:1.45}.testo .blocco+.blocco{margin-top:.5em}.narrazione .chi strong{color:var(--ink2)}.gia-detto .narrazione .chi strong{color:var(--mut)}
+/* i lembi sopra il riquadro: Indietro, quando si sceglie, e i comandi della voce */
+.lembi{position:absolute;right:1rem;bottom:0;z-index:3;display:flex;align-items:flex-end;gap:.4rem}.lembi .voce-comandi{position:static}.esplora .lembi>*{border-bottom:2px solid #35271a;border-radius:10px;padding-bottom:.35rem}
+.lembo{padding:.35rem .5rem .3rem;background:linear-gradient(170deg,var(--carta),var(--carta2));border:2px solid #35271a;border-bottom:0;border-radius:10px 10px 0 0}.lembo button{display:flex;align-items:center;gap:.45rem;padding:.25rem .7rem;font-size:.92rem;color:var(--ink);background:#f6ebcf;border-color:#8b7048}.lembo button:hover{border-color:var(--rosso);background:#fff6df}
+.gia-detto{font:1.1rem/1.5 Georgia,serif}.gia-detto section+section{margin-top:.8rem}.gia-detto .blocco+.blocco{margin-top:.5em}.gia-detto p{margin:0}.gia-detto .chi strong{color:var(--acc)}.gia-detto .chi em{color:var(--mut)}.gia-detto .scelto-prima{margin:.6rem 0 0;padding-left:.8rem;border-left:3px solid var(--rosso);font-style:italic}.scena .avanti{margin-top:.35rem}.scena .chi{margin-bottom:.1rem}.scena .scelte{gap:.35rem .6rem;margin-top:.55rem}.scena .comandi-confronto{margin-top:.5rem}.scena .testa-confronto{margin-bottom:.35rem;padding-bottom:.2rem}
+@keyframes palco-compare{from{opacity:0}}
+.scena .scelta{padding:.36rem .7rem;line-height:1.3}
+@media(min-width:56rem){.scena .scelte.due{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(var(--righe),auto);grid-auto-flow:column}.scena .scelte.due .scelta{display:flex;flex-wrap:wrap;height:100%}.scena .scelte.due .cosa{flex:1 1 65%}.scena .scelte.due .prezzo{margin-left:auto}.scena .scelte.due small{flex-basis:100%}}
+
+/* Una figura senza disegno: solo l’ombra di chi c’è. */
+.figura.prestata img{filter:brightness(0);opacity:.8}.figura.prestata.luce img{opacity:.88;filter:brightness(0) drop-shadow(0 0 5px #ffd98a99)}
+
+/* telefono: più posto al testo, dita al posto dei tasti */
+.dal-telefono{display:none}
+@media(max-width:700px),(max-height:500px){
+kbd{display:none}#barra{padding:.3rem .6rem;gap:.3rem .6rem;flex-wrap:nowrap}#titolo{font-size:1.02rem}#barra nav{flex:none;overflow:visible}#barra nav button:not([data-apri=menu]):not(.voce-apri){display:none}#barra nav button{padding:.45rem .8rem;font-size:.95rem}.dal-telefono{display:inline-block}
+body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora){width:100%;grid-template-rows:minmax(0,1fr) 60%;padding:0}
+body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora) .carta{border-width:2px 0 0;border-radius:12px 12px 0 0;padding:.7rem .95rem max(.6rem,env(safe-area-inset-bottom))}
+body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora) .testo{font-size:1.09rem;line-height:1.42}.scena .chi strong{font-size:1.02rem}
+.scena .carta .scelta{grid-template-columns:1fr auto;min-height:2.75rem;padding:.45rem .75rem}.scena .scelta .cosa{font-size:1rem}.scena .scelta .prezzo{grid-column:1/-1;justify-self:start}.scena .scelta small{grid-column:1/-1}.scena .scelte:first-child,.scena .testo:empty+.scelte{margin-top:.1rem}
+.scena .avanti button{min-height:2.75rem;padding:.4rem 1rem}.scena .avanti .pri{flex:0 1 9rem}
+.lembi{right:.6rem;gap:.3rem}.lembo,.voce-comandi{padding:.3rem .35rem .2rem}.lembo button,.lembi .voce-comandi button,.lembi .voce-comandi .voce-pausa{min-width:2.8rem;min-height:44px;justify-content:center;padding:.25rem .7rem}
+.voce-comandi button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-height:500px) and (min-width:701px){body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora){grid-template-rows:minmax(0,1fr) 66%}}
+@media(max-width:700px) and (max-height:660px){body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora){grid-template-rows:minmax(0,1fr) 67%}}
+@media(max-height:500px) and (min-width:701px){.scena .scelte:not(:has(li:only-child)){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scena .scelta{height:100%}}

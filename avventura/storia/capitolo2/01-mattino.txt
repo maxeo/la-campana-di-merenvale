@@ -1,0 +1,262 @@
+== sp_mattino | luogo: banco_oste | titolo: Il pesce sul tetto | perla
+[se pista=sonno] A Brel è già giorno fatto quando un colpo di coda contro le imposte sveglia anche gli ultimi ospiti della locanda di Bastiano.
+[se pista!=sonno] Alle prime luci dell’alba, nella locanda di Bastiano, qualcuno bussa alle imposte di una camera al piano di sopra.
+Io: «Un momento, che il chiavistello… Ahi!»
+Appena si apre la finestra, un tonno sferza l’aria con la coda e si ferma a mezz’aria sopra la piazza. Per un istante resta lì, col sole che gli tinge di rosa le branchie. Poi con un guizzo scavalca il tetto della locanda.
+Bastiano: «È passato anche da lei?»
+Io: «Mi ha preso in piena faccia! Che ci fa in strada in camicia, con una padella in mano?»
+
+Il tonno si infila a testa in giù nel comignolo. Bastiano corre in cucina giusto in tempo per vederlo piombare fra le pentole appese sopra il focolare e tirarle giù tutte.
+Bastiano: «Gli avevo lasciato aperta la finestra apposta. Mi aiuta a tirarlo fuori di lì?»
+Io: «Aspetti a prenderlo per la pinna. Guardi com’è attaccata.»
+Sul pavimento, fra le pentole ammaccate, il pesce si dibatte in una pozza d’acqua. A ogni guizzo la pinna di rame annerito ruota su una minuscola cerniera.
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Mi scusi, mi farebbe vedere la pancia?»
+[se presente.fenwald & protagonista!=fenwald] Bastiano: «A me?»
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Al pesce, se non le dispiace.»
+? [colore] Mi inginocchio e cerco di tenerlo fermo con la padella. -> sp_tonno
+? [colore] «Via tutti dalla cucina. Lasciamogli la porta aperta.» -> sp_libero
+? [colore] [se classe=mago | classe=stregone] [prova arcano 12] Cerco il comando che muove le pinne. -> sp_scritta / sp_libero
+
+== sp_tonno | luogo: banco_oste | titolo: Una pancia di rame
+Il tonno azzanna l’orlo della padella e Bastiano afferra il manico con tutte e due le mani. A forza di tirare, l’oste riesce a sollevargli la testa quel tanto che basta per scoprire la cerniera sotto la pinna.
+Bastiano: «Quanto ci vorrà a cuocere un pesce così grosso?»
+Io: «Lo tenga così. Qui sotto c’è un fermo, se ci passo il dito…»
+Il fermo scatta. Una grossa vite rotola sulle mattonelle insieme a un tappo di sughero e il pesce si sgonfia. La pelle, sottile come la carta di una lanterna, si tende qua e là sotto i colpi di qualcosa che gratta per uscire.
+Bastiano: «Mi pareva che pesasse poco.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Adesso lo dici. Prima chiedevi quanto ci mette a cuocere.»
+? [colore] «Tenga lei la vite. Se scappa qualcosa, mi avverte.» -> sp_scritta
+  Bastiano: «Se scappa verso di me sì.»
+? [colore] Guardo dal foro tenendomi a distanza. -> resta
+  Io: «C’è una lente qui dentro. Vedo tutta la cucina a rovescio e in mezzo un occhio enorme.»
+  Bastiano: «Provi a strizzare l’occhio sinistro.»
+  Io: «Ha fatto lo stesso. È il mio! Mi ha fatto prendere un colpo.»
+? [colore] Rimetto il tappo e stringo la vite. Voglio vedere dove va. -> sp_libero
+  L’aria torna a gonfiare i fianchi del pesce, che lascia la presa sulla padella.
+
+== sp_scritta | luogo: banco_oste | titolo: Il fattorino
+! sp_segno=1
+Io: «Sulla pancia c’è un pesce di rame col numero diciassette al posto dell’occhio. E qui accanto, su questa linguetta d’ottone, c’è scritto “Fermo”. Provo a spingerla nel senso della freccia.»
+La bocca del tonno si spalanca e ne esce un granchio grande come un soldo. Mentre il granchio si trascina dentro una briciola di pane, dal vano sotto la linguetta sporge un rotolino di carta oleata.
+Io: «La scrittura è tutta storta. Vediamo se riesco a leggere… Al molo delle reti. Portate una lama lunga. Bice.»
+Bastiano: «Quella che scarica il ghiaccio?»
+Io: «Quante ne conosce?»
+Bastiano posa la padella e afferra i calzoni stesi ad asciugare accanto al fuoco.
+Bastiano: «Una. Ci vado io, porto il coltello del prosciutto.»
+? [colore] Rimetto ogni cosa al suo posto e spingo la linguetta nel verso opposto. -> sp_colazione
+  I fianchi del pesce si gonfiano e il tonno si solleva da terra. Dietro la lente che gli fa da occhio il granchio si sistema ai comandi e punta dritto alla finestra.
+? [colore] Affido il pesce a Bastiano. «Lo riporti a Bice.» -> sp_colazione
+  Bastiano se lo mette sotto il braccio. Dalla coda gli cola acqua nella scarpa.
+
+== sp_libero | luogo: banco_oste | titolo: La strada più corta
+Il pesce sguscia fra le gambe di Bastiano e vola fuori dalla cucina. Sulla soglia si ferma un momento, naso a naso con una bambina, poi riparte verso il porto con un pezzo di carta che gli penzola dalla bocca.
+Bambina: «Se lo volete prendere dovete fare così.»
+La bambina solleva il grembiule per i due angoli e spalanca la bocca. In fondo alla strada il tonno fa dietrofront e le viene incontro a tutta velocità. Lei si scansa appena in tempo per raccoglierlo nel grembiule.
+Bastiano: «Da quanto lo sai fare?»
+Bambina: «Da adesso.»
+
+Io: «Aspetta, sulla coda c’è scritto qualcosa. Molo delle reti. C’è qualcuno che va da quelle parti?»
+Un uomo col grembiule di cuoio alza la mano. La bambina gli spiega come tenere il pesce per la coda e l’uomo parte di corsa verso il molo, col tonno che gli sventola sopra la testa.
+? [colore] «Mi fai vedere di nuovo come hai fatto?» -> resta
+  La bambina spalanca la bocca e allarga il grembiule. Bastiano ci prova con la camicia e da una finestra del vicolo qualcuno gli tira una mela.
+? [colore] Chiedo all’oste un pezzo di pane per la strada. -> sp_colazione
+? [colore] [se calce=1] «Stavolta il grembiule lo devi proprio lavare.» -> sp_colazione
+  Bambina: «Perché? La calce è venuta tutta via.»
+
+== sp_colazione | luogo: banco_oste | titolo: Prima di mettersi in cammino
+Nella sala della locanda Tea, che assiste i malati all’ospizio del porto, taglia il pane per la colazione. Ai suoi piedi, sulla pedana del banco, i bagagli sono al riparo dall’acqua che dalla cucina si allarga sotto i tavoli.
+[se accanto=tea & tea=amica] Tea: «La prossima volta svegliami. Ho ancora la trama del tovagliolo sulla faccia.»
+[se accanto=tea & tea!=amica] Tea: «La prossima volta mi svegli. Ho ancora la trama del tovagliolo sulla faccia.»
+[se tea=amica] Tea: «Ti ho messo in cima la camicia buona. Quella di sotto è umida, appendila quando ti fermi.»
+Io: «Come vanno le cose all’ospizio?»
+[se soldi=reparto & primo_letto=1] Tea: «Il primo letto del reparto nuovo è pronto. Ci ho messo il mio cuscino. Se qualcuno mi cerca, sono occupata.»
+[se soldi=reparto & primo_letto=0] Tea: «Stanno arrivando i letti. Venti. Adesso mi tocca trovare chi ci passa in mezzo con le brocche.»
+[se soldi=meta] Tea: «Ho fatto spostare le reti. I dieci letti li metto vicino alle finestre, per gli altri ho lasciato lo spazio.»
+[se soldi=argano] Tea: «Per montare l’argano alla cisterna sono venuti due cugini del cordaio. Uno ha paura del buio, l’altro dell’altezza. Ci abbiamo messo un po’ a decidere chi andava giù.»
+[se presente.kaelos & protagonista!=kaelos] Kaelos: «Quanto a me, l’accordo scadeva ieri al tramonto. Se le sta bene, rimango finché avremo finito le nostre faccende al porto.»
+[se soldi=tenute | soldi=debito | soldi=famiglia | soldi=offerta] Tea: «I letti per adesso non li ho ordinati.»
+[se bambini_morti>=1] Tea: «Il funerale è alle dieci, sulla scogliera. Lo fanno insieme per tutti quelli della fontana. Nessuno si aspetta che restiate.»
+
+[se casa=fornaia & perdita=tutti] I nipoti della fornaia fanno colazione in fondo alla sala. Bastiano ha messo due sgabelli uno sull’altro perché il più piccolo arrivi alla tazza.
+[se perdita=no] Nico, Lina e Tito aspettano sulla porta. Appena vedono {nome}, chiedono tutti insieme la stessa cosa. «Quando arriva a Velhaven guarda se da lì si vede il mare?»
+
+
+[se tea=amica] Tea: «Già che ti ho qui, mi fai una cortesia?»
+[se tea!=amica] Tea: «Già che è qui, mi fa una cortesia?»
+Tea: «Ieri sera è tornato il carro che porta i panni dell’ospizio al lavatoio. Di solito ci metto mezz’ora a levare il fango dalle ruote. Ieri erano pulite.»
+Io: «Dov’è il lavatoio?»
+Tea: «Vicino al terzo ponte sul Verno, dove si può guadare il fiume. A piedi ci vogliono quattro ore. Vorrei sapere se ieri ci sono arrivati. Stamattina il carro è ripartito prima dell’alba e ho fatto appena in tempo a guardare sotto il sedile.»
+? [colore] «E i panni, almeno quelli li hanno lavati?» -> resta
+  Tea: «Sotto il sedile c’era il mio fagotto. Ancora col nodo che ci avevo fatto io. Potevano anche dirmelo, no?»
+? [colore] [se guarito=mina] «Mina come sta?» -> resta
+  Tea: «Mi ha chiesto quando può tornare a casa. Gliel’ho già detto due volte. Vuole sentirselo dire ancora.»
+? [colore] [se guarito=giusto] «Giusto è tornato al campanile?» -> resta
+  Tea: «No, gli ho nascosto le scarpe. Un altro giorno a letto lo fa.»
+? [bivio] [animo bene] [se bambini_morti>=1 & !visto.sp_funerale] Resto per il funerale e poi scendo in paese. -> sp_funerale
+? [eco] [se disegno=copia & promessa=no & perdita!=no] «Bastiano, a Velhaven vado a vedere se si scorge il mare. Lo prometto.» -> resta {promessa=si}
+  Bastiano: «Lo dirò a casa. A me quando passavo di là non è mai venuto in mente di guardarci.»
+? [bivio] [se pista=santuario] «Pensavo di salire a Santa Maren. Prima di partire guardo sulla carta dove posso chiedere del carro.» -> sp_bivio
+? [bivio] [se pista=miniera] «Per la miniera di Pietragrigia ci sono due strade. Controllo sulla carta quale passa dal guado.» -> sp_via
+? [bivio] [se pista=sottoporto] «A Sottoporto cerco chi ha trasportato la cassa. Forse conosce anche il carrettiere.» -> sp_banchina
+? [bivio] [se pista=sonno | pista=no] «Al porto qualcuno conoscerà il carrettiere. Vediamo quanto ci vuole per arrivarci.» -> sp_banchina
+? [bivio] [se pista=sonno | pista=no] «Vorrei parlare con Madre Alba al santuario. Vediamo se riusciamo a fare anche il giro dal guado.» -> sp_bivio
+? [bivio] [se pista=sonno | pista=no] «Cerco il terzo ponte sulla carta. Se prendiamo la via bassa per la miniera, posso chiedere alle lavandaie.» -> sp_via
+
+== sp_funerale | luogo: scogliera | titolo: Alle dieci
+! funerale=si
+Alle dieci sulla scogliera tira vento. Bastiano aspetta che siano saliti tutti.
+[se casa=tessa & perdita=bambino] Tessa tiene nel palmo il gesso di Nico. Il vento le porta la polvere bianca sul grembiule. I tre figli le si stringono intorno.
+[se casa=tessa & perdita=tutti] Il maggiore dei tre fratelli tiene in mano l’ago di Tessa, avvolto nel filo. Il più piccolo gli tiene la mano libera.
+[se casa=cordaio & perdita=bambino] Il cordaio ha in mano lo spago con cui Lina misurava la strada. Sua moglie ne prende un capo. Fra loro lo spago si tende.
+[se casa=cordaio & perdita=tutti] La moglie del cordaio stringe nel pugno la chiave del banco e lo spago di Lina. I figli le si riparano dietro, al coperto dal vento.
+[se casa=fornaia & perdita=bambino] La fornaia ha acceso il forno stanotte perché a casa non riusciva a stare. Tiene in mano un panino coi tre tagli che faceva Tito.
+[se casa=fornaia & perdita=tutti] I nipoti della fornaia sono saliti con Bastiano. Uno tiene in mano la chiave del forno. L’hanno trovata dove Tito teneva le sue cose.
+? [colore] Tengo fermo il cancello per chi arriva dal sentiero. -> resta
+? [colore] Resto in silenzio accanto agli altri. -> resta
+? [eco] [se disegno=copia & promessa=no] «Bastiano, a Velhaven vado a vedere se si scorge il mare. Lo prometto.» -> resta {promessa=si}
+  Bastiano: «Lo dirò a casa. A me quando passavo di là non è mai venuto in mente di guardarci.»
+? [colore] Scendo in paese e apro la carta per decidere la strada. -> vg_mattino
+
+== sp_latte | luogo: teca | titolo: Il posto della chiave
+Nella cucina del santuario di Santa Maren due uomini cercano di far passare un letto per la porta. A ogni spinta la testiera urta contro il battente e Madre Alba, seduta sulla sponda col piede fasciato, deve reggersi al materasso per non cadere.
+Alba: «Lasciate stare le gambe del letto, che poi balla. Togliete la porta.»
+I due sfilano la porta dai cardini e il letto passa. Intanto il latte sul fuoco sta per traboccare. Alba scivola giù dal letto e a saltelli su un piede solo arriva appena in tempo a togliere il pentolino dal fuoco.
+[se protagonista=sera] Alba: «Dov’eri?»
+[se protagonista=sera] Io: «A Brel.»
+[se protagonista=sera] Alba: «Questo lo so. Ho mandato a cercarti all’ospizio.»
+[se protagonista=sera & confidente!=nessuno] Io (tra sé): «Per un momento ho sperato che qualcuno le avesse già detto tutto. E pensare che ho scelto con tanta cura a chi confidarlo.»
+[se protagonista!=sera & presente.sera] Alba: «Sera, mi prendi gli sgabelli? Quello basso per me.»
+[se protagonista!=sera & !presente.sera & caduto.sera] Sullo sgabello accanto al fuoco c’è un fodero vuoto. Alba lo raccoglie e lo posa con cura sul cuscino.
+[se protagonista!=sera & !presente.sera] Alba: «Entrate, c’è posto. La porta la rimettono dopo.»
+Alba versa nelle tazze il latte caldo. In fondo al pentolino resta una lunga scorza di limone.
+? [colore] «Come si è fatta male?» -> resta
+  Alba: «Mi sono addormentata in piedi di guardia alla teca e cadendo ho storto la caviglia. Piano, che i ragazzi sono qui fuori. A loro ho detto che avevano lasciato il pavimento bagnato.»
+? [svolta] [se protagonista=sera] «Posso parlarle in privato?» -> sp_chiave
+? [bivio] [se protagonista!=sera & presente.sera] «Vi aspettiamo fuori. Sera, se ha bisogno mi chiami.» -> sp_due
+? [colore] «Ci mostra la teca da cui hanno rubato la Lacrima di Santa Maren?» -> sp_velluto
+? [colore] [se protagonista=sera & chiave=sacca] Infilo la mano nella sacca e cerco la chiave nel calzino. «Madre Alba, possiamo parlare in privato?» -> sp_chiave
+
+== sp_chiave | luogo: teca | titolo: Quando ha smesso di piovere
+Alba aspetta che siano usciti tutti. Quando uno degli uomini chiede dove appoggiare la porta, gli indica il muro in fondo al cortile. Soltanto allora, con i due fuori portata d’orecchio, riprende a parlare.
+Alba: «Hai fatto colazione?»
+Io: «Qualcosa.»
+Alba: «Sei qui per il turno di stanotte?»
+Io: «No. È per quella notte che hanno rubato la Lacrima. Si ricorda la pellegrina coi guanti neri? È tornata dopo che lei era andata a dormire.»
+Alba: «Mi sono svegliata che aveva già smesso di piovere.»
+Io: «Non lo sapevo. Tornando a letto ho guardato sotto la sua porta. Era buio.»
+[se chiave=collo] Io (tra sé): «Se mi tolgo la chiave dal collo adesso, mentre mi guarda, dovrò pur spiegarle perché gliela rendo.»
+[se chiave=mano] Io (tra sé): «Ho stretto così forte la chiave che mi sono rimasti i segni dei denti sul palmo.»
+? [colore] «Che cosa l’ha svegliata?» -> resta
+  Alba: «Un rumore in cortile. Ho guardato giù dalla finestra e ho visto il gatto tutto bagnato. Mi sono detta che era lui.»
+? [svolta] [animo legge 2] «Le ho aperto io. È venuta a chiedere una candela per sua madre e l’ho lasciata entrare.» -> sp_detta {alba=detto}
+? [eco] [animo caos] «Avrei dovuto svegliarla. È questo che volevo dirle.» -> sp_taciuta {alba=taciuto}
+
+== sp_detta | luogo: teca | titolo: Il turno di stanotte
+Alba beve un lungo sorso di latte. È ancora così caldo che le vengono le lacrime agli occhi.
+Alba: «L’hai vista uscire?»
+Io: «Io…»
+Alba: «Pensaci bene. Aveva qualcosa in mano?»
+[se guanti=voce] Io: «Non lo so. Mi ricordo meglio la voce. Se chiudo gli occhi la sento ancora.»
+[se guanti!=voce] Io: «Mi ricordo i guanti. Non so cosa avesse in mano.»
+Alba: «Va bene. Dammi la chiave.»
+La chiave scivola sul tavolo fino alla mano di Alba. Lei ci posa sopra la tazza per sbaglio e un po’ di latte si rovescia sulla tovaglia.
+Io: «Chi tiene la porta stanotte?»
+Alba: «Viene il mugnaio. Se ti ricordi qualcosa, anche in piena notte…»
+Io: «La sveglio.»
+Alba: «Sì.»
+
+Fuori in cortile i due uomini discutono a bassa voce se sia il caso di rimettere la porta sui cardini. Uno dei due si affaccia in cucina. Alba gli fa cenno di aspettare e spezza a metà il pane rimasto sulla tavola.
+Alba: «E adesso me lo dici che cosa hai mangiato?»
+? [colore] «Un po’ di pane. Abbiamo avuto un problema col pesce.» -> sp_velluto
+  Alba si ferma col pane a mezz’aria.
+  Alba: «Per caso era di rame?»
+? [colore] «Posso restare qui a finire il latte?» -> sp_velluto
+  Alba accosta i due sgabelli. Quando uno degli uomini bussa allo stipite, il latte nel pentolino è ormai freddo.
+
+== sp_taciuta | luogo: teca | titolo: Il latte freddo
+Alba: «E se mi avessi svegliata, che cosa mi avresti detto?»
+Dal cortile arriva un colpo di martello, seguito da un urlo. Uno dei due uomini si tiene il pollice stretto fra le ginocchia. Alba prende una benda dal cassetto e zoppica fuori a fasciargli la mano.
+Io (tra sé): «Se esco adesso posso raggiungere gli altri senza nemmeno passarle davanti.»
+Alba: «Sei ancora qui. Bene. Allora puoi prendere tu il turno di stanotte?»
+Io: «Dobbiamo partire.»
+Alba prende dalla mensola il foglio dei turni e lo stende sul tavolo accanto alle tazze. Nella colonna di destra, sotto la voce “Notte”, compare quasi sempre il suo nome.
+? [colore] «Mi fa vedere chi è di guardia il giorno di mercato?» -> resta
+  Alba: «Di solito io. Se me lo ricordo in tempo chiedo il cambio al mugnaio, ma poi bisogna andarlo a prendere e faccio prima da me.»
+? [svolta] [animo legge 2] «Aspetti. Non voglio che mi rimetta di guardia senza sapere che quella donna l’ho fatta entrare io.» -> sp_detta {alba=detto}
+? [eco] [animo caos] Le avvicino il lume perché legga meglio. Lascio che scelga un’altra persona. -> sp_velluto {alba=taciuto}
+
+== sp_due | luogo: teca | titolo: Dalla parte del cortile
+Dal cortile, fra un colpo di martello e l’altro, si sente il tintinnio di un cucchiaino contro una tazza. Quando la porta è di nuovo sui cardini e gli uomini hanno raccolto gli attrezzi, il cucchiaino batte ancora allo stesso ritmo.
+[se presente.sera & protagonista!=sera] Sera: «Mi scusi, può venire un momento?»
+Il tintinnio cessa. Alba ha in mano la chiave del santuario.
+Alba: «Stasera ho bisogno di qualcuno che tenga aperto finché arriva l’ultima barca. Conoscete una persona di cui posso fidarmi?»
+[se presente.sera & protagonista!=sera] Sera: «Madre Alba, posso raccontare della chiave anche agli altri?»
+Alba: «Certo, Sera. Diglielo tu. Io intanto cerco qualcuno che ti dia il cambio.»
+? [colore] «Al porto chiedo a chi finisce il turno presto.» -> sp_velluto {alba=visita}
+  Alba strappa un angolo del foglio dei turni e ci scrive a che ora bisogna presentarsi al santuario.
+? [eco] «Potremmo chiedere a Bastiano di chiudere per una sera.» -> sp_velluto {alba=visita, fiducia_sera+1}
+  [se presente.sera & protagonista!=sera] Sera: «Dice sempre che c’è posto per un altro a cena. Vediamo se viene lui, una volta.»
+
+== sp_velluto | luogo: teca | titolo: Il volo delle candele
+Nella cappella di Santa Maren le candele ardono anche di giorno, disposte in due file ai lati dell’altare. Appena Alba solleva il coperchio della teca vuota, le fiammelle si staccano dagli stoppini e corrono basse sulle lastre di pietra. Una dopo l’altra salgono sotto il vetro, dove a poco a poco si disegna il profilo di un porto al calare della sera.
+Io: «Guardi, c’è una nave che esce dal porto. Quell’uomo a poppa ci sta salutando col berretto!»
+Sulla vela si muove persino l’ombra del suo braccio. Poi la nave imbocca lo stretto fra due ceri e si spegne.
+Alba: «Ecco. Prima tornava indietro.»
+Io: «Prima che portassero via la Lacrima?»
+Alba: «Sì. Si fermava qui. A volte si vedeva scendere la gente.»
+
+Alba scosta il velluto che riveste il fondo della teca. Nel gancio che reggeva la reliquia è rimasto impigliato un filo nero.
+Io: «Posso vederlo alla luce?»
+Alba: «Sì, appena si riaccendono le candele. Intanto c’è dell’altro. La mattina del furto ho trovato questo sotto l’altare.»
+Dal libro delle preghiere Alba estrae un cartellino di cartone strappato lungo un bordo. Sotto il prezzo è stampato un pesce di rame con un diciassette al posto dell’occhio.
+[se sp_segno=1] Io: «Questo l’ho già visto. È lo stesso marchio che aveva sulla pancia il pesce che portava il messaggio di Bice.»
+? [colore] «Se la nave riparte, posso provare a farle strada con la mano?» -> resta
+  Alba abbassa il coperchio e lo rialza. Al riparo della mano si accende un punto d’oro.
+  Io: «La sento passare. Mi ha lasciato una scia d’acqua fresca sul polso.»
+  Le fiammelle tornano una a una sui loro stoppini.
+? [colore] [se presente.fenwald & protagonista!=fenwald] «Professore, ha mai visto qualcosa di simile?» -> resta
+  [se presente.fenwald & protagonista!=fenwald] Fenwald: «Una volta, in un bicchiere. Ho avuto la pessima idea di rovesciarlo per vedere dove andava a finire il mare.»
+? [bivio] «Posso portare via il cartellino? Vorrei ritrovare chi ha fatto la consegna.» -> sp_discesa {+sp_targa}
+? [colore] «Lo tenga al sicuro. Il numero me lo ricordo.» -> sp_discesa
+
+== sp_discesa | luogo: scogliera | titolo: Il cancello di sotto
+[se visto.sp_conto] Io: «Per avere notizie della cassa può scrivere a Rocca Veyra. Indirizzi la lettera alla porta del pane.»
+[se visto.sp_conto] Alba: «Finalmente un indirizzo. Stasera gli mando il conto di tutte le candele.»
+Nonostante la fasciatura, Alba insiste per accompagnare gli ospiti fino al cancello di sotto, dove comincia la discesa verso Brel. Sulla pietra asciutta del viottolo, dalla soglia della cappella fino al bordo di una pozzanghera, si vedono decine di piccole orme bagnate.
+Io: «Queste impronte sono così piccole che ne copro una con l’unghia del pollice. Vengono dalla cappella…»
+[se alba=detto] Alba: «Quando torni vieni dal cancello di sotto. Lascio il chiavistello alzato.»
+[se alba=taciuto] Alba: «Quando torni mi fai sapere se puoi coprirmi almeno il mattino?»
+[se alba=attesa & protagonista=sera] Io (tra sé): «Per tutta la salita ho sperato che fosse lei a chiedermi chi ho fatto entrare quella notte. Adesso mi tiene aperto il cancello.»
+[se alba=attesa & protagonista!=sera] Alba: «Se trovate la cassa e dentro c’è ancora la Lacrima, tenetela lontana dall’acqua. La corrente se la porta via anche dentro un pugno chiuso.»
+[se ha.sp_targa] Io: «Il cartellino mi scotta in tasca. Guardi, in controluce si vede un rettangolo più chiaro sul retro. Qui c’era incollata una ricevuta, direi.»
+? [svolta] [animo legge 2] [se protagonista=sera & alba=attesa & !visto.sp_conto] Mi fermo al cancello. «Senta, la notte del furto devo raccontargliela dall’inizio.» -> sp_banchina {alba=detto}
+  La molla del cancello è così forte che per tenerlo aperto Alba deve puntare il piede sano contro lo stipite.
+  Io: «Lasci, lo tengo io. Quella notte la pellegrina è tornata a chiedere una candela per sua madre. Le ho aperto io.»
+  Alba: «E la mattina dopo, quando mi hai detto che mancava la Lacrima, perché non mi hai detto anche questo?»
+  Io: «Lei mi ha chiesto se la porta era chiusa.»
+  Alba: «Sì.»
+  Io: «L’avevo richiusa io.»
+  Alba: «Ecco perché mi hai risposto così in fretta.»
+
+  Per un poco dalla scogliera si sente soltanto il mare. Alba blocca il cancello con una pietra.
+  Alba: «Mi lasci la chiave, per favore?»
+  Sul palmo che si apre davanti ad Alba non c’è niente.
+  Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
+  Alba: «Lo vedo. Vieni qui.»
+  Alba stringe fra le sue la mano chiusa sulla chiave e aspetta che le dita si distendano.
+? [svolta] [animo legge 2] [se protagonista=sera & alba=attesa & visto.sp_conto] Mi fermo al cancello. «Senta, la notte del furto devo raccontargliela dall’inizio.» -> sp_partenza {alba=detto}
+  La molla del cancello è così forte che per tenerlo aperto Alba deve puntare il piede sano contro lo stipite.
+  Io: «Lasci, lo tengo io. Quella notte la pellegrina è tornata a chiedere una candela per sua madre. Le ho aperto io.»
+  Alba: «E la mattina dopo, quando mi hai detto che mancava la Lacrima, perché non mi hai detto anche questo?»
+  Io: «Lei mi ha chiesto se la porta era chiusa.»
+  Alba: «Sì.»
+  Io: «L’avevo richiusa io.»
+  Alba: «Ecco perché mi hai risposto così in fretta.»
+
+  Per un poco dalla scogliera si sente soltanto il mare. Alba blocca il cancello con una pietra.
+  Alba: «Mi lasci la chiave, per favore?»
+  Sul palmo che si apre davanti ad Alba non c’è niente.
+  Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
+  Alba: «Lo vedo. Vieni qui.»
+  Alba stringe fra le sue la mano chiusa sulla chiave e aspetta che le dita si distendano.
+? [colore] [se !visto.sp_conto] Scendo al molo delle reti. -> sp_banchina
+? [bivio] [se visto.sp_conto] Riprendo la strada per la porta di terra. -> sp_partenza

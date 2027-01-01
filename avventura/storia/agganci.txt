@@ -1,0 +1,1120 @@
+// Il punto in cui i capitoli 2 e 3 si attaccano al motore. Si legge per ultimo, dopo tutte le scene.
+// «=+ nodo» riapre un nodo già scritto: le battute vanno in testa, le opzioni in coda. «~» toglie o cambia qualcosa, ed è un errore se non trova niente.
+
+// --- capitoli e riposi
+=+ fine
+~ epilogo 1 | ospizio, personale, tessa, lutto, famiglie, tea, acqua, malati, moneta, conca, date, hilde, sera, fenwald, pizzik, renzo, kaelos, piste
+
+=+ sp_mattino
+~ capitolo 2 | Affari a Sottoporto
+[se !ira_sonno] ! riposo lungo
+! ira_sonno=0
+
+=+ pg_lume
+~ capitolo 3 | Il turno di notte
+
+=+ pg_campo
+~ devia pg_erbe -> livello3
+
+== livello3 | luogo: collina | titolo: Alla fine della giornata
+[se !ira_sonno] ! riposo lungo
+! ira_sonno=0
+@livello 3
+-> pg_erbe
+
+=+ pg_erbe
+~ epilogo 3 | sp_piazza, sp_carte, sp_passaggio, pg_chiave, pg_ferri, pg_buste, pg_destino, pg_luce, pg_brel
+
+// --- la carta: gli spostamenti lunghi passano da viaggio.txt. «devia» va bene anche se la scena porta già alla carta
+=+ sp_colazione
+~ devia sp_bivio -> vg_mattino
+~ devia sp_via -> vg_mattino
+~ devia sp_banchina -> vg_mattino
+
+=+ sp_discesa
+~ devia sp_banchina -> vg_discesa
+~ devia sp_partenza -> vg_discesa
+
+=+ sp_premio
+~ devia sp_bivio -> vg_notte
+
+=+ sp_partenza
+~ devia sp_alba -> vg_sera
+~ devia pg_campo -> vg_sera
+
+=+ pg_ritorno
+~ devia sp_banchina -> vg_ritorno
+~ devia pg_campo -> vg_ritorno
+
+// --- battute e scelte dei documenti di innesto
+=+ sp_firma
+[se proprio & protagonista=campana] Io: «La nota che ho sentito prima dell’alba non veniva dal campanile. Le segno dove ero quando l’ho sentita.»
+[se proprio & protagonista=rete & al_molo=tessa] Io: «Se a suo figlio serve una mano per finire quel rammendo, torno stasera.»
+[se proprio & protagonista=corsia] Io: «Quel nome in più sul foglio dei malati non mi ha lasciato dormire. Lo metta accanto al mio, per favore.»
+[se proprio & protagonista=miniera] Io: «Se non torno, lo dica a Neri. Lo trova dove si fermano i carri delle colline.»
+[se proprio & protagonista=tetti] Io: «Mi fa una croce qui sopra? È il tetto da cui vedevo giù fino al molo.»
+[se proprio & protagonista=carico] Io: «Con le balle di tela mi è andata bene. Stavolta, prima che firmi, mi rilegge il foglio?»
+[se proprio & protagonista=commilitone] Io: «Se non mi vede tornare, lo dica a Lupo. È di guardia al magazzino.»
+
+=+ sp_banchina
+? [bivio] [se privilegio=aggiustatutto] Libero il freno di un solo scatto per abbassare Bice sulla rete. -> sp_presa {sp_rete=1}
+
+=+ sp_pezzi
+? [eco] [se privilegio=scrivano | privilegio=garante_carovane] Faccio combaciare i due riccioli della firma scritta a cavallo dei fogli. -> sp_unione {sp_copia=1}
+
+=+ sp_pioggia
+? [bivio] [se privilegio=imbiancatetti | privilegio=custode_soglia] Controllo da quale abbaino si arriva sul tetto senza lasciare impronte per strada. -> sp_baffo
+
+=+ sp_mano
+? [colpa fortuna lieve] [svolta] [animo caos] [se privilegio=teatrante] [prova inganno 14 con vantaggio] Fingo una delusione prima ancora di scoprire la carta. Lascio che sia lui a notare la secca. -> sp_grazia / sp_scoperto {ira_fatto=smorfia}
+
+// --- tiri salvezza, voce del sale, denaro
+=+ pg_vena
+~ salvezza sag
+
+=+ pg_peso
+! peso sag
+
+=+ sp_fuga
+~ togli effetti se monete
+[se monete>=2] ! sp_furto=1, monete/2
+
+// --- scontri sulla griglia
+=+ sp_scontro
+~ togli prove -> sp_resa
+? [bivio] Affrontiamo la banda nel vicolo. -> sp_lotta
+
+== sp_lotta | luogo: pioggia | titolo: Tutto in discesa
+@battaglia vicolo -> vinta: sp_resa | persa: sp_fuga | fuga: sp_fuga
+
+=+ sp_melma
+~ devia fallimenti sp_acido -> sp_colata
+? [bivio] Affrontiamo la melma. -> sp_colata
+
+== sp_colata | luogo: nove | titolo: Una pozzanghera in salita
+@battaglia grata -> vinta: sp_mela | persa: sp_acido | fuga: sp_acido
+
+=+ pg_allarme
+? [bivio] Ci difendiamo dai minatori. -> pg_turnisti
+
+== pg_turnisti | luogo: rotaie | titolo: Il turno si difende
+@battaglia binari -> vinta: pg_riparo | persa: pg_corsa | fuga: pg_corsa | sbarra: pg_riparo | appello: pg_richiamo
+
+=+ pg_stridio
+? [bivio] [se pg_morti!=fermi] Li aspettiamo con le armi in mano. -> pg_rincorsa
+
+== pg_rincorsa | luogo: rotaie | titolo: Il richiamo della ruota
+@battaglia binari -> vinta: pg_ripresa | persa: pg_ripresa | fuga: pg_ripresa | sbarra: pg_ripresa | appello: pg_richiamo
+
+== pg_ripresa | luogo: rotaie | titolo: Il richiamo della ruota
+! pg_morti=allarme, pg_via=camino
+-> pg_chiuso
+
+=+ pg_lama
+? [bivio] Combattiamo sul ponte. -> pg_ponte
+
+== pg_ponte | luogo: paratoia | titolo: Una spada molto lunga
+@battaglia pozzo -> vinta: pg_quiete | persa: pg_ritirata | fuga: pg_ritirata | ruota: pg_leva
+
+== pg_ritirata | luogo: paratoia | titolo: Una spada molto lunga
+[se ritirata] -> pg_travi
+-> pg_rinuncia
+
+== pg_quiete | luogo: paratoia | titolo: Una spada molto lunga
+Sulla passerella non si muove più nulla.
+! pg_guardia=caduta
+? [colore] Raggiungo la ruota della paratoia e provo a chiudere il flusso. -> pg_leva
+? [bivio] Scendo ai sostegni di legno per capire dove far cadere la volta senza farla cadere su di noi. -> pg_travi
+? [colore] [se !ritirata] Lascio il lavoro a metà per riprendere fiato. La vasca continuerà a svuotarsi nel fiume. -> pg_rinuncia
+
+// Capitolo 1
+=+ mercato
+? [colore] [se !visto.fe_stoppini] Vado a vedere perché due donne si contendono una lampada accesa dopo l’alba. -> fe_stoppini
+
+== fe_stoppini | luogo: piazza | titolo: L’ultimo a bordo
+Una donna con un canestro di sogliole tiene la mano sopra il vetro della lampada. Tessa Ago le tiene il polso.
+Io: «Se è caldo glielo sollevo io con la manica.»
+Tessa: «Se lo solleva, quella soffia. Le pare che si possa spegnere il lume del Sole del Ritorno con uno ancora in mare?»
+Pescivendola: «Mio marito è sceso alle quattro. Le sogliole chi me le ha portate?»
+Io: «E la barca dove l’ha lasciata?»
+La donna indica la bocca del porto. Oltre le ultime case si vede una vela rammendata con un pezzo di tela a righe.
+Pescivendola: «L’ha presa mio fratello. È andato a ritirare le nasse.»
+Io: «Allora quando torna chi glielo dice che per suo marito ha tenuto acceso il lume tutta la notte e per lui ha risparmiato l’olio?»
+La donna posa il canestro e tira fuori uno stoppino nuovo.
+? [colore] Le reggo il vetro mentre lo cambia e poi torno ai banchi. -> mercato
+? [colore] Cerco la vela a righe fra le case prima di riprendere il giro. -> mercato
+  Tessa: «È dietro la dogana. L’ho cucita io quella toppa. La vedo anche con la nebbia.»
+
+=+ tessa | dopo «Che gli manca il mare»
+Tessa: «Ho spostato il banco di tre passi e già mi mancano due aghi. Se ne trova uno me lo porti qui. A casa mia seguiamo la Parentela Verde. A Fronda bisogna insegnare la strada nuova anche per una cosa piccola così.»
+
+=+ bastiano | dopo «Per due monete avrei»
+Bastiano: «La coppa col dado la lasci lì. Me l’ha portata un vetraio di fuori che prega Tymora prima di scommettere. La vuole sempre davanti quando gioca. Io invece voglio vedere i soldi.»
+
+=+ tea_piazza | in fondo
+Una vecchia tende una scodella alla donna delle brocche. «Tre sorsi per la festa di Nara, Bel e Sima?»
+Tea: «Oggi ho due brocche per ventuno persone. Se domani riesco a portarne tre, la prima la dividete come volete.»
+
+=+ indizi | in fondo
+[se !visto.indizi] Un marinaio del sud strappa due strisce dall’orlo della camicia. «Da noi copriamo gli occhi ai morti prima di affidarli ad Anubi. Mi tiene il filo? A bordo ho un ago per riattaccare l’orlo.»
+? [colore] [se credente & culto=morte] Sostengo la testa del primo annegato mentre il marinaio annoda la benda. -> resta
+? [colore] [se credente & culto=luce] Sposto la vela perché le famiglie possano vedere bene i volti. -> resta
+
+=+ letti | dopo «Tea comincia il giro»
+[se !visto.letti] Un ortolano con la febbre spalanca l’imposta. «Il medico mi ha detto di prendere il sole. Al resto penserà Pelor.»
+[se !visto.letti] Il vicino gli richiude metà dell’imposta. «Da questa parte Mina ha appena preso sonno.»
+
+=+ corridoio | dopo «Sono due pozioni»
+Un portatore delle colline posa un sasso sul muretto del pianerottolo. «Da noi al valico si aggiunge una pietra al mucchio. Così Oreva indica la strada a chi si perde nella nebbia.»
+Tea: «Se ne ha un’altra la metta al bivio di sotto. Ieri sono finiti in tre nella carbonaia.»
+
+=+ cinquanta | dopo «Bastiano si fa avanti»
+[se perdita=no] Al lavatoio il cordaio intinge uno straccio nell’acqua e chiama Bastiano. «Al tempio di Aldera tengo io la fila. Mi accorgo se qualcuno passa due volte. Qui invece hai segnato due volte la mia quota e sono passato una volta sola.»
+[se perdita=no] Bastiano: «Aspetti a strofinare che sotto c’è il cane.»
+
+=+ ospizio_arrivo | dopo «Per le fasciature»
+[se devoto & divinita!=drusco & (culto=guerra | culto=legge)] Tea: «Vedo il segno {dio:di}. Mi tenga in fila quelli che aspettano una benda, per favore.»
+[se devoto & divinita!=malora & (culto=morte | culto=tenebra)] Tea: «Prima di mandarla al letto d’angolo ho chiesto se quel segno gli faceva paura. Ha detto che gli fa più paura restare solo. Le ho messo una sedia.»
+[se devoto & !(culto=morte | culto=tenebra | culto=guerra | culto=legge)] Tea: «È qui per conto {dio:di}? Allora le affido la cesta delle pezze pulite. L’ultima me la tenga da parte.»
+
+=+ conca_muro | dopo «La luce della lanterna»
+[se devoto & culto=sapere] Io (tra sé): «Il sette cambia a metà colonna. Da lì in poi chi scrive tiene la mano molto più inclinata.»
+[se devoto & culto=mestieri] Io (tra sé): «Qui hanno cambiato gesso. Quello nuovo lascia due righe perché ha una scheggia nel mezzo.»
+
+// Capitolo 2
+=+ sp_mercato
+? [colore] [se !visto.fe_suola] Mi chino a guardare le scarpe allineate sotto il banco dei turni. -> fe_suola
+? [colore] [se credente & culto=fortuna] Faccio girare una moneta sulla carta e guardo verso quale banco rotola. -> resta
+  Bice: «Se va verso il canale la fermi prima della grata.»
+? [colore] [se credente & culto=legge] Controllo sulla lavagna a chi tocca servire per primo. -> resta
+  Bice: «A me. Quello che ha scritto il suo nome sopra il mio non sa che la lavagna la giro io.»
+
+== fe_suola | luogo: banchi | titolo: Due sinistri
+Un corriere ha messo in fila sotto il banco tre paia di sandali, dal più piccolo al più grande. Uno scaricatore ne prende due, li volta e glieli restituisce.
+«Mi servono due sinistri. Il destro ce l’ho ancora buono.»
+Io: «Posso vedere quello che ha consumato?»
+Dalla suola spuntano tre chiodi piegati tutti dalla stessa parte.
+Io: «Ci frena il carrello?»
+«In discesa. Mio fratello tiene il timone con me. Quando arriviamo alla curva mettiamo giù il piede insieme.»
+Io: «E se per una volta frenaste col destro?»
+Lo scaricatore fa cenno di guardare dietro il banco. Suo fratello sta infilando il piede destro in una tinozza d’acqua con una manciata di sale.
+Il corriere sospira. «A Fharlanghn ho promesso un paio di sandali a ogni viaggio. Se comincio a scompagnare le paia, fra un mese qui sotto apro bottega.»
+? [colore] Cerco due sinistri della misura giusta e rimetto in fila i destri. -> sp_mercato
+  Io: «Al ritorno passi di qui. Magari stasera fanno la salita.»
+? [colore] Chiedo al corriere di lasciare anche i destri per chi arriva domani. -> sp_mercato
+  Il corriere li lega per i lacci alla traversa del banco.
+
+=+ sp_colazione | dopo «Nella sala della locanda»
+Un mercante del nord fruga sotto il banco. Bastiano, l’oste, si china a guardare con lui. «Cerco un galleggiante con il nome di Njord. Lo lego alla prima cesta di pesce per ringraziarlo del viaggio. Mia figlia ha imparato ieri a fare il nodo.»
+Bastiano: «Glielo dica che tiene. Ho dovuto tagliare il manico della cesta.»
+
+=+ sp_latte | dopo «I due sfilano»
+Alba: «Il letto mettetelo di traverso. Lì ci vuole una sedia per chi veglia le navi in nome del Sole del Ritorno. Ieri c’era un uomo che ha pregato tutta la notte nella sua lingua. Stamattina aveva ancora la voce per chiedere il cambio.»
+
+=+ sp_ghiaccio | dopo «Ce n’erano sei»
+Una capitana delle isole apre una cesta. «Il primo pesce lo tengo sul ghiaccio per offrirlo a Poseidone.»
+Bice: «Prenda quello sotto. Quello sopra se lo butta in mare torna al banco da solo.»
+
+=+ sp_occhi | dopo «L’uomo si alza»
+Uno degli spettatori si sfila un asso dal polsino. «Da quando ho smesso di barare faccio un regalo a Olidammara ogni volta che scopro un trucco. Stavolta gli devo un mazzo intero.» Il ragazzo fa cenno a {nome} di avvicinarsi.
+
+=+ sp_voto | dopo «Ti porto fuori la saliera»
+Una scaricatrice delle isole alza le mani aperte sopra i secchi. «Giuro su Zeus che conto ogni chiodo una volta sola. E se qualcuno vuole che giuri anche la Murena, glielo chiede lui.»
+
+=+ sp_partenza | dopo «Alla porta di terra»
+Una ricamatrice venuta da lontano disfa una croce di giunchi per legare la cesta delle bende.
+Tea: «Aspetti. So che per Brigid ne intrecciate una ogni anno. Le do una cinghia e lei mi insegna a rifarla.»
+
+=+ sp_accessi | dopo «Sotto il pontile l’acqua»
+[se devoto & (culto=viaggio | culto=natura)] Io (tra sé): «Prima di lasciarmi, Bice mi ha indicato dove mettere i piedi sotto il pontile. Dice che gliel’ha insegnato uno che portava il mio stesso segno.»
+[se devoto & culto=tenebra & al_molo=tessa] Io (tra sé): «Appena ha visto il mio segno, Bice ha chiamato Tessa. Voleva che sapesse con chi scendeva a Sottoporto.»
+[se devoto & culto=tenebra & al_molo=figli] Io (tra sé): «Appena ha visto il mio segno, Bice ha chiamato i figli di Tessa. Voleva che sapessero con chi scendeva a Sottoporto.»
+? [eco] [se devoto & (culto=viaggio | culto=natura | (culto=tenebra & visto.sp_firma))] Seguo le impronte di Bice sui pali asciutti fino alla grata. -> sp_grata {sp_marea=1}
+
+=+ sp_premio | in fondo
+[se devoto & culto=mestieri] Buttafuori: «Quelli al servizio {dio:di} mi chiedono sempre di sentire la molla. Se apre il rotolo, provi sulla serratura del banco.»
+[se devoto & culto=guerra] Buttafuori: «Per chi combatte al servizio {dio:di} conta anche come si sgancia il mantello. Quando apre il pacco, mi dia il cappuccio da tenere e tiri il bottone.»
+
+// Capitolo 3
+=+ pg_paese | dopo «Dino. È capace»
+[se !visto.pg_paese & devoto & (culto=luce | culto=natura)] Livia: «Per devozione {dio:a} ti apro il forno anche a quest’ora. Prendi il lume piccolo se vuoi controllare l’acqua.»
+[se !visto.pg_paese & devoto & (culto=sapere | culto=morte)] Livia: «Se ti occupi dei nomi vieni nel retro. Ti faccio vedere le iniziali sulle gavette. Di quella di mio fratello riconosco anche la botta sul fondo.»
+[se !visto.pg_paese & devoto & divinita!=drusco & divinita!=malora & !(culto=luce | culto=natura | culto=sapere | culto=morte)] Livia: «Ho visto il tuo segno. Ti faccio accompagnare alla pesa da una persona che si fida di chi è al servizio {dio:di}.»
+? [colore] [se !visto.fe_letto] Entro nell’officina dove Livia sta cercando di sollevare una coperta con tutte e due le mani. -> fe_letto
+
+== fe_letto | luogo: paese | titolo: Il letto dell’officina
+Livia solleva un lembo della coperta e dal letto rotola giù una tenaglia. Il fabbro la raccoglie prima che le cada su un piede.
+Io: «Quanta roba c’è lì sotto?»
+«Sette ferri. Quando uno va a lavorare in collina mi lascia qualcosa da aggiustare. Così quando torna sa dove trovarmi.»
+Io: «E per aggiustarli li tiene al caldo?»
+Livia: «Il letto lo tiene caldo per Brando. Dovrebbe dormirci chi si ammala sul lavoro. Chiedigli da quanto tempo dorme sulla panca.»
+Il fabbro scopre il cuscino. Sul manico di ogni ferro è legato un cartellino con un nome.
+«Se li appendo alla parete ci mettono davanti i cappotti e quando entra qualcuno mi tocca spostare tutto per vedere chi manca.»
+? [colore] Gli tengo la scala e gli passo i ferri perché li appenda sopra i cappotti. -> pg_paese
+  Livia rimette a posto il cuscino. Il fabbro si siede sulla panca per togliersi gli stivali.
+? [colore] Gli faccio posto sul davanzale. «Da qui può leggerli anche chi passa fuori.» -> pg_paese
+  Il fabbro gira i cartellini verso la strada e stende la coperta sul letto vuoto.
+
+=+ pg_olio | dopo «Non serve che la metti via»
+Accanto a Livia una stagnina del nord versa l’ultima goccia d’olio nella lampada piccola. «Mio padre lega un galleggiante alla barca per chiedere a Njord di riportarlo in porto. Quassù lo lego al lume della finestra. Nel buio dal sentiero si vede prima di casa mia.»
+
+=+ pg_pesa | dopo «Una fila di pesi»
+Un pesatore del sud fa aggiungere ad Ada, la donna alla bilancia, il suo compenso e poi lo cancella. «Oggi ti aiuto gratis. Ma prima di farti lo sconto voglio che Thoth possa leggere il conto giusto.»
+
+=+ pg_tavolo | dopo «Questa non è finita»
+[se !visto.pg_tavolo] Ugo sfila dal martello un cordoncino. «Mio padre lo legava al manico per chiedere a Moradin che il ferro non si staccasse. Stasera lo metto intorno alle carte. Devono arrivare in paese tutte insieme.»
+
+=+ pg_riposo | dopo «I minatori si mettono»
+Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto un cappio al filo bianco perché bastasse tirare un capo solo per scioglierlo. Io credevo che toccasse a noi scioglierlo.»
+
+=+ pg_ritorno | in fondo
+[se pietra=crollata] Il carrettiere disegna col dito il giro nuovo sulla carta. «Per noi della Parentela Verde la strada bisogna insegnarla anche allo spirito del sentiero. Se no quello domani mi riporta davanti alla frana.»
+[se pietra!=crollata] Il carrettiere stende la carta sul timone. «Noi della Parentela Verde gli facciamo vedere dove andiamo. Speriamo che col vento riesca a leggerla almeno lui.»
+
+=+ pg_baule
+? [colore] [se credente & culto=mestieri] Chiedo a Ugo di mostrarmi il marchio dell’officina. -> resta
+  Ugo: «Qui sotto, dove il pollice lo consuma. Se la riporti fra dieci anni vedo subito quanto l’hai usata.»
+? [colore] [se credente & culto=guerra] Provo il peso di ogni arma senza sfilarla dal baule. -> resta
+  Ugo: «Col martello attento al polso. Il manico è corto e la testa pesa quanto quella del mio.»
+
+// Richiami. Il messaggio per la miniera e quello per il porto viaggiano separati.
+
+=+ segreto_vicenda | dopo «Di ieri sera»
+[se protagonista=fede_buona] Io (tra sé): «A Vela Bassa mi hanno affidato il viaggio di due convalescenti. Lino e sua moglie hanno di nuovo la febbre. Cerco chi ha scritto il biglietto che mi aspettava sul molo.»
+[se protagonista=fede_neutra] Io (tra sé): «Devo mostrare tre ritratti di cera alle famiglie di Brel. Spero che qualcuno riconosca almeno uno dei morti di Calcoporto.»
+[se protagonista=fede_malvagia] Io (tra sé): «Alla Triglia un bicchiere vuoto ha ripetuto l’offerta di una donna per un magazzino. Devo scoprire se succede anche qui prima di rimborsare l’oste.»
+
+=+ mercato | in fondo
+[se protagonista=fede_buona & incarico_fede=barca & !visto.mercato] Io (tra sé): «Prima di mezzogiorno devo tornare da Rina. Da qui vedo ancora l’albero del traghetto.»
+[se protagonista=fede_buona & incarico_fede=brande & !visto.mercato] Io (tra sé): «Ho lasciato le brande al coperto. Se piove di traverso mi tocca correre giù al molo.»
+[se protagonista=fede_neutra & incarico_fede=coperto & !visto.mercato] Io (tra sé): «Tengo il panno sulla faccia che somiglia a Elio. Già due persone mi hanno chiesto di sollevarlo.»
+[se protagonista=fede_neutra & incarico_fede=confronto & !visto.mercato] Io (tra sé): «Vicino al suo ritratto Elio ha cominciato a farsi dare del lei anche dagli amici.»
+[se protagonista=fede_malvagia & incarico_fede=restituito & !visto.mercato] Io (tra sé): «Ho promesso a Nuto una seconda prova gratis. Da Bastiano vorrei provare con un bicchiere pulito.»
+[se protagonista=fede_malvagia & incarico_fede=annotato & !visto.mercato] Io (tra sé): «Ho due cifre nella fodera del taccuino. Prima di venderle voglio sapere quante persone le hanno sentite.»
+
+=+ rintocco | dopo «Al banco dell’oste»
+[se protagonista=fede_buona] Io (tra sé): «Con questo fracasso dal molo crederanno che li chiami per partire.»
+[se protagonista=fede_neutra] Io (tra sé): «Mi si è rovesciata la cassetta. Per fortuna Elio ha legato bene il manico.»
+[se protagonista=fede_malvagia] Io (tra sé): «Alla Triglia per sentirlo così forte avrebbero dovuto suonare dentro il bicchiere.»
+
+=+ indizi | dopo «Sotto la vela gli annegati»
+[se protagonista=fede_buona & !visto.indizi] Io (tra sé): «Se devo far posto a un ferito, come lo spiego a Lino? Gli ho promesso che il posto era suo.»
+[se protagonista=fede_neutra & !visto.indizi] Io (tra sé): «Di questi due prendo le misure adesso. Se aspetto domani non avrò più lo stesso profilo.»
+[se protagonista=fede_malvagia & !visto.indizi] Io (tra sé): «Avrei giurato che le voci venissero dal vetro. Qui vicino non c’è un bicchiere intero.»
+
+=+ corridoio | in fondo
+[se protagonista=fede_buona & incarico_fede=barca] Io (tra sé): «Ho mandato a dire a Rina che può partire senza di noi. Le devo una giornata di lavoro.»
+[se protagonista=fede_buona & incarico_fede=brande] Io (tra sé): «Ho fatto portare le due brande all’ingresso. Per portarle dentro mi serve qualcuno che tenga aperta la porta.»
+[se protagonista=fede_neutra] Io (tra sé): «Ho paura che un giorno una madre riconosca nella mia cera un figlio che sta benissimo da un’altra parte.»
+[se protagonista=fede_malvagia] Io (tra sé): «Se dico a chi affitta le nostre sale che anche noi ascoltiamo dietro la parete, a Cava Muta mi tolgono il lavoro.»
+
+? [svolta] [se protagonista=fede_buona & confidente=nessuno] «Prima di scendere vorrei raccontarvi una cosa sul viaggio dei malati.» -> confessione
+? [svolta] [se protagonista=fede_neutra & confidente=nessuno] «Ho una faccia di cera nella sacca. Vorrei parlarne con qualcuno.» -> confessione
+? [svolta] [se protagonista=fede_malvagia & confidente=nessuno] «Vorrei dire a qualcuno come ci guadagniamo da vivere a Cava Muta.» -> confessione
+
+=+ confessione_dopo | dopo «Una volta ho lasciato Lupo»
+[se protagonista=fede_buona] Io: «Ogni volta che il traghetto aspetta un malato, qualcuno perde la giornata. So quanto costa perché mio padre una volta è rimasto sul molo col pesce fino a sera. Quando torno a spiegare agli altri che devono aspettare penso sempre a lui.»
+[se protagonista=fede_neutra] Io: «Ho visto un uomo guardare il proprio ritratto fra quelli dei morti. Finora quando una famiglia riconosceva una faccia mi bastava. Quante volte avrò detto a qualcuno di smettere di aspettare per un naso che somigliava a quello giusto?»
+[se protagonista=fede_malvagia] Io: «I capitani ci pagano perché nessuno senta quanto offrono per un carico. Poi veniamo pagati una seconda volta per dirlo agli altri capitani. Se un bicchiere può farlo gratis, la casa chiude. E io dove vado?»
+
+=+ conca_tua | dopo «Un’increspatura»
+[se protagonista=fede_buona] Io (tra sé): «Vedo il fondo della padella di Lino. Da sotto la tela si vede Rina che prova a leggere il foglio a rovescio.»
+[se protagonista=fede_neutra] Io (tra sé): «È la faccia di Elio vista da dentro la cera. Muove il naso e aspetta che lo muova anch’io.»
+[se protagonista=fede_malvagia] Io (tra sé): «Vedo la croce sul tovagliolo dal fondo del bicchiere. Nuto appoggia il cucchiaio e tutto il tavolo trema.»
+
+=+ ultima_sera | dopo «Mi ha restituito il dado»
+[se protagonista=fede_buona & incarico_fede=barca] Io (tra sé): «Rina ha lasciato i due cappelli da Bastiano. Dentro quello di Lino c’è il conto del viaggio perso.»
+[se protagonista=fede_buona & incarico_fede=brande] Io (tra sé): «Sulle brande all’ingresso hanno riposato in sei, a turno. Lino mi ha fatto sapere che rivuole il cappello.»
+[se protagonista=fede_neutra & incarico_fede=coperto] Io (tra sé): «Elio mi ha riportato il panno lavato. Sua moglie ha riconosciuto la cucitura di Calcoporto, ma sul viso non si è pronunciata.»
+[se protagonista=fede_neutra & incarico_fede=confronto] Io (tra sé): «La moglie di Elio ha indicato subito il marito. Dice che da quando lo conosce non è mai stato zitto quanto quello di cera.»
+[se protagonista=fede_malvagia & incarico_fede=restituito] Io (tra sé): «Nuto ha offerto sedici e sua sorella ha vinto. Adesso lui mi chiede come si fa a farsi invitare all’inaugurazione.»
+[se protagonista=fede_malvagia & incarico_fede=annotato] Io (tra sé): «L’asta è finita prima che trovassi un compratore. Ho ancora le due cifre e un nome da dare a chi vuole affittare il magazzino.»
+
+=+ sp_colazione | dopo «I letti per adesso»
+[se protagonista=fede_buona] Io: «Tea, se oggi Lino e sua moglie si alzano, per favore li faccia bere dalla brocca della cisterna anche mentre aspettano il traghetto.»
+[se protagonista=fede_neutra] Io: «Tea, se le arrivano due descrizioni dello stesso morto, me le tenga separate. Vorrei leggerle senza sapere chi le ha portate.»
+[se protagonista=fede_malvagia] Io: «Bastiano, se sente parlare un bicchiere lo copra col piattino. Voglio sapere se si sente anche da sotto.»
+
+=+ sp_ghiaccio | dopo «Mentre quello scemo»
+[se protagonista=fede_buona & incarico_fede=barca] Io: «Bice, mi bastano due posti all’ombra per quando tornano a prendere i malati.»
+[se protagonista=fede_buona & incarico_fede=brande] Io: «Bice, mi tieni libero il tratto di molo dove devo riportare le brande?»
+
+=+ sp_mercato | dopo «Sul lato asciutto»
+[se protagonista=fede_malvagia & !visto.sp_mercato] Io (tra sé): «Se è vero che un guscio porta la voce fino all’altro banco, posso provare a mettere un bicchiere vuoto fra i due e vedere che cosa arriva prima.»
+
+=+ sp_voto | dopo «La Murena guarda»
+[se protagonista=fede_neutra] Io (tra sé): «Basta che il primo apra bocca e gli altri gli vanno dietro. Dei testimoni che hanno visto gli annegati, solo due mi hanno dato lo stesso nome. Voglio sapere se hanno parlato fra loro prima di venire da me.»
+
+=+ sp_partenza | dopo «Tessa passa con la lanterna»
+[se protagonista=fede_buona] Io (tra sé): «Bice mi ha fatto riservare due posti al coperto sul molo. Ho chiesto a Tea di far partire i miei passeggeri solo quando riescono a scendere fin lì senza fermarsi.»
+[se protagonista=fede_neutra] Io (tra sé): «Tea mi ha portato le due descrizioni. Uno ricorda un fratello mancino, l’altro un padre che aveva perso la mano sinistra. Su entrambe le tavolette ho disegnato due mani intere.»
+[se protagonista=fede_malvagia] Io (tra sé): «Ho provato al banco delle conchiglie. Il guscio parlava e il bicchiere accanto era muto. Devo avvertire Nuto che un solo mattino di silenzio non basta.»
+
+=+ pg_paese | dopo «Dino. È capace»
+[se protagonista=fede_buona & !visto.pg_paese] Io (tra sé): «Se a Brel devo aspettare ancora, posso chiedere a Livia come tiene al fresco l’acqua per il viaggio.»
+[se protagonista=fede_neutra & !visto.pg_paese] Io (tra sé): «Quando torneranno quelli del turno, voglio vedere se li riconosco dalle descrizioni delle famiglie.»
+[se protagonista=fede_malvagia & !visto.pg_paese] Io (tra sé): «Vorrei sapere se da quelle case si sente parlare chi lavora sotto terra.»
+
+=+ pg_tavolo | dopo «Nell’ufficio del sorvegliante»
+[se protagonista=fede_buona & !visto.pg_tavolo] Io (tra sé): «Berto mi ricorda Lino quando dice che ce la fa a camminare. Prima di credergli voglio vederlo arrivare alla porta.»
+[se protagonista=fede_neutra & !visto.pg_tavolo] Io (tra sé): «Qui basta scambiarsi il casco per portare il numero di un altro. A Calcoporto ne ho tre incisi sul retro della cera.»
+[se protagonista=fede_malvagia & !visto.pg_tavolo] Io (tra sé): «Quassù metto il bicchiere contro la parete e sento solo chi sta nella stanza. Nella vena avrei risposto a una persona che non c’era.»
+
+=+ pg_ritorno | dopo «Livia si avvia»
+[se protagonista=fede_buona] Io (tra sé): «Mando a Tea la notizia che abbiamo fermato lo scarico. Per il viaggio di Lino le raccomando ancora l’acqua della cisterna.»
+[se protagonista=fede_neutra] Io (tra sé): «Sulla copia per Calcoporto ho lasciato i numeri dei caschi e cancellato i nomi che ne avevo ricavato. Chiederò alle famiglie un secondo segno.»
+[se protagonista=fede_malvagia] Io (tra sé): «Sul foglio per la maestra scrivo dove ho sentito parlare il sale. Se mi chiede di chi fosse la voce, quella parte la tengo per me.»
+
+=+ pg_campo | dopo «Per stanotte mi tengo»
+[se protagonista=fede_buona & incarico_fede=barca] Io (tra sé): «Rina mi ha fatto arrivare un involto a Velhaven. Lino e sua moglie sono tornati a Vela Bassa. Stavolta hanno fatto frittelle per tutta la barca. Le mie sono ancora buone.»
+[se protagonista=fede_buona & incarico_fede=brande] Io (tra sé): «Rina scrive che Lino e sua moglie sono tornati a Vela Bassa. Le brande le hanno lasciate al molo per chi aspetta. Mi hanno mandato le frittelle nella padella, con preghiera di renderla.»
+[se protagonista=fede_neutra & incarico_fede=coperto] Io (tra sé): «Chiudo il rapporto per Calcoporto. Il viso che somiglia a Elio resta coperto e senza nome. Allego le misure e i disegni dei bottoni. D’ora in poi prenderò anche le impronte delle mani.»
+[se protagonista=fede_neutra & incarico_fede=confronto] Io (tra sé): «Chiudo il rapporto per Calcoporto. In piazza hanno riconosciuto Elio in dodici e ognuno per un motivo diverso. L’altro uomo resta senza nome. Alla prossima visita porto anche i disegni delle mani.»
+[se protagonista=fede_malvagia & incarico_fede=restituito] Io (tra sé): «Scrivo a Nuto che gli abbuoniamo la seconda prova. Gli chiedo di provare la sala ogni mattina prima di affittarla e cancello dalla garanzia la parola “assoluto”. Sua sorella gli ha dato in affitto metà magazzino.»
+[se protagonista=fede_malvagia & incarico_fede=annotato] Io (tra sé): «Nella relazione per Cava Muta segno che a Brel il silenzio si garantisce solo dopo una prova a sala vuota. Tengo per me il nome della nuova proprietaria. So già a chi offrire la metà asciutta del magazzino.»
+
+
+=+ letti
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=letti}
+
+=+ ultima_sera
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=ultima_sera}
+
+=+ sp_colazione
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=sp_colazione}
+
+=+ sp_mercato
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=sp_mercato}
+
+=+ sp_partenza
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=sp_partenza}
+
+=+ pg_paese
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=pg_paese}
+
+=+ pg_voto
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=pg_voto}
+
+=+ pg_ritorno
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=pg_ritorno}
+
+=+ pg_campo
+? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Prima di congedare i carri chiedo di finire qui il mio servizio. Ho ancora tutta la notte. -> ira_appello {ira_dove=pg_campo}
+
+== ira_appello | luogo: fe_carro | titolo: Chi risponde di me
+[se ira_esito_fede=no & fede=ammonito] ! ira_passo=0
+[se ira_esito_fede=no & fede=ammonito] ! ira_errori=0
+[se ira_esito_fede=grazia] ! fede grazia
+[se ira_esito_fede=pelor] ! nuovo dio pelor
+[se ira_esito_fede=nerull] ! nuovo dio nerull
+[se ira_esito_fede=fharlanghn] ! nuovo dio fharlanghn
+[se ira_esito_fede=hextor] ! nuovo dio hextor
+! ira_esito_fede=no
+[se ira_segno=1 & fede=grazia] Io (tra sé): «Quando chiudo la mano sento ancora il bordo della vecchia insegna sul palmo.»
+[se fede=ammonito & culto=luce] Io (tra sé): «La lampada si riflette sulla fibbia e sulla tazza. Sul mio simbolo non vedo più la fiamma.»
+[se fede=ammonito & culto=guerra] Io (tra sé): «La fibbia batte due volte contro il petto anche se resto immobile.»
+[se fede=ammonito & culto=legge] Io (tra sé): «Sul bordo del simbolo è rimasta l’impronta rovesciata di un sigillo.»
+[se fede=ammonito & culto=natura] Io (tra sé): «Una goccia d’acqua dolce ha lasciato un cerchio di sale sul metallo.»
+[se fede=ammonito & culto=viaggio] Io (tra sé): «Ogni volta che raddrizzo il laccio il simbolo torna a puntare verso la strada che ho appena fatto.»
+[se fede=ammonito & culto=sapere] Io (tra sé): «Ho pulito le incisioni e si sono di nuovo riempite di gesso.»
+[se fede=ammonito & culto=fortuna] Io (tra sé): «Ho appoggiato il simbolo di taglio sulla panca. È ancora in equilibrio.»
+[se fede=ammonito & culto=mestieri] Io (tra sé): «Ogni volta che lo tocco mi resta sul pollice una striscia di limatura.»
+[se fede=ammonito & culto=morte] Io (tra sé): «Il mio simbolo ha preso il freddo della pietra bagnata. Non riesco a scaldarlo fra le mani.»
+[se fede=ammonito & culto=tenebra] Io (tra sé): «Ho sollevato il simbolo. La sua ombra è rimasta sulla camicia.»
+[se ira_dove=letti | ira_dove=ultima_sera] Tea: «Al lavatoio trovi chi porta i panni e chi fa il giro dei malati. Se hai un conto da chiudere, qui sanno da chi mandarti.»
+[se ira_dove=sp_colazione | ira_dove=sp_partenza] Tea: «Ho fermato il carro dei cambi. Prima di partire ritirano le ricevute per il porto e le case di collina.»
+[se ira_dove=sp_mercato] Bice: «Il carro parte quando hanno finito di contare le ore. Se vuoi parlare con chi garantisce per il turno, ti tengo il posto.»
+[se ira_dove=pg_paese | ira_dove=pg_voto | ira_dove=pg_ritorno] Livia: «Il carro che porta il pane va anche a Brel. Se devi rendere qualcosa a qualcuno, ti presento chi fa le consegne.»
+[se ira_dove=pg_campo] Sotto la tettoia di Velhaven il capo dei carri apre la cassetta degli incarichi. «C’è tempo fino al cambio. Se dobbiamo tornare indietro ti accompagno io. Gli altri ci aspettano qui.»
+[se fede=ammonito & ira_fatto=rammendo] Io (tra sé): «Ho preso la moneta che il cliente doveva a Tessa per l’orlo della giacca.»
+[se fede=ammonito & ira_fatto=ago] Io (tra sé): «Ho spezzato l’ago di Tessa per farmi fare un rammendo gratis.»
+[se fede=ammonito & ira_fatto=vetro] Io (tra sé): «Ho spinto i bicchieri di Bastiano giù dal banco per sentirli andare in pezzi.»
+[se fede=ammonito & ira_fatto=tea] Io (tra sé): «Ho chiesto a Tea di curarmi gratis per tacere dell’acqua del fiume.»
+[se fede=ammonito & ira_fatto=nina] Io (tra sé): «Ho preso una moneta per nascondere a Nina che insieme al pane vendevano il suo voto.»
+[se fede=ammonito & ira_fatto=cintura] Io (tra sé): «Ho fatto pagare al capo della banda la libertà con la sua cintura.»
+[se fede=ammonito & ira_fatto=pugno] Io (tra sé): «Ho dato un pugno a Baffo quando aveva già posato la spada.»
+[se fede=ammonito & ira_fatto=guscio] Io (tra sé): «Ho spezzato gli aghi della moglie del ricettatore per costringerlo a darmi un nome.»
+[se fede=ammonito & ira_fatto=tazza] Io (tra sé): «Ho sporcato l’acqua di Livia con la fuliggine per venderle un filtro.»
+[se fede=ammonito & ira_fatto=mulo] Io (tra sé): «Ho rimesso il basto al mulo pur avendo visto il solco sulla spalla.»
+[se fede=ammonito & ira_fatto=anticipo] Io (tra sé): «Ho preso una moneta dall’anticipo che Darun aveva lasciato a sua sorella.»
+[se fede=ammonito & ira_fatto=baule] Io (tra sé): «Ho spinto Ugo contro il baule e rotto il fermo per prendermi due armi.»
+[se fede=ammonito & ira_fatto=quietanza] Io (tra sé): «Ho cercato di cambiare di nascosto il nome di chi doveva pagare la cassa di sale.»
+[se fede=ammonito & ira_fatto=stima] Io (tra sé): «Ho mostrato al ricettatore il bronzo di un annegato per farmi fare un prezzo.»
+[se fede=ammonito & ira_fatto=bronzi] Io (tra sé): «Ho venduto le due monete che gli annegati portavano al collo.»
+[se fede=ammonito & ira_fatto=compleanno] Io (tra sé): «Ho aggiunto la mia data di nascita alle date sul muro della conca.»
+[se fede=ammonito & ira_fatto=colonna] Io (tra sé): «Ho cancellato una colonna di date senza lasciarne copia.»
+[se fede=ammonito & ira_fatto=porta] Io (tra sé): «Ho lasciato aperta la porta della conca perché si accorgessero del nostro passaggio.»
+[se fede=ammonito & ira_fatto=smorfia] Io (tra sé): «Ho finto di restarci male prima di scoprire la carta per suggerire a Ghigo la mia mano.»
+[se fede=ammonito & ira_fatto=banditi] Io (tra sé): «Ho offerto ai banditi di dire alla pattuglia che la strada era libera.»
+[se fede=ammonito & ira_fatto=parola] Io (tra sé): «Ho detto a Bastiano che il venditore di spugne mi mandava a controllare la parola d’ordine.»
+[se fede=ammonito & ira_fatto=drago] Io (tra sé): «Ho svegliato il drago fingendo di aver sbagliato il conto per far vincere Ghigo.»
+[se fede=ammonito & ira_fatto=cucchiaio] Io (tra sé): «Ho lasciato che Ghigo vedesse la secca nel riflesso del cucchiaio.»
+[se fede=ammonito & ira_fatto=murena] Io (tra sé): «Ho raccontato a Ghigo che la Murena mi aveva chiesto di perdere apposta.»
+[se fede=ammonito & ira_fatto=ivo] Io (tra sé): «Ho approfittato del braccio incastrato di Ivo per portare il suo registro alla Murena.»
+[se fede=ammonito & ira_fatto=catena] Io (tra sé): «Ho preso la catena del cartello lasciando senza indicazioni chi doveva tornare in paese.»
+[se fede=ammonito & ira_fatto=piccone] Io (tra sé): «Ho attaccato il minatore che mi offriva il piccone per chiedermi il cambio.»
+[se fede=ammonito & ira_fatto=paghe] Io (tra sé): «Ho riscosso le ottanta monete che spettavano ai sette minatori.»
+[se fede=ammonito & ira_fatto=no & ira_segno=1] Io (tra sé): «Ho preso il nuovo impegno. Il garante aspetta che faccia il primo turno con lui.»
+[se fede=ammonito & classe=paladino] Io (tra sé): «Finché non rimedio non potrò incanalare il potere {dio:di}.»
+[se fede=ammonito & classe!=paladino] Io (tra sé): «Per ora la mia preghiera arriva debole. Tornerà piena quando avrò fatto quello che devo.»
+[se fede=disgrazia] Il capo dei carri osserva il simbolo spento. «Con quello al collo prima bastava la tua parola. Se vuoi tornare in grazia mi occorre la ricevuta di chi ha subito il danno. Se cerchi un altro dio ti presento i garanti.»
+[se fede=rinuncia] Io (tra sé): «La cicatrice sul palmo è ancora lì. Posso usare i trucchetti. Per gli altri incantesimi dovrò aspettare il voto.»
+? [bivio] [se fede=ammonito] Restituisco subito quanto devo, anche se occorre tutta la mia borsa, e faccio il turno di chi ha subito il torto. Rinuncio al prossimo riposo lungo. -> ira_riparo {ira_sonno=1}
+? [bivio] [se fede=disgrazia & ira_passo=0] Mi impegno a restituire subito quanto devo, anche se occorre tutta la mia borsa. Per la differenza lavorerò. -> ira_riparo
+? [bivio] [se fede=disgrazia & ira_passo=1] Mostro la ricevuta e scelgo a cosa rinunciare. -> ira_riparo
+? [bivio] [se fede=disgrazia & ira_passo=2] Riprendo il rito davanti al testimone. -> ira_rito
+? [svolta] [se fede=disgrazia] Prima di rinunciare {dio:a} voglio conoscere chi può garantire per me. -> ira_garanti
+? [bivio] [se fede=rinuncia & ira_passo=1] Raggiungo chi mi deve dare il cambio. -> ira_cambio
+? [bivio] [se fede=rinuncia & ira_passo=2] Mi presento per la prova del nuovo culto. -> ira_prova
+? [bivio] [se fede=rinuncia & ira_passo=3] Sono qui per pronunciare il voto. -> ira_esito
+? [colore] [se ira_dove=letti] Per ora torno alle mie cose. -> letti
+? [colore] [se ira_dove=ultima_sera] Per ora torno alle mie cose. -> ultima_sera
+? [colore] [se ira_dove=sp_colazione] Per ora torno alle mie cose. -> sp_colazione
+? [colore] [se ira_dove=sp_mercato] Per ora torno alle mie cose. -> sp_mercato
+? [colore] [se ira_dove=sp_partenza] Per ora torno alle mie cose. -> sp_partenza
+? [colore] [se ira_dove=pg_paese] Per ora torno alle mie cose. -> pg_paese
+? [colore] [se ira_dove=pg_voto] Per ora torno alle mie cose. -> pg_voto
+? [colore] [se ira_dove=pg_ritorno] Per ora torno alle mie cose. -> pg_ritorno
+? [colore] [se ira_dove=pg_campo] Per ora torno alle mie cose. -> pg_campo
+
+== ira_riparo | luogo: fe_carro | titolo: La ricevuta
+[se ira_passo=0 & ira_fatto=paghe & paghe=tenute & monete<80] ! monete=0
+[se ira_passo=0 & ira_fatto=paghe & paghe=tenute & monete>=80] ! monete-80
+[se ira_passo=0 & ira_fatto=paghe & paghe=tenute] ! paghe=rese
+[se ira_passo=0 & (ira_fatto=anticipo | ira_fatto=rammendo | ira_fatto=nina) & monete>=1] ! monete-1
+[se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete<30] ! monete=0
+[se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete>=30] ! monete-30
+[se ira_passo=0 & ira_fatto=bronzi & (moneta_chi=vendute | moneta_chi=io)] ! moneta_chi=morti
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio!=morta] Io: «Il cordaio si occupa del conto. Io vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
+[se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio=morta] Io: «Vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
+[se ira_passo=0 & ira_fatto=ago & sorte.tessa=morta] Io: «Vado con i figli di Tessa a scegliere un ago della misura giusta e tengo loro la rete finché recuperano il lavoro che ho fatto perdere alla madre.»
+[se ira_passo=0 & ira_fatto=vetro] Io: «A Bastiano serve qualcuno che vada dal vetraio. Ritiro io i bicchieri del suo ordine e gli pulisco il banco, fin dentro le fessure dove sono finite le schegge.»
+[se ira_passo=0 & ira_fatto=tea] Io: «Ritiro la richiesta davanti a Tea e a Giusto. Poi faccio con lei il giro dei dodici malati e porto su dalla cisterna tutta l’acqua che serve.»
+[se ira_passo=0 & ira_fatto=nina] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=cintura] Io: «Rimando a Baffo la cintura col primo carro per il passo. Alla ragazza della balestra consegno una ricevuta in cui ammetto di avergli imposto il pedaggio.»
+[se ira_passo=0 & ira_fatto=pugno] Io: «Vado alla ronda e faccio mettere a verbale che Baffo si era già arreso. Gli porto le bende e mi offro di fare il suo lavoro fino a quando si rimette.»
+[se ira_passo=0 & ira_fatto=guscio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=tazza] Io: «Lavo la tazza di Livia e ripeto la prova alla pesa davanti ai suoi due testimoni. Mostro dove avevo nascosto la fuliggine e come l’ho fatta cadere nell’acqua.»
+[se ira_passo=0 & ira_fatto=mulo] Io: «Porto io il carico del carrettiere. Poi aiuto il garzone a imbottire la cinghia e sposto la mangiatoia dove il mulo si ferma a riposare.»
+[se ira_passo=0 & ira_fatto=anticipo] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=baule] Io: «Mi presento ad Ada perché aggiunga la mia deposizione a quella di Ugo. In officina preparo un fermo nuovo e resto a provarlo con la squadra finché si apre una sola custodia alla volta.»
+[se ira_passo=0 & ira_fatto=quietanza] Io: «Chiedo al vettore e al garzone di rileggere con me la quietanza. Dichiaro al mercante quale parola ho cercato di sostituire e preparo una copia fedele per ciascuno.»
+[se ira_passo=0 & ira_fatto=stima] Io: «Ritiro l’offerta al banco delle ostriche. Consegno al becchino il disegno dei due bronzi e gli indico dove cercarli, così le famiglie potranno riconoscerli.»
+[se ira_passo=0 & ira_fatto=bronzi] Io: «Chiedo al becchino di ritirare i due bronzi per la sepoltura. Il banco pretende trenta monete per la coppia. Sul conto faccio segnare soltanto quanto resta da pagare e lavoro per la differenza.»
+[se ira_passo=0 & ira_fatto=compleanno] Io: «Mostro a Tea dove ho aggiunto il mio compleanno. Cancello soltanto le cifre scritte da me e le lascio una copia della colonna corretta.»
+[se ira_passo=0 & ira_fatto=colonna] Io: «Con Tea ricopio le colonne rimaste per chi verrà a consultarle. Al posto delle date perdute lascio uno spazio bianco e firmo una nota che spiega come sono andate perse.»
+[se ira_passo=0 & ira_fatto=porta] Io: «Avverto Tea che chi torna alla conca può seguire le nostre tracce fino all’ospizio. Richiudo la porta e faccio la guardia alle scale mentre lei avverte il turno di notte.»
+[se ira_passo=0 & ira_fatto=smorfia] Io: «Mi siedo davanti a Ghigo e gli mostro quando ho fatto la smorfia per attirare la sua attenzione sulla secca. Gli lascio scegliere chi mescola per la rivincita.»
+[se ira_passo=0 & ira_fatto=banditi] Io: «Indico alla pattuglia il punto in cui i banditi hanno messo il carro di traverso. Torno al bivio e avverto i viandanti finché arriva la guardia.»
+[se ira_passo=0 & ira_fatto=parola] Io: «Riunisco Bastiano e il venditore di spugne e ammetto che la verifica era una mia invenzione. Faccio il giro degli scaricatori per avvisarli del cambio di parola.»
+[se ira_passo=0 & ira_fatto=drago] Io: «Rimetto sul tavolo le carte di quella mano e rifaccio il conto con Ghigo. Gli mostro il vento che avrei potuto giocare e gli offro una partita senza accordi con sua zia.»
+[se ira_passo=0 & ira_fatto=cucchiaio] Io: «Rimetto il cucchiaio al suo posto e faccio sedere Ghigo dalla mia parte. Gli mostro il riflesso, poi sparecchio e gli lascio dare le carte per una mano leale.»
+[se ira_passo=0 & ira_fatto=murena] Io: «Dico alla Murena esattamente che cosa ho raccontato a suo nipote. Ghigo ormai lo sa. Chiedo a entrambi di lasciarmi spiegare la mia parte davanti a chi ha assistito alla partita.»
+[se ira_passo=0 & ira_fatto=ivo] Io: «Accompagno Ivo dalla Murena e le spiego come ho preso il registro. Ricopio con lui i turni che gli servono e gli consegno la copia davanti ai facchini.»
+[se ira_passo=0 & ira_fatto=catena] Io: «Riporto alla squadra una catena per il cartello. Aiuto a fissarlo sull’ultimo tratto percorribile e controllo dalla galleria che si legga anche tornando al buio.»
+[se ira_passo=0 & ira_fatto=piccone] Io: «Porto a Dino il disegno della toppa sul gomito del minatore. Gli chiedo di aiutarmi a trovare la famiglia. Davanti ai suoi racconto che mi aveva teso il manico e che il primo colpo è stato il mio.»
+[se ira_passo=0 & ira_fatto=paghe] Io: «Porto ad Ada le ottanta monete dei sette. Quel che manca lo guadagno scaricando carri. Resto alla pesa con lei finché ogni busta contiene la paga giusta.»
+[se ira_passo=0 & ira_fatto=no] Io: «Chiedo a chi ha subito il torto di stabilire con me come rimediare. Resto a lavorare finché avremo saldato il conto.»
+? [eco] [se ira_passo=0] Rendo il maltolto e lavoro fino al saldo. Chiedo a chi ha subito il torto di firmare soltanto a lavoro finito. -> ira_riparo {ira_passo=1}
+  La ricevuta torna sul carro con la firma in fondo e una riga di traverso sullo spazio rimasto vuoto.
+? [svolta] [se ira_passo=1 & fede=ammonito] Faccio anche il turno promesso. Prima di tornare dai miei controllo che sia arrivato il cambio. -> ira_esito
+? [svolta] [se ira_passo=1 & fede=disgrazia] Oltre al lavoro già fatto cedo il prossimo riposo lungo. Copro due turni e consegno la paga a chi mi ha dato il cambio. -> ira_rito {ira_sonno=1, ira_passo=2}
+? [svolta] [se ira_passo=1 & fede=disgrazia & ha.sp_mantello] Lascio il mantello elfico alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-sp_mantello, ira_passo=2}
+? [svolta] [se ira_passo=1 & fede=disgrazia & ha.sp_arnesi] Lascio gli arnesi da scasso alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-sp_arnesi, ira_passo=2}
+? [svolta] [se ira_passo=1 & fede=disgrazia & ha.pg_arco] Lascio l’arco alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-pg_arco, ira_passo=2}
+? [svolta] [se ira_passo=1 & fede=disgrazia & ha.pg_spada] Lascio la spada alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-pg_spada, ira_passo=2}
+? [svolta] [se ira_passo=1 & fede=disgrazia & ha.pg_martello] Lascio il martello alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-pg_martello, ira_passo=2}
+? [svolta] [se ira_passo=1 & fede=disgrazia & soldi=tenute & monete>=50] [costa 50 monete] Rinuncio alla raccolta della piazza. Porto le cinquanta monete al reparto e passo la sera a montare letti. -> ira_rito {ira_passo=2, soldi=reparto}
+? [colore] [se ira_passo!=0] Ripongo il foglio e torno al carro. -> ira_appello
+
+== ira_rito | luogo: fe_carro | titolo: A mani vuote
+Io: «Poso la ricevuta accanto al simbolo. Ripeto l’impegno preso {dio:davanti a} e dico il nome della persona che ho danneggiato.»
+? [svolta] [se ira_errori=0] [prova religione 13] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
+? [svolta] [se ira_errori=1] [prova religione 12] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
+? [svolta] [se ira_errori=2] [prova religione 11] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
+? [svolta] [se ira_errori>=3] [prova religione 10] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
+? [colore] Torno dai miei. Riprenderò il lavoro alla prossima sosta. -> ira_appello
+
+== ira_garanti | luogo: fe_carro | titolo: Chi offre il cambio
+Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo voto. Sul palmo porterò per sempre il segno {dio:di}. Prima di scegliere voglio ascoltare le condizioni.»
+[se divinita!=pelor] L’ortolano di Pelor mi offre il posto sul carro se assisto un malato fino al cambio.
+[se divinita!=nerull] Il becchino di Nerull ha un feretro da accompagnare. Vuole che il morto arrivi alla fossa con tutto quello che gli appartiene.
+[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mi affida il suo bastone da viaggio.
+[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Mi mostra dove devo aspettare il cambio.
+? [svolta] [se divinita!=pelor] Rinuncio alla vecchia fede. Chiedo a chi serve Pelor di garantire per me. -> ira_turno {ira_guida=pelor, ira_passo=0, ira_errori=0}
+? [svolta] [se divinita!=nerull] Rinuncio alla vecchia fede. Chiedo a chi serve Nerull di garantire per me. -> ira_turno {ira_guida=nerull, ira_passo=0, ira_errori=0}
+? [svolta] [se divinita!=fharlanghn & visto.sp_colazione] Rinuncio alla vecchia fede. Chiedo a chi serve Fharlanghn di garantire per me. -> ira_turno {ira_guida=fharlanghn, ira_passo=0, ira_errori=0}
+? [svolta] [se divinita!=hextor & visto.pg_paese] Rinuncio alla vecchia fede. Chiedo a chi serve Hextor di garantire per me. -> ira_turno {ira_guida=hextor, ira_passo=0, ira_errori=0}
+? [colore] Per ora conservo la mia fede. Torno al carro. -> ira_appello
+
+== ira_turno | luogo: fe_carro | titolo: Il primo tratto
+[se ira_guida!=no] ! rinuncia
+[se ira_guida!=no] ! ira_segno=1
+[se ira_guida!=no] Quando {nome} apre la mano, sul palmo è rimasto il contorno del vecchio simbolo. Il capo dei carri stacca dal registro il foglio del turno e lo consegna a chi ha accettato di fare da garante.
+? [colore] [se ira_guida=no] Chiedo al capo dei carri di verificare a chi è affidato il mio turno. -> ira_appello
+? [bivio] [se ira_guida=pelor] Gli sistemo il cuscino e cammino al suo fianco per sentirlo respirare. -> ira_cambio {ira_passo=1}
+? [bivio] [se ira_guida=nerull] Inventario gli oggetti del morto e veglio accanto alla cassa finché cambia la guardia. -> ira_cambio {ira_passo=1}
+? [bivio] [se ira_guida=fharlanghn] Cammino in coda e segno con la punta del bastone ogni svolta fino alla prima sosta. -> ira_cambio {ira_passo=1}
+? [bivio] [se ira_guida=hextor] Prendo il posto che mi ha assegnato e aspetto che sia lei a dare il segnale di partenza. -> ira_cambio {ira_passo=1}
+
+== ira_cambio | luogo: fe_carro | titolo: Alla sosta
+È passata la prima parte della notte. Sul cassone del carro il capo dei turni sistema uno sgabello per chi ha finito il servizio.
+Io (tra sé): «Se mi siedo adesso mi addormento. Vorrei sapere almeno se posso lasciare il posto.»
+? [bivio] [se ira_guida=pelor] Avverto chi mi dà il cambio che il malato non regge il viaggio da seduto. Gli lascio la mia coperta. -> ira_prova {ira_passo=2}
+? [bivio] [se ira_guida=nerull] Rifiuto il denaro del compratore e controllo con il becchino che i sigilli siano ancora intatti. -> ira_prova {ira_passo=2}
+? [bivio] [se ira_guida=fharlanghn] Rinuncio al posto sul carro per accompagnare a piedi chi ha perso una scarpa. -> ira_prova {ira_passo=2}
+? [bivio] [se ira_guida=hextor] Lascio scendere il mio bagaglio per fare posto ai ferri che la caposquadra vuole sul primo carro. -> ira_prova {ira_passo=2}
+? [colore] Torno dai miei. Riprenderò il lavoro alla prossima sosta. -> ira_appello
+
+== ira_prova | luogo: fe_carro | titolo: Il lavoro più difficile
+Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «Fin qui hai seguito le mie istruzioni. Ora dimmi dove ti servo e il resto fallo tu.»
+? [svolta] [se ira_guida=pelor & ira_errori=0] [prova medicina 16] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=pelor & ira_errori=1] [prova medicina 15] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=pelor & ira_errori=2] [prova medicina 14] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=pelor & ira_errori=3] [prova medicina 13] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=pelor & ira_errori=4] [prova medicina 12] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=pelor & ira_errori=5] [prova medicina 11] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=pelor & ira_errori=6] [prova medicina 10] Preparo una seconda barella per il malato che non regge il viaggio. Tengo al coperto anche chi aspetta sulla prima. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=0] [prova religione 16] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=1] [prova religione 15] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=2] [prova religione 14] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=3] [prova religione 13] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=4] [prova religione 12] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=5] [prova religione 11] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=nerull & ira_errori=6] [prova religione 10] Distinguo i segni funebri dai contrassegni che obbligano il morto al lavoro. Li separo senza cancellare la prova. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=0] [prova sopravvivenza 16] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=1] [prova sopravvivenza 15] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=2] [prova sopravvivenza 14] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=3] [prova sopravvivenza 13] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=4] [prova sopravvivenza 12] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=5] [prova sopravvivenza 11] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=fharlanghn & ira_errori=6] [prova sopravvivenza 10] Torno nella nebbia a cercare i segni della strada e riconduco alla colonna i due carri rimasti indietro. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=0] [prova intimidire 16] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=1] [prova intimidire 15] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=2] [prova intimidire 14] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=3] [prova intimidire 13] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=4] [prova intimidire 12] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=5] [prova intimidire 11] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [svolta] [se ira_guida=hextor & ira_errori=6] [prova intimidire 10] Fermo la lite fra i conducenti e faccio passare per primo il carro dei ferri, anche se il mio carico resterà a terra. -> ira_esito / ira_errore
+? [colore] Torno dai miei. Riprenderò il lavoro alla prossima sosta. -> ira_appello
+
+== ira_errore | luogo: fe_carro | titolo: Un altro giro
+[se ira_errori<6] ! ira_errori+1
+[se fede=disgrazia] Il testimone rimette il foglio nelle mani di {nome}. «Hai saltato un passaggio. Alla prossima veglia te lo mostro prima di cominciare.»
+[se fede=rinuncia] Il garante prende in mano il lavoro e lo porta a termine. «Al prossimo giro lo facciamo più lentamente. Prima però devi dare il cambio alla squadra che ha aspettato per noi.»
+? [bivio] [se fede=disgrazia] Faccio un’altra veglia a piedi e riprovo il rito. Rinuncio al prossimo riposo lungo. -> ira_rito {ira_sonno=1}
+? [bivio] [se fede=rinuncia] Scarico a mano il carro del cambio, rinuncio al prossimo riposo lungo e riprovo con il garante. -> ira_prova {ira_sonno=1}
+? [colore] Faccio il turno supplementare ma rimando la prova alla prossima sosta. -> ira_appello {ira_sonno=1}
+  Il capo dei carri firma il foglio soltanto al rientro della squadra.
+
+== ira_esito | luogo: fe_carro | titolo: Il nome sul foglio
+[se fede=rinuncia] ! ira_passo=3
+[se fede=rinuncia] Il garante posa il nuovo simbolo sopra il foglio del turno. «Se fai voto adesso metto la mia firma accanto alla tua. La prima volta che ti chiameranno al lavoro ci andremo insieme.»
+[se fede!=rinuncia] Il testimone solleva la ricevuta. Sotto il foglio il simbolo ha ripreso luce.
+? [svolta] [se fede!=rinuncia] Riprendo il simbolo e lascio a chi ho risarcito l’originale della ricevuta. -> ira_appello {ira_esito_fede=grazia, ira_passo=0, ira_errori=0, ira_fatto=no}
+? [svolta] [se fede=rinuncia & ira_guida=pelor] Faccio voto a Pelor. «Prendo il prossimo turno senza scegliere chi assistere.» -> ira_appello {ira_esito_fede=pelor, ira_passo=0, ira_errori=0, ira_guida=no, ira_fatto=no}
+  La cicatrice resta visibile sotto il nuovo simbolo. Il garante segna una prima ammonizione accanto alla firma.
+? [svolta] [se fede=rinuncia & ira_guida=nerull] Faccio voto a Nerull. «Giuro che nessun padrone avrà in consegna i morti che mi vengono affidati.» -> ira_appello {ira_esito_fede=nerull, ira_passo=0, ira_errori=0, ira_guida=no, ira_fatto=no}
+  La cicatrice resta visibile sotto il nuovo simbolo. Il garante segna una prima ammonizione accanto alla firma.
+? [svolta] [se fede=rinuncia & ira_guida=fharlanghn] Faccio voto a Fharlanghn. «Mi impegno a riaccompagnare anche chi dovrà tornare indietro.» -> ira_appello {ira_esito_fede=fharlanghn, ira_passo=0, ira_errori=0, ira_guida=no, ira_fatto=no}
+  La cicatrice resta visibile sotto il nuovo simbolo. Il garante segna una prima ammonizione accanto alla firma.
+? [svolta] [se fede=rinuncia & ira_guida=hextor] Faccio voto a Hextor. «Assumo il comando della retroguardia e risponderò alla caposquadra di ogni ordine.» -> ira_appello {ira_esito_fede=hextor, ira_passo=0, ira_errori=0, ira_guida=no, ira_fatto=no}
+  La cicatrice resta visibile sotto il nuovo simbolo. Il garante segna una prima ammonizione accanto alla firma.
+? [colore] [se fede=rinuncia] Conservo il foglio firmato. Deciderò alla prossima sosta. -> ira_appello
+
+
+=+ tessa
+? [eco] [se !fe_rammendo & !fe_ago] [animo male] [colpa mestieri lieve] Faccio segno al cliente che ritira la giacca di pagare me. «L’orlo gliel’ho rifatto io.» -> mercato {fe_rammendo=1, monete+1, ira_fatto=rammendo}
+  Tessa: «E l’ago lo tiene coi denti come me? Stasera le porto il conto.»
+? [svolta] [se !fe_ago & (allineamento=legale_malvagio | allineamento=neutrale_malvagio | allineamento=caotico_malvagio)] [animo male 2] [colpa mestieri grave] Spezzo l’ago grande di Tessa. «Ora mi fa gratis il rammendo o passo a quelli piccoli.» -> mercato {fe_ago=1, ira_fatto=ago}
+  Tessa chiude la cesta e chiama il cordaio. «Tu hai visto. Alla prima paga mi fai avere cinque monete per gli aghi. La barca da me questa gente se la scorda.»
+
+=+ bastiano
+? [eco] [se !fe_banco & !fe_vetro] [animo male] Faccio ballare il banco col ginocchio e chiedo un boccale gratis per fermarlo. -> mercato {fe_banco=1}
+  Bastiano: «Le lascio il fondo della caraffa. Quando ha finito mi libera anche il ginocchio.»
+? [svolta] [se !fe_vetro & allineamento=caotico_malvagio] [animo male 2] [animo caos] [colpa mestieri grave] Per il gusto di sentirli andare in pezzi spingo giù dal banco la fila di bicchieri davanti a me. -> mercato {fe_vetro=1, ira_fatto=vetro}
+  Bastiano sposta il cane dietro il banco. «Fuori. Quando arriva il vetraio gli dice lei dove prendere le dieci monete.»
+
+=+ famiglie
+? [eco] [se ferite>=1 & !fe_conto & sorte.fornaia!=morta & bimbo.fornaia=salvo] [animo male] Chiedo alla fornaia di pagarmi per i viaggi che hanno fatto i vicini a portare i feriti. -> indizi {fe_conto=1}
+  La fornaia si fa ripetere i nomi di chi reggeva le barelle. «Al lavatoio li vedo tutti. Glielo chiedo io quanto le spetta.»
+
+=+ tea_vinta
+? [svolta] [se !fe_tea] [animo male 2] [colpa luce grave] «Se da oggi mi cura gratis, nessuno saprà che cosa ha dato da bere a quei dodici.» -> tea_dopo {fe_tea=1, fiducia_tea-1, ira_fatto=tea}
+  Tea: «Giusto, ha un momento? Mercoledì le ho dato l’acqua del fiume. Ora le spiego perché le porto via la brocca.»
+
+=+ cinquanta | dopo «Qui ho scritto due monete»
+[se fe_conto & perdita=no] La fornaia legge i nomi dei portatori e distribuisce il pane. Arrivata a {nome} ripiega il foglio e chiude la cesta.
+[se fe_vetro] Bastiano: «Ho qui il conto del vetraio. Le dieci monete le prendiamo dalla sua parte, appena riscuote.»
+? [eco] [se !fe_quota & perdita=no] [animo male] Copro col dito la cifra del cordaio e gli faccio versare un’altra moneta nella mia mano. -> resta {fe_quota=1, monete+1}
+  Il cordaio mostra una tacca sul rocchetto. «Questo segno l’ho fatto stamattina davanti a sua moglie, Bastiano. A cena glielo faccio vedere.»
+
+=+ soldi_dopo | in fondo
+[se fe_ago & sorte.tessa!=morta & sorte.cordaio!=morta & bimbo.tessa=salvo & bimbo.cordaio=salvo] Il cordaio presenta a {nome} il conto di Tessa. «Per quello che manca mi basta una giornata al banco.»
+[se fe_ago & sorte.tessa!=morta & (sorte.cordaio=morta | bimbo.cordaio=morto) & bimbo.tessa=salvo] Tessa presenta a {nome} il suo conto. «Per quello che manca mi basta una giornata al banco.»
+[se fe_ago & monete<5 & sorte.tessa!=morta & bimbo.tessa=salvo] ! monete=0
+[se fe_ago & monete>=5 & sorte.tessa!=morta & bimbo.tessa=salvo] ! monete-5
+[se fe_vetro & monete<10] ! monete=0
+[se fe_vetro & monete>=10] ! monete-10
+
+=+ ultima_sera | dopo «Un malato col braccio»
+[se fe_rammendo & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa lascia accanto al piatto di {nome} un pezzo di stoffa con il conto ricamato sopra. «Quello lo riconosce? È il mio punto.»
+[se fe_quota] Bastiano: «Il cordaio ha già dato. La seconda moneta la metta sul tavolo accanto al mio piatto.»
+
+=+ corridoio
+? [eco] [se !fe_turni] [animo caos] Stacco il foglio dei turni. «Stasera decidete voi a coppie chi sveglia chi per bere.» -> resta {fe_turni=1}
+  Tea riscrive i nomi. Al primo letto le chiedono di tenere insieme i due vicini che hanno già regolato la sveglia.
+
+=+ risalita | dopo «Dal dodicesimo letto risponde»
+[se fe_turni] I primi due malati si passano le brocche vuote sopra la testa di Tea. «Prima lui. Io ho bevuto mentre dormiva.»
+
+// Sottoporto
+=+ sp_colazione | dopo «Glielo dica che tiene»
+[se fe_banco] Bastiano spinge un tavolino zoppo verso {nome}. «A lei non metto la zeppa. Sa già come fare.»
+
+=+ sp_ghiaccio
+? [eco] [se !fe_ghiaccio] [animo male] «Se mi dai un soldo non dico a Tea che hai fatto passare il ghiaccio prima dei panni.» -> sp_accessi {fe_ghiaccio=1}
+  Bice stringe il soldo nel pugno. «Mi costa meno mandarle un pesce. Tea lo sa aprire.»
+
+=+ sp_facchini
+? [eco] [se !fe_parte] [animo male] «Per testimoniare mi tengo una moneta ogni dieci che recuperi. Ti sta bene?» -> sp_mercato {fe_parte=1}
+  Bice scrive la cifra accanto al nome di {nome}. «Così quando ti richiamo mi ricordo quanto costi.»
+
+=+ sp_voto | dopo «Uno scaricatore chiede»
+[se fe_parte] Bice chiama a testimoniare un facchino del turno precedente. Prima di dargli posto gli chiede se deve pagare anche lui.
+
+=+ sp_pane
+? [svolta] [se !fe_nina] [animo male 2] [colpa fortuna grave] «Per una moneta vi faccio passare anche il voto. A Nina dirò che avete comprato solo il pane.» -> sp_mercato {fe_nina=1, monete+1, ira_fatto=nina}
+  L’impiegato paga. La donna avvicina la bocca all’orecchio del pesce di rame. «Nina, segnati anche questo nome.»
+
+=+ sp_partenza | dopo «Allora faccio venire Leda»
+[se fe_nina] Tea: «È arrivata una protesta da Panperso. Nina Mestolo rivuole il voto. La moneta, dice, può tenersela chi ha fatto l’affare.»
+[se fe_ghiaccio] Tea: «Il pesce di Bice è arrivato prima dei panni. Per un soldo potevo farle fare anche il bucato?»
+
+=+ sp_resa
+? [eco] [se !fe_cintura] [animo male] [colpa guerra lieve] «Tornate da Corvo. La cintura del capo però me la tengo come pedaggio.» -> sp_premio {fe_cintura=1, sp_banda=libera, ira_fatto=cintura}
+  Baffo si tiene i calzoni con una mano. La ragazza si rimette in spalla la balestra. «Al passo provate a chiedere se vi fanno entrare. Io non ci metto una parola.»
+? [svolta] [se !fe_resa & allineamento=caotico_malvagio] [animo male 2] [animo caos] [colpa guerra grave] Ora che ha posato la spada gli do un pugno per il gusto di farlo. -> sp_premio {fe_resa=1, sp_banda=presa, fiducia_sera-1, ira_fatto=pugno}
+  La ragazza si mette fra i due. «A questo punto preferisco la ronda.»
+  [se presente.sera & protagonista!=sera] Sera: «Anch’io. Venga, la accompagno io dal capitano.»
+
+=+ sp_occhi
+? [eco] [se !fe_carte] [animo caos] Giro il tavolo verso gli spettatori. «La prossima mano la giochiamo tutti a carte scoperte.» -> sp_mercato {fe_carte=1}
+  Ghigo: «Chi punta sul primo che sbaglia?»
+  L’uomo col bicchiere se lo porta al banco più lontano.
+
+=+ sp_ostriche
+? [svolta] [se !fe_guscio & (allineamento=legale_malvagio | allineamento=neutrale_malvagio | allineamento=caotico_malvagio)] [animo male 2] [colpa mestieri grave] «Chi compra il bronzo?» Schiaccio l’ostrica di stoffa di sua moglie e spezzo gli aghi che ci tiene dentro per costringerlo a parlare. -> sp_mercato {fe_guscio=1, ira_fatto=guscio}
+  Ricettatore: «Questa l’aveva cucita lei.»
+  La serranda si abbassa. Una guardia della gilda scrive quindici monete di danni sul foglio dei pagamenti.
+
+=+ sp_premio | dopo «Sessanta monete»
+[se fe_guscio] Buttafuori: «Per la custodia degli aghi ti trattengono quindici monete. Da quello delle ostriche non ci torno nemmeno per conto tuo.»
+[se fe_resa] Buttafuori: «Venti delle sessanta vanno alla ronda per la cauzione. La prossima volta che uno si arrende, fermati.»
+
+// Pietragrigia
+=+ pg_forno
+? [eco] [se !fe_tazza] [animo male] [colpa natura lieve] Sporco di fuliggine l’acqua pulita nella tazza. «Livia, quanto mi dai per un filtro che ti leva tutto quel nero?» -> pg_paese {fe_tazza=1, ira_fatto=tazza}
+  Livia strofina il bordo e vuota la tazza. «Il filtro lo tengo qui. Alla pesa ti faccio vedere come funziona con due testimoni.»
+
+=+ pg_stalla
+? [svolta] [se !fe_mulo] [animo male 2] [colpa natura grave] Anche col solco sulla spalla affitto il mulo al carrettiere e gli rimetto il basto per riscuotere l’anticipo. -> pg_fieno {fe_mulo=1, ira_fatto=mulo}
+  Il garzone sfila il basto. Il carrettiere si riprende l’anticipo dalla mano di {nome}. «Il carico fino alla strada me lo porti tu.»
+
+=+ pg_anticipo
+? [svolta] [se !fe_anticipo] [animo male 2] [colpa morte grave] Apro il pacchetto di Darun e trattengo una moneta per la consegna a sua sorella. -> pg_tavolo {fe_anticipo=1, monete+1, pg_cassa=casa, -pg_anticipo, pg_fiducia-1, ira_fatto=anticipo}
+  Dino riconta le monete e si riprende l’involto. «Lo porto io a Livia. Dammi l’ago che devo rifare la cucitura.»
+
+=+ pg_pesa
+? [eco] [se !fe_tara] [animo caos] Invito Ada a salire sulla bilancia con me e registro come merce anche chi riscuote la tassa. -> resta {fe_tara=1}
+  Ada scende e rimette a zero i pesi. «Adesso sali senza di me, che alla riunione voglio mostrare le due cifre.»
+
+=+ pg_tavolo
+? [eco] [se !fe_cappello] [animo caos] Passo il cappello per eleggere chi parla a nome dei sette senza badare all’anzianità. -> resta {fe_cappello=1}
+  Ugo: «Il cappello era mio. Posso sapere almeno chi ha vinto?»
+  Dino: «Sette voti, sette nomi. Credo che ci tocchi parlare tutti.»
+
+=+ pg_consiglio | dopo «Le chiavi le teniamo noi»
+[se fe_tara] Ada mostra le due pesate. «Quella che fa pagare la tassa pesa meno di chi non la vuole pagare.»
+[se fe_cappello] I sette si mettono in fila per parlare. Ugo controlla che dal cappello siano usciti tutti i biglietti.
+[se fe_anticipo] Dino: «Ada, alla sorella di Darun manca una moneta. Scrivi che l’ho visto io quando è stata presa.»
+
+=+ pg_destinazione
+? [eco] [se !fe_forni] [animo caos] «Livia, invece di chiamare il messo faccio passare la copia da un forno all’altro. Mi presti la prima cesta?» -> pg_ritorno {fe_forni=1, pg_copia=paese}
+  Ada numera le fermate. Livia lega la copia all’esterno della cesta, lontana dal pane caldo.
+
+=+ pg_baule
+? [svolta] [se !fe_baule & (allineamento=legale_malvagio | allineamento=neutrale_malvagio | allineamento=caotico_malvagio)] [animo male 2] [colpa mestieri grave] Spingo Ugo contro il coperchio e spezzo il fermo. «Adesso mi tiri fuori anche la seconda arma.» -> pg_destinazione {fe_baule=1, ira_fatto=baule}
+  Ada abbassa tutte e tre le maniglie. Ugo fa portare via il baule dalla squadra. «Il soccorso l’ho già scritto. Adesso aggiungo quello che hai fatto qui.»
+
+// Le due divinità malvagie di queste terre: Drusco e Malora
+// Capitolo 1
+=+ inizio_fede_malvagia | in fondo
+[se devoto & divinita=drusco] Nuto: «Ho sentito anche a chi ha chiesto il perdono. Se per la prova bisogna dire un nome, la prossima volta usi il mio, per cortesia.»
+[se devoto & divinita=malora] Nuto posa il cucchiaio e tocca il legno dello sportello. «Mi ha fatto prendere un colpo. Qui al porto perfino quando mandiamo qualcuno in malora…»
+[se devoto & divinita=malora] Nuto tocca il legno un’altra volta.
+
+=+ mercato | dopo «Il cordaio tira indietro»
+[se !visto.mercato] Un pescatore offre una cesta di pere a chi gli presta i soldi per una rete nuova. Il cordaio gli indica un tempietto fra due case e abbassa la voce. «Hai provato a chiederla al Padrone?»
+[se !visto.mercato] Il pescatore scuote la testa. «Con quel dio basta dire il suo nome e la preghiera è fatta. Domattina ho la rete e per trent’anni gli devo metà della pesca.»
+
+=+ ospizio_arrivo | dopo «Per le fasciature»
+[se devoto & divinita=drusco] Tea vede l’anello col sigillo al dito di {nome} e rimette nella cesta la benda che stava per porgere. «Se mi dà una mano coi feriti, a chi arriva il conto?»
+[se devoto & divinita=drusco] Io: «A nessuno. Ho promesso al priore di Drusco un turno in corsia. Se mi dice a che ora finisce, mi fermo fino al cambio.»
+[se devoto & divinita=drusco] Tea: «Allora tenga. Cominci da quello col braccio al collo, per favore.»
+[se devoto & divinita=malora] Tea: «Al letto d’angolo c’è un marinaio che è rimasto tre giorni su uno scoglio. Per cortesia, prima di avvicinarsi si metta quella lanterna sotto la camicia. La sedia è pronta.»
+
+// Capitolo 2
+=+ sp_mercato
+? [colore] [se !visto.fe_tela] Guardo perché una donna sta tagliando in due una vela mentre un uomo ne misura l’orlo. -> fe_tela
+
+== fe_tela | luogo: banchi | titolo: Dodici braccia di tela
+Fra due banchi di Sottoporto una donna in stivali da pesca ha steso una vela ancora bagnata. A ogni taglio delle forbici l’uomo col metro deve fare un passo indietro. Al mignolo porta un anello col sigillo.
+Esattore: «Le chiedo un momento di pazienza, signora. Il priore mi aspetta a mezzogiorno con dodici braccia di tela o il loro prezzo in denaro.»
+La donna gli mostra le forbici.
+Figlia: «Le ho detto che può prendersi le sei braccia senza buchi. Mio padre ha comprato la vela, ma sono stata io a ripescarla. Per il lavoro mi tengo il resto.»
+Io: «E suo padre dov’è?»
+La donna smette di tagliare.
+Figlia: «In fondo al mare, con la barca.»
+L’esattore apre il contratto.
+Esattore: «Suo padre ha chiesto una vela nuova prima della partenza. Drusco, il Padrone dei Patti, gliel’ha fatta trovare sull’albero la mattina stessa. Qui sotto c’è scritto che alla sua morte paga lei.»
+Io: «E chi ha aggiunto la riga in fondo?»
+L’esattore porge il foglio a {nome}.
+Esattore: «L’ho aggiunta io. Il padre non si decideva a firmare. Quando gli ho detto che poteva lasciare tutto il debito alla figlia, mi ha chiesto la penna.»
+La donna si rimbocca la manica. Sul polso ha una lanterna rotta con la fiamma verde. Appena l’esattore la vede, lei ci tira sopra il polsino.
+L’esattore ritira il metro.
+Esattore: «Conosco quel segno. Con i suoi lumi sugli scogli la vostra signora ha già mandato a fondo tre barche del Registro.»
+La donna riapre le forbici.
+Figlia: «E voi del Registro venite a riscuotere prima ancora che il mare mi restituisca mio padre. Levi quel metro. Quello che il mare lascia a riva è di chi se lo prende.»
+[se devoto & divinita=drusco] L’esattore riconosce al dito di {nome} un anello uguale al suo e si inchina.
+[se devoto & divinita=drusco] Esattore: «Le dispiace controllare la misura? Se la signora trattiene un palmo di troppo, ce ne deve uno. Se lo trattengo io, il priore me ne fa restituire dieci.»
+[se devoto & divinita=malora] La donna scopre di nuovo il polso e avvicina la fiamma verde a quella di {nome}.
+[se devoto & divinita=malora] Figlia: «Una volta tanto la Madre mi manda qualcuno che sa da che parte si tengono le forbici.»
+? [colore] [animo legge] Tengo ferma la tela finché l’esattore ha misurato le dodici braccia che gli spettano. -> sp_mercato
+  L’esattore taglia la tela e consegna alla donna la ricevuta. Lei gli rende il metro tagliato in quattro.
+? [colore] [animo caos] Butto in testa all’esattore il pezzo coi buchi e faccio segno alla donna di scappare col resto. -> sp_mercato
+  Quando l’esattore si libera, la donna è già sulla scala. Lui ripiega con cura il pezzo coi buchi.
+? [colore] [se devoto & divinita=drusco] «Drusco le concede di pagare in denaro. Quanto ci dà il banco delle vele per la metà buona?» -> sp_mercato
+  Al nome di Drusco il velaio si toglie il berretto. Per le sei braccia senza un buco paga quanto basta a saldare il conto. L’esattore barra il debito. Alla donna restano le corde e abbastanza tela per due fiocchi.
+? [colore] [se devoto & divinita=malora] [animo caos] «Per Malora!» Taglio i legacci del rotolo dei contratti e rovescio i fogli fra i banchi. -> sp_mercato
+  L’esattore si butta in ginocchio a raccogliere i fogli. La donna arrotola la vela e la vende al primo che le offre qualcosa. Con le forbici taglia la firma di suo padre dal contratto caduto ai suoi piedi.
+
+=+ sp_partenza | dopo «Allora faccio venire Leda»
+Un carrettiere si china a raccogliere un ferro di cavallo spezzato. «Ma va’ in malora!» Sputa subito a terra. Dal carro, sua moglie si sporge per toccare la stanga di legno. «Proprio oggi che nostro figlio si imbarca?»
+
+// Capitolo 3
+=+ pg_paese | dopo «Dino. È capace»
+[se !visto.pg_paese & devoto & divinita=drusco] Livia: «Conosco quel segno. Se vai alla pesa ti accompagno, così se qualcuno ti promette qualcosa per conto di mio fratello lo sento anch’io.»
+[se !visto.pg_paese & devoto & divinita=malora] Io: «Anche quassù riconoscete la lanterna di Malora?»
+[se !visto.pg_paese & devoto & divinita=malora] Livia tocca il manico della pala. «Mio padre era di Brel. Per la pesa passa di là, dietro il forno. Ti apro io.»
+
+=+ pg_paga | dopo «Dino apre la bocca»
+Uno dei sette indica ad Ada la guardia accanto alle buste. «È quello che ha portato via il letto a mia madre. Adesso fa la guardia alle nostre paghe?»
+Ada abbassa la voce. «Ha giurato sull’altare del Padrone di eseguire gli ordini del capitano. Stamattina il capitano gli ha detto di tenere d’occhio i soldi.»
+La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’era scritto di prendere anche il materasso. Il guanciale l’ho preso di mia iniziativa e il capitano mi ha tolto un mese di paga.»
+
+// I pantheon nella storia
+// Capitolo 1
+
+=+ prima_di_tea
+? [colore] [se credente & pantheon=terre] «Prima di cominciare il giro, da noi si dice il nome di chi ci dà il cambio. Lei chi aspetta?» -> resta
+  Tea: «Anche qui a Brel. Io dico il mio, così almeno sanno chi chiamare.»
+? [colore] [se credente & pantheon=classico] «Posso fare il saluto che usano i soldati degli scudi rossi al tempio? Basta aprire la mano.» -> resta
+  Tea: «Quello dei guaritori venuti con la fanteria? Provi col vecchio in fondo. A loro rispondeva.»
+? [colore] [se credente & pantheon=reami] «Le reggo una brocca mentre saluto i malati. Per il saluto che si fa nei templi dei Reami mi bastano due dita.» -> resta
+  Tea: «Come i carrettieri dei Reami, allora. Con l’altra tengono le redini. Prenda la più pesante.»
+? [colore] [se credente & pantheon=norrene] «Le tengo il gomito? Da noi si saluta così chi ha le mani occupate.» -> resta
+  Tea: «Mi pareva di riconoscere il saluto dei marinai del nord. Piano, che ieri ci ho preso lo stipite.»
+? [colore] [se credente & pantheon=greche] «Qui si porta ancora un ramo d’ulivo a chi si alza dal letto per la prima volta?» -> resta
+  Tea: «Da quando sono arrivati quelli delle isole. Guardi dietro la porta. Se ne prende uno, lo scuota fuori.»
+? [colore] [se credente & pantheon=egizie] «Posso lasciare un fiore sul bordo della brocca, come nei templi del grande fiume?» -> resta
+  Tea: «L’ultimo che mi hanno portato i barcaioli del sud ha fatto le radici. Lo vede sul davanzale?»
+? [colore] [se credente & pantheon=celtiche] «Se le faccio un anello di giunco per il fondo, la brocca starà dritta anche sul letto.» -> resta
+  Tea: «Come quelli che intrecciano le donne di Brigid dopo la preghiera? Me ne faccia due, per favore.»
+
+=+ ultima_sera | dopo «Bastiano ha apparecchiato»
+[se credente & pantheon=terre] Bastiano: «Ha fatto il segno del pane come mia madre. Saprà anche a chi tocca il primo taglio.»
+[se credente & pantheon=terre] Io: «A chi ha impastato. Mi dia il coltello, le porto il pezzo in cucina.»
+[se credente & pantheon=classico] Bastiano: «Quel canto lo portò a Brel la compagnia degli scudi rossi. Per la seconda strofa devo portare un altro piatto?»
+[se credente & pantheon=classico] Io: «Sì, per chi è ancora di guardia. Una volta ho cenato così a mezzanotte.»
+[se credente & pantheon=reami] Bastiano: «Ho sentito come ha ringraziato per la cena. Ai mercanti dei Reami porto sempre un pizzico di sale a parte.»
+[se credente & pantheon=reami] Io: «Me ne dia due. Uno lo devo restituire a chi mi passa il pane.»
+[se credente & pantheon=norrene] Bastiano: «A quel brindisi i marinai del nord si alzano tutti in piedi. Devo far spostare la panca?»
+[se credente & pantheon=norrene] Io: «Mi basta lo spazio per alzare il gomito. Il primo sorso è per chi è rimasto a bordo.»
+[se credente & pantheon=greche] Bastiano: «Quella preghiera la conosco dai vasai delle isole. Le verso un po’ di vino da offrire agli dèi?»
+[se credente & pantheon=greche] Io: «Un dito appena. Mi indichi un punto dove sotto la panca ci sia terra.»
+[se credente & pantheon=egizie] Bastiano: «I barcaioli del sud recitano quelle parole prima di dividere i datteri. Qui stasera abbiamo pere.»
+[se credente & pantheon=egizie] Io: «Vanno benissimo. Me ne tagli una in tanti spicchi quanti siamo da questa parte del tavolo.»
+[se credente & pantheon=celtiche] Bastiano: «Quella benedizione finisce con tre colpi sul tavolo, vero? L’ho sentita dai pastori delle isole verdi.»
+[se credente & pantheon=celtiche] Io: «Sì. Mi regge la scodella? A casa mia il cucchiaio finisce sempre sotto la panca.»
+
+// Capitolo 2
+
+=+ sp_arco | dopo «Sull’arco d’ingresso»
+[se credente & pantheon=terre] Al saluto che si usa alle porte dei santuari di Brel, il ragazzo con la scala risponde con un cenno del mento. Sposta la scala per lasciar passare {nome}.
+[se credente & pantheon=classico] Il ragazzo con la scala sente {nome} intonare le prime note di un inno che i soldati di guarnigione hanno portato a Brel. Tiene il tempo girando la chiave di un pesce. All’ultima nota gli avanza mezzo giro.
+[se credente & pantheon=reami] Il ragazzo con la scala vede {nome} toccare la pietra dell’arco con due dita e completa il saluto dei mercanti dei Reami. Sulla pietra restano quattro impronte, due nere di grasso.
+[se credente & pantheon=norrene] Il ragazzo con la scala scambia il saluto di {nome} per il segnale di partenza e dà la carica a un pesce. Solo quando vede la mano ancora alzata si ricorda di rispondere al saluto dei templi del nord.
+[se credente & pantheon=greche] Quando {nome} alza un’oliva per offrirla agli dèi, il ragazzo con la scala indica la conchiglia che i marinai delle isole hanno murato alla base dell’arco. Dentro c’è già un’oliva.
+[se credente & pantheon=egizie] Il ragazzo con la scala riconosce il saluto dei barcaioli del grande fiume. Per rispondere deve incrociare le braccia sul petto e per un momento la scala resta in piedi da sola.
+[se credente & pantheon=celtiche] Al saluto dei pellegrini delle isole verdi il ragazzo con la scala scosta i fili di lana che pendono dall’arco perché {nome} possa annodarne un altro. Quelli lasciati dai tessitori arrivano ormai fino a terra.
+
+=+ sp_conto | dopo «La chiave. La prenda dal lato tondo.»
+[se credente & pantheon=terre] Murena: «Conosco quel gesto. Anche qui sotto si prega prima di girare una chiave. Ha già trovato la serratura?»
+[se credente & pantheon=terre] Io: «No. Di solito comincio dal buco e guardo se c’è luce dall’altra parte.»
+[se credente & pantheon=classico] Murena: «Quella formula la usavano i soldati davanti ai forzieri della paga. Le serve un testimone?»
+[se credente & pantheon=classico] Io: «Mi basta che si ricordi a chi l’ha data. Se la chiave torna qui da sola, me la tenga.»
+[se credente & pantheon=reami] Murena: «Prima di prendere una cosa in custodia i mercanti dei Reami invocano gli dèi e chiedono una ricevuta. Le porto la penna?»
+[se credente & pantheon=reami] Io: «La tenga pronta. Prima vediamo se la chiave si lascia mettere in tasca.»
+[se credente & pantheon=norrene] Murena: «Con quella preghiera i capitani del nord si passano il timone. Devo tenerle il polso anch’io?»
+[se credente & pantheon=norrene] Io: «Sì, finché le dico di lasciare. Sente quanto tira?»
+[se credente & pantheon=greche] Murena: «Mi ha fatto il giuramento dei marinai delle isole o sta solo baciando la chiave?»
+[se credente & pantheon=greche] Io: «Ho avvicinato il bronzo alle labbra per sentire se vibra. Per giurare mi serve un po’ di vino.»
+[se credente & pantheon=egizie] Murena: «I custodi dei templi del sud avvolgono le chiavi in una striscia di lino dopo quelle parole. Le basta un tovagliolo?»
+[se credente & pantheon=egizie] Io: «Sì, se mi lascia anche lo spago. Al primo strappo mi scappa di mano.»
+[se credente & pantheon=celtiche] Murena: «Quel nodo lo fanno i pellegrini delle isole verdi alle porte dei pozzi. Le do una corda più lunga?»
+[se credente & pantheon=celtiche] Io: «Sì, vorrei legarla alla cintura e avere ancora modo di sedermi.»
+
+// Capitolo 3
+
+=+ pg_finestra | dopo «Magari oggi non ci sente»
+[se credente & pantheon=terre] Nella: «Hai contato i segni a settimane come fanno al tempio qui da noi. Lo vedi che ne manca uno?»
+[se credente & pantheon=terre] Io: «Sì. È finito sotto il gomito della tua camicia.»
+[se credente & pantheon=classico] Nella: «Conosco quella preghiera. Ai soldati degli scudi rossi che l’hanno insegnata a papà bastava una riga di sette buchi e un piolo per tenere il conto dei giorni.»
+[se credente & pantheon=classico] Io: «Io dopo il settimo giorno sposto il piolo e faccio un buco nuovo. Altrimenti perdo il conto delle settimane.»
+[se credente & pantheon=reami] Nella: «Anche tu fai il segno che fanno i mulattieri dei Reami prima di partire. Mi insegni quello per quando si torna?»
+[se credente & pantheon=reami] Io: «Guarda, giro il palmo verso la finestra. Così da fuori si vede bene anche col lume alle spalle.»
+[se credente & pantheon=norrene] Nella: «I fabbri del nord mi hanno fatto vedere come si incidono sul legno i nomi dei tuoi dèi. Ci si può scrivere anche Berto?»
+[se credente & pantheon=norrene] Io: «Sì. Ti faccio la prima lettera sul quaderno. Tu lascia un po’ di posto per le altre.»
+[se credente & pantheon=greche] Nella: «Anche tu preghi come i cavatori delle isole? Loro mettono un sasso in una tazza per ogni giorno che passa. Tu come fai a sapere quanti sono senza rovesciarli?»
+[se credente & pantheon=greche] Io: «Parto con sette sassi sul piattino. Ne sposto uno al giorno nella tazza. Quando il piattino è vuoto è passata una settimana.»
+[se credente & pantheon=egizie] Nella: «La moglie del vetraio viene dal grande fiume. Prima di pregare si bagna le dita come hai fatto tu. Poi ci spegne il lume.»
+[se credente & pantheon=egizie] Io: «Io ci bagno il polso. Per spegnere il lume uso il coperchietto.»
+[se credente & pantheon=celtiche] Nella: «Le donne delle isole verdi cantano quella preghiera mentre filano. Dopo quanto si torna da capo?»
+[se credente & pantheon=celtiche] Io: «Quando finisce il filo. A casa mia per farla corta mi davano gli avanzi.»
+
+=+ pg_baule | dopo «Il baule del soccorso»
+[se credente & pantheon=terre] Ugo: «Hai salutato l’officina come si fa qui in collina. Allora lo sai che quando prendi un ferro devi lasciare il posto pulito. Tieni lo straccio.»
+[se credente & pantheon=classico] Ugo: «Quel saluto lo portò qui un vecchio soldato. In caserma, diceva, prima di scegliere un’arma si ringrazia chi l’ha tenuta in ordine. Per stavolta ringrazia Ada.»
+[se credente & pantheon=reami] Ugo: «Ho visto che hai fatto il segno dei mercanti dei Reami. Puoi controllare il marchio anche senza tirare le maniglie. Ti presto lo specchietto.»
+[se credente & pantheon=norrene] Ugo: «Ho riconosciuto il saluto dei fabbri del nord. Aspetta che ti prendo il pezzetto di corno. Per sentire come suona il ferro non batterci con la moneta, che si piega.»
+[se credente & pantheon=greche] Ugo: «Gli armaioli delle isole prima di scegliere fanno come te. Pregano e poi si voltano per non vedere gli intarsi. Vuoi che ti copra le impugnature?»
+[se credente & pantheon=egizie] Ugo: «Conosco quel gesto. Gli arcieri del grande fiume prima di toccare un’arma si lavano fino ai gomiti. Ada, mi passi la brocca?»
+[se credente & pantheon=celtiche] Ugo: «I coltellinai delle isole verdi mi hanno insegnato il principio di quella benedizione. Mi scrivi come finisce? Te la tengo ferma io, la carta.»
+
+// Ao
+
+=+ giusto | in fondo
+[se divinita=ao | divinita=ao_classico] Giusto: «Ao? Quello che sta sopra tutti gli altri dèi? E stai qui con la testa di lato come me? Credevo che a lui si potesse parlare tutta la vita senza sentire una risposta.»
+[se divinita=ao | divinita=ao_classico] Io: «Infatti non mi ha mai risposto. È la campana che cerco di sentire. Mi fa un po’ di posto?»
+
+// I singoli dèi
+
+=+ mina | dopo «Ieri ho contato»
+[se credente & divinita=pelor] Io: «Ti insegno come conto le ore quando prego Pelor per un malato. Vedi la striscia di sole sul soffitto? Vediamo quante crepe attraversa prima di sera.»
+
+=+ moneta_tenere | dopo «Le due monete sono leggere»
+[se credente & divinita=nerull] Io (tra sé): «Quando chiedo a Nerull che una vita finisca, intendo che finisca. Com’è che a questi una volta sola non è bastata?»
+
+=+ sp_carte | dopo «Prende un mazzetto»
+[se credente & divinita=tymora] Io (tra sé): «Tymora, stavolta pesco la prima che capita. Fa’ che sia vento doppio.»
+
+=+ pg_campo | dopo «Per stanotte mi tengo»
+[se credente & divinita=selune] Io (tra sé): «Dalla tettoia vedo il punto in cui la luna sparisce dietro il colle. Selûne, se stanotte devo ritrovare la strada, fammi vedere almeno la curva del sentiero.»
+
+=+ sp_pioggia | dopo «La scala sbuca»
+[se credente & divinita=n_thor] Io (tra sé): «Thor, un bel tuono adesso. Con tutto il ferro che ho addosso mi sentono anche sotto la pioggia.»
+
+=+ sp_baffo | dopo «Il baffo finto»
+[se credente & divinita=n_loki] Io (tra sé): «Loki si cambia la faccia intera. A questo qui per un paio di baffi bastava un po’ più di colla.»
+
+=+ pg_esche | dopo «Sul primo tratto della passerella»
+[se credente & divinita=g_atena] Io (tra sé): «Atena, vediamo se ho imparato qualcosa. Prima di rischiare la pelle voglio sapere se la guardia distingue un uomo dal suo grembiule.»
+
+=+ pg_vena | dopo «Dietro il sale si ferma»
+[se credente & divinita=g_ade] Io (tra sé): «Ade, il sale sotto la collina è tuo. Se anche chi ci sta dietro è fra i tuoi morti, vorrei saperlo prima di toccare la parete.»
+
+=+ pg_riposo | dopo «La luce si ritira»
+[se credente & divinita=e_anubi] Io (tra sé): «Anubi, ti affido tutti e quattro. Darun è quello col fazzoletto a quadri. Ha fatto tardi per salutare un amico.»
+
+=+ rintocco | dopo «Sul bordo della fontana Tessa Ago»
+[se credente & divinita=e_bastet] Io (tra sé): «Bastet, il gatto del cordaio dev’essersi accorto di qualcosa prima di tutti. Dove si sarà cacciato?»
+
+=+ tessa | dopo «Sul bordo della fontana Tessa Ago»
+[se credente & divinita=c_lugh] Io (tra sé): «Lugh, tu che sai fare tutti i mestieri, come si tiene ferma una rete così lunga con un piede solo?»
+
+=+ sp_partenza | dopo «Nel palmo il soldo»
+[se credente & divinita=c_morrigan & ha.sp_corvo] Io (tra sé): «Prima di una battaglia guardo in alto per vedere se arriva il corvo di Morrigan. Stavolta ce l’ho sul palmo della mano. Per fortuna è solo un disegno.»
+
+// Epilogo del capitolo 1
+=+ fine
+~ epilogo 1 | ospizio, personale, tessa, lutto, famiglie, pane_e_sale, tea, acqua, malati, moneta, conca, date, hilde, sera, fenwald, pizzik, renzo, kaelos, piste
+
+// Chi sceglie Ao: una via di mezzo
+// Capitolo 1
+
+=+ prima_di_tea
+? [colore] [se divinita=ao | divinita=ao_classico] «Tea, mentre gli altri pregano per i malati io di solito rispondo a chi chiama. Come si chiama quello che ha appena alzato la mano?» -> resta
+  Tea: «Piero. Se le chiede che ore sono gli dica quanto manca alla prossima scodella. Se gli dice l’ora mi tocca tornare a fare il conto sulle dita.»
+
+=+ ultima_sera | dopo «Bastiano ha apparecchiato»
+[se (divinita=ao | divinita=ao_classico) & bambini_morti=0] Bastiano: «Come ha fatto a fermare il tavolo? È da primavera che balla. A chi ha chiesto la grazia?»
+[se (divinita=ao | divinita=ao_classico) & bambini_morti=0] Io: «Io prego Ao, e Ao i tavoli non li aggiusta.»
+[se (divinita=ao | divinita=ao_classico) & bambini_morti=0] Bastiano: «Quello che sta sopra a tutti gli altri? Raccontano che una volta ha cacciato gli dèi dal cielo perché trascuravano chi li pregava. Però non ho mai sentito di qualcuno a cui abbia risposto.»
+[se (divinita=ao | divinita=ao_classico) & bambini_morti=0] Io: «Nemmeno a me ha mai risposto. Lui guarda che gli altri facciano il loro lavoro. Per il tavolo mi è bastato il tacco che ho perso stamattina.»
+
+// Capitolo 2
+
+=+ sp_latte | in fondo
+[se divinita=ao | divinita=ao_classico] Madre Alba benedice il latte. Mentre passa la tazza a {nome} abbassa la voce.
+[se divinita=ao | divinita=ao_classico] Alba: «Hai chinato la testa, ma non hai detto una parola. Tu ci credi o no?»
+[se divinita=ao | divinita=ao_classico] Io: «Io prego Ao. Non risponde a nessuno, quindi lo faccio in silenzio. Però la testa l’ho chinata per lei, che stava pregando anche per me.»
+
+=+ sp_arco | dopo «Sull’arco d’ingresso»
+[se divinita=ao | divinita=ao_classico] Sotto l’arco, {nome} alza gli occhi verso la superficie del mare. Il ragazzo con la scala si toglie il berretto e aspetta in silenzio.
+[se divinita=ao | divinita=ao_classico] Io: «Passa pure, non sto pregando. Sto contando i pesci. Mi manca sempre quello che hai dietro la schiena.»
+
+=+ sp_conto | dopo «La chiave. La prenda dal lato tondo.»
+[se divinita=ao | divinita=ao_classico] Murena: «Di solito a questo punto mi chiedono su che dio giuro che la chiave è quella buona.»
+[se divinita=ao | divinita=ao_classico] Io: «A me basta che tolga il coltello un momento. Voglio vedere da che parte tira.»
+
+// Capitolo 3
+
+=+ pg_finestra | dopo «Magari oggi non ci sente»
+[se divinita=ao | divinita=ao_classico] Nella: «Tu quando aspetti qualcuno dici una preghiera?»
+[se divinita=ao | divinita=ao_classico] Io: «Sì, ad Ao. Ma lui non risponde, e allora a chi aspetto vado incontro. Una volta io e mio fratello abbiamo fatto il giro del paese tre volte prima di accorgerci che ci stavamo cercando tutti e due.»
+
+=+ pg_forno | dopo «Con quella del Verno»
+[se divinita=ao | divinita=ao_classico] Livia: «Mia nonna pregava per la pioggia. Mio nonno diceva che lassù non c’era nessuno e metteva fuori i secchi. Tu con chi stai?»
+[se divinita=ao | divinita=ao_classico] Io: «Con tua nonna su una cosa. Lassù qualcuno c’è. Per i secchi faccio come tuo nonno. Ne hai uno da mettere sotto l’altro spiovente?»
+
+=+ pg_baule | dopo «Il baule del soccorso»
+[se divinita=ao | divinita=ao_classico] Ugo: «Aspetti un segno degli dèi per scegliere? Guarda che Ada non può stare piegata così fino a domani.»
+[se divinita=ao | divinita=ao_classico] Io: «Aspetto che Ada tolga le dita. Ho visto quanto in fretta si richiude il legno.»
+
+// La fontana: chi è stato ferito e chi è morto fra gli adulti
+=+ fontana_dopo | dopo «Quando l’ultimo annegato»
+[se morti=1 & sorte.tessa=morta & bimbo.tessa=salvo] Tessa è a terra accanto alla vasca. Il filo le si è stretto intorno all’indice fino a tagliarle la pelle. Dietro il banco la bottonaia tiene con sé tutti e quattro i figli di Tessa.
+[se morti=1 & sorte.cordaio=morta & bimbo.cordaio=salvo] Il cordaio è a terra con la gomena in pugno. Sua moglie prova a sfilargliela con tutte e due le mani. Riesce soltanto a trascinargli il braccio sul selciato.
+[se morti=1 & sorte.fornaia=morta & bimbo.fornaia=salvo] La fornaia è a terra fra le pagnotte sparse sul selciato. L’acqua le ha inzuppate e sotto la sua guancia la mollica è rossa. Un vicino si toglie il grembiule e le copre il viso.
+[se morti=1 & sorte.pescatore=morta] Il vecchio pescatore è caduto accanto allo sgabello. La lenza è ancora in acqua. Ogni tanto si tende e gli solleva un dito.
+[se morti>=2] Sulla pietra della vasca è rimasta l’impronta di una mano insanguinata. Dai banchi la gente aspetta che si rialzi ancora qualcuno. Quando si capisce che gli altri sono morti, nessuno si avvicina.
+
+=+ fontana_dopo | in fondo
+[se morti>=1 & scommessa!=no & bambini_morti=0] Fra i cocci Bastiano ritrova il fondo del primo bicchiere.
+[se morti>=1 & scommessa!=no & bambini_morti=0] Bastiano: «Lasciamo perdere la scommessa, che non mi ricordo neanche più chi deve pagare chi.»
+[se morti>=1 & presente.hilde & bambini_morti=0] Hilde si inginocchia, cerca il battito al polso e con due dita chiude gli occhi a chi è morto.
+[se morti>=1 & presente.hilde & bambini_morti=0] Hilde: «Chi respira ancora? Fatemi vedere dove.»
+[se morti>=1 & presente.renzo & bambini_morti=0] Renzo conta ad alta voce le persone in piazza. Gli manca ancora tutta una fila.
+[se morti>=1 & presente.renzo & bambini_morti=0] Renzo: «Undici, dodici, tredici…»
+
+=+ famiglie | in fondo
+[se sorte.tessa=ferita & bimbo.tessa=salvo & bambini_morti=0] Tessa: «Il braccio è rotto, ma se mi lega la stecca così mi fa una piega qui sotto. La sento già. Spiani la benda col pollice prima di stringere.»
+[se sorte.cordaio=ferita & bambini_morti=0] Il cordaio segue la benda che gli avvolgono sul braccio rotto. «Per il nodo passi il capo sotto e poi…» Sua moglie gli posa una mano sul ginocchio. «Sta’ zitto, per piacere.»
+[se sorte.fornaia=ferita & bambini_morti=0] Col braccio rotto, la fornaia lascia che siano i nipoti a distribuire il pane. «A quello col cappello l’avete già dato. Guardate cosa tiene sotto il cappello.»
+[se sorte.pescatore=morta] Lo sgabello del vecchio pescatore è vuoto. Un ragazzo del mercato tira su la lenza. All’amo c’è un pesce piccolo. Il ragazzo lo stacca e lo ributta nella vasca.
+[se sorte.pescatore=ferita] Mentre lo portano via col braccio rotto, il vecchio si sporge dall’imposta.
+[se sorte.pescatore=ferita] Pescatore: «E lo sgabello? Portate via anche quello! Tu, ragazzo, mi guardi la lenza finché torno?»
+? [colore] [se morti>=1 & bambini_morti=0] Prendo un lembo della tela per aiutare a coprire chi è morto. -> resta
+  Una donna del mercato prende l’altro capo e insieme stendono la tela.
+
+=+ fontana_persa | in fondo
+[se morti=1 & bambini_morti=0]{
+  Io: «E chi altro c’era alla fontana? Sono riusciti a scappare tutti?»
+  Tea ha ancora le maniche sporche di sangue. Non ha avuto il tempo di cambiarsi.
+  Tea: «Una persona non ce l’ha fatta.»
+  [se sorte.tessa=morta] Tea: «È morta Tessa Ago.»
+  [se sorte.cordaio=morta] Tea: «È morto il cordaio.»
+  [se sorte.fornaia=morta] Tea: «È morta la fornaia.»
+  [se sorte.pescatore=morta] Tea: «È morto il vecchio pescatore.»
+}
+[se morti>=2 & bambini_morti=0]{
+  [se morti=2] Tea: «Alla fontana sono morte due persone.»
+  [se morti=3] Tea: «Alla fontana sono morte tre persone.»
+  [se morti=4] Tea: «Alla fontana sono morte quattro persone.»
+  Tea: «I nomi glieli diranno in piazza. Riesce ad alzarsi? Mi serve il letto.»
+}
+
+=+ indizi | dopo «Dall’ospizio alla piazza»
+[se persa_fontana=1 & morti>=1 & bambini_morti=0 & !visto.indizi] Dall’altra parte della piazza, lontano dalla vela, una donna è seduta accanto a un telo pulito. Sul selciato resta una striscia di sangue, anche dove hanno già versato secchi d’acqua.
+
+=+ indizi | dopo «Qualcuno ha steso una vela»
+[se persa_fontana=0 & morti>=1 & bambini_morti=0 & !visto.indizi] I vicini cercano un’altra tela. Non vogliono che i morti di Brel stiano sotto la stessa vela degli annegati. Una donna si accorge di avere le mani sporche di sangue e passa il lenzuolo a un altro.
+
+=+ leggenda
+[se sorte.pescatore=morta] Bottonaia: «Per anni, tutte le mattine, ho sentito il vecchio raccontare la storia di quella moneta. Se non gliela racconto io adesso, chi gliela racconta?»
+[se sorte.pescatore=ferita] Bottonaia: «Il vecchio è all’ospizio, ma la storia della moneta la so a memoria anch’io. Oggi gliela racconto gratis. Se passa a trovarlo, non glielo dica.»
+
+=+ ospizio_arrivo | dopo «Per le fasciature»
+[se ferite>=2] Lungo il muro i feriti della fontana aspettano sulle sedie o seduti su coperte ripiegate.
+[se ferite>=2] Tea: «I letti erano venti anche stamattina e già ne mancava uno.»
+[se sorte.pescatore=ferita & bambini_morti=0] In mezzo alla corsia il pescatore siede sul suo sgabello col braccio steccato.
+[se sorte.pescatore=ferita & bambini_morti=0] Pescatore: «Tea, per la fasciatura le va bene una leggenda? Ne ho una che dura fino a cena.»
+[se morti>=1 & bambini_morti=0] Tea: «Chi è morto alla fontana è nella stanza fredda. Il registro lo aggiorno stasera. Adesso mi serve una mano a girare il malato del sei.»
+
+=+ letti | dopo «Tea comincia il giro»
+[se sorte.cordaio=ferita & bambini_morti=0 & !visto.letti] Il cordaio guarda i nodi delle tende della corsia. «Mi avvicina la sedia? Quelli lì glieli rifaccio anche con una mano sola.»
+[se sorte.fornaia=ferita & bambini_morti=0 & !visto.letti] La fornaia ferma Tea per il grembiule. «In quanti sono a mangiare qui in corsia?»
+[se sorte.fornaia=ferita & bambini_morti=0 & !visto.letti] Tea: «Ventuno. Anche se conta venti letti.»
+
+=+ conca_fontana | dopo «Nell’acqua della Conca»
+[se morti=1 & bambini_morti=0] Io (tra sé): «Ecco chi è morto alla fontana. Un momento prima era ancora lì in piedi, a un passo da me. So cosa viene dopo e giro la testa.»
+[se morti>=2 & bambini_morti=0] Io (tra sé): «Quelli che sono morti alla fontana sono ancora tutti in piedi. Da sotto vedo salire un pugno. Prima che riesca a voltarmi vedo i denti cadere nell’acqua.»
+
+=+ cinquanta | dopo «Bastiano si fa avanti»
+[se morti=1 & bambini_morti=0] A metà della lista c’è un nome con una riga sopra. Accanto, dove Bastiano ha scritto quanto ha dato ciascuno, il foglio è bianco.
+[se morti>=2 & bambini_morti=0] Bastiano piega il foglio per il lungo. Delle righe che ha tirato sui nomi si vedono soltanto le punte, appena oltre la piega.
+
+=+ cinquanta | in fondo
+? [colore] [se morti>=1 & bambini_morti=0] «Perché non date questi soldi a chi è rimasto?» -> resta
+  Bastiano: «Per loro ho già fatto il giro dei banchi. È la prima cosa che abbiamo fatto. Questi sono per voi che siete andati alla vasca.»
+
+=+ soldi_dopo | in fondo
+[se soldi=tenute & morti>=1 & bambini_morti=0] Bastiano: «Va bene, allora segno che le avete prese per il viaggio. Buona sera.»
+[se soldi=reparto & morti>=1 & bambini_morti=0] Tea: «Venti letti. Per il secondo so già chi chiamare.»
+[se soldi=reparto & morti>=1 & bambini_morti=0] Sotto il conto del reparto Tea scrive sul muro «20 letti» e di fianco, in piccolo, un nome che non si legge.
+
+=+ ultima_sera | dopo «Le famiglie hanno portato»
+[se sorte.tessa=morta & bimbo.tessa=salvo & bambini_morti=0] I quattro figli di Tessa arrivano a cena con cinque sedie. Per portarne due insieme il maggiore le ha incastrate una nell’altra.
+[se sorte.cordaio=morta & bimbo.cordaio=salvo & bambini_morti=0] La moglie del cordaio passa a prendere due piatti di stufato e li porta a casa. Il gatto le trotta dietro.
+[se sorte.fornaia=morta & bimbo.fornaia=salvo & bambini_morti=0] Bastiano: «Il pane l’ho fatto io, stasera. È venuto duro anche in mezzo. Se lo lasciate un po’ nel sugo…»
+[se sorte.fornaia=morta & bimbo.fornaia=salvo & bambini_morti=0] Quando torna a ritirare il piatto del pane non ne è rimasto.
+[se sorte.pescatore=morta] A capotavola qualcuno ha messo lo sgabello del vecchio pescatore e ci ha posato sopra una pera. Nessuno la tocca.
+[se (sorte.tessa=ferita | sorte.cordaio=ferita | sorte.fornaia=ferita) & bambini_morti=0] Col braccio al collo è difficile tagliare la carne dello stufato. Chi siede accanto avvicina il piatto e la taglia senza aspettare che glielo chiedano.
+[se proprio & protagonista=rete & sorte.tessa=morta & bimbo.tessa=salvo] Il più piccolo dei figli di Tessa si avvicina a {nome}. «La rete l’ho tagliata io. Volevo tagliare lo spago e mi è scappato il coltello. Poi lo sgabello ha cominciato a ronzare e l’ho buttato in acqua. A mamma volevo dirlo appena eravamo soli. C’era sempre qualcuno.»
+[se proprio & protagonista=tetti & sorte.tessa=morta & bimbo.tessa=salvo] Uno dei figli di Tessa riporta alla bottonaia la calce che le aveva preso in prestito. «Mi serviva per segnare dove tagliare la rete. Volevo farne due da getto e farle vedere a mamma quando erano finite.»
+[se proprio & protagonista=carico & seguito=1 & sorte.tessa=morta & bimbo.tessa=salvo] Io: «Mi è rimasta solo metà della ricevuta. Mi firmi qui per le sei balle di tela?»
+[se proprio & protagonista=carico & seguito=1 & sorte.tessa=morta & bimbo.tessa=salvo] Il maggiore dei figli di Tessa scrive «ricevuto tutto» e firma «Tessa Ago».
+? [bivio] [se sorte.tessa=morta & bimbo.tessa=salvo & bambini_morti=0] Mi siedo coi figli di Tessa. «Ci prestereste la barca di vostra madre?» -> domani {accanto=tessa}
+  Il maggiore fa posto sulla panca. «È in secca al molo delle reti. Prendetela pure in prestito, ma tenete d’occhio la prua. Tira a sinistra.»
+
+=+ sp_colazione | dopo «I letti per adesso»
+[se morti>=1 & bambini_morti=0] Tea: «Il funerale per chi è morto alla fontana è domani alle sei, sulla scogliera. Non serve che ci siate anche voi.»
+[se sorte.pescatore=ferita & bambini_morti=0] Tea: «Il pescatore ha già venduto la stessa storia a tre malati. Al terzo ho dovuto spiegare che la pera non la passa l’ospizio.»
+
+=+ sp_banchina | dopo «Al molo delle reti»
+[se sorte.tessa=morta & bimbo.tessa=salvo] I figli di Tessa sono al lavoro al posto della madre. Devono finire di rammendare la rete da carico e ne devono ancora pagare metà.
+
+=+ sp_chiglia | dopo «La barca di Tessa»
+[se sorte.tessa=morta & bimbo.tessa=salvo] Il maggiore dei figli di Tessa ripete le parole di sua madre. «Tenetela un po’ a destra, che a sinistra ci va da sola.»
+
+=+ sp_facchini | in fondo
+[se sorte.tessa=morta & bimbo.tessa=salvo] Bice: «Conoscevo Tessa. Prima di fare un nodo voleva sapere quanto le davo. I figli sanno già fare tutti i nodi, ma a farsi pagare devono ancora imparare.»
+[se bimbo.tessa=morto] Bice: «I figli di Tessa oggi hanno fatto il lavoro della madre. Ho segnato tutte le ore, anche quella che ci hanno messo a preparare le reti.»
+[se sorte.cordaio=morta] Bice: «Le corde del cordaio le controllava lui prima di darcele. Da oggi le controlliamo due volte, io e chi ci si deve appendere.»
+
+=+ sp_partenza | dopo «Alla porta di terra»
+[se morti>=2 & bambini_morti=0] Un carrettiere che era in piazza alla fontana riconosce {nome}. Sta per salutare, poi si volta dall’altra parte. Tea lo vede e continua a cercare il carro.
+
+=+ pg_nome | dopo «Quelli avrei bisogno»
+[se perdita!=no] Io (tra sé): «Se anche a Brel ci fossero queste tavolette, saprei un nome da togliere dopo quello che è successo alla fontana.»
+
+=+ pg_riposo | dopo «La luce si ritira»
+[se ((morti=1 & bambini_morti=0) | (morti=0 & bambini_morti=1))] Io (tra sé): «Per ognuno di quei minatori qualcuno ha annodato un filo bianco. Chissà chi l’ha fatto a Brel per la persona che è morta alla fontana.»
+[se perdita!=no & !((morti=1 & bambini_morti=0) | (morti=0 & bambini_morti=1))] Io (tra sé): «Per ognuno di quei minatori qualcuno ha annodato un filo bianco. Chissà chi l’ha fatto a Brel per quelli che sono morti alla fontana.»
+
+=+ pg_campo | dopo «Per stanotte mi tengo»
+[se morti>=1 & bambini_morti=0] Io: «Penso ancora a chi è morto alla fontana. Mi chiedo se potevo arrivarci in tempo.»
+[se morti>=1 & bambini_morti=0] Nessuno risponde. A {nome} va bene così.

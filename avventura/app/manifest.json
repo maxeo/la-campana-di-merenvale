@@ -1,0 +1,16 @@
+{
+  "id": "/avventura/",
+  "name": "La campana di Merenvale",
+  "short_name": "Merenvale",
+  "lang": "it",
+  "start_url": "/avventura/",
+  "scope": "/avventura/",
+  "display": "fullscreen",
+  "background_color": "#171310",
+  "theme_color": "#171310",
+  "icons": [
+    { "src": "icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

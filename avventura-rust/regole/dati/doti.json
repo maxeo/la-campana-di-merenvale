@@ -1,0 +1,881 @@
+{
+ "draghi": {
+  "rosso": {
+   "nome": "Rosso",
+   "di": "rosso",
+   "tipo": "fuoco",
+   "forma": "cono",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago rosso: metà danni da fuoco.",
+    "Soffio: una volta per riposo, un cono lungo 4,5 metri. 2d6 danni da fuoco, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "argento": {
+   "nome": "Argento",
+   "di": "d’argento",
+   "tipo": "freddo",
+   "forma": "cono",
+   "ts": "cos",
+   "tratti": [
+    "Sangue di drago d’argento: metà danni da freddo.",
+    "Soffio: una volta per riposo, un cono lungo 4,5 metri. 2d6 danni da freddo, metà a chi supera un tiro salvezza su Costituzione."
+   ]
+  },
+  "bianco": {
+   "nome": "Bianco",
+   "di": "bianco",
+   "tipo": "freddo",
+   "forma": "cono",
+   "ts": "cos",
+   "tratti": [
+    "Sangue di drago bianco: metà danni da freddo.",
+    "Soffio: una volta per riposo, un cono lungo 4,5 metri. 2d6 danni da freddo, metà a chi supera un tiro salvezza su Costituzione."
+   ]
+  },
+  "blu": {
+   "nome": "Blu",
+   "di": "blu",
+   "tipo": "fulmine",
+   "forma": "linea",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago blu: metà danni da fulmine.",
+    "Soffio: una volta per riposo, una linea lunga 9 metri. 2d6 danni da fulmine, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "bronzo": {
+   "nome": "Bronzo",
+   "di": "di bronzo",
+   "tipo": "fulmine",
+   "forma": "linea",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago di bronzo: metà danni da fulmine.",
+    "Soffio: una volta per riposo, una linea lunga 9 metri. 2d6 danni da fulmine, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "nero": {
+   "nome": "Nero",
+   "di": "nero",
+   "tipo": "acido",
+   "forma": "linea",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago nero: metà danni da acido.",
+    "Soffio: una volta per riposo, una linea lunga 9 metri. 2d6 danni da acido, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "oro": {
+   "nome": "Oro",
+   "di": "d’oro",
+   "tipo": "fuoco",
+   "forma": "cono",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago d’oro: metà danni da fuoco.",
+    "Soffio: una volta per riposo, un cono lungo 4,5 metri. 2d6 danni da fuoco, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "ottone": {
+   "nome": "Ottone",
+   "di": "d’ottone",
+   "tipo": "fuoco",
+   "forma": "linea",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago d’ottone: metà danni da fuoco.",
+    "Soffio: una volta per riposo, una linea lunga 9 metri. 2d6 danni da fuoco, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "rame": {
+   "nome": "Rame",
+   "di": "di rame",
+   "tipo": "acido",
+   "forma": "linea",
+   "ts": "des",
+   "tratti": [
+    "Sangue di drago di rame: metà danni da acido.",
+    "Soffio: una volta per riposo, una linea lunga 9 metri. 2d6 danni da acido, metà a chi supera un tiro salvezza su Destrezza."
+   ]
+  },
+  "verde": {
+   "nome": "Verde",
+   "di": "verde",
+   "tipo": "veleno",
+   "forma": "cono",
+   "ts": "cos",
+   "tratti": [
+    "Sangue di drago verde: metà danni da veleno.",
+    "Soffio: una volta per riposo, un cono lungo 4,5 metri. 2d6 danni da veleno, metà a chi supera un tiro salvezza su Costituzione."
+   ]
+  }
+ },
+ "patroni": {
+  "immondo": {
+   "nome": "L’Immondo",
+   "testo": "Il tuo patrono è un diavolo o un demone: ogni nemico che abbatti ti rende più resistente.",
+   "tratti": [
+    "Benedizione dell’oscuro: quando porti un nemico a zero punti ferita ricevi punti ferita temporanei pari al Carisma più il livello."
+   ],
+   "incantesimi": [
+    "comando",
+    "mani_brucianti",
+    "palla_fuoco"
+   ]
+  },
+  "creditore": {
+   "nome": "Il Creditore",
+   "testo": "Chi ti fa del male apre un debito, e tu sai riscuoterlo.",
+   "tratti": [
+    "Conto aperto: se un nemico entro 18 metri ti colpisce, la tua reazione lo mette in debito fino alla fine del tuo prossimo turno. Il primo attacco contro di lui, di chiunque sia, ha vantaggio; se va a segno ricevi punti ferita temporanei pari al Carisma più il livello. Due volte per riposo, tre dal livello 5.",
+    "Voce nel pozzo: una volta al giorno tocchi un’acqua ferma e senti l’ultima frase detta lì vicino."
+   ],
+   "incantesimi": [
+    "anatema",
+    "identificare"
+   ]
+  }
+ },
+ "incantesimi": [
+  "intimorire_infernale",
+  "comprensione_linguaggi",
+  "protezione_bene_male",
+  "charme_persone",
+  "ritirata_rapida",
+  "scritto_illusorio",
+  "servitore_inosservato"
+ ],
+ "trucchetti": [
+  "deflagrazione_occulta",
+  "illusione_minore",
+  "tocco_gelido",
+  "spruzzo_velenoso",
+  "mano_magica",
+  "prestidigitazione",
+  "colpo_accurato"
+ ],
+ "suppliche": [
+  {
+   "id": "deflagrazione_agonizzante",
+   "nome": "Deflagrazione agonizzante",
+   "testo": "Ogni raggio della deflagrazione occulta aggiunge il Carisma ai danni.",
+   "serve": "deflagrazione_occulta"
+  },
+  {
+   "id": "deflagrazione_respingente",
+   "nome": "Deflagrazione respingente",
+   "testo": "Ogni raggio della deflagrazione occulta che va a segno allontana il bersaglio di 3 metri. Puoi spegnerla quando preferisci tenerlo vicino.",
+   "serve": "deflagrazione_occulta"
+  },
+  {
+   "id": "armatura_ombre",
+   "nome": "Armatura delle ombre",
+   "testo": "Lanci su di te Armatura magica quando vuoi, senza slot. Prende il posto dell’armatura che porti.",
+   "gratis": "armatura_magica"
+  },
+  {
+   "id": "vigore_immondo",
+   "nome": "Vigore immondo",
+   "testo": "Lanci su di te Vita falsata quando vuoi, senza slot: 1d4+4 punti ferita temporanei.",
+   "gratis": "vita_falsata"
+  },
+  {
+   "id": "influenza_seducente",
+   "nome": "Influenza seducente",
+   "testo": "Diventi competente in Inganno e Persuasione."
+  },
+  {
+   "id": "vista_occulto",
+   "nome": "Vista dell’occulto",
+   "testo": "Lanci Individuazione del magico quando vuoi, senza slot.",
+   "gratis": "individuazione_magico"
+  }
+ ],
+ "doni": [
+  {
+   "id": "patto_lama",
+   "nome": "Patto della Lama",
+   "testo": "Scegli un’arma da mischia: compare nella tua mano quando comincia uno scontro. È magica, e niente la corrode."
+  },
+  {
+   "id": "patto_tomo",
+   "nome": "Patto del Tomo",
+   "testo": "Ricevi un libro con tre trucchetti di qualunque classe."
+  },
+  {
+   "id": "patto_catena",
+   "nome": "Patto della Catena",
+   "testo": "Impari Trova famiglio, in più rispetto agli altri incantesimi."
+  }
+ ],
+ "lame": [
+  "spada_corta",
+  "spada_lunga",
+  "spada_due_mani",
+  "mazza"
+ ],
+ "tomo": [
+  "guida",
+  "fiamma_sacra",
+  "raggio_gelo"
+ ],
+ "origini": {
+  "draconica": {
+   "nome": "Discendenza draconica",
+   "testo": "Fra i tuoi antenati c’era un drago: hai la pelle più dura e più punti ferita.",
+   "tratti": [
+    "Resilienza draconica: 1 punto ferita in più per livello. Senza armatura la tua Classe Armatura è 13 più la Destrezza."
+   ]
+  },
+  "rintocco": {
+   "nome": "Sangue del Rintocco",
+   "testo": "Alla tua nascita ha suonato una campana che nessuno aveva toccato. Da allora la magia ti vibra dentro.",
+   "tratti": [
+    "Voce di bronzo: quando ti colpiscono, la tua reazione toglie al colpo 1d6 danni più il Carisma. Tante volte quanto il Carisma, poi serve un riposo lungo.",
+    "Rimbombo: con l’azione bonus fai arretrare chi colpisci con dardi o raggi lanciati con uno slot, un metro e mezzo per ogni colpo, se non supera un tiro salvezza su Forza. Tante volte quanto metà del Carisma, poi serve un riposo lungo."
+   ]
+  }
+ },
+ "pantheon": [
+  {"id": "terre", "nome": "Di queste terre"},
+  {"id": "classico", "nome": "Pantheon classico"},
+  {"id": "reami", "nome": "Forgotten Realms e altri"},
+  {"id": "norrene", "nome": "Norrene"},
+  {"id": "greche", "nome": "Greche"},
+  {"id": "egizie", "nome": "Egizie"},
+  {"id": "celtiche", "nome": "Celtiche"}
+ ],
+ "divinita": {
+  "sole": {"nome": "Santa Maren, il Sole del Ritorno", "breve": "Santa Maren", "fede": "Luce di Santa Maren", "testo": "I suoi fedeli tengono accese le lampade finché l’ultima barca non ha toccato il molo.", "gruppo": "terre", "culto": "luce", "allineamento": "neutrale buono", "domini": ["Bene", "Protezione", "Sole"], "arma": "mazza"},
+  "fucina": {"nome": "Brando, il Fabbro Eterno", "breve": "Brando", "fede": "Culto della Fucina", "testo": "In ogni officina consacrata a Brando si tiene un letto al caldo per chi si ammala sul lavoro.", "gruppo": "terre", "culto": "mestieri", "allineamento": "legale buono", "domini": ["Fuoco", "Guarigione", "Terra"], "arma": "martello da guerra"},
+  "apripista": {"nome": "Oreva, la Guida dei Valichi", "breve": "Oreva", "fede": "Veglia delle Cime", "testo": "Guida chi si è perso in montagna: a ogni valico i viandanti aggiungono una pietra al mucchio che segna la via.", "gruppo": "terre", "culto": "viaggio", "allineamento": "neutrale buono", "domini": ["Morte", "Protezione", "Viaggio"], "arma": "bastone ferrato"},
+  "sentieri": {"nome": "Fronda, la Madre dei Sentieri", "breve": "Fronda", "fede": "Parentela Verde", "testo": "Conosce tutti i sentieri, e quando si cambia casa bisogna insegnarle la strada nuova.", "gruppo": "terre", "culto": "natura", "allineamento": "neutrale", "domini": ["Fortuna", "Vegetale", "Viaggio"], "arma": "fionda"},
+  "due_mani": {"nome": "Aldera, la Custode delle Ore", "breve": "Aldera", "fede": "Ordine delle Ore", "testo": "Vuole che ogni cosa arrivi alla sua ora. Nei suoi templi il mendicante arrivato prima passa davanti al duca.", "gruppo": "terre", "culto": "sapere", "allineamento": "legale neutrale", "domini": ["Conoscenza", "Legge", "Protezione"], "arma": "pugnale"},
+  "sorgenti": {"nome": "Nara, Bel e Sima", "fede": "Tavola delle Sorgenti", "testo": "Nara è l’acqua delle falde, Bel il fango, Sima le nuvole: la prima brocca della festa si divide fra loro tre.", "gruppo": "terre", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Acqua", "Aria", "Terra"], "arma": "tridente"},
+  "drusco": {"nome": "Drusco, il Padrone dei Patti", "breve": "Drusco", "fede": "Registro di Drusco", "testo": "Lo chiamano sottovoce il Padrone e sanno che punisce chi manca alla parola data, più duramente se è dei suoi.", "gruppo": "terre", "culto": "legge", "allineamento": "legale malvagio", "domini": ["Legge", "Male", "Tirannia"], "arma": "catena chiodata"},
+  "malora": {"nome": "Malora, la Madre dei Naufragi", "breve": "Malora", "fede": "Fuochi di Malora", "testo": "Accende falsi segnali sugli scogli. Sulla costa, chi si lascia sfuggire il suo nome tocca legno.", "gruppo": "terre", "culto": "tenebra", "allineamento": "caotico malvagio", "domini": ["Acqua", "Caos", "Distruzione", "Male"], "arma": "falcetto"},
+  "pelor": {"nome": "Pelor", "fede": "Sole", "testo": "Dà luce e guarigione: lo pregano contadini, malati e guaritori.", "gruppo": "classico", "culto": "luce", "allineamento": "neutrale buono", "domini": ["Bene", "Forza", "Guarigione", "Sole"], "arma": "mazza"},
+  "heironeous": {"nome": "Heironeous", "fede": "Valore", "testo": "Lo prega chi combatte con onore per difendere gli altri.", "gruppo": "classico", "culto": "guerra", "allineamento": "legale buono", "domini": ["Bene", "Guerra", "Legge"], "arma": "spada lunga"},
+  "san_cuthbert": {"nome": "San Cuthbert", "fede": "Punizione", "testo": "Vuole che ogni colpa sia punita: lo pregano giudici e guardie.", "gruppo": "classico", "culto": "legge", "allineamento": "legale neutrale", "domini": ["Distruzione", "Forza", "Legge", "Protezione"], "arma": "mazza"},
+  "kord": {"nome": "Kord", "fede": "Forza", "testo": "Dà forza e coraggio: lo pregano atleti, lottatori e barbari.", "gruppo": "classico", "culto": "guerra", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Fortuna", "Forza"], "arma": "spadone"},
+  "moradin": {"nome": "Moradin", "fede": "Nani", "testo": "Ha forgiato i nani e protegge chi lavora pietra e metallo.", "gruppo": "classico", "culto": "mestieri", "allineamento": "legale buono", "domini": ["Bene", "Legge", "Protezione", "Terra"], "arma": "martello da guerra"},
+  "yondalla": {"nome": "Yondalla", "fede": "Halfling", "testo": "Protegge gli halfling, le loro case e i loro raccolti.", "gruppo": "classico", "culto": "natura", "allineamento": "legale buono", "domini": ["Bene", "Legge", "Protezione"], "arma": "spada corta"},
+  "ehlonna": {"nome": "Ehlonna", "fede": "Foreste", "testo": "Protegge boschi e animali: la pregano ranger ed elfi.", "gruppo": "classico", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Animale", "Bene", "Sole", "Vegetale"], "arma": "arco lungo"},
+  "garl": {"nome": "Garl Glittergold", "breve": "Garl", "fede": "Gnomi", "testo": "Protegge gli gnomi e ama le burle, le gemme e le invenzioni.", "gruppo": "classico", "culto": "fortuna", "allineamento": "neutrale buono", "domini": ["Bene", "Inganno", "Protezione"], "arma": "ascia da battaglia"},
+  "corellon": {"nome": "Corellon Larethian", "breve": "Corellon", "fede": "Elfi", "testo": "Ha creato gli elfi: lo pregano artisti, musicisti e maghi.", "gruppo": "classico", "culto": "sapere", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Guerra", "Protezione"], "arma": "spada lunga"},
+  "obad_hai": {"nome": "Obad-Hai", "fede": "Natura", "testo": "È la natura selvaggia: lo pregano druidi, barbari e cacciatori.", "gruppo": "classico", "culto": "natura", "allineamento": "neutrale", "domini": ["Acqua", "Animale", "Aria", "Fuoco", "Terra", "Vegetale"], "arma": "bastone ferrato"},
+  "fharlanghn": {"nome": "Fharlanghn", "fede": "Strade", "testo": "Viandanti e mercanti lo pregano prima di mettersi in cammino.", "gruppo": "classico", "culto": "viaggio", "allineamento": "neutrale", "domini": ["Fortuna", "Protezione", "Viaggio"], "arma": "bastone ferrato"},
+  "boccob": {"nome": "Boccob", "fede": "Magia", "testo": "Conosce ogni magia: lo pregano maghi, indovini e studiosi.", "gruppo": "classico", "culto": "sapere", "allineamento": "neutrale", "domini": ["Conoscenza", "Inganno", "Magia"], "arma": "bastone ferrato"},
+  "olidammara": {"nome": "Olidammara", "fede": "Ladri", "testo": "Ama vino, musica e scherzi: lo pregano ladri e bardi.", "gruppo": "classico", "culto": "fortuna", "allineamento": "caotico neutrale", "domini": ["Caos", "Fortuna", "Inganno"], "arma": "stocco"},
+  "wee_jas": {"nome": "Wee Jas", "fede": "Morte e magia", "testo": "Custodisce i morti: la pregano i maghi e chi prepara i funerali.", "gruppo": "classico", "culto": "morte", "allineamento": "legale neutrale", "domini": ["Legge", "Magia", "Morte"], "arma": "pugnale"},
+  "hextor": {"nome": "Hextor", "fede": "Tirannia", "testo": "Vuole che comandi il più forte: lo pregano soldati e tiranni.", "gruppo": "classico", "culto": "guerra", "allineamento": "legale malvagio", "domini": ["Distruzione", "Guerra", "Legge", "Male"], "arma": "mazzafrusto"},
+  "nerull": {"nome": "Nerull", "fede": "Morte", "testo": "Vuole la fine di tutto ciò che vive: lo pregano gli assassini.", "gruppo": "classico", "culto": "morte", "allineamento": "neutrale malvagio", "domini": ["Inganno", "Male", "Morte"], "arma": "falce"},
+  "vecna": {"nome": "Vecna", "fede": "Segreti", "testo": "Custodisce i segreti: lo prega chi ha qualcosa da nascondere.", "gruppo": "classico", "culto": "tenebra", "allineamento": "neutrale malvagio", "domini": ["Conoscenza", "Magia", "Male"], "arma": "pugnale"},
+  "erythnul": {"nome": "Erythnul", "fede": "Massacro", "testo": "Semina panico e strage: lo pregano predoni e razziatori.", "gruppo": "classico", "culto": "guerra", "allineamento": "caotico malvagio", "domini": ["Caos", "Guerra", "Inganno", "Male"], "arma": "morning star"},
+  "gruumsh": {"nome": "Gruumsh", "fede": "Orchi", "testo": "Guida gli orchi alla conquista di nuove terre.", "gruppo": "classico", "culto": "guerra", "allineamento": "caotico malvagio", "domini": ["Caos", "Forza", "Guerra", "Male"], "arma": "lancia"},
+  "tyr": {"nome": "Tyr", "fede": "Giustizia", "testo": "Giudici e guardie gli chiedono sentenze giuste.", "gruppo": "reami", "culto": "legge", "allineamento": "legale buono", "domini": ["Bene", "Castigo", "Conoscenza", "Guerra", "Legge"], "arma": "spada lunga"},
+  "helm": {"nome": "Helm", "fede": "Protezione", "testo": "Le sentinelle lo pregano prima di ogni turno di guardia.", "gruppo": "reami", "culto": "legge", "allineamento": "legale neutrale", "domini": ["Forza", "Legge", "Pianificazione", "Protezione"], "arma": "spada bastarda"},
+  "torm": {"nome": "Torm", "fede": "Coraggio e sacrificio", "testo": "Lo prega chi rischia la vita per difendere qualcuno.", "gruppo": "reami", "culto": "guerra", "allineamento": "legale buono", "domini": ["Bene", "Forza", "Guarigione", "Legge", "Protezione"], "arma": "spadone"},
+  "ilmater": {"nome": "Ilmater", "fede": "Sopportazione", "testo": "Lo prega chi soffre: i suoi chierici curano malati e prigionieri.", "gruppo": "reami", "culto": "luce", "allineamento": "legale buono", "domini": ["Bene", "Forza", "Guarigione", "Legge", "Sofferenza"], "arma": "colpo senz’armi"},
+  "lathander": {"nome": "Lathander", "fede": "Alba e rinascita", "testo": "Lo prega all’alba chi vuole ricominciare da capo.", "gruppo": "reami", "culto": "luce", "allineamento": "neutrale buono", "domini": ["Bene", "Forza", "Nobiltà", "Protezione", "Rinnovamento", "Sole"], "arma": "mazza"},
+  "tempus": {"nome": "Tempus", "fede": "Guerra", "testo": "I soldati gli chiedono coraggio prima della battaglia.", "gruppo": "reami", "culto": "guerra", "allineamento": "caotico neutrale", "domini": ["Caos", "Forza", "Guerra", "Protezione"], "arma": "ascia da battaglia"},
+  "selune": {"nome": "Selûne", "fede": "Luna", "testo": "Naviganti e viandanti la pregano per trovare la strada di notte.", "gruppo": "reami", "culto": "viaggio", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Luna", "Protezione", "Viaggio"], "arma": "mazza pesante"},
+  "mystra": {"nome": "Mystra", "fede": "Magia", "testo": "Governa la magia: la prega chi studia o lancia incantesimi.", "gruppo": "reami", "culto": "sapere", "allineamento": "neutrale buono", "domini": ["Bene", "Conoscenza", "Illusioni", "Incantesimi", "Magia", "Rune"], "arma": "shuriken"},
+  "kelemvor": {"nome": "Kelemvor", "fede": "Morti", "testo": "Accompagna i morti: lo prega chi ha perso una persona cara.", "gruppo": "reami", "culto": "morte", "allineamento": "legale neutrale", "domini": ["Fato", "Legge", "Protezione", "Riposo", "Viaggio"], "arma": "spada bastarda"},
+  "silvanus": {"nome": "Silvanus", "fede": "Natura", "testo": "Protegge i boschi: lo pregano i druidi e chi vive fra gli alberi.", "gruppo": "reami", "culto": "natura", "allineamento": "neutrale", "domini": ["Acqua", "Animale", "Protezione", "Rinnovamento", "Vegetale"], "arma": "maglio"},
+  "tymora": {"nome": "Tymora", "fede": "Fortuna", "testo": "Giocatori e avventurieri la pregano prima di rischiare.", "gruppo": "reami", "culto": "fortuna", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Fortuna", "Protezione", "Viaggio"], "arma": "shuriken"},
+  "bahamut": {"nome": "Bahamut", "fede": "Draghi metallici", "testo": "Il drago di platino: lo prega chi difende i deboli dai tiranni.", "gruppo": "reami", "culto": "luce", "allineamento": "legale buono", "domini": ["Aria", "Bene", "Drago", "Fortuna", "Protezione"], "arma": "piccone pesante"},
+  "bane": {"nome": "Bane", "fede": "Tirannia", "testo": "Governa con la paura: lo prega chi vuole comandare.", "gruppo": "reami", "culto": "tenebra", "allineamento": "legale malvagio", "domini": ["Distruzione", "Legge", "Male", "Odio", "Tirannia"], "arma": "morning star"},
+  "shar": {"nome": "Shar", "fede": "Oscurità e perdita", "testo": "La prega chi ha perso qualcuno e vuole dimenticare.", "gruppo": "reami", "culto": "tenebra", "allineamento": "neutrale malvagio", "domini": ["Caverne", "Conoscenza", "Male", "Oscurità"], "arma": "chakram"},
+  "lolth": {"nome": "Lolth", "fede": "Drow e ragni", "testo": "Regina dei drow: mette alla prova chi la segue.", "gruppo": "reami", "culto": "tenebra", "allineamento": "caotico malvagio", "domini": ["Caos", "Distruzione", "Drow", "Inganno", "Male", "Oscurità", "Ragni"], "arma": "pugnale"},
+  "tiamat": {"nome": "Tiamat", "fede": "Draghi cromatici", "testo": "Regina dei draghi cromatici: la prega chi cerca ricchezza e potere.", "gruppo": "reami", "culto": "tenebra", "allineamento": "legale malvagio", "domini": ["Legge", "Male", "Rettili", "Tirannia"], "arma": "piccone pesante"},
+  "ao": {"nome": "Ao", "fede": "Dio supremo", "testo": "Sta sopra tutti gli dèi e controlla che facciano il loro dovere. Lo conoscono tutti. Lo puoi pregare, ma non risponde e non dà poteri a nessuno.", "gruppo": "reami", "culto": "sapere", "senza_poteri": true},
+  "ao_classico": {"nome": "Ao", "fede": "Dio supremo", "testo": "Sta sopra tutti gli dèi e controlla che facciano il loro dovere. Lo conoscono tutti. Lo puoi pregare, ma non risponde e non dà poteri a nessuno.", "gruppo": "classico", "culto": "sapere", "senza_poteri": true},
+  "n_odino": {"nome": "Odino", "fede": "Sapienza e guerra", "testo": "Ha dato un occhio per la sapienza: lo pregano re, poeti e guerrieri.", "gruppo": "norrene", "culto": "sapere", "allineamento": "neutrale buono", "domini": ["Aria", "Conoscenza", "Guerra", "Inganno", "Magia", "Viaggio"], "arma": "lancia"},
+  "n_thor": {"nome": "Thor", "fede": "Tuono", "testo": "Comanda il tuono e difende la gente comune dai giganti.", "gruppo": "norrene", "culto": "guerra", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Forza", "Guerra", "Protezione", "Tempo Atmosferico"], "arma": "martello da guerra"},
+  "n_freyja": {"nome": "Freyja", "fede": "Amore e magia", "testo": "Si occupa di amore, magia e fertilità: la pregano amanti e incantatori.", "gruppo": "norrene", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Aria", "Bene", "Charme", "Magia"], "arma": "spada lunga"},
+  "n_freyr": {"nome": "Freyr", "fede": "Raccolti", "testo": "Manda sole e pioggia sui campi: lo pregano i contadini in cerca di un buon raccolto.", "gruppo": "norrene", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Aria", "Bene", "Sole", "Vegetale"], "arma": "spadone"},
+  "n_tyr": {"nome": "Týr", "fede": "Giuramenti", "testo": "Ha perso una mano per mantenere la parola: lo prega chi giura o combatte per una causa.", "gruppo": "norrene", "culto": "legge", "allineamento": "legale neutrale", "domini": ["Guerra", "Legge", "Protezione"], "arma": "spada lunga"},
+  "n_heimdall": {"nome": "Heimdall", "fede": "Vigilanza", "testo": "Fa la guardia al ponte degli dèi: lo pregano sentinelle e guardiani.", "gruppo": "norrene", "culto": "luce", "allineamento": "legale buono", "domini": ["Bene", "Guerra", "Legge"], "arma": "spada lunga"},
+  "n_hel": {"nome": "Hel", "fede": "Oltretomba", "testo": "Governa il regno di chi è morto di vecchiaia o di malattia.", "gruppo": "norrene", "culto": "morte", "allineamento": "neutrale malvagio", "domini": ["Distruzione", "Male", "Morte"], "arma": "spada lunga"},
+  "n_loki": {"nome": "Loki", "fede": "Inganno", "testo": "Cambia aspetto e inganna tutti: lo prega chi vive di astuzia.", "gruppo": "norrene", "culto": "tenebra", "allineamento": "caotico malvagio", "domini": ["Caos", "Distruzione", "Inganno", "Male"], "arma": "pugnale"},
+  "n_njord": {"nome": "Njord", "fede": "Mare e vento", "testo": "Calma il mare e riempie le reti: lo pregano marinai e pescatori.", "gruppo": "norrene", "culto": "viaggio", "allineamento": "neutrale buono", "domini": ["Acqua", "Aria", "Bene"], "arma": "lancia lunga"},
+  "n_frigg": {"nome": "Frigg", "fede": "Casa e famiglia", "testo": "Protegge le famiglie e le nascite: conosce il destino, ma non lo rivela.", "gruppo": "norrene", "culto": "mestieri", "allineamento": "neutrale", "domini": ["Animale", "Aria", "Comunità", "Conoscenza"], "arma": "bastone ferrato"},
+  "n_balder": {"nome": "Balder", "fede": "Bellezza e luce", "testo": "Porta luce e pace: lo prega chi cerca conforto.", "gruppo": "norrene", "culto": "luce", "allineamento": "neutrale buono", "domini": ["Bene", "Conoscenza", "Guarigione"], "arma": "spadone"},
+  "n_sif": {"nome": "Sif", "fede": "Guerra e messi", "testo": "Ha i capelli d’oro come il grano maturo: la pregano guerrieri e mietitori.", "gruppo": "norrene", "culto": "guerra", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Guerra"], "arma": "spada lunga"},
+  "n_skadi": {"nome": "Skadi", "fede": "Montagne e inverno", "testo": "Caccia con gli sci sulle montagne: la prega chi affronta la neve.", "gruppo": "norrene", "culto": "natura", "allineamento": "neutrale", "domini": ["Distruzione", "Forza", "Terra"], "arma": "ascia bipenne"},
+  "n_bragi": {"nome": "Bragi", "fede": "Poesia", "testo": "Accoglie gli eroi con i suoi versi: lo pregano poeti e cantori.", "gruppo": "norrene", "culto": "sapere", "allineamento": "neutrale buono", "domini": ["Bene", "Charme", "Conoscenza"], "arma": "pugnale"},
+  "n_idun": {"nome": "Idun", "fede": "Giovinezza", "testo": "Custodisce le mele che mantengono giovani gli dèi: la prega chi teme la vecchiaia.", "gruppo": "norrene", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Bene", "Guarigione", "Vegetale"], "arma": "bastone ferrato"},
+  "g_zeus": {"nome": "Zeus", "fede": "Cielo e fulmine", "testo": "Governa il cielo e gli altri dèi: lo pregano i re e chi ospita gli stranieri.", "gruppo": "greche", "culto": "legge", "allineamento": "caotico buono", "domini": ["Aria", "Bene", "Caos", "Forza", "Nobiltà", "Tempo Atmosferico"], "arma": "lancia corta"},
+  "g_atena": {"nome": "Atena", "fede": "Saggezza e strategia", "testo": "Insegna a vincere con l’ingegno: la pregano strateghi, artigiani e studiosi.", "gruppo": "greche", "culto": "sapere", "allineamento": "legale buono", "domini": ["Artigianato", "Bene", "Comunità", "Conoscenza", "Guerra", "Legge"], "arma": "lancia corta"},
+  "g_ares": {"nome": "Ares", "fede": "Battaglia", "testo": "Ama la mischia e il sangue: lo prega chi va in battaglia.", "gruppo": "greche", "culto": "guerra", "allineamento": "caotico malvagio", "domini": ["Caos", "Distruzione", "Guerra", "Male"], "arma": "lancia corta"},
+  "g_apollo": {"nome": "Apollo", "fede": "Luce, musica e medicina", "testo": "Lo pregano musicisti e guaritori, e chi vuole conoscere il futuro.", "gruppo": "greche", "culto": "luce", "allineamento": "caotico buono", "domini": ["Bene", "Conoscenza", "Guarigione", "Magia", "Sole"], "arma": "arco lungo composito"},
+  "g_artemide": {"nome": "Artemide", "fede": "Caccia e luna", "testo": "Protegge i boschi, gli animali selvatici e le partorienti: la pregano i cacciatori.", "gruppo": "greche", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Animale", "Bene", "Sole", "Vegetale"], "arma": "spada corta"},
+  "g_ade": {"nome": "Ade", "fede": "Oltretomba", "testo": "Governa con giustizia il regno dei morti e custodisce le ricchezze del sottosuolo.", "gruppo": "greche", "culto": "morte", "allineamento": "legale neutrale", "domini": ["Legge", "Morte", "Terra"], "arma": "spada lunga"},
+  "g_poseidone": {"nome": "Poseidone", "fede": "Mare e terremoti", "testo": "Agita il mare e scuote la terra: lo pregano i marinai prima di partire.", "gruppo": "greche", "culto": "viaggio", "allineamento": "caotico neutrale", "domini": ["Acqua", "Caos", "Terra"], "arma": "tridente"},
+  "g_ermes": {"nome": "Ermes", "fede": "Viaggi e commercio", "testo": "Porta i messaggi degli dèi: lo pregano viaggiatori, mercanti e ladri.", "gruppo": "greche", "culto": "viaggio", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Fortuna", "Inganno", "Viaggio"], "arma": "bastone ferrato"},
+  "g_efesto": {"nome": "Efesto", "fede": "Fuoco e metallo", "testo": "Forgia le armi degli dèi: lo pregano fabbri e artigiani.", "gruppo": "greche", "culto": "mestieri", "allineamento": "neutrale buono", "domini": ["Artigianato", "Bene", "Comunità", "Fuoco", "Terra"], "arma": "martello da guerra"},
+  "g_demetra": {"nome": "Demetra", "fede": "Grano e stagioni", "testo": "Fa crescere il grano: la pregano i contadini alla semina e al raccolto.", "gruppo": "greche", "culto": "natura", "allineamento": "neutrale", "domini": ["Protezione", "Terra", "Vegetale"], "arma": "lancia corta"},
+  "g_era": {"nome": "Era", "fede": "Matrimonio", "testo": "Regina degli dèi, protegge il matrimonio e punisce chi tradisce.", "gruppo": "greche", "culto": "legge", "allineamento": "neutrale", "domini": ["Comunità", "Inganno", "Nobiltà", "Protezione"], "arma": "mazza leggera"},
+  "g_afrodite": {"nome": "Afrodite", "fede": "Amore e bellezza", "testo": "Fa nascere l’amore e il desiderio: la pregano gli innamorati.", "gruppo": "greche", "culto": "luce", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Charme"], "arma": "pugnale"},
+  "g_dioniso": {"nome": "Dioniso", "fede": "Vino e teatro", "testo": "Porta vino, feste e follia: lo pregano vignaioli e attori.", "gruppo": "greche", "culto": "natura", "allineamento": "caotico neutrale", "domini": ["Caos", "Distruzione", "Follia"], "arma": "bastone ferrato"},
+  "g_ecate": {"nome": "Ecate", "fede": "Magia e crocicchi", "testo": "Veglia sui crocicchi di notte: la prega chi pratica la magia.", "gruppo": "greche", "culto": "tenebra", "allineamento": "neutrale malvagio", "domini": ["Conoscenza", "Creazione", "Magia", "Male"], "arma": "pugnale"},
+  "g_estia": {"nome": "Estia", "fede": "Focolare", "testo": "Tiene acceso il fuoco di casa: a lei va la prima offerta di ogni pasto.", "gruppo": "greche", "culto": "luce", "allineamento": "neutrale buono", "domini": ["Bene", "Comunità", "Protezione"], "arma": "pugnale"},
+  "g_persefone": {"nome": "Persefone", "fede": "Primavera e oltretomba", "testo": "Passa l’inverno fra i morti come loro regina e torna ogni primavera.", "gruppo": "greche", "culto": "morte", "allineamento": "neutrale", "domini": ["Morte", "Rinnovamento", "Vegetale"], "arma": "falcetto"},
+  "g_pan": {"nome": "Pan", "fede": "Boschi e greggi", "testo": "Vive nei boschi e suona la siringa: lo pregano i pastori.", "gruppo": "greche", "culto": "natura", "allineamento": "caotico neutrale", "domini": ["Animale", "Caos", "Vegetale"], "arma": "colpo senz’armi"},
+  "e_ra": {"nome": "Ra", "fede": "Sole", "testo": "Attraversa il cielo di giorno e combatte il serpente del buio ogni notte.", "gruppo": "egizie", "culto": "luce", "allineamento": "legale buono", "domini": ["Bene", "Gloria", "Guerra", "Legge", "Nobiltà", "Sole"], "arma": "khopesh"},
+  "e_iside": {"nome": "Iside", "fede": "Magia e maternità", "testo": "Ha riportato in vita il marito con la magia: la pregano madri e incantatori.", "gruppo": "egizie", "culto": "sapere", "allineamento": "neutrale buono", "domini": ["Acqua", "Bene", "Magia", "Protezione"], "arma": "bastone ferrato"},
+  "e_osiride": {"nome": "Osiride", "fede": "Morte e rinascita", "testo": "Giudica i morti e fa rinascere i campi dopo la piena.", "gruppo": "egizie", "culto": "morte", "allineamento": "legale buono", "domini": ["Aria", "Bene", "Legge", "Riposo", "Terra", "Vegetale"], "arma": "mazzafrusto"},
+  "e_anubi": {"nome": "Anubi", "fede": "Sepolture", "testo": "Protegge le tombe e accompagna i morti al giudizio.", "gruppo": "egizie", "culto": "morte", "allineamento": "legale neutrale", "domini": ["Legge", "Magia", "Riposo"], "arma": "mazza"},
+  "e_thoth": {"nome": "Thoth", "fede": "Scrittura e sapere", "testo": "Ha inventato la scrittura e tiene i conti degli dèi: lo pregano scribi e studiosi.", "gruppo": "egizie", "culto": "sapere", "allineamento": "neutrale", "domini": ["Conoscenza", "Magia", "Rune"], "arma": "bastone ferrato"},
+  "e_bastet": {"nome": "Bastet", "fede": "Gatti e casa", "testo": "Protegge la casa da serpenti e malattie: i gatti le sono sacri.", "gruppo": "egizie", "culto": "fortuna", "allineamento": "caotico buono", "domini": ["Caos", "Distruzione", "Forza", "Guerra", "Protezione"], "arma": "artigli da tigre"},
+  "e_set": {"nome": "Set", "fede": "Deserto e tempeste", "testo": "Comanda le tempeste del deserto: ha ucciso il fratello Osiride per il trono.", "gruppo": "egizie", "culto": "tenebra", "allineamento": "caotico malvagio", "domini": ["Aria", "Caos", "Distruzione", "Forza", "Male", "Oscurità"], "arma": "lancia"},
+  "e_horus": {"nome": "Horus", "fede": "Cielo e regalità", "testo": "Ha ripreso il trono del padre Osiride: protegge i re e i loro eredi.", "gruppo": "egizie", "culto": "legge", "allineamento": "legale buono", "domini": ["Bene", "Guerra", "Legge", "Nobiltà"], "arma": "khopesh"},
+  "e_hathor": {"nome": "Hathor", "fede": "Gioia e musica", "testo": "Porta gioia, musica e amore: la pregano madri, musicisti e danzatori.", "gruppo": "egizie", "culto": "fortuna", "allineamento": "neutrale buono", "domini": ["Bene", "Comunità", "Fortuna"], "arma": "spada lunga"},
+  "e_sekhmet": {"nome": "Sekhmet", "fede": "Guerra e guarigione", "testo": "Manda le epidemie e le guarisce: la pregano soldati e medici.", "gruppo": "egizie", "culto": "guerra", "allineamento": "caotico neutrale", "domini": ["Distruzione", "Guarigione", "Guerra"], "arma": "khopesh"},
+  "e_ptah": {"nome": "Ptah", "fede": "Artigiani", "testo": "Ha creato il mondo con il pensiero e la parola: lo pregano scultori e costruttori.", "gruppo": "egizie", "culto": "mestieri", "allineamento": "legale neutrale", "domini": ["Conoscenza", "Creazione", "Legge", "Viaggio"], "arma": "mazza"},
+  "e_sobek": {"nome": "Sobek", "fede": "Fiume e coccodrilli", "testo": "Comanda i coccodrilli e la piena del fiume: lo prega chi vive sulle rive.", "gruppo": "egizie", "culto": "natura", "allineamento": "legale malvagio", "domini": ["Acqua", "Animale", "Male"], "arma": "lancia corta"},
+  "e_maat": {"nome": "Maat", "fede": "Verità e ordine", "testo": "La sua piuma si mette sulla bilancia per pesare il cuore dei morti.", "gruppo": "egizie", "culto": "legge", "allineamento": "legale neutrale", "domini": ["Conoscenza", "Legge", "Protezione"], "arma": "bastone ferrato"},
+  "e_nefti": {"nome": "Nefti", "fede": "Lutto", "testo": "Piange i morti e li protegge: la prega chi ha perso qualcuno.", "gruppo": "egizie", "culto": "morte", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Protezione", "Riposo"], "arma": "mazza"},
+  "c_dagda": {"nome": "Dagda", "fede": "Abbondanza e stagioni", "testo": "Il suo calderone sfama tutti: lo pregano contadini e padroni di casa.", "gruppo": "celtiche", "culto": "natura", "allineamento": "caotico buono", "domini": ["Bene", "Caos", "Tempo Atmosferico", "Vegetale"], "arma": "randello"},
+  "c_lugh": {"nome": "Lugh", "fede": "Arti e commercio", "testo": "È abile in ogni mestiere: lo pregano artigiani, mercanti e viaggiatori.", "gruppo": "celtiche", "culto": "mestieri", "allineamento": "caotico neutrale", "domini": ["Artigianato", "Caos", "Conoscenza", "Viaggio"], "arma": "lancia"},
+  "c_morrigan": {"nome": "Morrigan", "fede": "Battaglia e destino", "testo": "Vola sui campi di battaglia in forma di corvo e annuncia chi morirà.", "gruppo": "celtiche", "culto": "guerra", "allineamento": "caotico malvagio", "domini": ["Caos", "Guerra", "Male", "Morte"], "arma": "lancia"},
+  "c_brigid": {"nome": "Brigid", "fede": "Poesia, forgia e guarigione", "testo": "La pregano poeti, fabbri e guaritori: in suo onore si intrecciano croci di giunchi.", "gruppo": "celtiche", "culto": "mestieri", "allineamento": "neutrale buono", "domini": ["Artigianato", "Bene", "Fuoco", "Guarigione"], "arma": "martello leggero"},
+  "c_cernunnos": {"nome": "Cernunnos", "fede": "Animali selvatici", "testo": "Ha le corna di un cervo e protegge gli animali: lo pregano cacciatori e allevatori.", "gruppo": "celtiche", "culto": "natura", "allineamento": "neutrale", "domini": ["Animale", "Protezione", "Vegetale"], "arma": "arco lungo"},
+  "c_danu": {"nome": "Danu", "fede": "Acque e antenati", "testo": "È la madre degli dèi: la pregano le famiglie e chi vive lungo i fiumi.", "gruppo": "celtiche", "culto": "natura", "allineamento": "neutrale buono", "domini": ["Acqua", "Bene", "Protezione", "Terra"], "arma": "bastone ferrato"},
+  "c_manannan": {"nome": "Manannán", "fede": "Mare e nebbie", "testo": "Governa il mare e nasconde le isole nella nebbia: lo pregano i marinai.", "gruppo": "celtiche", "culto": "viaggio", "allineamento": "legale neutrale", "domini": ["Acqua", "Legge", "Tempo Atmosferico", "Viaggio"], "arma": "spada lunga"}
+ },
+ "stili": [
+  {
+   "id": "tiro",
+   "nome": "Tiro",
+   "testo": "Con l’arco hai +2 a colpire."
+  },
+  {
+   "id": "due_armi",
+   "nome": "Combattere con due armi",
+   "testo": "Al colpo con la seconda arma aggiungi il modificatore ai danni."
+  },
+  {
+   "id": "difesa",
+   "nome": "Difesa",
+   "testo": "Finché porti l’armatura hai +1 alla Classe Armatura."
+  }
+ ],
+ "metamagia": [
+  {
+   "id": "rapido",
+   "nome": "Incantesimo rapido",
+   "testo": "Lanci con l’azione bonus un incantesimo da un’azione. 2 punti stregoneria."
+  },
+  {
+   "id": "potenziato",
+   "nome": "Incantesimo potenziato",
+   "testo": "Ritiri i dadi più bassi dei danni, al massimo quanti il tuo Carisma. 1 punto stregoneria. Non vale per Dardo incantato."
+  },
+  {
+   "id": "preciso",
+   "nome": "Incantesimo preciso",
+   "testo": "I compagni presi in un tuo incantesimo ad area, al massimo quanti il tuo Carisma, superano il tiro salvezza. 1 punto stregoneria."
+  },
+  {
+   "id": "distante",
+   "nome": "Incantesimo distante",
+   "testo": "La gittata raddoppia; ciò che si lancia toccando arriva a 9 metri. 1 punto stregoneria."
+  }
+ ],
+ "sottoclassi": {
+  "barbaro": {
+   "berserker": {
+    "nome": "Cammino del Berserker",
+    "testo": "Quando ti infuri colpisci ancora più volte, ma dopo ti mancano le forze.",
+    "tratti": [
+     "Frenesia: puoi entrare in ira con frenesia. Dal turno dopo hai un attacco in mischia in più con l’azione bonus. Quando l’ira finisce hai svantaggio alle prove fino a un riposo lungo."
+    ]
+   },
+   "risacca": {
+    "nome": "Cammino della Risacca",
+    "testo": "Colpisci e allontani: decidi tu quanto spazio lasciare a chi ti sta davanti.",
+    "tratti": [
+     "Risacca: in ira, una volta per turno, chi colpisci in mischia arretra di 3 metri se non supera un tiro salvezza su Forza.",
+     "Fiato lungo: l’acqua bassa non ti rallenta."
+    ]
+   }
+  },
+  "ranger": {
+   "colossi": {
+    "nome": "Cacciatore, sterminatore di colossi",
+    "testo": "Finisci chi è già ferito.",
+    "tratti": [
+     "Sterminatore di colossi: una volta per turno fai 1d8 danni in più a chi è già ferito."
+    ]
+   },
+   "orda": {
+    "nome": "Cacciatore, devastatore dell’orda",
+    "testo": "Colpisci due nemici vicini.",
+    "tratti": [
+     "Devastatore dell’orda: una volta per turno, quando attacchi, colpisci anche un secondo nemico accanto al primo."
+    ]
+   },
+   "secche": {
+    "nome": "Guida delle Secche",
+    "testo": "Conosci i fondali: tu passi, chi ti insegue resta impantanato.",
+    "tratti": [
+     "Passo falso: una volta per turno chi colpisci subisce 1d4 danni in più e si muove di 3 metri in meno. Se era già rallentato o su terreno difficile, 1d8.",
+     "Conosci il fondo: tu e i compagni entro 9 metri camminate nell’acqua bassa senza rallentare."
+    ]
+   }
+  },
+  "bardo": {
+   "sapienza": {
+    "nome": "Collegio della Sapienza",
+    "testo": "Sai un po’ di tutto e smonti gli avversari con una frase.",
+    "tratti": [
+     "Competenze bonus: impari altre tre abilità.",
+     "Parole taglienti: quando un nemico entro 18 metri sta per colpire o per vincere una prova, la tua reazione e un’ispirazione tolgono il dado al suo tiro. Vale anche per i danni di un colpo che butterebbe a terra un compagno."
+    ]
+   },
+   "richiami": {
+    "nome": "Collegio dei Richiami",
+    "testo": "Hai imparato a farti sentire al mercato, e a far sentire voci dove non c’è nessuno.",
+    "tratti": [
+     "Orecchio di piazza: impari Percezione e un’altra abilità.",
+     "Voce altrove: con l’azione bonus e un’ispirazione distrai un nemico entro 18 metri e quello più vicino a lui. Se non superano un tiro salvezza su Saggezza, fino al tuo prossimo turno non hanno reazioni e il loro primo attacco ha svantaggio."
+    ]
+   }
+  },
+  "monaco": {
+   "mano_aperta": {
+    "nome": "Via della Mano Aperta",
+    "testo": "La raffica butta a terra o respinge chi colpisci.",
+    "tratti": [
+     "Tecnica della mano aperta: ogni colpo a segno della raffica può buttare a terra il nemico, spingerlo di 4,5 metri o togliergli le reazioni."
+    ]
+   },
+   "fiato": {
+    "nome": "Via del Fiato",
+    "testo": "Respiri a tempo con chi ti sta vicino, e quando spendi ki aiuti anche loro.",
+    "tratti": [
+     "Fiato condiviso: una volta per turno, quando spendi ki, il compagno messo peggio entro 9 metri riceve punti ferita temporanei pari a 1 più la Saggezza, fino al tuo prossimo turno."
+    ]
+   }
+  },
+  "druido": {
+   "terra": {
+    "nome": "Circolo della Terra",
+    "testo": "Impari un altro trucchetto e, una volta al giorno, un riposo breve ti ridà qualche slot.",
+    "tratti": [
+     "Trucchetto bonus: impari un altro trucchetto da druido.",
+     "Recupero naturale: una volta al giorno, durante un riposo breve, recuperi slot per un totale di livelli pari a metà del tuo, per eccesso."
+    ]
+   },
+   "sorgenti": {
+    "nome": "Circolo delle Sorgenti",
+    "testo": "Capisci l’acqua e la fai uscire dove serve: una pozza che rallenta i nemici e cura i compagni.",
+    "tratti": [
+     "Acqua sincera: hai sempre pronto Purificare cibo e bevande.",
+     "Polla: con l’azione bonus e una trasformazione fai nascere una pozza larga 6 metri. Per un minuto rallenta i nemici, e la prima volta che un compagno ferito ci entra recupera 1d4 punti ferita."
+    ]
+   }
+  },
+  "guerriero": {
+   "campione": {
+    "nome": "Campione",
+    "testo": "Ti alleni finché ogni colpo può essere quello buono.",
+    "tratti": [
+     "Critico migliorato: con le armi fai un colpo critico anche con 19."
+    ]
+   }
+  },
+  "ladro": {
+   "furfante": {
+    "nome": "Furfante",
+    "testo": "Mani leste e piedi sicuri, dove gli altri nemmeno guardano.",
+    "tratti": [
+     "Mani veloci: negli scontri usi leve, botti e altre cose sulla mappa con l’azione bonus."
+    ]
+   }
+  },
+  "paladino": {
+   "devozione": {
+    "nome": "Giuramento di Devozione",
+    "testo": "Onestà, coraggio, compassione: il giuramento più antico.",
+    "tratti": [
+     "Incanalare divinità: una volta per riposo, Arma consacrata o Scacciare i sacrileghi.",
+     "Incantesimi del giuramento: hai sempre pronti Protezione dal bene e dal male e Santuario."
+    ]
+   }
+  }
+ },
+ "livello5": {
+  "barbaro": [
+   "Attacco irruento: prima di attaccare puoi rinunciare a difenderti. In quel turno colpisci in mischia con vantaggio, e chi ti attacca ha vantaggio fino al tuo prossimo turno.",
+   "Percezione del pericolo: vantaggio ai tiri salvezza su Destrezza.",
+   "Attacco extra: due attacchi con la stessa azione.",
+   "Movimento veloce: 3 metri in più."
+  ],
+  "ranger": [
+   "Attacco extra: due attacchi con la stessa azione."
+  ],
+  "stregone": [
+   "Fonte di magia: con l’azione bonus trasformi i punti stregoneria in slot, o uno slot in punti. Tornano con un riposo lungo."
+  ],
+  "bardo": [
+   "Factotum: nelle prove in cui non sei competente aggiungi metà della competenza. Vale anche per l’iniziativa.",
+   "Canto di riposo: durante un riposo breve chi spende dadi vita recupera 1d6 punti ferita in più.",
+   "Fonte di ispirazione: il dado di ispirazione è un d8, e le ispirazioni tornano anche con un riposo breve."
+  ],
+  "monaco": [
+   "Ki: hai 5 punti, che tornano con ogni riposo.",
+   "Raffica di colpi: dopo aver attaccato spendi un ki e dai due pugni con l’azione bonus.",
+   "Difesa paziente: spendi un ki e ti metti in guardia con l’azione bonus. Chi ti attacca ha svantaggio.",
+   "Passo del vento: spendi un ki e scatti, o ti disimpegni, con l’azione bonus. In quel turno salti il doppio.",
+   "Movimento senza armatura: 3 metri in più.",
+   "Attacco extra: due attacchi con la stessa azione.",
+   "Colpo stordente: quando colpisci in mischia spendi un ki. Se il nemico non supera un tiro salvezza su Costituzione resta stordito fino alla fine del tuo prossimo turno."
+  ],
+  "druido": [
+   "Forma selvatica: con l’azione diventi un lupo, un gatto, un topo gigante o un coccodrillo, due volte per riposo. La bestia ha i suoi punti ferita: quando finiscono riprendi la tua forma. Da bestia non lanci incantesimi, ma quelli su cui ti concentri continuano."
+  ]
+ },
+ "da_imparare": {
+  "ranger": [
+   "marchio_cacciatore",
+   "cura_ferite",
+   "passo_veloce",
+   "nube_nebbia",
+   "bacche_benefiche",
+   "amicizia_animali",
+   "saltare",
+   "allarme",
+   "individuazione_magico",
+   "individuazione_malattie_veleni",
+   "parlare_animali"
+  ],
+  "stregone": [
+   "palla_fuoco",
+   "mani_brucianti",
+   "onda_tonante",
+   "sonno",
+   "scudo",
+   "dardo_incantato",
+   "armatura_magica",
+   "vita_falsata",
+   "ritirata_rapida",
+   "spruzzo_colorato",
+   "charme_persone",
+   "nube_nebbia",
+   "comprensione_linguaggi",
+   "camuffare_se_stesso",
+   "caduta_morbida",
+   "immagine_silenziosa",
+   "individuazione_magico",
+   "saltare"
+  ],
+  "trucchetti": [
+   "raggio_gelo",
+   "tocco_gelido",
+   "mano_magica",
+   "fiotto_acido",
+   "spruzzo_velenoso",
+   "colpo_accurato",
+   "messaggio"
+  ],
+  "bardo": [
+   "onda_tonante",
+   "sonno",
+   "risata_incontenibile",
+   "cura_ferite",
+   "parola_guaritrice",
+   "eroismo",
+   "anatema",
+   "charme_persone",
+   "luminescenza",
+   "passo_veloce",
+   "amicizia_animali",
+   "individuazione_magico",
+   "caduta_morbida",
+   "camuffare_se_stesso",
+   "comprensione_linguaggi",
+   "identificare",
+   "immagine_silenziosa",
+   "parlare_animali",
+   "scritto_illusorio",
+   "servitore_inosservato"
+  ],
+  "druido": [
+   "parola_guaritrice",
+   "onda_tonante",
+   "cura_ferite",
+   "intralciare",
+   "luminescenza",
+   "bacche_benefiche",
+   "nube_nebbia",
+   "passo_veloce",
+   "charme_persone",
+   "amicizia_animali",
+   "saltare",
+   "creare_distruggere_acqua",
+   "individuazione_magico",
+   "individuazione_malattie_veleni",
+   "parlare_animali",
+   "purificare_cibo_bevande"
+  ],
+  "trucchetti_bardo": [
+   "colpo_accurato",
+   "luce",
+   "illusione_minore",
+   "messaggio",
+   "luci_danzanti",
+   "prestidigitazione",
+   "riparare",
+   "mano_magica",
+   "beffa_crudele"
+  ],
+  "trucchetti_druido": [
+   "spruzzo_velenoso",
+   "randello_incantato",
+   "resistenza",
+   "guida",
+   "produrre_fiamma",
+   "riparare",
+   "artificio_druidico"
+  ]
+ },
+ "forme": {
+  "lupo": {
+   "nome": "Lupo",
+   "diventa": "ora è un lupo",
+   "liv": 2,
+   "pf": 11,
+   "ca": 13,
+   "vel": 8,
+   "taglia": "media",
+   "car": {
+    "for": 12,
+    "des": 15,
+    "cos": 12
+   },
+   "branco": true,
+   "comp": [
+    "percezione",
+    "furtivita"
+   ],
+   "attacco": {
+    "nome": "Morso",
+    "col": 4,
+    "dado": "2d4+2",
+    "tipo": "perforante",
+    "portata": 1,
+    "atterra": 11
+   },
+   "img": "lupo",
+   "testo": "Il morso può buttare a terra, e con un compagno accanto al nemico, ha vantaggio."
+  },
+  "gatto": {
+   "nome": "Gatto",
+   "diventa": "ora è un gatto",
+   "liv": 2,
+   "pf": 2,
+   "ca": 12,
+   "vel": 8,
+   "taglia": "minuscola",
+   "car": {
+    "for": 3,
+    "des": 15,
+    "cos": 10
+   },
+   "comp": [
+    "percezione",
+    "furtivita"
+   ],
+   "attacco": {
+    "nome": "Artigli",
+    "col": 0,
+    "dado": "0d1+1",
+    "tipo": "taglio",
+    "portata": 1
+   },
+   "img": "gatto",
+   "testo": "Non sa combattere, ma corre e si nasconde bene."
+  },
+  "ratto": {
+   "nome": "Topo gigante",
+   "diventa": "ora è un topo gigante",
+   "liv": 2,
+   "pf": 7,
+   "ca": 12,
+   "vel": 6,
+   "scuro": 12,
+   "taglia": "piccola",
+   "car": {
+    "for": 7,
+    "des": 15,
+    "cos": 11
+   },
+   "branco": true,
+   "comp": [],
+   "attacco": {
+    "nome": "Morso",
+    "col": 4,
+    "dado": "1d4+2",
+    "tipo": "perforante",
+    "portata": 1
+   },
+   "img": "topo-gigante",
+   "testo": "Ha la scurovisione e, con un compagno accanto al nemico, ha vantaggio."
+  },
+  "coccodrillo": {
+   "nome": "Coccodrillo",
+   "diventa": "ora è un coccodrillo",
+   "liv": 4,
+   "pf": 19,
+   "ca": 12,
+   "vel": 4,
+   "taglia": "grande",
+   "car": {
+    "for": 15,
+    "des": 10,
+    "cos": 13
+   },
+   "comp": [
+    "furtivita"
+   ],
+   "attacco": {
+    "nome": "Morso",
+    "col": 4,
+    "dado": "1d10+2",
+    "tipo": "perforante",
+    "portata": 1
+   },
+   "img": "coccodrillo",
+   "testo": "Lento e robusto: chi morde resta nella presa."
+  }
+ },
+ "polla": {
+  "polla": {
+   "nome": "Polla",
+   "liv": 0,
+   "tempo": "bonus",
+   "genere": "zona",
+   "forma": "sfera",
+   "raggio": 2,
+   "gittata": 12,
+   "durata": 10,
+   "uso": "battaglia",
+   "forma_spesa": true,
+   "testo": "Fai nascere una pozza larga 6 metri che dura un minuto. Rallenta i nemici; la prima volta che un compagno ferito ci entra, o ci comincia il turno, recupera 1d4 punti ferita. Spende una trasformazione."
+  }
+ },
+ "incanalare": {
+  "arma_consacrata": {
+   "nome": "Arma consacrata",
+   "liv": 0,
+   "tempo": "azione",
+   "genere": "effetto",
+   "chi": "se",
+   "durata": 10,
+   "uso": "battaglia",
+   "pagina": 41,
+   "testo": "La tua arma s’illumina: per 1 minuto aggiungi il Carisma ai tiri per colpire. Usa Incanalare divinità, che torna con ogni riposo."
+  },
+  "scacciare_sacrileghi": {
+   "nome": "Scacciare i sacrileghi",
+   "liv": 0,
+   "tempo": "azione",
+   "genere": "effetto",
+   "ts": "sag",
+   "durata": 10,
+   "uso": "battaglia",
+   "pagina": 41,
+   "testo": "I non morti e gli immondi entro 9 metri che falliscono un tiro salvezza su Saggezza smettono di combattere per 1 minuto, finché nessuno li ferisce. Usa Incanalare divinità, che torna con ogni riposo."
+  }
+ },
+ "secondo": {
+  "mago": [
+   "raggio_rovente",
+   "frantumare",
+   "passo_velato",
+   "blocca_persone",
+   "sfocatura",
+   "invisibilita",
+   "cecita_sordita"
+  ],
+  "chierico": [
+   "blocca_persone",
+   "preghiera_guarigione",
+   "arma_spirituale",
+   "cecita_sordita"
+  ],
+  "druido": [
+   "bagliore_lunare",
+   "passare_senza_tracce",
+   "blocca_persone"
+  ],
+  "bardo": [
+   "frantumare",
+   "blocca_persone",
+   "invisibilita",
+   "cecita_sordita"
+  ],
+  "stregone": [
+   "raggio_rovente",
+   "frantumare",
+   "passo_velato",
+   "blocca_persone",
+   "sfocatura",
+   "invisibilita",
+   "cecita_sordita"
+  ],
+  "warlock": [
+   "frantumare",
+   "passo_velato",
+   "blocca_persone",
+   "invisibilita"
+  ],
+  "immondo": [
+   "raggio_rovente",
+   "cecita_sordita"
+  ]
+ },
+ "livello3": {
+  "paladino": [
+   "Tre slot di primo livello.",
+   "Imposizione delle mani: 15 punti al giorno."
+  ],
+  "mago": [
+   "Quattro slot di primo livello e due di secondo."
+  ],
+  "chierico": [
+   "Quattro slot di primo livello e due di secondo."
+  ],
+  "ladro": [
+   "Attacco furtivo: 2d6 in più una volta per turno, con vantaggio o con un alleato accanto al bersaglio."
+  ],
+  "guerriero": [],
+  "barbaro": [
+   "Una terza ira al giorno."
+  ],
+  "ranger": [
+   "Tre slot di primo livello."
+  ],
+  "stregone": [
+   "Quattro slot di primo livello e due di secondo.",
+   "Tre punti stregoneria."
+  ],
+  "bardo": [
+   "Quattro slot di primo livello e due di secondo."
+  ],
+  "monaco": [
+   "Ki: hai 3 punti, che tornano con ogni riposo.",
+   "Deviare proiettili: la tua reazione toglie 1d10, la Destrezza e il livello ai danni di un colpo da lontano."
+  ],
+  "druido": [
+   "Quattro slot di primo livello e due di secondo."
+  ],
+  "warlock": [
+   "I tuoi due slot del patto diventano di secondo livello."
+  ]
+ }
+}

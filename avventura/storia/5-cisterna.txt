@@ -1,0 +1,224 @@
+// La cisterna sotto l'ospizio, la Conca dei Rintocchi, il ritorno.
+
+== scala | luogo: cisterna | titolo: Sessantadue gradini
+[se protagonista=sera & presente.fenwald] ! chiede=fenwald
+[se protagonista=sera & !presente.fenwald & presente.hilde] ! chiede=hilde
+[se protagonista=sera & !presente.fenwald & !presente.hilde & presente.pizzik] ! chiede=pizzik
+[se protagonista=sera & !presente.fenwald & !presente.hilde & !presente.pizzik & presente.renzo] ! chiede=renzo
+[se protagonista=fenwald & presente.pizzik] ! chiede=pizzik
+[se protagonista=fenwald & !presente.pizzik & presente.sera] ! chiede=sera
+[se protagonista=fenwald & !presente.pizzik & !presente.sera & presente.hilde] ! chiede=hilde
+[se protagonista=pizzik & presente.renzo] ! chiede=renzo
+[se protagonista=pizzik & !presente.renzo & presente.hilde] ! chiede=hilde
+[se protagonista=pizzik & !presente.renzo & !presente.hilde & presente.sera] ! chiede=sera
+[se protagonista=pizzik & !presente.renzo & !presente.hilde & !presente.sera & presente.fenwald] ! chiede=fenwald
+[se protagonista=sera & !presente.fenwald & !presente.hilde & !presente.pizzik & !presente.renzo & presente.kaelos] ! chiede=kaelos
+[se protagonista=fenwald & !presente.pizzik & !presente.sera & !presente.hilde & presente.kaelos] ! chiede=kaelos
+[se protagonista=pizzik & !presente.renzo & !presente.hilde & !presente.sera & !presente.fenwald & presente.kaelos] ! chiede=kaelos
+[se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & presente.sera] ! chiede=sera
+[se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & presente.fenwald] ! chiede=fenwald
+[se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & !presente.fenwald & presente.pizzik] ! chiede=pizzik
+[se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & !presente.fenwald & !presente.pizzik & presente.hilde] ! chiede=hilde
+[se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & !presente.fenwald & !presente.pizzik & !presente.hilde & presente.renzo] ! chiede=renzo
+A metà dei sessantadue gradini che scendono sotto l’ospizio non si sentono più le voci dei malati. In fondo alla scala, alla luce di una lanterna, si distinguono due porte. Davanti a quella che usa Tea il pavimento è bagnato. Dietro l’altra qualcosa rosicchia il legno, si ferma e ricomincia.
+[se proprio & protagonista=campana] [adatta] Io (tra sé): «Sto contando le pause fra un morso e l’altro come stamattina contavo i secondi tra i rintocchi.»
+[se proprio & protagonista=rete] [adatta] Io (tra sé): «Quando un legno scricchiola sotto il piede mi viene ancora da cercare l’acqua fra le assi.»
+[se proprio & protagonista=corsia] [adatta] Io (tra sé): «Mi ritrovo a camminare in punta di piedi come quando attraverso una stanza di gente che dorme.»
+[se proprio & protagonista=miniera] [adatta] Io (tra sé): «In miniera prima di passare sotto una volta così ci mettevamo uno per parte e battevamo sulla roccia. Dal suono si capiva se dietro c’era un vuoto.»
+[se proprio & protagonista=tetti] [adatta] Io (tra sé): «Anche qui sotto faccio come sui tetti. Prima di andare avanti, guardo dove mettere il piede se devo tornare indietro in fretta.»
+[se proprio & protagonista=carico] [adatta] Io (tra sé): «Anche al buio mi sorprendo a rifare i conti di quello che posso permettermi di perdere.»
+[se proprio & protagonista=commilitone] [adatta] Io (tra sé): «Quando scendo al buio tengo il passo di chi mi precede. L’ho imparato a forza di pestare talloni.»
+[se privilegio=mandriano] Io (tra sé): «Ogni volta che poso il piede sul gradino, là dietro smettono di rosicchiare. Provo a tenerlo sollevato. Stavolta continuano.»
+[se privilegio=gente_rete] Io (tra sé): «Al porto a quest’ora la marea sale. Qui mi fermo a sentire se lo sciabordio si avvicina. Resta lontano, in fondo alle scale.»
+[se ora=sera] A quest’ora di sera il ronzio è più forte. La fiamma della lanterna si piega da un lato, benché non ci sia corrente.
+
+[se chiede=fenwald] Fenwald si ferma sulla scala e abbassa la voce.
+[se chiede=fenwald & presente.fenwald & protagonista!=fenwald] Fenwald: «Mi fa un cenno quando posso lanciare Onda Tonante? Spinge via anche gli amici se mi stanno davanti. Alla fontana sono andato a intuito. Quando lancio chiudo gli occhi, è una cattiva abitudine.»
+[se chiede=pizzik] Pizzik si avvicina e parla sottovoce, tutto d’un fiato.
+[se chiede=pizzik & presente.pizzik & protagonista!=pizzik] Pizzik: «Se devo scommettere su chi corre più forte fra me e un topo, punto su di me. Però se mi prende la fifa fammi un cenno da che parte andare, che al buio gli corro in bocca.»
+[se chiede=renzo] Renzo si ferma sull’ultimo gradino ed esita prima di parlare.
+[se chiede=renzo & presente.renzo] Renzo: «Ho dato ordini per vent’anni. L’ultima volta ho lasciato un amico di guardia mentre noi quaranta dormivamo. Stamattina tu tenevi d’occhio tutta la piazza, io solo il mio settore. Qui dimmi tu dove mi metto.»
+[se chiede=sera] Sera cerca di vedere oltre la lanterna, poi si volta.
+[se chiede=sera & presente.sera & protagonista!=sera] Sera: «Quando qualcuno grida, gli corro incontro. Alla fontana ho lasciato scoperti due lati, facendo così. Qui mi può dire lei dove c’è bisogno di me?»
+[se chiede=hilde] Hilde alza una mano prima dell’ultimo gradino.
+[se chiede=hilde & presente.hilde] Hilde: «Se qualcuno si fa male, io corro a curarlo e perdo di vista il resto. Tieni d’occhio la stanza e chiamami se c’è da spostarsi.»
+[se chiede=kaelos] Kaelos si ferma due gradini sopra e controlla la corda della balestra.
+[se chiede=kaelos & presente.kaelos & protagonista!=kaelos] Kaelos: «Mi indichi quale lato devo coprire. Preferirei metterci d’accordo adesso. Quando ci tirano addosso faccio fatica a sentirla.»
+[se chiede=nessuno] Io: «Cinquantanove, sessanta, sessantuno…»
+? [colore] [se chiede!=nessuno] «Stiamo vicini. Ci penso io a dare indicazioni.» -> cisterna {guida attiva}
+? [eco] [se chiede!=nessuno] «Decidiamo insieme. Se trascuro qualcosa, fatemelo sapere.» -> cisterna {guida attiva, guida_tono=insieme}
+  Gli altri fanno subito un cenno d’assenso.
+? [eco] [se chiede!=nessuno] «Ognuno faccia come sa. Se serve, faccio un fischio.» -> cisterna {guida attiva, guida_tono=fischio}
+  Al primo fischio di prova, dietro la porta cessa di colpo il rumore dei denti sul legno.
+? [colore] [se chiede=nessuno] Scendo l’ultimo gradino. -> cisterna
+
+== cisterna | luogo: cisterna | titolo: La cisterna
+[se !visto.cisterna] Io (tra sé): «Questa è la porta che usa Tea. Devo fare attenzione a dove finisce il pavimento. La lanterna illumina appena i primi passi e sento già l’acqua muoversi qui davanti.»
+[se visto.cisterna] Io (tra sé): «Riconoscerei la strada per la cisterna anche senza lanterna. L’odore della melma arriva fin sulla scala.»
+@battaglia cisterna -> persa: cisterna_persa | uscita: cisterna_uscita | conca: conca
+
+== cisterna_uscita | luogo: corridoio | titolo: Ritorno in corridoio
+In cima ai sessantadue gradini Tea aspetta con la lampada. Conta a voce bassa le persone che risalgono. A ciascuna accosta il lume per controllare se ci sono ferite da medicare.
+[se guida_tono=fischio] Io (tra sé): «Ho fischiato due volte. Al primo fischio è sbucato un topo.»
+[se guida_tono=insieme] Io (tra sé): «Abbiamo dato indicazioni tutti insieme. Eppure ci siamo capiti.»
+[se segno.condotto & segno.conca] Io: «Tea, dietro la grata abbiamo trovato il muro che dà sul fiume. E sotto i letti c’è una stanza rotonda. Lo sapeva?»
+[se segno.condotto & !segno.conca] Io: «Tea, ho trovato da dove entra l’acqua pulita. Il muro tiene fuori quella del fiume. Là sotto però c’è anche una porta di bronzo che continua a ronzare.»
+[se !segno.condotto & segno.conca] Io: «Tea, ho trovato una stanza rotonda sotto l’ospizio. Quello che non riesco a trovare è il punto in cui l’acqua entra nella cisterna.»
+[se !segno.condotto & !segno.conca] Io (tra sé): «Ho gli stivali pieni d’acqua e ancora non so da dove entra nella cisterna.»
+? [bivio] [se rientri<2 & (!segno.conca | !segno.condotto)] Ci fermiamo a riprendere fiato prima di scendere di nuovo. -> cisterna {rientri+1, riposo breve}
+  Tea passa un mestolo d’acqua pulita a chi si è seduto sui gradini.
+? [bivio] [se !segno.condotto & ora=giorno] Cerco il condotto lungo l’argine. Sarà sera quando torno. -> riva
+? [bivio] [se !segno.condotto & ora=sera] Esco con la lanterna per trovare il condotto lungo l’argine. -> riva
+? [colore] [se segno.condotto | segno.conca] Resto su e racconto a Tea quello che ho visto. -> risalita
+
+== cisterna_persa | luogo: ospizio | titolo: Di nuovo in un letto
+! persa_cisterna=1
+La prima cosa che torna a fuoco è una lunga crepa sul soffitto dell’ospizio. Accanto al letto c’è Tea con una lampada in mano.
+Io: «Quanto tempo è passato? Chi mi ha tirato fuori di là?»
+[se persa_fontana=1] Tea: «È la seconda volta oggi. A questo punto le tengo il letto.»
+[se persa_fontana=0] Tea: «Resti giù ancora un momento. Adesso ho tutti a letto.»
+[se sorte.tessa!=morta & bimbo.tessa=salvo] I figli di Tessa si affacciano alla porta, ancora bagnati. Hanno calato la rete dall’apertura che serve a tirar su i secchi e poi hanno tirato tutti e quattro insieme. Dicono che era un mese che non pescavano niente di così pesante.
+[se sorte.tessa=morta | bimbo.tessa=morto] I figli di Tessa si affacciano alla porta, ancora bagnati. Hanno calato la rete dall’apertura che serve a tirar su i secchi e poi hanno tirato tutti insieme.
+[se tea=amica] Io (tra sé): «Tea ha messo i miei stivali ad asciugare vicino ai suoi.»
+? [bivio] [se rientri<2] Mi tiro su. «Facciamo un altro tentativo, con più calma.» -> cisterna {rientri+1, riposo breve}
+  Tea ha già alzato lo stoppino e porge la lanterna.
+? [bivio] Cerco il condotto dall’argine del fiume. -> riva
+? [colore] «A quante crepe siamo arrivati?» -> resta
+  Mina: «Una in più. L’ho appena trovata.»
+
+== riva | luogo: sera | titolo: L’imbocco sul fiume
+! ora=sera, acqua=capito, riva=1
+Per raggiungere la parete dell’ospizio che dà sul Verno ci vuole un’ora di cammino fra le canne. Dopo l’ultima curva l’argine si fa così stretto che la traccia del sentiero sparisce nell’acqua.
+Io (tra sé): «Qui anche chi ha le gambe lunghe affonda nel fango fino al ginocchio.»
+[se razza=goblin | razza=gnomo | razza=halfling | razza=nano] Io (tra sé): «Nei punti peggiori non tocco. Passo a nuoto.»
+[se !visto.tea_sera] Io (tra sé): «Ecco l’apertura. Ancora un po’ e faceva troppo buio per vederla.»
+[se visto.tea_sera] Io (tra sé): «Ho dovuto passare due volte con la lanterna per trovare l’apertura. È quasi tutta nascosta dalle canne.»
+Il Verno scorre davanti a un arco basso, chiuso da un muro di mattoni con la calce ancora bianca. Sul lato esposto alla corrente, all’altezza raggiunta dall’acqua quando il fiume si alza, c’è una fascia nera e lucida alta un palmo.
+Io: «La striscia di sporco finisce dove cominciano i mattoni. Il muro che Hilde ha fatto alzare per tenere fuori i topi ha fermato anche l’acqua del fiume.»
+[se presente.hilde] Hilde: «Quel muro l’ho fatto fare per i topi. Meno male che ho insistito.»
+[se protagonista!=fenwald & presente.fenwald] Fenwald: «A monte c’è la miniera di Pietragrigia. Al porto ho letto un avviso che diceva che è chiusa da dodici anni. Il curioso è che sul foglio l’inchiostro era ancora fresco.»
+? [eco] Prendo un campione dell’acqua del fiume in una boccetta. -> risalita {+boccetta}
+  Io (tra sé): «È passato un minuto. Alla luce vedo già il nero sul fondo. L’acqua sopra è limpida.»
+? [colore] Guardo verso monte, in direzione delle colline. -> risalita
+  A monte il Verno scompare fra le canne dopo la prima curva. Per arrivare alla miniera di Pietragrigia bisogna seguirlo per giorni.
+? [colore] Sto per lavarmi le mani, poi le ritiro dall’acqua. -> risalita
+
+// ---------- LA CONCA ----------
+== conca | luogo: conca | titolo: La Conca dei Rintocchi
+La porta di bronzo dà su una stanza rotonda, asciutta fino all’ultima pietra del pavimento. Al centro c’è un bacile tanto grande che a braccia aperte sarebbe difficile toccarne i due orli opposti. È pieno d’acqua fino al bordo. Dal centro si allargano piccoli cerchi, uno dopo l’altro.
+[se protagonista=sera] Io (tra sé): «Al santuario c’è un piedistallo di pietra con un incavo grande così. Madre Alba ci tiene i gerani.»
+[se protagonista!=sera & presente.sera] Sera: «Al santuario c’è un piedistallo con un incavo grande così. Ora Madre Alba ci tiene i gerani. Dice che prima c’era un oggetto che ripeteva quello che sentiva.»
+[se protagonista=fenwald] Io (tra sé): «È la Conca dei Rintocchi. Dal disegno me l’aspettavo più piccola. Nell’acqua si rivede quello che è successo quando ha suonato la campana. A margine qualcuno aveva scritto “non chinarsi”.»
+[se protagonista!=fenwald & presente.fenwald] Fenwald: «È la Conca dei Rintocchi. Nell’acqua si rivede quello che è successo quando ha suonato la campana. Il libro raccomandava di guardare senza chinarsi. Io resterei qui.»
+[se classe=guerriero] Io (tra sé): «Saranno duecento chili di bronzo. Anche a spingere con tutta la spalla non si muove di un dito.»
+[se classe=ladro] Io (tra sé): «Duecento chili e da quella porta non passa. Quanto costerebbe farla uscire? Poi ci vorrebbe pure chi se la compra.»
+[se !presente.sera & !presente.fenwald] Io (tra sé): «Sull’orlo leggo appena “Conca dei Rintocchi”. Il bronzo fa la stessa nota dei bicchieri di Bastiano.»
+[se protagonista=kaelos] Io (tra sé): «Sono dieci giorni che il Creditore tace. E io continuo a fermarmi ad ascoltare appena vedo un po’ d’acqua. Stamattina alla fontana, adesso qui.»
+[se protagonista!=kaelos & presente.kaelos] Kaelos: «Sul bordo c’è la stessa campana della moneta. Non ci metta le dita prima di sapere chi risponde.»
+? [eco] Appoggio una mano sull’orlo. -> conca_fontana {conca_gesto=mano}
+  Io (tra sé): «Il bronzo è tiepido. Sotto il palmo pulsa al ritmo del mio cuore.»
+? [eco] «Chi c’è?» -> conca_fontana {conca_gesto=voce}
+  L’acqua torna ferma e nella stanza non si sente più nulla.
+? [eco] [se moneta_chi=io] Bagno la monetina nell’acqua. -> conca_fontana {conca_gesto=moneta}
+  Io (tra sé): «Sull’orlo c’è la stessa campana della monetina. La bagno e sento due rintocchi insieme.»
+? [colore] Mi chino e guardo. -> conca_fontana
+
+== conca_fontana | luogo: conca | titolo: La visione della fontana
+Io (tra sé): «Quello è il bordo della fontana di Brel. Vedo le facce di stamattina, tutte affacciate su un cerchio di luce. È come se guardassi la piazza dal fondo della vasca.»
+[se primo=voce] Io (tra sé): «In mezzo alle altre facce c’è la mia. Da qui sotto il mio grido copre tutto.»
+[se primo=conto] Io (tra sé): «Quella è la mia faccia. Dalle labbra vedo che sto contando.»
+[se primo=armi] Io (tra sé): «Mi vedo in mezzo agli altri. Loro indietreggiano e io mi avvicino.»
+Nell’acqua della Conca appaiono anche gli annegati. Per trecento anni hanno sentito soltanto la campana. Al primo grido che arriva dalla piazza alzano la testa. Poi si sollevano verso il cerchio di luce, le mani tese in direzione delle voci.
+
+[se persa_fontana=1 & sorte.tessa=salva & bimbo.tessa=salvo] Io (tra sé): «Mi vedo cadere. Tessa mi afferra per uno stivale. Il più vecchio si tira su la veste e mi scavalca piano, senza toccarmi.»
+[se persa_fontana=1 & (sorte.tessa!=salva | bimbo.tessa=morto)] Io (tra sé): «Mi vedo cadere. Bastiano mi afferra per uno stivale. Il più vecchio si tira su la veste e mi scavalca piano, senza toccarmi.»
+[se persa_fontana=0 & salve>=3] Io (tra sé): «Mentre portano via le famiglie, gli annegati si voltano a ogni voce. Ora dalla vasca sento soltanto le nostre. Ecco perché vengono verso di noi.»
+[se persa_fontana=0 & salve<=2] La gente fugge in direzioni diverse. Gli annegati si voltano a ogni grido finché, fra tante voci, riconoscono il rumore del ferro che batte sulla pietra.
+[se morti=0 & (sorte.cordaio=ferita | sorte.pescatore=ferita) & bambini_morti=0] Io (tra sé): «Ecco come si è rotto quel braccio. Per risalire l’annegato ci ha messo sopra tutto il peso.»
+[se bambini_morti>=1] Io (tra sé): «Da qui sotto vedo perfino il fondo del tavolo di Bastiano. Riconosco la strada disegnata col gesso. L’ago di Tessa comincia appena a girare. Distolgo gli occhi.»
+@visione fontana
+-> conca_tua
+
+== conca_tua | luogo: conca | titolo: Un’altra visione
+Un’increspatura attraversa la superficie della Conca. Il cerchio di luce si allarga fino all’orlo del bacile e per un istante al posto della piazza si vede soltanto il riflesso della lanterna.
+[se protagonista=campana] Io (tra sé): «Vedo il campanile dall’interno. Fra le due campane c’è un pezzo di cielo che schiarisce. Alla prima nota cerco il battente che si muove. Restano fermi tutti e due.»
+[se protagonista=rete] Io (tra sé): «Vedo la rete da sotto. Prima passa una gamba dello sgabello, poi la lama si impiglia fra due maglie. Tiro e il taglio si allunga fino alla mia mano.»
+[se protagonista=corsia] Io (tra sé): «Vedo il foglio dei letti dal lato del muro. La punta della penna passa così vicina che vedo la carta gonfiarsi. Sull’ultima riga la mano si ferma, poi stringe un secondo nome accanto al primo.»
+[se protagonista=miniera] Io (tra sé): «Riconosco il terzo ponte dai sassi bianchi sul parapetto. Neri si china a guardare il fiume. Si sfila il sacco dalla spalla e lo posa nell’erba. Aspetto che lo riprenda, ma l’acqua si muove e non lo vedo più.»
+[se protagonista=tetti] Io (tra sé): «Dal cortile vedo la mia testa spuntare sopra i coppi. Sento il mio grido. Per un momento tengo il coltello io e cerco dove nascondere le mani.»
+[se protagonista=carico] Io (tra sé): «Vedo passare la mia penna sopra la carta. Da qui sotto si vede anche il garzone che regge il foglio per un angolo. Quando firmo tira via le dita per lasciarmi spazio.»
+[se protagonista=commilitone] Io (tra sé): «Vedo Lupo dall’altra parte di un fuoco quasi spento. Ha già la mano sulla mia spalla per svegliarmi. Poi mi tira su la coperta e torna al suo posto.»
+[se protagonista=sera] Io (tra sé): «Sto guardando l’ingresso del santuario dall’alto, dal punto dove è appesa la campanella. Mi vedo aprire alla donna coi guanti neri. Ha in mano la candela spenta. Aspetta che io torni a letto per accenderla e solo molto più tardi si avvicina alla teca.»
+[se protagonista=sera] Io (tra sé): «Prima di aprire la teca si volta verso la porta. Muove le labbra. Mi pare che dica “grazie”.»
+[se protagonista=fenwald] Io (tra sé): «Da qui dentro, dalla serratura dello scaffale più alto, vedo la mia allieva che si esercita. Apre e richiude mentre le reggo la lampada. Adesso le suggerisco di proposito il passaggio sbagliato. Mi corregge subito e ci mettiamo a ridere.»
+[se protagonista=fenwald] Io (tra sé): «Ogni volta che si volta a guardarmi, l’immagine trema. Ah, sono io. Se tengo ferma la mano con l’altra, l’acqua torna calma.»
+[se protagonista=pizzik] Io (tra sé): «Dalla lampada vedo il tavolo di Sottoporto. Mi vedo con le carte in mano. A giudicare dalla faccia, contavo ancora di rifarmi.»
+[se protagonista=pizzik & classe=ladro] Io (tra sé): «Conosco quella faccia. La fanno tutti quando gli porto via i soldi.»
+[se protagonista=pizzik & classe=guerriero] Io (tra sé): «Quando facevo la guardia alle taverne, all’alba mi toccava accompagnare alla porta gente con quella faccia.»
+[se protagonista=pizzik] Io (tra sé): «Alle mie spalle c’è qualcuno con le mani curate e un coltello da burro fra le dita. Quella sera non ho visto niente. Avevo gli occhi sulle carte.»
+[se protagonista=kaelos] Io (tra sé): «Sotto le dita sento sabbia rossa. Ci sono tre impronte di mani una accanto all’altra. Le prime due sono fredde. Quando passo il palmo sulla terza sento ancora un po’ di calore.»
+[se protagonista=kaelos] Io (tra sé): «Sotto, dove dovrebbe esserci la firma, il foglio è bianco. Si sta consumando a partire dai bordi, come carta sulla brace.»
+@visione origine
+-> conca_muro
+
+== conca_muro | luogo: conca | titolo: Le date sul muro
+La luce della lanterna raggiunge il muro dietro il bacile. Dal pavimento fin quasi alla volta si allineano colonne di date scritte col gesso, tutte nella stessa grafia tonda. Di ogni data ci sono il giorno e il mese. Sotto le ultime è ancora posata sul pavimento la polvere fresca del gesso.
+[se protagonista=sera] Io (tra sé): «Ventidue novembre. È il compleanno di Madre Alba. Le faccio una torta di mele ogni anno. Viene sempre bassa.»
+[se protagonista=sera & compleanno=1] Io (tra sé): «Due righe sotto c’è il nove marzo. Il compleanno della bottonaia. La pellegrina aveva chiesto anche a lei quando compiva gli anni.»
+[se protagonista!=sera & presente.sera] Sera indica una data senza toccare il gesso: il ventidue di novembre.
+[se protagonista!=sera & presente.sera] Sera: «Il compleanno di Madre Alba. Una pellegrina coi guanti neri le aveva chiesto quando compiva gli anni.»
+[se protagonista=fenwald] Io (tra sé): «Il sette con la traversa e quel ricciolo in fondo lo faccio anch’io. Qualcuno dei miei allievi deve aver preso l’abitudine da me. Prima la menta, adesso la grafia. Mi servono altre prove.»
+[se protagonista!=fenwald & presente.fenwald] Fenwald: «Vede quel sette col ricciolo? Lo scrivo anch’io così. Chi ha scritto queste date potrebbe aver imparato da me. Dovrei vedere il resto della grafia.»
+[se protagonista!=fenwald & presente.fenwald] Fenwald guarda ancora un momento i sette e non dice più niente.
+[se protagonista=kaelos] Io (tra sé): «Trecentododici righe e nessuna scadenza accanto al giorno. Un elenco senza totale non mi piace mai.»
+[se protagonista!=kaelos & presente.kaelos] Kaelos: «Se sono date di consegna, ne mancano almeno due colonne. Io le copierei prima di toccare il resto.»
+? [eco] Trascrivo tutte le date per esaminarle più tardi. -> dopo_conca {date=copiate}
+  Io (tra sé): «Trecentododici. Dalla duecentesima ho scritto più piano per non sbagliarne una. Ancora non so di chi siano.»
+? [colpa sapere lieve] [eco] Aggiungo il mio compleanno in fondo all’ultima colonna. -> dopo_conca {date=aggiunta, ira_fatto=compleanno}
+  Io (tra sé): «La mia si riconosce subito. Le altre cifre sono tutte tonde.»
+? [colpa sapere grave] [eco] Cancello l’ultima colonna di date senza lasciarne copia. -> dopo_conca {date=cancellate, ira_fatto=colonna}
+  Io (tra sé): «Una passata ed è pulito. Mi è rimasta una striscia di gesso sul gomito.»
+? [colore] [se presente.renzo] Chiedo a Renzo che cosa gli ricordano quelle colonne. -> resta
+  Renzo: «Ho visto tenere elenchi così quando manca qualcuno.»
+  Renzo torna a controllare la porta.
+? [colore] Lascio stare le date. -> dopo_conca
+
+== dopo_conca | luogo: conca | titolo: La chiave
+Nella serratura della porta di bronzo c’è ancora la chiave recuperata nella melma.
+Io (tra sé): «La porta era chiusa e questa chiave era fuori, nella cisterna. Chi torna qui a scrivere sul muro deve averne un’altra.»
+[se !segno.condotto] Io (tra sé): «Sento ancora l’acqua cadere nella sala grande.»
+? [bivio] [se !segno.condotto & rientri<2] Cerco da dove entra l’acqua prima di risalire. -> cisterna {rientri+1}
+? [eco] Chiudo la porta e tengo la chiave. -> risalita {chiave_conca=io}
+  Io (tra sé): «La chiave gira senza un cigolio. Questa serratura ha ricevuto più olio di quelle dell’ospizio.»
+? [eco] [animo legge] Chiudo la porta e porto la chiave a Tea. -> risalita {chiave_conca=tea}
+? [colpa tenebra lieve] [eco] Lascio la porta aperta perché al ritorno si accorgano della nostra visita. -> risalita {chiave_conca=aperta, ira_fatto=porta}
+  Io (tra sé): «Lo stuoino è di traverso. Lo raddrizzo col piede.»
+
+== risalita | luogo: ospizio | titolo: Il rapporto a Tea | perla
+[se segno.conca] All’ospizio Tea ascolta in silenzio il racconto della stanza rotonda. Per capire dove si trova conta i letti a partire dalla porta e si ferma a guardare il pavimento fra il nono e il decimo.
+[se segno.conca] Tea: «Lì dormiva uno che russava. Diceva che di notte gli rispondevano.»
+[se segno.conca & chiave_conca=tea] Tea infila la chiave nel mazzo, fra quella della dispensa e quella del lavatoio.
+[se segno.condotto] Io: «L’imbocco del fiume è murato. Nella cisterna entra solo pioggia. Si può bere.»
+[se segno.condotto] Tea: «Me lo ripete? Si può bere?»
+[se riva=1] Io: «Tea, ho visto l’imbocco dall’argine. Il muro ferma l’acqua sporca del Verno. Quella della cisterna è buona. Nel fiume la polvere arriva già dalle colline.»
+[se !segno.condotto & riva=0] Tea: «Le otto brocche pulite le abbiamo riempite alla cisterna. Per me possiamo continuare a bere quell’acqua.»
+[se acqua!=capito] Io: «Qualcuno sa com’è l’acqua a monte?»
+[se acqua!=capito] Dal dodicesimo letto risponde un carrettiere. La miniera di Pietragrigia è chiusa, dice, eppure lassù i cavalli non bevono più dal Verno.
+
+[se tea=amica] Tea porge il suo asciugamano. Ha un rammendo con i punti tutti alla stessa distanza.
+[se caduto.hilde & !presente.hilde] Tea lascia al chiodo il grembiule di Hilde.
+? [colore] [se classe=guerriero] Scendo con la botte vuota sulla spalla. -> cinquanta
+  La botte piena pesa come una persona. Sulla scala Tea conta i gradini per dare il ritmo. Agli ultimi dieci contano con lei tutti i malati.
+? [colore] «Da stasera prendiamo da bere soltanto alla cisterna.» -> cinquanta
+  Tea: «Venti brocche, due volte al giorno. E a ogni viaggio sessantadue gradini.»
+  Tea comincia a raccogliere le brocche che restano da riempire.
+? [eco] Scendo a riempire il primo secchio. -> cinquanta {secchio=1}
+  Io (tra sé): «Quaranta gradini. Riprendo fiato un momento… Ecco il sessantaduesimo. E Tea ha già pronto un altro secchio vuoto.»
+? [colore] [se guarito=mina] Mina si è alzata a piedi nudi e tiene una brocca. Vado da lei. -> cinquanta
+  Mina: «Sto bene adesso. Se mi rimetti a letto mi tocca contare di nuovo le crepe.»
+  Tea le trova un paio di scarpe da prestarle e le affida la brocca più piccola.
+? [colore] [se guarito=giusto] Chiedo a Giusto se sente ancora la nota. -> cinquanta
+  Giusto: «Da quando è passata la febbre la sento appena. Peccato, era intonata.»
+? [colore] [se presente.pizzik & protagonista!=pizzik] «Pizzik, cos’hai messo in tasca?» -> resta
+  Pizzik: «Me la sono guadagnata, questa.»
+  Pizzik mostra una zampa di topo. Esita un momento, poi se la rimette in tasca.

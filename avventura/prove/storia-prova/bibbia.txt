@@ -1,0 +1,68 @@
+// Piccola storia di prova: usa ogni funzione del formato. I testi servono solo a provare il motore.
+variabile moneta_chi: nessuno, io, hilde, vendute = nessuno
+variabile fiducia_hilde: 0..3 = 1
+variabile scusa: no, si = no
+variabile tea: no, amica, smascherata = no
+variabile reparto: nessuno, primo, secondo = nessuno
+variabile giri: 0..3 = 0
+automatica salve: 0..4 = 0
+automatica ferite: 0..4 = 0
+automatica salvata.tessa: no, si, io = no
+automatica segno.conca: 0..1 = 0
+automatica caduto.hilde: no, si = no
+
+oggetto moneta: Monetina di bronzo con una campana | indizio | Batte per conto suo, piano.
+oggetto brocca_riga: Brocca con una riga nera | indizio
+oggetto pera: Una pera del mare
+
+parlante Tessa: img tessa | Tessa Ago, rammendatrice di reti
+parlante Tea: img tea | Tea, che porta l’acqua
+parlante Hilde: img hilde | Hilde Brunagor
+parlante Renzo: img renzo | Renzo Calvani
+
+luogo piazza: Piazza del mercato di Brel
+luogo ospizio: L’ospizio
+luogo cisterna: La cisterna
+luogo conca: La stanza della Conca
+luogo sera: Brel, di sera
+
+diario polvere: La polvere nera macchia le dita di {nome} e non viene via.
+diario mercato: Al mercato i bicchieri ronzano.
+
+frase chi
+  [se proprio & razza=goblin] a goblin traveller
+  [se proprio] a traveller with a worn cloak
+  [se protagonista=sera] a silver haired paladin woman
+  [se protagonista=fenwald] an old gnome wizard with a book
+  a goblin rogue with a patched coat
+frase folla
+  [se salve>=3] a grateful crowd
+  [se salve>=1] a few frightened villagers
+  an empty square
+
+visione origine: riserva piazza | Ink drawing of {chi} walking into a market town at dawn
+visione fontana: riserva conca | Ink drawing of {chi} by a stone fountain, {folla}, still water
+
+tessera brel | peso: 60 | titolo: Brel
+  [se salve>=3 & ferite=0] In piazza hanno contato tutti, e tornavano i conti.
+  [se salve>=1] In piazza contano ancora chi manca, {v:salve} volte di meno.
+  La piazza, il giorno dopo, vende poco e parla piano.
+tessera tessa | peso: 80 | titolo: Tessa Ago
+  [se salvata.tessa=io] Tessa ti manda un rammendo che non avevi chiesto.
+  [se salvata.tessa] Tessa ringrazia chi le ha salvato i figli, e poi li rimprovera.
+  Tessa cuce una rete senza buchi per avere le mani occupate.
+tessera ospizio | peso: 70 | titolo: L’ospizio
+  [se reparto=secondo] Il secondo reparto odora di calce e di pane.
+  [se tea=smascherata] Tea non porta più acqua a nessuno.
+  [se tea=amica] Tea ha imparato a dormire seduta.
+  All’ospizio mancano sempre venti letti.
+tessera compagni | peso: 40 | titolo: Chi viene con te
+  [se caduto.hilde] Hilde dice di stare bene. Lo dice troppo spesso.
+  [se presente.hilde & fiducia_hilde>=2] Hilde cammina dalla tua parte della strada.
+  Ognuno cammina per conto suo, nella stessa direzione.
+tessera conca | peso: 50 | titolo: La Conca
+  [se segno.conca | visto.brocca] L’acqua ti ha mostrato qualcosa, e non chiede scusa.
+  Sotto l’ospizio qualcosa trema ancora.
+tessera morte | peso: 100 | titolo: {nome} non torna
+  [se visto.giu] Sotto l’ospizio l’acqua si è richiusa in fretta.
+  Il mercato riapre il giorno dopo. È il suo mestiere.

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "La campana di Merenvale",
+  "mainBinaryName": "La campana di Merenvale",
+  "identifier": "it.merenvale.gioco",
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "capabilities": [
+        { "identifier": "pagina", "description": "Ciò che può fare la pagina del gioco", "windows": ["gioco"], "permissions": ["allow-gioco", "allow-schermo-intero", "allow-launcher", "allow-chiudi"] }
+      ]
+    }
+  },
+  "plugins": {
+    "merenvale": { "repository": "maxeo/la-campana-di-merenvale" },
+    "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZCRTA5MDVBMDk5NTJFNjQKUldSa0xwVUpXcERnYTMxMGswUUNRTEExbkFoc3FrNHJLRDRFekRTYmVEejFpZGg5VzlZU293Q3AK", "requireSignedVersion": true, "windows": { "installMode": "passive" } }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "RolePlayingGame",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": {
+      "../../avventura/index.html": "avventura/index.html",
+      "../../avventura/*.js": "avventura/",
+      "../../avventura/*.css": "avventura/",
+      "../../avventura/capitolo1.json": "avventura/capitolo1.json",
+      "../../avventura/viaggio-carta.json": "avventura/viaggio-carta.json",
+      "../../avventura/contenuti.json": "avventura/contenuti.json",
+      "../../avventura/app/": "avventura/app/",
+      "../../avventura/guida/index.html": "avventura/guida/index.html",
+      "../../avventura/guida/*.js": "avventura/guida/",
+      "../../avventura/guida/*.css": "avventura/guida/",
+      "../../avventura/img/*.json": "avventura/img/",
+      "../../avventura/img/aspetto/*.json": "avventura/img/aspetto/",
+      "../../avventura/img/aspetto/segni/*.json": "avventura/img/aspetto/segni/",
+      "../../avventura/suoni/suoni.json": "avventura/suoni/suoni.json"
+    },
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": { "installMode": "currentUser", "languages": ["Italian"], "customLanguageFiles": { "Italian": "lingue/Italian.nsh" }, "installerIcon": "icons/icon.ico" }
+    }
+  }
+}

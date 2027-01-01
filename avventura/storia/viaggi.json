@@ -1,0 +1,1066 @@
+{
+  "luoghi": {
+    "brel": {
+      "nome": "Brel",
+      "punto": [
+        558.7,
+        405.7
+      ],
+      "locanda": true
+    },
+    "sottoporto": {
+      "nome": "Sottoporto",
+      "punto": [
+        571.1,
+        387.7
+      ],
+      "locanda": true
+    },
+    "santa_maren": {
+      "nome": "Santa Maren",
+      "punto": [
+        552.3,
+        387.3
+      ],
+      "locanda": true
+    },
+    "velhaven": {
+      "nome": "Velhaven",
+      "punto": [
+        610.4,
+        344.7
+      ],
+      "locanda": true
+    },
+    "pietragrigia": {
+      "nome": "Pietragrigia",
+      "punto": [
+        638.1,
+        285.7
+      ],
+      "locanda": true
+    }
+  },
+  "tratte": {
+    "molo": {
+      "da": "brel",
+      "a": "sottoporto",
+      "luogo": "molo",
+      "punti": [
+        [
+          564.4,
+          397
+        ]
+      ],
+      "varianti": {
+        "moli": {
+          "nome": "Lungo i moli",
+          "motivo": "Si resta fra le case.",
+          "km": 4,
+          "ore": 1,
+          "terreno": "città",
+          "rischio": 0
+        }
+      }
+    },
+    "rupe": {
+      "da": "brel",
+      "a": "santa_maren",
+      "luogo": "scogliera",
+      "varianti": {
+        "barca": {
+          "nome": "Le barche a contrappeso",
+          "motivo": "Una sale mentre l’altra scende.",
+          "ore": 0.5,
+          "km": 4,
+          "terreno": "costa",
+          "rischio": 3,
+          "punti": [
+            [
+              551.6,
+              399.5
+            ]
+          ]
+        },
+        "scala": {
+          "nome": "La scala della rupe",
+          "motivo": "Gradini tagliati nella roccia, a picco sul mare.",
+          "ore": 2,
+          "ore_ritorno": 1.5,
+          "km": 4,
+          "terreno": "costa",
+          "rischio": 2,
+          "punti": [
+            [
+              556.4,
+              397.2
+            ],
+            [
+              553.4,
+              394.4
+            ]
+          ]
+        },
+        "orti": {
+          "nome": "La strada degli orti",
+          "motivo": "Lontano dal precipizio.",
+          "ore": 2,
+          "ore_ritorno": 1.5,
+          "km": 5,
+          "terreno": "pianura",
+          "rischio": 1,
+          "punti": [
+            [
+              562.6,
+              399.6
+            ],
+            [
+              561.4,
+              392.6
+            ],
+            [
+              556.6,
+              388
+            ]
+          ]
+        }
+      }
+    },
+    "brocche": {
+      "da": "brel",
+      "a": "pietragrigia",
+      "salita": true,
+      "luogo": "brocche",
+      "varianti": {
+        "bassa": {
+          "nome": "La Via delle Brocche",
+          "motivo": "Le piogge trascinano scarti neri lungo le orme dei carri.",
+          "terreno": "collina",
+          "rischio": 2,
+          "punti": [
+            [
+              562.2,
+              402.5
+            ],
+            [
+              566.6,
+              398.2
+            ],
+            [
+              574.8,
+              385.8
+            ],
+            [
+              581.5,
+              377.2
+            ],
+            [
+              590.2,
+              372
+            ],
+            [
+              596.8,
+              362.4
+            ],
+            [
+              606,
+              356.2
+            ],
+            [
+              615.2,
+              349.8
+            ],
+            [
+              622,
+              340.4
+            ],
+            [
+              630.6,
+              333.6
+            ],
+            [
+              636.4,
+              326
+            ],
+            [
+              641.6,
+              313.3
+            ],
+            [
+              644.2,
+              304.9
+            ],
+            [
+              642.3,
+              294.7
+            ]
+          ]
+        }
+      }
+    },
+    "carri": {
+      "da": "brel",
+      "a": "velhaven",
+      "luogo": "brocche",
+      "punti": [
+        [
+          562.2,
+          402.5
+        ],
+        [
+          564.4,
+          397
+        ],
+        [
+          571.1,
+          387.7
+        ],
+        [
+          573.8,
+          382.6
+        ],
+        [
+          578.5,
+          373.9
+        ],
+        [
+          586.3,
+          368.7
+        ],
+        [
+          589.6,
+          360.9
+        ],
+        [
+          598.3,
+          355.9
+        ],
+        [
+          604,
+          349.3
+        ],
+        [
+          608.5,
+          346.7
+        ]
+      ],
+      "varianti": {
+        "carri": {
+          "nome": "La strada dei carri",
+          "motivo": "Più lunga, ma battuta.",
+          "terreno": "pianura",
+          "rischio": 1
+        }
+      }
+    },
+    "colline": {
+      "da": "velhaven",
+      "a": "pietragrigia",
+      "salita": true,
+      "luogo": "collina",
+      "punti": [
+        [
+          613.8,
+          336.9
+        ],
+        [
+          618.8,
+          332.6
+        ],
+        [
+          624.8,
+          329.5
+        ],
+        [
+          628.4,
+          324.2
+        ],
+        [
+          634.9,
+          320.1
+        ],
+        [
+          637.9,
+          318
+        ],
+        [
+          641.6,
+          313.3
+        ],
+        [
+          641.9,
+          308.2
+        ],
+        [
+          644.2,
+          304.9
+        ],
+        [
+          645.3,
+          299.7
+        ],
+        [
+          642.3,
+          294.7
+        ]
+      ],
+      "varianti": {
+        "carri": {
+          "nome": "La strada dei carri",
+          "motivo": "Più lunga, ma battuta.",
+          "km": 30,
+          "terreno": "fango",
+          "rischio": 1
+        },
+        "mulattiera": {
+          "nome": "La mulattiera",
+          "motivo": "Taglia la collina e lascia i carri a valle.",
+          "terreno": "collina",
+          "rischio": 3
+        }
+      }
+    }
+  },
+  "incontri": [
+    {
+      "id": "guado",
+      "tratte": [
+        "brocche:bassa"
+      ],
+      "capitoli": [
+        2
+      ],
+      "obbligato": true,
+      "dove": 0.205,
+      "se": "!visto.sp_via & !visto.sp_conto",
+      "ingresso": "sp_via",
+      "rientri": [
+        "pg_lume",
+        {
+          "nodo": "sp_banchina",
+          "verso": "sottoporto",
+          "ore": 3
+        }
+      ],
+      "ore": [
+        {
+          "se": "visto.sp_mulinello",
+          "ore": 3
+        }
+      ]
+    },
+    {
+      "id": "minatori",
+      "tratte": [
+        "brocche:bassa",
+        "carri"
+      ],
+      "capitoli": [
+        2
+      ],
+      "obbligato": true,
+      "dove": 0.05,
+      "se": "visto.sp_partenza & !visto.sp_alba & !visto.pg_paga",
+      "ingresso": "sp_alba",
+      "rientri": [
+        "pg_lume"
+      ]
+    },
+    {
+      "id": "remo",
+      "tratte": [
+        "rupe:orti"
+      ],
+      "capitoli": [
+        2
+      ],
+      "obbligato": true,
+      "dove": 0.15,
+      "se": "!visto.sp_bivio & !visto.sp_latte",
+      "ingresso": "sp_bivio",
+      "rientri": [
+        "sp_latte"
+      ]
+    },
+    {
+      "id": "pecora",
+      "tratte": [
+        "rupe:barca"
+      ],
+      "capitoli": [
+        2
+      ],
+      "obbligato": true,
+      "dove": 0.6,
+      "se": "!visto.sp_barca & !visto.sp_latte",
+      "ingresso": "sp_barca",
+      "effetti": "sp_viaggio=falesia",
+      "rientri": [
+        "sp_latte"
+      ],
+      "ore": 0.5
+    },
+    {
+      "id": "lucertola",
+      "tratte": [
+        "rupe:scala"
+      ],
+      "capitoli": [
+        2
+      ],
+      "obbligato": true,
+      "dove": 0.55,
+      "se": "!visto.sp_sentiero & !visto.sp_latte",
+      "ingresso": "sp_sentiero",
+      "effetti": "sp_viaggio=strada",
+      "rientri": [
+        "sp_latte"
+      ],
+      "ore": [
+        {
+          "se": "visto.sp_giro",
+          "ore": 1
+        }
+      ]
+    },
+    {
+      "id": "remo_mattino",
+      "tratte": [
+        "rupe"
+      ],
+      "capitoli": [
+        2
+      ],
+      "obbligato": true,
+      "dove": 0.05,
+      "se": "sp_notte=1 & !visto.sp_bivio",
+      "ingresso": "sp_bivio",
+      "rientri": [
+        "sp_latte"
+      ]
+    },
+    {
+      "id": "cinghia",
+      "fascia": "ostacolo",
+      "nota": "Un cavallo si è rifiutato di attraversare le orme nere.",
+      "tratte": [
+        "brocche",
+        "carri",
+        "colline"
+      ],
+      "ingresso": "vg_cinghia",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "lumi",
+      "fascia": "stranezza",
+      "nota": "Una luce ha girato attorno al fuoco del campo.",
+      "tratte": [
+        "brocche",
+        "carri",
+        "colline"
+      ],
+      "quando": "notte",
+      "ingresso": "vg_lumi",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "lupi",
+      "fascia": "pericolo",
+      "ripetibile": true,
+      "nota": "I lupi hanno seguito il gruppo.",
+      "terreni": [
+        "pianura",
+        "collina",
+        "bosco",
+        "sentiero",
+        "fango",
+        "montagna"
+      ],
+      "peso": 4,
+      "ingresso": "vg_lupi",
+      "rientri": [
+        "vg_strada"
+      ]
+    },
+    {
+      "id": "banditi",
+      "fascia": "pericolo",
+      "ripetibile": true,
+      "nota": "Dei banditi hanno chiuso la strada.",
+      "terreni": [
+        "pianura",
+        "collina",
+        "costa",
+        "bosco",
+        "sentiero",
+        "fango"
+      ],
+      "peso": 4,
+      "ingresso": "vg_banditi",
+      "rientri": [
+        "vg_strada"
+      ]
+    },
+    {
+      "id": "ossa",
+      "fascia": "pericolo",
+      "ripetibile": true,
+      "nota": "Al campo si sono avvicinati dei morti che camminano.",
+      "terreni": [
+        "pianura",
+        "collina",
+        "costa",
+        "bosco",
+        "sentiero",
+        "fango",
+        "palude",
+        "montagna"
+      ],
+      "quando": "notte",
+      "peso": 6,
+      "ingresso": "vg_ossa",
+      "rientri": [
+        "vg_strada"
+      ]
+    },
+    {
+      "id": "rottura",
+      "fascia": "nefasto",
+      "nota": "Il crollo di un gradino ha isolato un tratto di costa.",
+      "terreni": [
+        "costa"
+      ],
+      "ingresso": "vg_rottura",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "cedimento",
+      "fascia": "nefasto",
+      "nota": "Un carro ha sfondato la volta di uno scavo.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_cedimento",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "piena",
+      "fascia": "nefasto",
+      "nota": "Una piena ha invaso il campo.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_piena",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "brace",
+      "fascia": "nefasto",
+      "nota": "Una scintilla ha incendiato le coperte.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_brace",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "ore": 1
+    },
+    {
+      "id": "briglia",
+      "fascia": "pericolo",
+      "nota": "Un cavallo imbizzarrito ha preso la strada al galoppo.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_briglia",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "sentinella",
+      "fascia": "pericolo",
+      "nota": "Una vedetta ha segnalato il passaggio ai banditi.",
+      "terreni": [
+        "collina",
+        "pianura"
+      ],
+      "ingresso": "vg_sentinella",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "vespe",
+      "fascia": "pericolo",
+      "nota": "Le vespe hanno difeso un nido in un muro.",
+      "terreni": [
+        "costa",
+        "pianura"
+      ],
+      "ingresso": "vg_vespe",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "tana",
+      "fascia": "pericolo",
+      "nota": "Una lupa ha difeso i piccoli vicino alla strada.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_tana",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "ferro",
+      "fascia": "pericolo",
+      "nota": "Qualcosa ha tentato di uscire dalla terra del campo.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_ferro",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "ripetibile": true
+    },
+    {
+      "id": "ululo",
+      "fascia": "pericolo",
+      "nota": "L’odore della cena ha attirato un branco di lupi.",
+      "terreni": [
+        "collina",
+        "pianura"
+      ],
+      "ingresso": "vg_ululo",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "co_filo",
+      "fascia": "ostacolo",
+      "nota": "Una lenza ha tagliato il passaggio sulla rupe.",
+      "terreni": [
+        "costa"
+      ],
+      "ingresso": "vg_co_filo",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "ruota",
+      "fascia": "ostacolo",
+      "nota": "Un barile si è incastrato fra due pali.",
+      "terreni": [
+        "costa",
+        "pianura"
+      ],
+      "ingresso": "vg_ruota",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "gregge",
+      "fascia": "ostacolo",
+      "nota": "Un gregge si è fermato davanti a un telo bianco.",
+      "terreni": [
+        "costa",
+        "pianura"
+      ],
+      "ingresso": "vg_gregge",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "solco",
+      "fascia": "ostacolo",
+      "nota": "Un carro ha spezzato le assi sopra un fosso.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_solco",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "pi_posto",
+      "fascia": "ostacolo",
+      "nota": "Alla stazione di posta mancava un cavallo.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_pi_posto",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "telo",
+      "fascia": "ostacolo",
+      "nota": "Il vento ha strappato un angolo del riparo.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_telo",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "ripetibile": true
+    },
+    {
+      "id": "terra",
+      "fascia": "ostacolo",
+      "nota": "Il terreno del campo ha cominciato a scivolare.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_terra",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "impronta",
+      "fascia": "stranezza",
+      "nota": "Sulla strada sono comparse impronte senza padrone.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_impronta",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "co_vetro",
+      "fascia": "stranezza",
+      "nota": "Un frammento di vetro ha mostrato una costa diversa.",
+      "terreni": [
+        "costa"
+      ],
+      "ingresso": "vg_co_vetro",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "orti",
+      "fascia": "stranezza",
+      "nota": "Le cipolle di un orto hanno cominciato a fischiare.",
+      "terreni": [
+        "costa",
+        "pianura"
+      ],
+      "ingresso": "vg_orti",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "lettera",
+      "fascia": "stranezza",
+      "nota": "Un barattolo ha portato una lettera controcorrente.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_lettera",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "cava",
+      "fascia": "stranezza",
+      "nota": "Una parete di pietra ha ripetuto i rumori della cena.",
+      "terreni": [
+        "collina"
+      ],
+      "ingresso": "vg_cava",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "rane",
+      "fascia": "stranezza",
+      "nota": "Le rane hanno imparato una canzone al campo.",
+      "terreni": [
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_rane",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "ripetibile": true
+    },
+    {
+      "id": "ombre",
+      "fascia": "stranezza",
+      "nota": "Una piccola ombra ha servito la cena sul telo.",
+      "terreni": [
+        "collina",
+        "pianura"
+      ],
+      "ingresso": "vg_ombre",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "ripetibile": true
+    },
+    {
+      "id": "forno",
+      "fascia": "aiuto",
+      "nota": "Una famiglia ha aperto il forno a chi passava.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_forno",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "scala",
+      "fascia": "aiuto",
+      "nota": "Una funa ha sollevato i bagagli sopra la rupe.",
+      "terreni": [
+        "costa"
+      ],
+      "ingresso": "vg_scala",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "erbe",
+      "fascia": "aiuto",
+      "nota": "Una raccoglitrice ha offerto un rimedio ai viandanti.",
+      "terreni": [
+        "costa",
+        "pianura"
+      ],
+      "ingresso": "vg_erbe",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "mola",
+      "fascia": "aiuto",
+      "nota": "Un arrotino ha offerto di riparare gli utensili.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_mola",
+      "rientri": [
+        "vg_strada"
+      ],
+      "ripetibile": true
+    },
+    {
+      "id": "coperta",
+      "fascia": "aiuto",
+      "nota": "Una pastora ha portato coperte al campo.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_coperta",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "ripetibile": true
+    },
+    {
+      "id": "caldaia",
+      "fascia": "aiuto",
+      "nota": "I vasai hanno condiviso la cena del turno di notte.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_caldaia",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "balena",
+      "fascia": "meraviglioso",
+      "nota": "Una balena ha riconsegnato al porto una barca dispersa.",
+      "terreni": [
+        "costa"
+      ],
+      "ingresso": "vg_balena",
+      "rientri": [
+        "vg_strada"
+      ],
+      "capitoli": [
+        2
+      ]
+    },
+    {
+      "id": "frutteto",
+      "fascia": "meraviglioso",
+      "nota": "Un pero dei Giardini Erranti ha messo radici lungo la strada.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_frutteto",
+      "rientri": [
+        "vg_strada"
+      ]
+    },
+    {
+      "id": "pozzo",
+      "fascia": "meraviglioso",
+      "nota": "Al campo si è potuto attingere alle stelle riflesse in un pozzo.",
+      "terreni": [
+        "collina",
+        "fango"
+      ],
+      "ingresso": "vg_pozzo",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte",
+      "capitoli": [
+        3
+      ]
+    },
+    {
+      "id": "telaio",
+      "fascia": "meraviglioso",
+      "nota": "Una tessitrice ha cucito il primo chiarore del mattino nelle coperte.",
+      "terreni": [
+        "collina",
+        "pianura",
+        "fango"
+      ],
+      "ingresso": "vg_telaio",
+      "rientri": [
+        "vg_strada"
+      ],
+      "quando": "notte"
+    }
+  ]
+}

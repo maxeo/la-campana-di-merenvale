@@ -1,0 +1,158 @@
+== sp_ponte | luogo: ponte | titolo: L’esattore a quattro zampe
+Sotto il ponte delle paghe scorre uno dei canali che sboccano in mare. Una ruota dentata aziona il pistone della pompa che svuota le fogne di Sottoporto. A ogni colpo del pistone, dai fori nella passerella di ferro sale una ventata che sa di cavolo cotto.
+A metà del ponte un uomo lungo e magro tiene entrambe le braccia infilate fra le sbarre. Da sotto la giacca sporge il dorso di un libro verde.
+Io: «Signor Ivo? Vengo da parte della Murena.»
+Ivo: «Fermi i piedi, per piacere. L’ho quasi presa.»
+A un chiodo che sporge sotto la passerella è rimasta appesa per il laccio una borsa di pelle. Ogni volta che il pistone risale, la borsa oscilla un po’ più vicina alle dita di Ivo. Il laccio comincia a sfilacciarsi.
+[se presente.renzo & borsa=vuota] Renzo si prende la borsa dalla cintura e se la infila sotto la camicia prima di chinarsi.
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Se vuoi il libro, ora. Prima che ritiri le braccia.»
+? [colore] «Quanto c’è dentro?» -> resta
+  Ivo: «Quarantatré chiodini d’ottone, un metro di nastro e la cosa per cui mi sto rovinando una camicia nuova. Mi regge per le caviglie o devo spiegarglielo tutto qui?»
+? [bivio] [animo caos] [prova rapidita 13] Sfilo il libro da sotto la giacca finché è occupato. -> sp_libro / sp_beccato
+? [bivio] [animo caos] [se presente.pizzik & protagonista!=pizzik] [prova rapidita 13 di pizzik] Faccio un cenno a Pizzik. Io distraggo Ivo, lui prende il registro. -> sp_libro / sp_beccato
+? [eco] [animo bene] Lo afferro per la cintura. «Si sporga pure. Se cado anch’io, almeno siamo in due a cercarla.» -> sp_borsa
+? [colore] [se classe=guerriero | classe=barbaro] Sollevo la lastra di ferro dal lato delle cerniere. -> sp_borsa
+  Ivo: «La tenga, la tenga! Una volta l’ho fatto anch’io. Vede il dito più corto degli altri?»
+
+== sp_borsa | luogo: ponte | titolo: La paga di un giorno
+Al colpo del pistone la borsa si solleva abbastanza da arrivare a portata di mano. Ivo la strappa dal chiodo con una tirata che gli fa sbattere la nuca contro il ferro.
+Ivo si siede sul bordo del ponte a riprendere fiato. Dalla borsa tira fuori un lungo nastro bagnato. Legata in fondo al nastro c’è una gabbietta d’ottone con un granchio piccolissimo, riconoscibile per una pinza tutta bianca.
+Io: «È per lui che ha rischiato di finire sotto il pistone?»
+Ivo: «È il fattorino della cassa diciassette. Una volta imparata la strada, questi qui continuano a fare la spola anche se li tiri fuori dal pesce di rame.»
+
+Poggia la gabbietta sul parapetto. Il granchio si volta verso l’uscita del canale che dà a nord. Comincia a camminare con ostinazione contro le sbarre.
+Ivo: «Lo vede dove vuole andare? Dritto a palazzo. L’ultima volta è tornato con questo.»
+Ha una strisciolina di carta stretta nella pinza bianca. Ivo gli avvicina un dito. Il granchio pizzica. Lui aspetta paziente che lasci la presa.
+? [colore] «Se lo merita un pezzetto di pane, direi.» -> resta
+  Ivo: «Gli piace il grasso di prosciutto. Gli altri sei figli di sua madre potrebbero fare il viaggio con una briciola, lui vuole il grasso tagliato fine.»
+? [eco] «La Murena vuole il libro. Vorrei capire perché l’ha portato via prima di decidere se ridarglielo.» -> sp_tallone {sp_copia=1}
+? [colore] «Prima tiriamo fuori il granchio da quella gabbia. Mi sta facendo venire il nervoso.» -> sp_tallone
+  Ivo apre lo sportello. Il granchio gli sale lungo il braccio e si sistema nella piega dietro l’orecchio.
+
+== sp_libro | luogo: ponte | titolo: Il libro verde
+Il registro scivola fuori dalla giacca senza che Ivo alzi la testa. Sulla copertina, a lettere d’oro ormai quasi tutte consumate, si legge «Turni di facchinaggio e risarcimenti per lavoro in acqua».
+Io (tra sé): «Ecco perché la copertina restava sollevata. Fra le pagine c’è il tallone di trasporto della cassa diciassette. L’hanno piegato attorno al sigillo per non rompere la cera azzurra.»
+Dal basso viene il rumore di un laccio che si spezza.
+Ivo: «No!»
+Con due dita Ivo riesce ad afferrare il passante della borsa. Per arrivarci ha dovuto infilare la spalla fra le sbarre e adesso, per quanto tiri, non riesce più a sfilarsela.
+[se presente.sera & protagonista!=sera] Sera: «Quando si rialza se ne accorge. Me lo dia, glielo rimetto io.»
+[se presente.sera & protagonista!=sera] Sera è già in ginocchio sul ponte e sta cercando di capire da che parte girargli il braccio.
+? [colore] Leggo il tallone prima che si volti. -> resta
+  Io (tra sé): «Dispensa del palazzo ducale. Spese di trasporto a carico della miniera di Pietragrigia. Peccato per la firma, con l’acqua ne è rimasto solo il punto.»
+? [eco] [animo bene, legge] «Mi scusi, le ho preso il registro. Appena le libero il braccio glielo rendo.» Mi inginocchio per aiutarlo. -> sp_tallone {sp_copia=1}
+? [colpa luce lieve] [bivio] [animo male] Approfitto del braccio incastrato per tenermi il libro. Faccio chiamare aiuto dal banco più vicino e porto il registro alla Murena prima che Ivo possa fermarmi. -> sp_sola {+sp_matrice, ira_fatto=ivo}
+  Uno scaricatore lascia la zuppa sul banco e corre con una leva. Prima ancora che arrivi, Ivo ha già cominciato a dargli istruzioni.
+
+== sp_beccato | luogo: ponte | titolo: Una manica cucita
+La fodera della giacca viene via insieme al libro. Un filo teso fra due bottoni fa suonare un campanellino così acuto che il cuoco alla finestra lascia cadere il mestolo.
+Ivo si volta di scatto. La borsa sparisce nel canale.
+Ivo: «Ma cosa vi è venuto in mente?»
+Io: «La Murena voleva…»
+Ivo: «Me lo tenga, adesso!»
+Ivo lascia il libro sul parapetto, si sfila la giacca e si tuffa di testa nel varco fra due sbarre rotte.
+Per un lungo momento nell’acqua passano solo bucce di cipolla. Poi spunta una mano, la borsa vola sul ponte e Ivo sparisce di nuovo proprio mentre il pistone comincia a scendere.
+[se presente.hilde] Hilde: «Tieni! Legalo attorno alla vita!»
+[se !presente.hilde] Dal banco accanto il cuoco lancia una corda. A un’estremità c’è già un cappio abbastanza largo per passarci le spalle.
+! sp_debito=1
+? [bivio] [animo bene] [prova atletica 11] Mi calo dalla parte da cui è sparito. Lo voglio vedere prima che scenda il pistone. -> sp_tallone / sp_ruota
+? [colore] [animo bene] Blocco l’ingranaggio infilando il libro fra i denti. Le pagine andranno perse. -> sp_ruota
+? [colore] [animo bene] [se classe=mago | classe=warlock] Allungo la giacca nel canale e uso la luce che passa dalle grate per seguire la sua ombra. -> sp_tallone
+  Ivo si aggrappa alla manica della giacca. Il cuoco corre a dare una mano e insieme riescono a tirarlo fuori un istante prima che riparta la pompa.
+
+== sp_ruota | luogo: ponte | titolo: Sotto il pistone
+[se visto.sp_beccato] Il registro scivola fra i denti della ruota. La copertina si piega in due e per un istante sembra che l’ingranaggio riesca a inghiottire anche quella.
+Poi la ruota si blocca. L’acqua intrappolata sotto il ponte risale attraverso i fori del ferro e la passerella si trasforma in una fontana lunga venti passi.
+Ivo ricompare dall’altro lato del parapetto. Ha in bocca la copertina del registro. Il resto del libro si sta disfacendo contro la ruota.
+Io: «Si tenga al parapetto! La prendo sotto le braccia. Adesso, dia una spinta coi piedi!»
+Ivo rotola sul ponte e si sputa in mano un angolo di cuoio.
+
+Ivo: «La buona notizia è che non mi tocca più ricopiare il turno di martedì.»
+Io: «E quella cattiva?»
+Ivo: «Tutti gli altri li devo rifare adesso. Mi prestate un tavolo?»
+Dal banco della cucina il cuoco spinge sul ponte una cassa vuota. Ivo ci si appoggia per alzarsi e si sfila gli stivali. Insieme all’acqua ne escono diversi chiodini e un rettangolo di pergamena piegato in otto.
+? [colore] «Il registro glielo spiego io alla Murena.» -> sp_tallone
+  Ivo: «Allora le spieghi anche perché ho dovuto smettere di lavorare. Segni l’ora, per piacere.»
+? [eco] Raccolgo i pezzi che si leggono ancora. «Il turno di Bice lo rifacciamo per primo.» -> sp_tallone {sp_copia=1}
+
+== sp_tallone | luogo: ponte | titolo: Chi prende la paga
+[se visto.sp_beccato & !visto.sp_ruota] Ivo torna sul ponte sputando acqua. Si lascia cadere sul ferro accanto alla borsa e resta lì finché la pompa non ha finito il giro. La carta che gli spunta di tasca ha perso quasi tutto l’inchiostro.
+[se visto.sp_libro] Ivo si massaggia il braccio, riprende il registro e lo riapre alla pagina col sigillo di cera azzurra.
+[se visto.sp_borsa] Ivo accosta il granchio alla bocca e gli sussurra qualcosa. La pinza bianca si apre e lascia cadere la striscia di carta.
+[se visto.sp_borsa] Ivo: «Gli ho promesso due fette di prosciutto. Questa è la copia per il vettore. La lasciamo al fattorino perché con la sua pinza ci si mette anche un’ora a levargliela. Se uno ci vuole fregare, deve avere tempo.»
+[se !visto.sp_borsa] Ivo: «È la copia per il vettore. Di solito la porta il granchio del pesce. Questa ho preferito tenerla io.»
+Io: «Qui dice che la cassa diciassette è stata consegnata alla dispensa del palazzo ducale. E a pagare il trasporto è stato il turno di notte della miniera di Pietragrigia. Perché ha portato via il libro?»
+Ivo: «Mi hanno chiesto di cancellare le ore di Bice. Volevo portare il registro a chi paga e chiedere spiegazioni. Poi in cima alla scala ho visto degli uomini col fazzoletto sul naso che mi aspettavano.»
+Io: «Quanti?»
+Ivo: «Cinque. Uno mi ha perfino chiesto se avevo visto passare me.»
+! +sp_matrice
+[se ha.sp_quietanza] ! sp_prova=entrambi
+[se !ha.sp_quietanza] ! sp_prova=tallone
+? [eco] [animo bene] «Glielo spieghiamo insieme. Se viene con me non le possono far dire una cosa diversa.» -> sp_conto {sp_patto=1}
+  Ivo allaccia la borsa dalla parte interna della cintura. «Mi lascia andare dalla parte del muro?»
+? [colore] «Stia qui finché non siamo usciti. Il libro, o quel che resta, lo porto io.» -> sp_conto
+
+== sp_sola | luogo: tavolo | titolo: Un libro senza il proprietario
+Appena il libro tocca la tovaglia, la Murena lo apre alla prima pagina. Controlla il nome di Ivo e sfoglia il registro fino ai turni dell’ultima settimana. Sul bordo di una pagina è rimasto un pezzetto di cera azzurra.
+Murena: «Qui c’era un foglietto.»
+Io: «Questo?»
+Io: «Glielo faccio vedere, ma resta in mano mia.»
+La Murena inforca un paio d’occhiali che teneva nascosti sotto il piatto del pane.
+Murena: «Quello. Se lo tenga pure. Mi serviva sapere se l’aveva già venduto.»
+Io: «Il libro?»
+Murena: «Il foglietto. Se l’avesse venduto, qui non lo facevo più entrare. Visto che ce l’aveva ancora, può tornare al turno di mattina.»
+[se ha.sp_quietanza] ! sp_prova=entrambi
+[se !ha.sp_quietanza] ! sp_prova=tallone
+? [colore] [animo legge] «Gli dica anche chi gliel’ha preso. Non voglio che sospetti di Bice.» -> sp_conto
+  Murena: «Se è rimasto al ponte lo sa già. La cuoca di laggiù vede anche attraverso i muri.»
+? [eco] «Facciamone una copia da lasciare fuori dalla gilda. Altrimenti fra una settimana siamo da capo.» -> sp_conto {sp_copia=1}
+  La Murena chiama un ragazzo con una penna. Fa un piccolo sospiro quando si accorge che è arrivato senza inchiostro.
+
+== sp_segreto | luogo: tavolo | titolo: Il prezzo di una confidenza
+La Murena sposta il piatto del burro al centro della tavola. Poi solleva un lembo della tovaglia e preme col piede una leva. Dalla volta scende una campana di vetro larga abbastanza da racchiudere il tavolo con le due sedie.
+Fuori, Ghigo rincorre una carta che il vento gli porta via a ogni passo. Si volta a chiamare gli amici e solo dal movimento delle labbra si capisce che sta gridando.
+Murena: «Ora può parlare tranquillamente. Da qui in poi lo saprà soltanto chi paga.»
+[se confidente!=nessuno] Io (tra sé): «Quando l’ho raccontato all’ospizio speravo che mi avrebbero fatto una domanda. Adesso spero che non me ne faccia.»
+[se protagonista=sera & alba=detto] Io (tra sé): «Ad Alba l’ho detto guardandola in faccia. Questa volta devo pensare a chi potrebbe comprarsi la storia.»
+[se protagonista=kaelos & sp_rifiuto=0] Io (tra sé): «Sotto il piatto c’è un contratto di noleggio per le conchiglie. Hanno messo tre clienti a garanzia senza nemmeno chiederglielo.»
+? [eco] [animo bene] [se protagonista=kaelos & sp_rifiuto=0] «Prima cancelli quella garanzia sul modulo delle conchiglie. Se rompo qualcosa qui dentro ne rispondo io.» -> resta {sp_rifiuto=1}
+  Murena: «Guardate un po’ cosa si inventano quando non li controllo.»
+  La Murena strappa il foglio in due e spinge la metà con i nomi dall’altra parte della tavola.
+? [svolta] [se protagonista=sera] «Alla donna che ha portato via la Lacrima ho aperto io. Quel turno era mio.» -> sp_boccone {sp_segreto=porta}
+? [eco] [se protagonista=fenwald] «Ho insegnato a forzare lo scaffale del Tomo alla persona che sospetto l’abbia preso.» -> sp_boccone {sp_segreto=lezione}
+? [eco] [se protagonista=pizzik] «Alla prima scommessa potevo ancora pagare. Ho rilanciato perché mi guardavano tutti.» -> sp_boccone {sp_segreto=borsa}
+? [eco] [se protagonista=kaelos] «Ho promesso tre anime oneste. Non ho intenzione di consegnarle.» -> sp_boccone {sp_segreto=patto}
+? [eco] «Quando è uscita la prima mano dalla fontana, per un momento ho sperato che prendesse qualcun altro.» -> sp_boccone {sp_segreto=paura}
+? [colore] «Alzi il vetro. Preferisco restarle in debito.» -> sp_credito {sp_favore=credito, sp_debito=1}
+
+== sp_boccone | luogo: tavolo | titolo: Una cosa vera
+[se sp_segreto=porta] Murena: «E lei cosa credeva che volesse?»
+[se sp_segreto=porta] Io: «Una candela per sua madre. Ancora oggi penso che quella la volesse davvero.»
+[se sp_segreto=lezione] Murena: «L’allieva lo sa che ha quei sospetti?»
+[se sp_segreto=lezione] Io: «Non da me. Ogni volta che provo a scriverle finisco per correggere la lettera invece di mandarla.»
+[se sp_segreto=borsa] Murena: «Mi ricordo quella sera. Ero io che ti tenevo il posto.»
+[se sp_segreto=borsa] Io: «Allora si ricorda che quando ho finito i soldi ho continuato a ridere. Fuori mi tremavano le ginocchia. Ho dovuto sedermi sulle scale.»
+[se sp_segreto=patto] Murena: «Posso chiederle quando scade l’impegno?»
+[se sp_segreto=patto] Io: «Può chiedermelo. La data però le costerebbe un altro favore.»
+[se sp_segreto=paura] Murena: «C’è qualcuno in particolare a cui ha pensato?»
+[se sp_segreto=paura] Io: «Il nome me lo tengo.»
+La Murena scrive due parole nel burro con la punta del coltello. Le rilegge una volta, poi spalma il burro sulla fetta di pane più sottile. Per masticare deve spostare il boccone da una parte all’altra della bocca.
+Murena: «Mi perdoni se ci metto un po’. È proprio dalla parte del dente rotto.»
+? [colore] «Se glielo ricompro adesso, quanto mi costa?» -> resta
+  Murena: «Adesso temo che non possa permetterselo. Dopo il ballo del Duca, se le interessa ancora, ne riparliamo.»
+? [colore] Aspetto che finisca il boccone. -> sp_conto
+? [colore] Le verso un po’ d’acqua. -> sp_conto
+  La beve tutta senza respirare. Quando rialza il vetro è lei a chiedere ancora un momento.
+
+== sp_credito | luogo: tavolo | titolo: Nessuna scadenza
+La Murena solleva la tovaglia. Lungo il bordo del tavolo, appesi a una fila di ganci, ci sono tanti cucchiai di legno. Alcuni sono anneriti dal tempo, altri hanno ancora il manico ruvido di pialla.
+Murena: «Scelga.»
+Io: «Un cucchiaio?»
+Murena: «Metà per uno. Il giorno che mi serve quel favore le mando la mia metà. Se i due pezzi combaciano, sa che la richiesta viene da me.»
+Io: «Quello chiaro col nodo vicino alla punta. Così lo riconosco anche al buio.»
+La Murena lo spacca per il lungo e rimette sul gancio la metà più grande.
+[se presente.kaelos & protagonista!=kaelos] Kaelos: «Vorrei sapere se per estinguere l’obbligo basta una sola prestazione.»
+[se presente.kaelos & protagonista!=kaelos] Murena: «Una. Per la cassa. Se poi servirà qualcosa per uscire vivi da un viaggio, di quello si parla a parte.»
+? [colore] «Ci sono lavori che non farò. Meglio dirglielo adesso.» -> sp_conto
+  Murena: «Allora quando arriva il cucchiaio venga lei a dirmelo. Finché si presenta di persona io la ascolto.»
+? [eco] [animo bene] «Le anticipo che se si tratta di mettere qualcun altro al mio posto, rifiuto.» -> sp_conto {sp_rifiuto=1}
+  Murena: «D’accordo. Se viene qualcuno col suo pezzo di legno lo rimando indietro.»

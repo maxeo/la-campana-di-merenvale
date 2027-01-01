@@ -1,0 +1,643 @@
+{
+ "inizi": {
+  "sera": "Custodivi la porta del santuario di Santa Maren. Una notte l’hai aperta alla persona sbagliata.",
+  "fenwald": "Insegnavi alla Torre di Cinderwick. Qualcuno ha rubato un libro che nessuno doveva aprire.",
+  "pizzik": "Hai un debito con la gilda di Sottoporto, e ti serve denaro in fretta.",
+  "campana": "Prima dell’alba hai sentito suonare una campana. A Brel non ce n’è nessuna.",
+  "rete": "Hai tirato su la rete, e dentro c’era qualcosa che non dovrebbe stare in mare.",
+  "corsia": "Hai finito il turno di notte. Nell’elenco dei malati c’è un nome di troppo.",
+  "miniera": "Cerchi un compagno di squadra. È partito per Brel e non è mai arrivato.",
+  "tetti": "Dal tetto, all’alba, hai visto una cosa che qualcuno voleva tenere nascosta.",
+  "carico": "Hai garantito tu per un carico, e il carico è sparito.",
+  "commilitone": "Un vecchio commilitone ti ha scritto di venire subito. A Brel, però, non c’è.",
+  "fede_buona": "Da Vela Bassa accompagni a casa chi esce dall’ospizio. Ai due passeggeri di oggi è tornata la febbre.",
+  "fede_neutra": "Porti in piazza tre ritratti di morti senza nome. Un cestaio ha appena riconosciuto il proprio viso.",
+  "fede_malvagia": "La tua casa vende i segreti delle stanze che promette di rendere insonorizzate. Ora un bicchiere li ripete gratis."
+ },
+ "strumenti": {
+  "arnesi_scasso": "Arnesi da scasso",
+  "borsa_erborista": "Borsa da erborista",
+  "ciaramella": "Ciaramella",
+  "corno": "Corno",
+  "dadi": "Dadi",
+  "flauto": "Flauto",
+  "mazzo_di_carte": "Mazzo di carte",
+  "scorte_calligrafo": "Scorte da calligrafo",
+  "cartografo": "Strumenti da cartografo",
+  "fabbro": "Strumenti da fabbro",
+  "gioielliere": "Strumenti da gioielliere",
+  "muratore": "Strumenti da muratore",
+  "navigatore": "Strumenti da navigatore",
+  "pittore": "Strumenti da pittore",
+  "tessitore": "Strumenti da tessitore",
+  "vasaio": "Strumenti da vasaio",
+  "tamburo": "Tamburo",
+  "utensili_cuoco": "Utensili da cuoco"
+ },
+ "lingue": {
+  "comune": "Comune",
+  "elfico": "Elfico",
+  "gigante": "Gigante",
+  "gnomesco": "Gnomesco",
+  "goblin": "Goblin",
+  "halfling": "Halfling",
+  "nanico": "Nanico",
+  "orchesco": "Orchesco",
+  "abissale": "Abissale",
+  "celestiale": "Celestiale",
+  "draconico": "Draconico",
+  "gergo_profondita": "Gergo delle profondità",
+  "infernale": "Infernale",
+  "primordiale": "Primordiale",
+  "silvano": "Silvano",
+  "sottocomune": "Sottocomune",
+  "druidico": "Druidico",
+  "gergo_ladresco": "Gergo ladresco"
+ },
+ "segrete": [
+  "druidico",
+  "gergo_ladresco"
+ ],
+ "lingue_razze": {
+  "umano": [],
+  "elfo": [
+   "elfico"
+  ],
+  "nano": [
+   "nanico"
+  ],
+  "halfling": [
+   "halfling"
+  ],
+  "gnomo": [
+   "gnomesco"
+  ],
+  "mezzelfo": [
+   "elfico"
+  ],
+  "mezzorco": [
+   "orchesco"
+  ],
+  "tiefling": [
+   "infernale"
+  ],
+  "dragonide": [
+   "draconico"
+  ],
+  "aasimar": [
+   "celestiale"
+  ],
+  "goblin": [
+   "goblin"
+  ]
+ },
+ "lingue_classi": {
+  "ladro": [
+   "gergo_ladresco"
+  ],
+  "druido": [
+   "druidico"
+  ]
+ },
+ "una_lingua_in_piu": [
+  "umano",
+  "mezzelfo"
+ ],
+ "background": {
+  "accolito": {
+   "nome": "Accolito",
+   "in_breve": "Hai servito in un tempio e conosci riti, preghiere e persone di fede.",
+   "abilita": [
+    "intuizione",
+    "religione"
+   ],
+   "strumenti": [],
+   "lingue": 2,
+   "monete": 3,
+   "inizi": [
+    "sera",
+    "fede_buona",
+    "fede_neutra",
+    "fede_malvagia"
+   ],
+   "tratti": [
+    "Citi una preghiera quando non sai che cosa dire.",
+    "Ascolti fino in fondo anche chi ripete sempre la stessa cosa.",
+    "Metti in ordine la stanza in cui dormi, anche in locanda."
+   ],
+   "difetti": [
+    "Giudichi in fretta chi giura e poi non mantiene.",
+    "Ti fidi troppo di chi porta un simbolo sacro."
+   ],
+   "privilegio": {
+    "nome": "Una parola di conforto",
+    "tipo": "parola",
+    "testo": "Sai far parlare chi ha paura o ha perso qualcuno, senza mettergli fretta.",
+    "dove": [
+     "Al mercato con chi assiste i malati",
+     "Accanto a un letto",
+     "Alla cena in piazza"
+    ]
+   }
+  },
+  "criminale": {
+   "nome": "Criminale",
+   "in_breve": "Hai vissuto di furti, truffe o contrabbando, e qualcuno se lo ricorda.",
+   "abilita": [
+    "rapidita",
+    "furtivita"
+   ],
+   "strumenti": [
+    "arnesi_scasso"
+   ],
+   "lingue": 1,
+   "monete": 4,
+   "inizi": [
+    "pizzik"
+   ],
+   "tratti": [
+    "Quando entri in una stanza conti prima le uscite.",
+    "Non dici mai la cifra per primo.",
+    "Tieni le mani in vista solo quando hai già finito."
+   ],
+   "difetti": [
+    "Se vedi una serratura devi provarla.",
+    "Quando va male, il primo pensiero è scappare."
+   ],
+   "privilegio": {
+    "nome": "Faccia conosciuta",
+    "tipo": "parola",
+    "testo": "Sai come farti dire da chi traffica al mercato quanto vale la merce e dove passa.",
+    "dove": [
+     "Davanti ai banchi",
+     "Quando esamini una moneta",
+     "Durante una trattativa"
+    ]
+   }
+  },
+  "sapiente": {
+   "nome": "Sapiente",
+   "in_breve": "Hai passato anni fra libri, archivi e gente che corregge le virgole.",
+   "abilita": [
+    "arcano",
+    "storia"
+   ],
+   "strumenti": [
+    "scorte_calligrafo"
+   ],
+   "lingue": 1,
+   "monete": 2,
+   "inizi": [
+    "fenwald"
+   ],
+   "privilegio": {
+    "nome": "Questo l’ho letto",
+    "tipo": "occhio",
+    "testo": "Puoi ripetere una prova di Storia sulle monete antiche e riconosci le convenzioni dei vecchi registri.",
+    "dove": [
+     "Quando studi una moneta",
+     "Davanti a un elenco",
+     "Esaminando una mappa"
+    ]
+   },
+   "tratti": [
+    "Prendi appunti anche a tavola.",
+    "Correggi le insegne sbagliate, a volte con un pennello.",
+    "Rispondi a una domanda con un’altra domanda, poi te ne scusi."
+   ],
+   "difetti": [
+    "Non riesci a lasciare a metà un ragionamento, nemmeno se la stanza brucia.",
+    "Parli difficile quando hai paura."
+   ]
+  },
+  "soldato": {
+   "nome": "Soldato",
+   "in_breve": "Hai marciato, obbedito e montato la guardia. Certe abitudini ti sono rimaste.",
+   "abilita": [
+    "atletica",
+    "intimidire"
+   ],
+   "strumenti": [],
+   "strumento_fra": [
+    "dadi",
+    "mazzo_di_carte"
+   ],
+   "lingue": 1,
+   "monete": 3,
+   "inizi": [
+    "commilitone",
+    "sera",
+    "fede_buona",
+    "fede_neutra",
+    "fede_malvagia",
+    "pizzik"
+   ],
+   "tratti": [
+    "Ti svegli prima dell’alba anche quando potresti dormire.",
+    "Mangi in fretta e senza parlare.",
+    "Dai un soprannome a chi ti sta simpatico."
+   ],
+   "difetti": [
+    "Esegui un ordine prima di chiederti se è giusto.",
+    "Non sopporti chi arriva tardi."
+   ],
+   "privilegio": {
+    "nome": "Voce da comando",
+    "tipo": "parola",
+    "testo": "Con un ordine breve fai spazio tra la folla e organizzi chi vuole dare una mano.",
+    "dove": [
+     "Nella piazza affollata",
+     "All’ingresso dell’ospizio",
+     "Quando si contano le offerte"
+    ]
+   }
+  },
+  "custode_soglia": {
+   "nome": "Custode di soglia",
+   "in_breve": "Hai tenuto aperta la porta di un santuario, un rifugio o una casa per viandanti.",
+   "abilita": [
+    "percezione",
+    "religione"
+   ],
+   "strumenti": [],
+   "lingue": 2,
+   "monete": 2,
+   "inizi": [
+    "sera",
+    "fede_buona",
+    "fede_neutra",
+    "fede_malvagia"
+   ],
+   "tratti": [
+    "Ricordi le facce meglio dei nomi.",
+    "Chiudi le porte piano, anche quando hai rabbia.",
+    "Prepari sempre una tazza in più."
+   ],
+   "difetti": [
+    "Ti senti responsabile di tutto quello che succede in casa tua.",
+    "Non sai dire di no a chi arriva di notte."
+   ],
+   "privilegio": {
+    "nome": "Le porte parlano",
+    "tipo": "occhio",
+    "testo": "Sai leggere i segni sulle soglie e seguire le tracce di chi è passato.",
+    "dove": [
+     "Tra i magazzini",
+     "Alla porta dell’ospizio",
+     "Davanti alle scale"
+    ]
+   }
+  },
+  "gente_banco": {
+   "nome": "Gente di banco",
+   "in_breve": "Sei di casa nei mercati: sai comprare, vendere e capire chi bluffa.",
+   "abilita": [
+    "persuasione",
+    "intuizione"
+   ],
+   "strumenti": [],
+   "strumento_fra": [
+    "tessitore",
+    "utensili_cuoco",
+    "gioielliere",
+    "vasaio"
+   ],
+   "lingue": 1,
+   "monete": 5,
+   "inizi": [
+    "pizzik",
+    "sera",
+    "fede_buona",
+    "fede_neutra",
+    "fede_malvagia"
+   ],
+   "privilegio": {
+    "nome": "Prezzo fra noi",
+    "tipo": "parola",
+    "testo": "Al mercato puoi trattare da collega e farti fare uno sconto.",
+    "dove": [
+     "Al banco delle reti",
+     "Quando chiedi un assaggio",
+     "Quando compri della frutta"
+    ]
+   },
+   "tratti": [
+    "Tocchi la stoffa prima di guardare chi la porta.",
+    "Saluti per primo, e a voce alta.",
+    "Conti il resto due volte, sorridendo."
+   ],
+   "difetti": [
+    "Tratti anche quando non serve.",
+    "Non sopporti che ti regalino qualcosa."
+   ]
+  },
+  "mani_corsia": {
+   "nome": "Mani da corsia",
+   "in_breve": "Hai lavorato in un ospizio: sai cambiare un letto, una fasciatura e un discorso.",
+   "abilita": [
+    "medicina",
+    "intuizione"
+   ],
+   "strumenti": [
+    "borsa_erborista"
+   ],
+   "lingue": 1,
+   "monete": 2,
+   "inizi": [
+    "corsia",
+    "sera",
+    "fede_buona",
+    "fede_neutra",
+    "fede_malvagia"
+   ],
+   "privilegio": {
+    "nome": "Mani da corsia",
+    "tipo": "mestiere",
+    "testo": "Hai vantaggio alla prova di Medicina sulle brocche e sai aiutare chi assiste i malati.",
+    "dove": [
+     "Quando incontri chi è di turno",
+     "Durante il giro dei letti",
+     "Quando controlli l’acqua"
+    ]
+   },
+   "tratti": [
+    "Ti lavi le mani prima e dopo qualunque cosa.",
+    "Abbassi la voce quando qualcuno alza la sua.",
+    "Sai dormire seduto, venti minuti per volta."
+   ],
+   "difetti": [
+    "Curi gli altri per non pensare a te.",
+    "Tratti da malati anche i sani."
+   ]
+  },
+  "gente_rete": {
+   "nome": "Gente di rete",
+   "in_breve": "Conosci il mare, le maree e quello che si dice sulle barche quando cala la nebbia.",
+   "abilita": [
+    "atletica",
+    "sopravvivenza"
+   ],
+   "strumenti": [
+    "navigatore"
+   ],
+   "lingue": 1,
+   "monete": 2,
+   "inizi": [
+    "rete",
+    "pizzik"
+   ],
+   "privilegio": {
+    "nome": "Gente di mare",
+    "tipo": "occhio",
+    "testo": "Riconosci i tagli nelle reti e puoi scambiare ciò che sai sulle maree con una storia.",
+    "dove": [
+     "Davanti a una rete",
+     "Fra le ceste di frutta",
+     "Quando parli con un pescatore"
+    ]
+   },
+   "tratti": [
+    "Annusi l’aria prima di uscire.",
+    "Fai nodi mentre pensi.",
+    "Non fischi mai sull’acqua."
+   ],
+   "difetti": [
+    "Credi a ogni superstizione, anche a quelle in contrasto.",
+    "Dormi male dove il pavimento non si muove."
+   ]
+  },
+  "campanaro": {
+   "nome": "Campanaro",
+   "in_breve": "Hai suonato le ore per un paese intero e sai riconoscere una campana dal suono.",
+   "abilita": [
+    "percezione",
+    "storia"
+   ],
+   "strumenti": [],
+   "strumento_fra": [
+    "corno",
+    "flauto",
+    "tamburo",
+    "ciaramella"
+   ],
+   "lingue": 1,
+   "monete": 2,
+   "inizi": [
+    "campana",
+    "sera",
+    "fede_buona",
+    "fede_neutra",
+    "fede_malvagia",
+    "fenwald"
+   ],
+   "privilegio": {
+    "nome": "Orecchio di bronzo",
+    "tipo": "occhio",
+    "testo": "Riconosci le campane dal suono e sai come farti ascoltare da chi le suona.",
+    "dove": [
+     "Tra i bicchieri dell’oste",
+     "Quando suona una campana",
+     "Durante una visita in corsia"
+    ]
+   },
+   "tratti": [
+    "Tieni il tempo con le dita.",
+    "Parli forte, per abitudine.",
+    "Sai sempre che ora è."
+   ],
+   "difetti": [
+    "Fingi di non sentire quando non ti va di rispondere.",
+    "Il silenzio troppo lungo ti innervosisce."
+   ]
+  },
+  "garante_carovane": {
+   "nome": "Garante di carovane",
+   "in_breve": "Mettevi la tua firma sui viaggi degli altri: se qualcosa andava storto, pagavi tu.",
+   "abilita": [
+    "intuizione",
+    "persuasione"
+   ],
+   "strumenti": [
+    "cartografo"
+   ],
+   "lingue": 1,
+   "monete": 4,
+   "inizi": [
+    "carico",
+    "pizzik"
+   ],
+   "tratti": [
+    "Rileggi tutto due volte prima di firmare.",
+    "Ricordi i debiti altrui meglio dei tuoi.",
+    "Viaggi sempre in fondo alla fila, per vedere tutti."
+   ],
+   "difetti": [
+    "Tieni i conti delle persone, non solo dei soldi.",
+    "Non dici a nessuno quando un accordo ti preoccupa."
+   ],
+   "privilegio": {
+    "nome": "I conti devono tornare",
+    "tipo": "occhio",
+    "testo": "Scopri le discrepanze nei registri e sai quali voci confrontare per documentarle.",
+    "dove": [
+     "Al banco dell’oste",
+     "Controllando un registro",
+     "Alla raccolta delle offerte"
+    ]
+   }
+  },
+  "minatore_pietragrigia": {
+   "nome": "Minatore di Pietragrigia",
+   "in_breve": "Hai scavato nelle colline sopra il Verno, finché la miniera non ha chiuso.",
+   "abilita": [
+    "atletica",
+    "natura"
+   ],
+   "strumenti": [
+    "muratore"
+   ],
+   "lingue": 1,
+   "monete": 2,
+   "inizi": [
+    "miniera",
+    "pizzik"
+   ],
+   "privilegio": {
+    "nome": "Conosco la polvere",
+    "tipo": "occhio",
+    "testo": "Riconosci la polvere di miniera e puoi raccoglierne un campione senza una prova di Medicina.",
+    "dove": [
+     "Quando esamini delle tracce",
+     "Quando controlli l’acqua",
+     "Parlando delle colline"
+    ]
+   },
+   "tratti": [
+    "Batti sulle pareti prima di appoggiarti.",
+    "Parli poco e mastichi pane secco.",
+    "Guardi il soffitto quando entri in una casa."
+   ],
+   "difetti": [
+    "Non ti fidi di chi ha le mani pulite.",
+    "Al buio ti senti fin troppo al sicuro."
+   ]
+  },
+  "imbiancatetti": {
+   "nome": "Imbiancatetti",
+   "in_breve": "Ogni estate imbianchi i tetti per le ceste di Lastalta. Cammini sui coppi come in strada.",
+   "abilita": [
+    "acrobazia",
+    "persuasione"
+   ],
+   "strumenti": [
+    "pittore"
+   ],
+   "lingue": 1,
+   "monete": 2,
+   "inizi": [
+    "tetti",
+    "pizzik"
+   ],
+   "tratti": [
+    "Hai calce sotto le unghie anche d’inverno.",
+    "Saluti la gente dalla parte sbagliata, cioè dall’alto.",
+    "Canti per farti sentire da chi passa sotto."
+   ],
+   "difetti": [
+    "Sottovaluti sempre quanto è alto un salto.",
+    "Prometti lavori che non finirai."
+   ],
+   "privilegio": {
+    "nome": "Dall’alto si vede meglio",
+    "tipo": "mestiere",
+    "testo": "Sai salire sui tetti e usare i punti alti per cercare quello che si perde nella folla.",
+    "dove": [
+     "Sopra i banchi",
+     "Quando la piazza si riempie",
+     "Durante il giro dei letti"
+    ]
+   }
+  },
+  "personalizzato": {
+   "nome": "Personalizzato",
+   "in_breve": "Il passato lo scrivi tu, e scegli tu le due abilità.",
+   "abilita": [],
+   "strumenti": [],
+   "lingue": 0,
+   "monete": 2,
+   "inizi": []
+  }
+ },
+ "privilegi_liberi": {
+  "cresciuto_strada": {
+   "nome": "Fra noi ci si intende",
+   "tipo": "parola",
+   "testo": "Sai conquistare la fiducia dei bambini e farti raccontare ciò che gli adulti non notano.",
+   "dove": [
+    "Tra le ceste del mercato",
+    "Accanto a un letto",
+    "Alla cena in piazza"
+   ]
+  },
+  "cuoco_bordo": {
+   "nome": "Naso fino",
+   "tipo": "occhio",
+   "testo": "Distingui gli odori anche quando sono appena percettibili e puoi confrontare l’acqua di due brocche senza tirare i dadi.",
+   "dove": [
+    "Al banco della frutta",
+    "Quando esamini una brocca",
+    "A tavola"
+   ]
+  },
+  "teatrante": {
+   "nome": "Occhio alla parte",
+   "tipo": "parola",
+   "testo": "Sai fingere di riconoscere un oggetto e cogliere l’esitazione di chi ne sa più di te.",
+   "dove": [
+    "Al banco dell’oste",
+    "Quando mostri una moneta",
+    "Durante una trattativa"
+   ]
+  },
+  "mandriano": {
+   "nome": "Le bestie lo sanno",
+   "tipo": "mestiere",
+   "testo": "Sai avvicinare gli animali e capire dove guardano quando qualcosa li spaventa.",
+   "dove": [
+    "Accanto ai carri",
+    "Fra i bambini del mercato",
+    "Alla cena in piazza"
+   ]
+  },
+  "scrivano": {
+   "nome": "Conosco quella mano",
+   "tipo": "occhio",
+   "testo": "Riconosci le grafie e sai riprodurre le annotazioni di un registro senza confonderle.",
+   "dove": [
+    "Sulle etichette del mercato",
+    "Leggendo un registro",
+    "Controllando una lista"
+   ]
+  },
+  "aggiustatutto": {
+   "nome": "Lo sistemo io",
+   "tipo": "mestiere",
+   "testo": "Sai riparare gli attrezzi di chi lavora e ottenere in cambio un rammendo o un po’ di fiducia.",
+   "dove": [
+    "Accanto a chi rammenda",
+    "Al banco dell’oste",
+    "Tra i letti dell’ospizio"
+   ]
+  },
+  "becchino": {
+   "nome": "L’ultimo saluto",
+   "tipo": "mestiere",
+   "testo": "Sai esaminare un corpo con delicatezza e raccogliere le tracce che trovi senza una prova di Medicina.",
+   "dove": [
+    "Quando esamini un corpo",
+    "Quando decidi cosa lasciare ai morti",
+    "Alla cena in piazza"
+   ]
+  }
+ }
+}

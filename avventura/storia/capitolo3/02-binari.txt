@@ -1,0 +1,212 @@
+== pg_salita | luogo: collina | titolo: La bocca della montagna
+[se pg_turno=giorno] In pieno giorno, fra i castagni di Pietragrigia, la luce basta appena a distinguere il sentiero. Già alla prima curva, sui sassi bianchi che segnano il bordo della strada, si allarga il cerchio giallo della lanterna di Berto.
+[se pg_turno=notte] A Pietragrigia si spengono le finestre una alla volta. Solo quella di Nella resta accesa. Nella garitta accanto alla pesa la guardia russa con la bocca aperta.
+[se pg_visita=nascosta] Il sentiero delle stalle sbuca dietro la garitta. Una spaccatura nel muro permette di passare senza aprire il cancello.
+[se pg_visita=aperta] Dal cancello pende la striscia di tela bianca che Livia ha lasciato per indicare il sentiero dei minatori.
+La strada impiega un’ora a girare attorno alla collina. Le gallerie invece tornano indietro, fin sotto il paese.
+In cima alla salita le rotaie finiscono contro un muro di mattoni. Il cartello inchiodato al centro dice che la miniera è chiusa da dodici anni. Dalla fessura sotto il cartello esce un filo di vapore.
+Io: «Ascoltate le ruote. Sta arrivando un carrello e da questa parte non c’è nemmeno una porta!»
+[se ha.pg_lampada] Nella lanterna di Berto la fiamma si piega verso la parete.
+? [colore] Mi metto di lato e osservo come passa il carrello. -> pg_vagone
+? [bivio] [prova indagare 12] Cerco il fermo che comanda l’apertura. Voglio bloccare la porta prima che si richiuda. -> pg_fermo / pg_vagone
+? [colore] [se visto.pg_sette | visto.pg_fieno] Riconosco il rinvio della pesa sul retro. Sollevo il fermo. -> pg_fermo
+? [colore] [se presente.pizzik & protagonista!=pizzik] «Tu quanta fiducia hai in quel muro?» -> resta
+  [se presente.pizzik & protagonista!=pizzik] Pizzik: «Tantissima. È fatto per tenere fuori i curiosi. Se ti sposti, magari lo vediamo funzionare.»
+
+== pg_vagone | luogo: imbocco | titolo: Il vagone rovesciato
+Il muro gira per intero su un perno nel pavimento. Sulla faccia interna c’è scritto in grandi lettere bianche «Frenare». Dal varco, prima ancora che la parete abbia finito di girare, esce un vagone carico di pietre.
+Io: «Le ruote sono in alto! Allora cos’è che tiene su i sassi?»
+Persino la pala appoggiata al bordo continua a ballare senza cadere. Poi, dove le rotaie del soffitto finiscono, il vagone compie mezzo giro su se stesso.
+Le ruote piombano sui binari della strada con un fracasso che fa cadere la polvere dalle fughe dei mattoni.
+[se presente.fenwald & protagonista!=fenwald] Fenwald: «Oh. Allora si può fare davvero.»
+La parete sta tornando al suo posto. Rimane uno spazio sempre più stretto fra i mattoni e la roccia.
+? [colore] Infilo la sacca a terra nel varco e passo carponi. -> pg_rotaia
+  Una cinghia rimane presa fra i mattoni e si allunga di un dito prima di liberarsi.
+  Io: «E adesso come la porto? Va bene, per un po’ su una spalla sola.»
+? [bivio] [prova acrobazia 13] Salto sulla staffa del vagone e mi lascio riportare dentro al prossimo giro. -> pg_soffitto / pg_caduta
+? [colore] [se pg_corda=1] Passo la corda nel gancio del muro. Posso fermarlo per tutti. -> pg_fermo
+? [colore] Lancio un sassolino sotto il carro prima che si allontani. -> resta
+  Il sasso sale fino al fondo del vagone e resta appiccicato al legno. Appena il carro si raddrizza, cade sulla strada e rotola in mezzo ai binari.
+
+== pg_fermo | luogo: imbocco | titolo: Il fermo di sicurezza
+Il perno si blocca e il muro rimane di traverso. Dallo spiraglio fra i mattoni e la roccia esce una folata d’aria calda, seguita dal fracasso di un vagone che passa alla rovescia sul soffitto della galleria.
+Io: «Si è girato appena fuori dalla porta. E adesso corre sulla strada come un carrello qualunque. Voglio vedere da dove parte.»
+Da questo lato della porta il muro è coperto di scritte a gesso. Una freccia verso il basso porta al pozzo di scarico. Una seconda freccia punta in alto, verso una piattaforma per il cambio di turno.
+[se pg_ferro=1] Io: «Ecco la riga gialla di cui parlava Ada. Va dritta al pozzo.»
+[se presente.renzo] Renzo: «Lasciamo un segno all’altezza degli occhi. Se tocca uscire di corsa, dal lato sbagliato non si vede il passaggio.»
+? [colore] Segno con il gesso il binario che riporta in paese. -> pg_rotaia
+? [colpa viaggio lieve] [eco] Prendo la catena anche se il cartello cadrà e chi torna non vedrà il segnale. Potrebbe servirci per la discesa. -> pg_rotaia {pg_corda=1, ira_fatto=catena}
+? [colore] Salgo alla piattaforma per scoprire che cosa tiene su le ruote. -> pg_soffitto
+  A metà scala i gradini si fanno tanto vicini che per appoggiare il piede sul successivo bisogna girarsi di schiena.
+
+== pg_soffitto | luogo: rotaie | titolo: Dalla parte delle ruote
+A metà della scala il gradino successivo è sul soffitto. Per un istante lo stivale che lascia il piolo punta al pavimento, poi si rovescia e la suola aderisce alla volta con tanta forza da sollevare di peso anche l’altra gamba.
+Io (tra sé): «Se tengo gli occhi sui binari riesco a camminare. Se guardo in su e vedo la scala che mi pende sopra la testa, mi viene da vomitare.»
+[se presente.hilde] Hilde: «Guarda me. Gli occhi qui. Sei in piedi. Se avevi intenzione di sentirti male, aspetta che scenda chi sta sotto.»
+Sotto il primo vagone c’è una striscia di cristalli neri inchiodata al legno. A ogni giro delle ruote ne cade qualche briciola. Salendo verso il pavimento le briciole disegnano nell’aria una spirale stretta.
+Io: «Fermo lì! C’è qualcuno in mezzo a quella polvere. Sembra che stia lavorando a testa bassa.»
+? [colore] Provo a chiamarla. -> resta
+  L’immagine volta appena la testa. Dal fondo della galleria risponde un colpo di martello. Le briciole si disperdono in una nuvola scura.
+? [eco] Avvolgo uno dei cristalli caduti in una pezza e lo porto via per confrontarlo con lo scarico. -> pg_rotaia {+pg_saggio}
+? [colore] Seguo il binario fino al punto in cui l’aria torna a tirare in basso. -> pg_rotaia
+  Io (tra sé): «Magari a occhi chiusi va meglio. Devo solo ricordarmi da che parte cercare il pavimento.»
+
+== pg_caduta | luogo: imbocco | titolo: Il salto mancato
+La staffa del vagone si ribalta con uno scatto. La cinghia resiste al peso per qualche passo, poi si sfila dal gancio. Sotto il binario c’è una montagna di vecchi sacchi. All’impatto cedono quasi fino a terra e dalle cuciture si alza una nuvola di piume bianche.
+Io: «Adesso capisco a cosa servono tutti questi sacchi.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Bella. Quella di fare il nido sotto il punto dove uno casca me la segno.»
+Io: «La lampada è ancora accesa. Ma quanto olio ho perso? Ho la manica zuppa.»
+Dal lato dei sacchi il meccanismo della porta è completamente scoperto. Una grande maniglia rossa è assicurata con un laccio di cuoio. Sul legno un disegno mostra un uomo sdraiato che tira la maniglia con un gancio.
+! pg_olio-1
+? [colore] Seguo le istruzioni alla lettera. Mi sdraio e tiro. -> pg_rotaia
+  Dal muro scatta un cuscino a molla, proprio all’altezza della testa di una persona in piedi. Dietro il cuscino la parete comincia ad aprirsi.
+? [colore] Mi tolgo le piume dagli occhi e aspetto che passi il prossimo carro. -> pg_rotaia
+  Al secondo passaggio il vagone copre per un istante il cuscino a molla. Tra il muro e la roccia rimane lo spazio per passare.
+
+== pg_rotaia | luogo: rotaie | titolo: Sette colpi
+Le gallerie si dividono attorno a una colonna di roccia. Sulla parete di sinistra qualcuno ha inchiodato il quadrante di un orologio senza lancette. In quella di destra l’acqua corre così forte da far tremare una passerella di assi.
+[se pg_olio=0] La fiamma è ridotta a una linguetta azzurra. Per leggere il quadrante bisogna sporgersi oltre la rotaia.
+[se pg_olio=1] Io (tra sé): «L’olio è al primo nodo sul filo di Nella. Posso fermarmi un momento.»
+[se pg_olio=2] Io (tra sé): «Non sono ancora al primo nodo. Ho tempo per capire dove portano questi binari.»
+Dal muro dietro il quadrante arrivano sette colpi in rapida successione. Dopo una breve pausa ricominciano da capo.
+Io: «Sette, quanti ne sono saliti dal paese. Dev’esserci un passaggio dietro questa parete.»
+[se presente.renzo] Renzo: «Li sento anche col palmo della mano. Sette anche stavolta.»
+? [colore] Batto lo stesso numero di colpi col fondo della lanterna. -> pg_risposta
+? [colore] Controllo l’orologio prima di fare rumore. -> pg_quadrante
+? [bivio] [prova sopravvivenza 12] Cerco le orme di chi ha spinto l’ultimo carrello a mano. -> pg_impronte / pg_polvere
+? [colore] [se pg_compito=ricerca] Cerco fra i turni scritti sulla parete un segno che corrisponda ai passaggi per Brel. -> pg_impronte
+? [colore] «Chi c’è?» Avvicino l’orecchio alla pietra. -> resta
+  Dal foro nella pietra esce un grido così vicino che le prime parole si perdono nel rimbombo. Dell’ultima si distinguono bene le due sillabe. «Luce!»
+
+== pg_risposta | luogo: rotaie | titolo: Dall’altra parte del muro
+Al settimo colpo una scaglia di roccia si stacca dal muro e scopre un foro largo appena quanto un dito. Insieme a una corrente d’aria tiepida arriva una voce dall’altra parte.
+Dino: «Berto! Ridammi il cucchiaio, che hanno risposto!»
+Dietro il muro due uomini si contendono il cucchiaio. Alla fine il manico spunta dal foro e con la punta incide nella polvere una freccia verso il soffitto.
+Io: «Dove siete?»
+Dino: «Nell’ufficio. Dov’è che siete voi?»
+Io: «Davanti a un orologio senza lancette.»
+Dino: «Benissimo. Salite per la galleria nuova, girate dove vi danno il piccone. E occhio al sale.»
+Il cucchiaio si ritira di scatto e al posto di Dino si affaccia un altro minatore.
+Berto: «Aspetta. Quel giallo che vedo dal buco… per caso hai una lanterna con un sette sul vetro?»
+[se ha.pg_lampada] Io: «Sì, Berto. Me l’ha data Nella. Aspetta che ti avvicino il vetro.»
+Berto: «Ditele che l’ho vista. Quando tornate a casa. Anche se per qualche ragione… insomma, diteglielo.»
+! pg_segnale=risposta
+? [colore] «Glielo dici tu appena usciamo. Riuscite a tenere il cucchiaio dalla vostra parte?» -> pg_binari
+  Dino: «Ci provo. Berto, se lo pieghi ancora un po’ come la mangiamo la minestra?»
+? [eco] Chiedo se al pozzo si può fermare l’acqua senza passare per la galleria. -> pg_binari {pg_ferro=1}
+  Berto: «Se vedi un’armatura, resta di qua dalla riga gialla. Poi ti spiego. Prima fammi uscire.»
+
+== pg_quadrante | luogo: rotaie | titolo: L’ora della paga
+Sul bordo del quadrante le ore sono state sostituite da piccoli mestieri in rilievo. Un uomo spinge una carriola. Una donna a capo scoperto si appoggia al manico di una pala. Un altro ha il naso immerso in una scodella.
+Io: «Al posto del dodici c’è una bilancia. Hanno toccato il piatto così tante volte che il metallo è lucido. Provo a premerlo.»
+In un attimo la galleria si riempie di minatori che salgono di corsa coi ferri sulle spalle. Una donna si ferma per aggiustarsi il fazzoletto. Dalle dita le pende un filo di polvere nera che, invece di cadere, sale fino al soffitto.
+[se presente.sera & protagonista!=sera] Sera: «Mi scusi… Mi sente?»
+La donna volta la testa verso il fondo della galleria.
+Dal muro arriva un altro colpo. Tutte le figure si fermano insieme, compresa quella col naso nella scodella.
+? [colore] Ritraggo la mano. -> resta
+  Le figure spariscono. A una seconda pressione la donna ricomincia dallo stesso nodo del fazzoletto. Fra le labbra tiene una spilla.
+? [eco] Guardo dove vanno a finire i fili neri. Voglio distinguere un ricordo da una persona viva. -> pg_impronte {pg_polso=1}
+? [colore] Rispondo ai colpi nella parete. -> pg_risposta
+? [colore] Seguo la donna verso la galleria nuova senza toccarla. -> pg_binari
+
+== pg_impronte | luogo: rotaie | titolo: La suola di legno
+Davanti alla rotaia due impronte profonde finiscono con una riga di traverso. Una scarpa aveva la suola spezzata ed è stata riparata con una tavoletta. Ogni volta che il proprietario spingeva il carrello c’era un momento in cui tutto il peso gli cadeva sul piede sano.
+[se pg_polso=1] Le figure che correvano a ritirare la paga non hanno lasciato nemmeno un segno nella polvere. I loro fili risalgono tutti alla stessa fessura nella volta.
+[se pg_compito=ricerca] Io (tra sé): «Sul foglio di Ada c’è scritto di portare un paio di scarponi al ritorno. Voglio ricordarmi il nome accanto a quella nota.»
+Io: «Da qui in poi conto sette paia di scarpe. Tutte verso la scala con la mano bianca. In senso contrario è passata di corsa una persona sola.»
+In mezzo alle orme c’è un guanto imbottito di crine. Sul polsino, in filo giallo, è ricamata la parola «Sale».
+? [colore] Mi metto il guanto e verifico che non abbia buchi tra le dita. -> pg_binari {pg_polso=1, pg_guanto=1}
+  Io: «Ci sta anche la manica arrotolata. Almeno il polso è coperto.»
+? [colore] Lo appendo sul segnale all’ingresso della scala. Se qualcuno corre indietro lo vedrà. -> pg_binari
+? [eco] Prima di salire rispondo ai colpi che sento dietro la parete. -> pg_risposta {pg_segnale=risposta}
+
+== pg_polvere | luogo: rotaie | titolo: Il fiato dei mantici
+Accanto alla rotaia la polvere forma una striscia liscia e sottile che attraversa la galleria. A un tratto la striscia si solleva tutta insieme e un soffio d’aria dal pavimento scaglia la polvere all’altezza degli occhi.
+Io: «Non vedo più niente. Anzi, vedo tre lanterne e non so quale delle tre ho in mano.»
+[se presente.hilde] Hilde: «Su la faccia. Guarda da questa parte. Adesso dimmi se vedi un dito o due.»
+[se presente.hilde] Io: «Quanti dovrei vederne?»
+[se presente.hilde] Hilde: «Uno. Te lo chiedo di nuovo fra un momento.»
+La striscia viene da una bocchetta di ferro nel pavimento. A ogni soffio scuote un nastro di carta inchiodato alla parete. Sul nastro sono scritte le istruzioni per arrivare al locale delle paghe in caso di guasto ai mantici.
+La prima riga avverte di non restare davanti alla bocchetta.
+! pg_olio-1
+? [colore] Seguo i nastri di carta fino alle rotaie della galleria nuova. -> pg_binari
+? [colore] Aspetto che finisca il soffio e appoggio l’orecchio al muro per rispondere ai colpi. -> pg_risposta
+  Al ronzio dei mantici si sovrappone la voce di un uomo che conta ad alta voce da uno a sette.
+
+== pg_binari | luogo: rotaie | titolo: La consegna del piccone | perla
+Alla prima curva della rotaia nuova un minatore si stacca dalla squadra e avanza col piccone sulla spalla. Porta una giacca di fustagno ancora buona, con una toppa sul gomito. Quando alza la testa verso la lanterna, sotto la falda del casco compare un teschio.
+Io (tra sé): «Perché mi porge il manico? Vuole che gli dia il cambio?»
+Alle sue spalle altri scheletri lavorano a una parete che luccica come vetro nero. Riempiono un sacco a palate, lo portano fino al carrello e lo svuotano nello stesso mucchio da cui hanno cominciato.
+[se pg_segnale=risposta] Io (tra sé): «Dino ha detto di girare dove danno il piccone. Ecco il segno bianco per l’ufficio, proprio dietro di loro.»
+[se presente.sera & protagonista!=sera] Sera ha portato la mano all’elsa. Davanti al piccone teso aspetta un istante e lascia andare l’impugnatura.
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Secondo te se non lo prendo gli tocca restare qui tutta la notte?»
+Lo scheletro col piccone si scosta di un passo per far posto davanti alla parete.
+? [colore] [animo bene] Accetto il piccone e provo a dare il cambio al minatore. -> pg_cambio
+? [bivio] Provo a passare di fianco col capo chino e le mani ben visibili. -> pg_vena
+? [bivio] [prova religione 13] Cerco il segno che li lega alla galleria senza toccare il sale. -> pg_cappello / pg_allarme
+? [bivio] [se presente.sera & protagonista!=sera] [prova religione 13 di sera] «Sera, cosa possiamo fare per questi minatori?» -> pg_cappello / pg_allarme
+? [colpa guerra lieve] [bivio] Capisco che mi offre il cambio e attacco per primo col vantaggio della sorpresa. -> pg_allarme {ira_fatto=piccone}
+? [colore] [se classe=paladino | classe=chierico] Osservo se hanno ancora addosso i segni del funerale. -> resta
+  Intorno ai polsi spunta il filo bianco delle esequie. Qualcuno li ha sepolti con gli abiti da lavoro.
+
+== pg_cambio | luogo: vena | titolo: La pausa
+Appena il piccone cambia mano, lo scheletro si siede sul bordo del carrello e si toglie il casco. Dal fondo estrae con cura una fetta di pane dura come una tegola, avvolta in un pezzo di tela cerata.
+Al fruscio della tela gli altri smettono di scavare.
+Il minatore segna col dito le porzioni sulla crosta e conta i compagni. Prima di spezzare il pane guarda il piccone passato di mano. Poi spiana di nuovo la fetta sulle ginocchia e ricomincia a dividerla, stavolta con una porzione in più.
+[se pane=1] Io (tra sé): «Anche la fornaia di Brel fa così. Non ho mai capito come riesca a farne uscire un pezzo in più.»
+Sotto la falda del casco spunta una cucitura di filo bianco. Un nome ricamato sul cuoio, proprio dove sull’esterno è inciso un numero.
+? [colore] Mi metto in fila e aspetto la mia razione. -> pg_cappello
+  Il minatore mette da parte per l’ospite il pezzo più grande. Misura il proprio, si guarda attorno e di nascosto li scambia.
+? [eco] [animo bene] «Mangiate pure. Io controllo quando passa il carrello.» Resto per l’intera pausa. -> pg_cappello {pg_fiducia+1}
+? [colore] Lascio il piccone appoggiato nel punto in cui lavorava e proseguo. -> pg_vena
+  Lo scheletro si affretta a rimettere via il pane. Con la mano libera cerca il manico ancora prima di alzarsi.
+
+== pg_cappello | luogo: vena | titolo: I nomi dentro
+Io: «Qui sulla fodera c’è scritto Lauro.»
+A quel nome il minatore volta la testa. L’aria che spira dalla vena di sale gli fa tremare i lembi della giacca. Si porta una mano al petto come per presentarsi.
+Io: «Lauro?»
+La mano scende verso il manico del piccone e si ferma a metà strada.
+Per qualche secondo nella galleria regna il silenzio. Poi dal nero della parete una voce secca chiama il numero ventisei. Il minatore si rimette dritto, raccoglie un piccone e torna al lavoro.
+[se protagonista=fenwald] Io (tra sé): «Il numero è stato inciso sopra la cucitura. Finché si legge quello, per il turno risponde chi porta il casco.»
+[se presente.hilde] Hilde: «Lo voglio sapere anche degli altri. All’ospizio per lo meno mi hanno lasciato segnare i nomi.»
+In fondo alla galleria un pannello vuoto porta ancora i fermagli per i fogli dei turni. Su una targhetta d’ottone si legge «Elenco spostato nell’ufficio del sorvegliante».
+? [colore] Giro il casco per nascondere il numero. -> resta
+  Il minatore si ferma. Poi appoggia il casco sulla testa dalla parte giusta e torna a scavare. Il nome da solo lo ha fatto voltare. Per congedarlo ci vorrà il foglio intero.
+? [eco] Ricopio la cucitura. Quando troverò il foglio saprò quale riga cercare. -> pg_vena {pg_polso=1}
+? [colore] Mi faccio da parte per lasciar passare il carrello. -> pg_vena
+
+== pg_allarme | luogo: rotaie | titolo: Il turno si difende
+Il minatore ritrae il manico. Alle sue spalle il rumore dei picconi si interrompe di colpo e tutti gli elmi si voltano nella stessa direzione.
+Il primo colpo di piccone si pianta nel fianco del carrello. Al secondo si stacca una tavola, al terzo salta il cuneo sotto la ruota.
+Io: «Vogliono lanciare il carro giù per la discesa!»
+[se presente.renzo] Renzo: «Via dal centro! Verso la nicchia!»
+[se presente.fenwald & protagonista!=fenwald] Fenwald si schiaccia dietro il pannello dei turni senza smettere di tenere d’occhio le ruote.
+La nicchia a destra della rotaia è libera. C’è spazio per passare in fila, se nessuno si ferma. Sulla sinistra un vecchio freno di emergenza tiene sospesa una grata. I morti non hanno ancora superato la linea di caduta.
+! pg_morti=allarme
+? [bivio] [prova atletica 13] Strattono la maniglia finché la grata cade tra noi e i minatori. -> pg_riparo / pg_corsa
+? [bivio] [se presente.renzo] [prova atletica 13 di renzo] «Renzo, tienili dall’altra parte della grata mentre passiamo!» -> pg_riparo / pg_corsa
+? [colore] [se pg_corda=1] Passo il cappio nel freno e tiro dalla nicchia. -> pg_riparo
+? [colore] Corro lungo la rotaia fino al primo scambio. -> pg_corsa
+? [colore] [se classe=chierico] Batto il simbolo sacro contro il ferro per richiamare la loro attenzione dalla parte opposta alla nicchia. -> pg_riparo
+
+== pg_riparo | luogo: rotaie | titolo: Fra le sbarre
+Fra la grata e la parete c’è appena spazio per passare di fianco. L’ultimo colpo batte sul ferro con tanta forza che la polvere cade dalla volta.
+Dall’altra parte i minatori restano schierati lungo la rotaia. Quello col gomito rattoppato tiene il piccone sollevato. Un compagno gli dà di gomito e indica il quadrante in fondo alla galleria.
+Dal buio della vena qualcuno chiama il numero ventisei. Il minatore con la toppa si volta, solleva il piccone e ricomincia a lavorare.
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Ventisei, eh? Se mi viene dietro provo a chiamarlo anch’io.»
+Io: «Da questa parte c’è una manovella. Se blocco la grata li tengo lontani, ma per uscire dall’ufficio servirà un’altra strada.»
+? [eco] Metto un cuneo sotto la grata perché possa passare chi viene dall’ufficio. -> pg_vena {pg_morti=lavoro}
+? [colore] Tengo la grata chiusa finché non sappiamo come fermarli. -> pg_vena
+  La manovella si incastra sotto il binario. Un segno di gesso bianco sul muro indica il punto dove ritrovarla.
+
+== pg_corsa | luogo: rotaie | titolo: Più veloci del carro
+Il carro imbocca la discesa. Fra un passo e l’altro si distingue ancora il cigolio della ruota, poi le ruote prendono velocità e il cigolio si trasforma in un sibilo continuo.
+Io: «Lo scambio è dopo il pilastro! Non faccio in tempo a raggiungere la leva!» 
+Il vagone sfiora il pilastro. Sul fondo balla una pagnotta, accanto a una vecchia giacca posata sulla panca. Dietro, in piedi sui respingenti, un minatore si tiene aggrappato al bordo con tutte e due le mani.
+[se presente.hilde] Hilde: «Abbassa la testa!»
+Una traversa bassa gli porta via il casco. Il vagone sparisce dietro la curva col minatore ancora aggrappato al bordo e il casco rotola fino allo scambio. Nella galleria torna il silenzio.
+! pg_olio-1
+? [colore] Guardo dentro il casco prima di appenderlo alla parete. -> pg_vena
+  Sulla fodera c’è un nome. Lauro. Dalla parte di fuori qualcuno ha inchiodato sopra il nome una targhetta col numero ventisei.
+? [eco] Rimetto lo scambio sulla posizione di partenza. Se tornerà un altro carro lo sentiremo da qui. -> pg_vena {pg_corda=1}
+  Il cordame appeso al pilastro basta a bloccare la leva e ne avanza ancora una matassa.

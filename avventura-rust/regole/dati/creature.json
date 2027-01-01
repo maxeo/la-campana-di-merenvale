@@ -1,0 +1,372 @@
+{
+ "annegato": {
+  "nome": "Annegato",
+  "gs": "1/4",
+  "car": {
+   "for": 13,
+   "des": 6,
+   "cos": 16,
+   "int": 3,
+   "sag": 6,
+   "car": 5
+  },
+  "pfMax": 22,
+  "ca": 8,
+  "vel": 4,
+  "scuro": 12,
+  "ts": [
+   "sag"
+  ],
+  "nonMorto": true,
+  "tenacia": true,
+  "grande": true,
+  "ia": "annegato",
+  "img": "annegato",
+  "attacco": {
+   "nome": "Schianto",
+   "col": 3,
+   "dado": "1d6+1",
+   "tipo": "contundente",
+   "portata": 1
+  },
+  "natura": "non_morto",
+  "immune": [
+   "veleno"
+  ],
+  "immuneCond": [
+   "avvelenato"
+  ]
+ },
+ "ratto": {
+  "nome": "Topo gigante",
+  "gs": "1/8",
+  "car": {
+   "for": 7,
+   "des": 15,
+   "cos": 11,
+   "int": 2,
+   "sag": 10,
+   "car": 4
+  },
+  "pfMax": 7,
+  "ca": 12,
+  "vel": 6,
+  "scuro": 12,
+  "ts": [],
+  "branco": true,
+  "ia": "branco",
+  "img": "topo-gigante",
+  "attacco": {
+   "nome": "Morso",
+   "col": 4,
+   "dado": "1d4+2",
+   "tipo": "perforante",
+   "portata": 1
+  },
+  "natura": "bestia"
+ },
+ "lupo": {
+  "nome": "Lupo",
+  "gs": "1/4",
+  "car": {
+   "for": 12,
+   "des": 15,
+   "cos": 12,
+   "int": 3,
+   "sag": 12,
+   "car": 6
+  },
+  "pfMax": 11,
+  "ca": 13,
+  "vel": 8,
+  "ts": [],
+  "branco": true,
+  "ia": "branco",
+  "img": "lupo",
+  "attacco": {
+   "nome": "Morso",
+   "col": 4,
+   "dado": "2d4+2",
+   "tipo": "perforante",
+   "portata": 1,
+   "atterra": 11
+  },
+  "natura": "bestia",
+  "comp": [
+   "percezione"
+  ]
+ },
+ "melma": {
+  "nome": "Melma grigia",
+  "gs": "1/2",
+  "car": {
+   "for": 12,
+   "des": 6,
+   "cos": 16,
+   "int": 1,
+   "sag": 6,
+   "car": 2
+  },
+  "pfMax": 22,
+  "ca": 8,
+  "vel": 2,
+  "ts": [],
+  "resiste": [
+   "acido",
+   "freddo",
+   "fuoco"
+  ],
+  "ia": "lenta",
+  "img": "melma-grigia",
+  "attacco": {
+   "nome": "Pseudopodo",
+   "col": 3,
+   "dado": "1d6+1",
+   "piu": "2d6",
+   "tipoPiu": "acido",
+   "tipo": "contundente",
+   "portata": 1
+  },
+  "natura": "melma",
+  "immuneCond": [
+   "accecato",
+   "affascinato",
+   "assordato",
+   "indebolimento",
+   "prono",
+   "spaventato"
+  ],
+  "cieca": 12,
+  "corrode": true
+ },
+ "malvivente": {
+  "nome": "Malvivente",
+  "gs": "1/2",
+  "car": {
+   "for": 15,
+   "des": 11,
+   "cos": 14,
+   "int": 10,
+   "sag": 10,
+   "car": 11
+  },
+  "pfMax": 32,
+  "ca": 11,
+  "vel": 6,
+  "ts": [],
+  "comp": [
+   "intimidire"
+  ],
+  "branco": true,
+  "ia": "branco",
+  "img": "malvivente",
+  "attacchi": 2,
+  "attacco": {
+   "nome": "Mazza",
+   "col": 4,
+   "dado": "1d6+2",
+   "tipo": "contundente",
+   "portata": 1
+  },
+  "tiro": {
+   "arma": "balestra_pesante",
+   "col": 2,
+   "dado": "1d10",
+   "tipo": "perforante"
+  },
+  "natura": "umanoide",
+  "capisce": true
+ },
+ "bandito": {
+  "nome": "Bandito",
+  "gs": "1/8",
+  "car": {
+   "for": 11,
+   "des": 12,
+   "cos": 12,
+   "int": 10,
+   "sag": 10,
+   "car": 10
+  },
+  "pfMax": 11,
+  "ca": 12,
+  "vel": 6,
+  "ts": [],
+  "ia": "altra",
+  "img": "bandito",
+  "attacco": {
+   "nome": "Scimitarra",
+   "col": 3,
+   "dado": "1d6+1",
+   "tipo": "taglio",
+   "portata": 1
+  },
+  "tiro": {
+   "arma": "balestra",
+   "col": 3,
+   "dado": "1d8+1",
+   "tipo": "perforante"
+  },
+  "natura": "umanoide",
+  "capisce": true
+ },
+ "balestriere": {
+  "nome": "Bandito con la balestra",
+  "gs": "1/8",
+  "car": {
+   "for": 11,
+   "des": 12,
+   "cos": 12,
+   "int": 10,
+   "sag": 10,
+   "car": 10
+  },
+  "pfMax": 11,
+  "ca": 12,
+  "vel": 6,
+  "ts": [],
+  "ia": "arciere",
+  "img": "balestriere",
+  "attacco": {
+   "nome": "Scimitarra",
+   "col": 3,
+   "dado": "1d6+1",
+   "tipo": "taglio",
+   "portata": 1
+  },
+  "tiro": {
+   "arma": "balestra",
+   "col": 3,
+   "dado": "1d8+1",
+   "tipo": "perforante"
+  },
+  "natura": "umanoide",
+  "capisce": true
+ },
+ "scheletro": {
+  "nome": "Scheletro",
+  "gs": "1/4",
+  "car": {
+   "for": 10,
+   "des": 14,
+   "cos": 15,
+   "int": 6,
+   "sag": 8,
+   "car": 5
+  },
+  "pfMax": 13,
+  "ca": 13,
+  "vel": 6,
+  "scuro": 12,
+  "ts": [],
+  "nonMorto": true,
+  "ia": "altra",
+  "attacco": {
+   "nome": "Spada corta",
+   "col": 4,
+   "dado": "1d6+2",
+   "tipo": "perforante",
+   "portata": 1
+  },
+  "tiro": {
+   "arma": "arco_corto",
+   "col": 4,
+   "dado": "1d6+2",
+   "tipo": "perforante"
+  },
+  "natura": "non_morto",
+  "capisce": true,
+  "immune": [
+   "veleno"
+  ],
+  "vulnerabile": [
+   "contundente"
+  ],
+  "immuneCond": [
+   "avvelenato",
+   "indebolimento"
+  ],
+  "img": "scheletro"
+ },
+ "minatore": {
+  "nome": "Minatore scheletro",
+  "gs": "1/4",
+  "car": {
+   "for": 10,
+   "des": 14,
+   "cos": 15,
+   "int": 6,
+   "sag": 8,
+   "car": 5
+  },
+  "pfMax": 13,
+  "ca": 13,
+  "vel": 6,
+  "scuro": 12,
+  "ts": [],
+  "nonMorto": true,
+  "ia": "altra",
+  "attacco": {
+   "nome": "Piccone",
+   "col": 4,
+   "dado": "1d6+2",
+   "tipo": "perforante",
+   "portata": 1
+  },
+  "natura": "non_morto",
+  "capisce": true,
+  "immune": [
+   "veleno"
+  ],
+  "vulnerabile": [
+   "contundente"
+  ],
+  "immuneCond": [
+   "avvelenato",
+   "indebolimento"
+  ],
+  "img": "minatore-scheletro"
+ },
+ "armatura": {
+  "nome": "Armatura animata",
+  "gs": "1",
+  "car": {
+   "for": 14,
+   "des": 11,
+   "cos": 13,
+   "int": 1,
+   "sag": 3,
+   "car": 1
+  },
+  "pfMax": 33,
+  "ca": 18,
+  "vel": 5,
+  "ts": [],
+  "ia": "altra",
+  "attacchi": 2,
+  "attacco": {
+   "nome": "Schianto",
+   "col": 4,
+   "dado": "1d6+2",
+   "tipo": "contundente",
+   "portata": 1
+  },
+  "natura": "costrutto",
+  "cieca": 12,
+  "immune": [
+   "veleno",
+   "psichico"
+  ],
+  "immuneCond": [
+   "accecato",
+   "affascinato",
+   "assordato",
+   "indebolimento",
+   "avvelenato",
+   "paralizzato",
+   "pietrificato",
+   "spaventato"
+  ],
+  "img": "armatura-animata"
+ }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "storia"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+regole = { path = "../regole" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
