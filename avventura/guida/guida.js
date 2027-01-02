@@ -278,7 +278,7 @@ import * as telefono from '../telefono.js';
   new ResizeObserver(() => { if (S.iniziata) percorso(); }).observe($('#percorso'));
 
   /* ---------- si comincia ---------- */
-  const torna = () => { Voce.taci(); location.href = '../#launcher'; }, esci = (...testo) => APP && el('button', { type: 'button', onclick: torna }, testo); if (APP) $('nav').append(esci(svg('<svg viewBox="0 0 16 16"><path d="M8 1.5L1 8h2v6h4v-4h2v4h4V8h2z"/></svg>'), el('span', {}, 'Launcher')));
+  const torna = () => { Voce.taci(); location.href = '../#launcher'; }, esci = (...testo) => APP && el('button', { type: 'button', onclick: torna }, testo); if (APP) $('nav').append(esci(svg('<svg viewBox="0 0 16 16"><path d="M8 1.5L1 8h2v6h4v-4h2v4h4V8h2z"/></svg>'), el('span', {}, globalThis.MERENVALE_SEPARATO ? 'Al gioco' : 'Launcher')));
   spiaVoce(); const avviso = $('#avviso');
   if (!capitoli.length) { avvisa('Mancano i testi della guida.'); return; }
   const c = Math.max(0, capitoli.findIndex((x) => x.id === memoria.punto?.capitolo)), p = capitoli[c].passi.findIndex((x) => x.id === memoria.punto?.passo), comincia = (i, k) => { S.iniziata = S.gira = true; document.body.dataset.iniziata = ''; avviso.close(); vai(i, { c: k }); $('#via').focus({ preventScroll: true, focusVisible: false }); };

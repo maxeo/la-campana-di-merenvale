@@ -1,4 +1,5 @@
-# Con un tag v1.2.3 prepara una Release in bozza: l’installatore, la sua firma e latest.json, che il launcher legge.
+# Con un tag v1.2.3 prepara una Release in bozza: l’installatore del launcher col gioco dentro, il pacco del gioco da solo, le carte firmate
+# che il launcher per computer legge, e latest.json per Android e per chi ha ancora la 0.1.
 # La bozza non la vede nessuno finché non la si pubblica a mano. Come si fa: CONTRIBUIRE.md, «Pubblicare una versione».
 name: Uscita
 
@@ -56,27 +57,28 @@ jobs:
         with:
           node-version: 22
       # niente cache: ciò che si pubblica si compila da zero
-      - name: Compila e firma
-        shell: bash
-        working-directory: avventura-rust/app
-        env:
-          FORMATO: ${{ matrix.formato }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        run: |
-          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then echo '::error::Manca il segreto TAURI_SIGNING_PRIVATE_KEY.'; exit 1; fi
-          npx --yes @tauri-apps/cli@2.13.1 build --bundles "$FORMATO" --config '{"bundle":{"createUpdaterArtifacts":true}}' -- --locked
-      - name: Dà al pacco un nome senza spazi
+      - name: Compila il gioco, poi il launcher che lo porta con sé, e firma
         shell: bash
         env:
           FORMATO: ${{ matrix.formato }}
           FILE: ${{ matrix.file }}
           NOME: la-campana-di-merenvale-${{ github.ref_name }}-${{ matrix.nome }}${{ matrix.fine }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then echo '::error::Manca il segreto TAURI_SIGNING_PRIVATE_KEY.'; exit 1; fi
+          t='npx --yes @tauri-apps/cli@2.13.1'; fine=; if [ "$RUNNER_OS" = Windows ]; then fine=.exe; fi
           mkdir pacco
-          f=$(find "avventura-rust/app/target/release/bundle/$FORMATO" -maxdepth 1 -name "$FILE")
-          cp "$f" "pacco/$NOME"
-          cp "$f.sig" "pacco/$NOME.sig"
+          cd avventura-rust/app
+          $t build --no-bundle -- --locked
+          cd ../launcher
+          node attrezzi/pacco.mjs gioco "$GITHUB_REF_NAME" "../app/target/release/La campana di Merenvale$fine" pacco
+          $t build --bundles "$FORMATO" -- --locked
+          cp pacco/* ../../pacco/
+          cp "$(find "target/release/bundle/$FORMATO" -maxdepth 1 -name "$FILE")" "../../pacco/$NOME"
+          # la firma porta il numero della Release anche se il launcher è rimasto indietro: chi ha la 0.1 lo pretende
+          $t signer sign --app-version "${GITHUB_REF_NAME#v}" "../../pacco/$NOME"
+          node attrezzi/pacco.mjs launcher "$GITHUB_REF_NAME" "../../pacco/$NOME" ../../pacco
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pacco-${{ matrix.nome }}

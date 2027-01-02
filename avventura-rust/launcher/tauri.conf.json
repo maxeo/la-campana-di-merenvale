@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "La campana di Merenvale",
+  "mainBinaryName": "La campana di Merenvale",
+  "identifier": "it.merenvale.gioco",
+  "build": { "frontendDist": "pagina" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "capabilities": [
+        { "identifier": "pagina", "description": "Ciò che può fare la pagina del launcher", "windows": ["launcher"], "permissions": ["allow-launcher", "allow-finestra", "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize"] }
+      ]
+    }
+  },
+  "plugins": {},
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "RolePlayingGame",
+    "icon": ["../app/icons/32x32.png", "../app/icons/128x128.png", "../app/icons/128x128@2x.png", "../app/icons/icon.icns", "../app/icons/icon.ico"],
+    "resources": { "pacco/": "pacco/" },
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": { "installMode": "currentUser", "languages": ["Italian"], "customLanguageFiles": { "Italian": "../app/lingue/Italian.nsh" }, "installerIcon": "../app/icons/icon.ico", "installerHooks": "installatore.nsh" }
+    }
+  }
+}

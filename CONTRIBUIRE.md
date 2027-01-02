@@ -91,7 +91,7 @@ Solo per chi mantiene il progetto.
 
 **Ogni volta:**
 
-1. Cambia la versione in `avventura-rust/app/Cargo.toml` e fai aggiornare il suo `Cargo.lock`.
+1. Cambia la versione in `avventura-rust/app/Cargo.toml` e fai aggiornare il suo `Cargo.lock`. Se è cambiato anche il launcher per computer, metti lo stesso numero in `avventura-rust/launcher/Cargo.toml`; altrimenti lascialo com’è, e chi gioca scarica solo il gioco.
 2. Pubblica le Release degli archivi nominate in `avventura/contenuti.json`, se non ci sono già.
 3. Crea e manda il tag, per esempio `v0.1.0`. GitHub controlla versione, chiave e archivi, compila, firma e prepara una Release **in bozza**.
 4. Prova l’installatore della bozza, scrivi le novità e pubblicala. Da quel momento il launcher la propone a tutti.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La campana di Merenvale</title>
+<link rel="stylesheet" href="launcher.css">
+<script type="module" src="launcher.js"></script>
+</head>
+<body data-vista="gioca">
+<div id="copertine" aria-hidden="true"></div>
+<header class="alto" data-tauri-drag-region>
+  <div class="schede" role="tablist" aria-label="Schede">
+    <button role="tab" id="s-gioca" data-v="gioca" aria-controls="v-gioca" aria-selected="true">Gioca</button>
+    <button role="tab" id="s-novita" data-v="novita" aria-controls="v-novita" aria-selected="false" tabindex="-1">Novità</button>
+    <button role="tab" id="s-file" data-v="file" aria-controls="v-file" aria-selected="false" tabindex="-1">File</button>
+    <button role="tab" id="s-opzioni" data-v="opzioni" aria-controls="v-opzioni" aria-selected="false" tabindex="-1">Opzioni</button>
+  </div>
+  <div class="finestra">
+    <button id="riduci" aria-label="Riduci" title="Riduci"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 6h9"/></svg></button>
+    <button id="chiudi" aria-label="Chiudi" title="Chiudi"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1l9 9M10 1l-9 9"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="vista sin" role="tabpanel" id="v-gioca" aria-labelledby="s-gioca"><h1>La campana di Merenvale</h1><p id="riga"></p><button id="guida" class="lieve">Guida</button></section>
+  <section class="vista pan" role="tabpanel" id="v-novita" aria-labelledby="s-novita" tabindex="0" hidden></section>
+  <section class="vista pan" role="tabpanel" id="v-file" aria-labelledby="s-file" tabindex="0" hidden></section>
+  <section class="vista pan" role="tabpanel" id="v-opzioni" aria-labelledby="s-opzioni" tabindex="0" hidden></section>
+</main>
+<footer class="basso">
+  <div class="barra" id="barra" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+  <div class="stato"><strong id="titolo" role="status"></strong><span id="sotto"></span></div>
+  <div class="fianco"><span id="cento" aria-hidden="true"></span><span id="racconto" aria-hidden="true"></span></div>
+  <button id="altro" class="lieve" hidden></button>
+  <button id="via" disabled>Gioca</button>
+</footer>
+<dialog id="crediti" aria-labelledby="t-crediti"></dialog>
+</body>
+</html>

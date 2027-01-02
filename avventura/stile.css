@@ -1,0 +1,9 @@
+/* Lo stile di tutto ciò che sta fuori dalla partita: launcher, menu, «Chi sei?», creazione, pannelli, guida. Blu notte, titoli chiari, oro solo per l’azione principale. */
+:root{
+--notte:#0a0b18;--notte-su:#13152b;--velo:#0a0b18c7;--scelto:#2a2f5c; /* fondi: pagina, finestre, sopra un’immagine, voce scelta */
+--riga:#ffffff26;--bordo:#ffffff61;--bordo-su:#ffffffa6; /* fra una parte e l’altra, intorno ai comandi, sotto il puntatore */
+--chiaro:#f6e6c0;--testo:#e9e2d4;--spento:#b9b4c4; /* titoli e scelte, testi, note */
+--titolo:400 1.5rem/1.2 Georgia,serif;--titoletto:400 1.2rem/1.25 Georgia,serif;--angolo:8px;--largo:clamp(1.1rem,2.6vw,2.4rem)}
+:root[data-contrasto]{--notte:#000;--notte-su:#000;--velo:#000;--scelto:#33364f;--riga:#8d8b95;--bordo:#c9c2b6;--bordo-su:#fff;--chiaro:#fff;--testo:#fff;--spento:#ece6da}
+/* Dove vale: i nomi di gioco.css prendono questi colori. Le finestre (pausa, scheda, taccuino, opzioni…) sono le stesse nel menu e in partita. */
+body:not([data-vista]),body:is([data-vista=inizio],[data-vista=nuova],[data-vista=launcher]),#finestra,#conferma{--dietro:#05060fc9;--bg:var(--notte);--pan:var(--notte-su);--pan2:#ffffff0a;--bor:var(--bordo);--tx:var(--testo);--mut:var(--spento)}

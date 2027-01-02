@@ -11,6 +11,8 @@ mod motore;
 mod novita;
 mod pacchetto;
 mod pagina;
+#[cfg(desktop)]
+mod separato;
 #[cfg(target_os = "android")]
 mod telefono;
 
@@ -60,6 +62,8 @@ fn chiudi(finestra: WebviewWindow, salvata: bool) {
 /// Il launcher: fa ciò che gli si chiede (`azione`) e risponde sempre a che punto è tutto.
 #[tauri::command]
 async fn launcher(app: AppHandle, azione: String, quale: Option<String>) -> Result<Value, String> {
+    #[cfg(desktop)]
+    separato::vivo(&app);
     let fai = move || {
         let (contenuti, novita, attivita) = (app.state::<Arc<Contenuti>>(), app.state::<Arc<Novita>>(), app.state::<Arc<Attivita>>());
         match azione.as_str() {
@@ -142,6 +146,10 @@ fn del_gioco(u: &Url) -> bool {
 fn prepara(app: &mut App) -> tauri::Result<()> {
     // su Android le risorse non sono file veri: prima di arrivare qui le ha copiate in una cartella Risorse.kt
     let risorse = if cfg!(target_os = "android") { app.path().app_data_dir()?.join("programma") } else { app.path().resource_dir()? };
+    #[cfg(desktop)]
+    let separato = separato::leggi();
+    #[cfg(desktop)]
+    let risorse = separato.as_ref().map_or(risorse, |s| s.radice.clone());
     let radice = risorse.join("avventura").canonicalize()?;
     let prova = dati_di_prova();
     // i contenuti pesano: nella cartella che Windows non porta da un computer all'altro
@@ -149,6 +157,8 @@ fn prepara(app: &mut App) -> tauri::Result<()> {
         Some(d) => (d.clone(), d.clone()),
         None => (app.path().app_data_dir()?, app.path().app_local_data_dir()?),
     };
+    #[cfg(desktop)]
+    app.manage(separato::Segni::nuovi(&pesanti, separato.as_ref()));
     let attivita = Arc::<Attivita>::default();
     let config = &app.config().plugins.0;
     let testo = |v: &Value| v.as_str().unwrap_or_default().to_string();
@@ -165,7 +175,7 @@ fn prepara(app: &mut App) -> tauri::Result<()> {
     app.manage(Arc::new(Pacchetto::nuovo(pesanti.join("storia"), base.clone(), chiave_storia, mia, numero, attivita.clone())));
     let contenuti = Arc::new(Contenuti::nuovi(&pesanti.join("contenuti"), elenco, base, attivita.clone()).con_carta(scaricata.as_ref().and_then(|s| s.carta.clone())));
     #[cfg(desktop)]
-    let installatore: Option<Box<dyn Installatore>> = Some(Box::new(computer::Computer(app.handle().clone())));
+    let installatore: Option<Box<dyn Installatore>> = separato.is_none().then(|| Box::new(computer::Computer(app.handle().clone())) as _);
     #[cfg(target_os = "android")]
     let installatore: Option<Box<dyn Installatore>> = Some(Box::new(app.state::<telefono::Telefono>().inner().clone()));
     // iPhone: nessuno, le versioni le dà Apple
@@ -179,7 +189,11 @@ fn prepara(app: &mut App) -> tauri::Result<()> {
     app.manage(Arc::new(Motore::nuovo(radice.clone(), dati.join("salvataggi")).con_storia(scaricata.map(|s| s.storia))));
     app.manage(Arc::new(Pagina::nuova(radice, contenuti)));
 
-    let indirizzo = format!("{PROTOCOLLO}://localhost/avventura/").parse().expect("indirizzo valido");
+    #[cfg(desktop)]
+    let inizio = separato.as_ref().map_or("", |s| s.pagina());
+    #[cfg(mobile)]
+    let inizio = "";
+    let indirizzo = format!("{PROTOCOLLO}://localhost/avventura/{inizio}").parse().expect("indirizzo valido");
     let mut f = WebviewWindowBuilder::new(app, FINESTRA, WebviewUrl::CustomProtocol(indirizzo))
         .background_color(Color(0x17, 0x13, 0x10, 0xff))
         // nella finestra c'è solo il gioco: nessun sito, nessuna finestra in più
@@ -192,6 +206,15 @@ fn prepara(app: &mut App) -> tauri::Result<()> {
     {
         f = f.title("La campana di Merenvale").inner_size(1280.0, 800.0).min_inner_size(800.0, 600.0).center()
             .initialization_script("addEventListener('keydown', (e) => { if (e.key !== 'F11') return; e.preventDefault(); if (!e.repeat) window.__TAURI__.core.invoke('schermo_intero'); }, true);");
+    }
+    #[cfg(desktop)]
+    if let Some(s) = separato.as_ref().and_then(|s| s.script()) {
+        f = f.initialization_script(s);
+    }
+    // la guida non chiede niente al programma: basta che si carichi
+    #[cfg(desktop)]
+    if !inizio.is_empty() {
+        f = f.on_page_load(|f, _| separato::vivo(f.app_handle()));
     }
     #[cfg(desktop)]
     app.manage(chiusura::Chiusura::default());
