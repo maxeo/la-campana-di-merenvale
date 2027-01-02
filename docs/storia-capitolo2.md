@@ -59,7 +59,7 @@ In tutto 108 fra scene e confronti.
 
 ```text
 // La campana di Merenvale, primo pezzo. Tutto ciò che i testi usano è dichiarato qui.
-// Ruoli (protagonista=): sera ha aperto la porta alla ladra; fenwald le ha insegnato la serratura; pizzik deve duecento monete alla gilda; kaelos ha un patto e tre anime oneste da non consegnare.
+// Ruoli (protagonista=): sera ha aperto la porta alla ladra; fenwald ha detto solo alla sua allieva dove nascondeva la chiave dello scaffale; pizzik deve duecento monete alla gilda; kaelos ha un patto e tre anime oneste da non consegnare.
 // Altri sette ruoli sono solo di chi si crea il personaggio: campana, rete, corsia, miniera, tetti, carico, commilitone. Con loro il gruppo è quello di quando si gioca Kaelos: entrano Sera, Fenwald e Pizzik, Hilde o Renzo resta coi bambini, e Kaelos al mercato si incontra ma non si unisce.
 // Compagni: Hilde accompagna paladini, maghi e guerrieri; Renzo accompagna ladri e chierici. I due ruoli si escludono a vicenda. Fenwald, Sera e Pizzik entrano al rintocco se non sono il protagonista. Kaelos entra solo se lo si invita al mercato: con lui alla fontana, Hilde o Renzo resta indietro a proteggere i bambini e torna subito dopo.
 // Voci. Fenwald: dà del lei, si corregge («cioè»), chiede scusa agli oggetti. Pizzik: veloce, conta soldi, si vanta e poi si vergogna. Hilde: dà del tu e ordini, ha ragione anche quando ha torto.
@@ -312,7 +312,7 @@ frase esito
   Broken glasses and overturned pots glitter on the cobblestones
 frase origine
   [se protagonista=sera] A small side door of a seaside sanctuary on a rainy night, seen from above, from a little bronze bell: a hand holding an old iron key keeps the door open for a hooded pilgrim in a soaked cloak and long black velvet gloves, who holds an unlit candle, face hidden by the hood
-  [se protagonista=fenwald] A tall library shelf seen from inside a bronze lock: a young woman seen from behind practises opening the lock, her face turned away, while a teacher's ink-stained hands hold a lamp beside her, and a pot of mint stands on the shelf
+  [se protagonista=fenwald] A Tower laboratory seen from the centre of a practice rune on a worktable, looking up at a young woman tracing a stroke, her face turned away. Beside her, a teacher’s ink-stained hands hold a lamp. A pot of mint stands on the table
   [se protagonista=kaelos] A dawn market square seen from the dark still water of a stone fountain: a bronze dragonborn man rests his bare palm on the cold rim beside a wagon receipt, while three faint handprints linger in red sand at the bottom of the water
   [se protagonista=campana] Inside a coastal bell tower before sunrise, two still bronze bells with hanging clappers, a narrow gap of pale sky between them, a taut rope in the foreground
   [se protagonista=rete] Underwater view up through wet fishing mesh, an overturned wooden stool caught in the net with a long fishing knife wedged between its rungs, floral ribbon on the handle, a hand hauling the net above
@@ -353,9 +353,9 @@ tessera personale | peso: 98 | titolo: La tua storia
   [se protagonista=sera & chiave=sacca] Ho detto che la porta l’ho aperta io. Ho tolto la chiave dal calzino e l’ho lasciata sul comodino. Ora devo salire da Madre Alba e dirglielo con le stesse parole.
   [se protagonista=sera] Ho raccontato tutto a una persona e con me si comporta come prima. Da Madre Alba ci sono due ore a piedi. Ho preparato solo l’inizio: «Io ho aperto la porta.»
   [se protagonista=fenwald & confidente=nessuno & segno.conca] Ho ricopiato il sette col ricciolo quattro volte, sempre uguale al modello sul muro. A margine ho scritto che è un modo abbastanza diffuso di fare i sette. Agli altri ho detto che la grafia era bella.
-  [se protagonista=fenwald & confidente=nessuno] A chi mi ha chiesto del libro ho risposto che per quel furto ci voleva una mano esperta. Mi hanno creduto. Non ho dovuto spiegare dove potesse essersi fatta la mano.
-  [se protagonista=fenwald & segno.conca] Ho detto che avevo insegnato a qualcuno ad aprire lo scaffale. Un sette col mio ricciolo non basta per dire che sia stata lei a scrivere sul muro. La sua risata, quando mi ha corretto, me la ricordo ancora.
-  [se protagonista=fenwald] Ho detto che avevo insegnato a qualcuno ad aprire lo scaffale. Mi hanno chiesto com’era. Ho risposto per un’ora. Solo alla fine ho capito che ne parlavo ancora con orgoglio, al presente.
+  [se protagonista=fenwald & confidente=nessuno] A chi mi ha chiesto del libro ho risposto che la runa era intatta. Nessuno mi ha chiesto chi sapesse dove tenevo la chiave. Meno male.
+  [se protagonista=fenwald & segno.conca] Ho raccontato che solo la mia allieva sapeva dove tenevo la chiave. Un sette col mio ricciolo non basta per dire che sia stata lei a scrivere sul muro. La sua risata, quando mi ha corretto, me la ricordo ancora.
+  [se protagonista=fenwald] Ho raccontato della mia allieva. Solo a lei avevo detto dove tenevo la chiave. Mi hanno chiesto com’era. Ho risposto per un’ora. Solo alla fine ho capito che ne parlavo ancora con orgoglio, al presente.
   [se protagonista=kaelos & confidente=nessuno] La scadenza resta sul foglio e non ne ho parlato con nessuno. Di notte appoggio la mano sul bordo della brocca. L’acqua resta ferma.
   [se protagonista=kaelos & confidente=tea] Ho parlato del patto a Tea. Non mi ha chiesto di annullarlo. Mi ha chiesto se avevo già cenato e ha segnato la data sul muro.
   [se protagonista=kaelos] Ho detto a una persona della scadenza e delle tre firme che mancano. È il primo atto che non tengo soltanto io.
@@ -2083,7 +2083,7 @@ Murena: «La cassa è ancora mia. Immagino che la domanda riguardi il contenuto.
 == sp_sigillo | luogo: tavolo | titolo: Cera vergine
 A un cenno della Murena un fattorino porta una scatola di legno legata con un filo. La donna lascia cadere sul nodo una goccia di cera azzurra, si sfila il pettine dai capelli e preme i denti nella cera ancora tenera.
 Murena: «Ora provi ad aprirla. E quando me la rende voglio ritrovare il sigillo intatto.»
-[se protagonista=fenwald] Io (tra sé): «Era l’ultima prova prima di lasciar toccare alla mia allieva la serratura del Tomo. A me ci volle quasi un inverno. Lei finì prima di cena.»
+[se protagonista=fenwald] Io (tra sé): «Al corso sui sigilli ho dato la stessa prova alla mia allieva. A me ci volle quasi un inverno. Lei finì prima di cena.»
 [se protagonista=fenwald & lettera=menta] Io (tra sé): «Quanto tempo è che non le chiedo della sua menta? Chissà se si capisce dalla lettera che vorrei sapere come sta lei.»
 [se protagonista=fenwald & lettera=strappata] Io (tra sé): «Su uno dei pezzi della lettera potrei disegnarle il sigillo. Capirebbe subito.»
 [se protagonista!=fenwald] Io (tra sé): «I denti del pettine sono tutti diversi. Se rompo la cera, per rifare il sigillo dovrei sfilarle il pettine dai capelli.»
@@ -2498,7 +2498,7 @@ Murena: «Ora può parlare tranquillamente. Da qui in poi lo saprà soltanto chi
   Murena: «Guardate un po’ cosa si inventano quando non li controllo.»
   La Murena strappa il foglio in due e spinge la metà con i nomi dall’altra parte della tavola.
 ? [svolta] [se protagonista=sera] «Alla donna che ha portato via la Lacrima ho aperto io. Quel turno era mio.» -> sp_boccone {sp_segreto=porta}
-? [eco] [se protagonista=fenwald] «Ho insegnato a forzare lo scaffale del Tomo alla persona che sospetto l’abbia preso.» -> sp_boccone {sp_segreto=lezione}
+? [eco] [se protagonista=fenwald] «Temo che la mia allieva abbia preso il Tomo. Solo lei sapeva dove nascondevo la chiave dello scaffale. Gliel’ho detto io.» -> sp_boccone {sp_segreto=lezione}
 ? [eco] [se protagonista=pizzik] «Alla prima scommessa potevo ancora pagare. Ho rilanciato perché mi guardavano tutti.» -> sp_boccone {sp_segreto=borsa}
 ? [eco] [se protagonista=kaelos] «Ho promesso tre anime oneste. Non ho intenzione di consegnarle.» -> sp_boccone {sp_segreto=patto}
 ? [eco] «Quando è uscita la prima mano dalla fontana, per un momento ho sperato che prendesse qualcun altro.» -> sp_boccone {sp_segreto=paura}
@@ -2514,7 +2514,7 @@ Murena: «Ora può parlare tranquillamente. Da qui in poi lo saprà soltanto chi
 [se sp_segreto=porta] Murena: «E lei cosa credeva che volesse?»
 [se sp_segreto=porta] Io: «Una candela per sua madre. Ancora oggi penso che quella la volesse davvero.»
 [se sp_segreto=lezione] Murena: «L’allieva lo sa che ha quei sospetti?»
-[se sp_segreto=lezione] Io: «Non da me. Ogni volta che provo a scriverle finisco per correggere la lettera invece di mandarla.»
+[se sp_segreto=lezione] Io: «Non so se l’abbia capito. Ho cominciato la lettera tre volte. A lei l’ho detto al primo colpo.»
 [se sp_segreto=borsa] Murena: «Mi ricordo quella sera. Ero io che ti tenevo il posto.»
 [se sp_segreto=borsa] Io: «Allora si ricorda che quando ho finito i soldi ho continuato a ridere. Fuori mi tremavano le ginocchia. Ho dovuto sedermi sulle scale.»
 [se sp_segreto=patto] Murena: «Posso chiederle quando scade l’impegno?»

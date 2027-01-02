@@ -58,7 +58,7 @@ In tutto 155 fra scene e confronti.
 
 ```text
 // La campana di Merenvale, primo pezzo. Tutto ciò che i testi usano è dichiarato qui.
-// Ruoli (protagonista=): sera ha aperto la porta alla ladra; fenwald le ha insegnato la serratura; pizzik deve duecento monete alla gilda; kaelos ha un patto e tre anime oneste da non consegnare.
+// Ruoli (protagonista=): sera ha aperto la porta alla ladra; fenwald ha detto solo alla sua allieva dove nascondeva la chiave dello scaffale; pizzik deve duecento monete alla gilda; kaelos ha un patto e tre anime oneste da non consegnare.
 // Altri sette ruoli sono solo di chi si crea il personaggio: campana, rete, corsia, miniera, tetti, carico, commilitone. Con loro il gruppo è quello di quando si gioca Kaelos: entrano Sera, Fenwald e Pizzik, Hilde o Renzo resta coi bambini, e Kaelos al mercato si incontra ma non si unisce.
 // Compagni: Hilde accompagna paladini, maghi e guerrieri; Renzo accompagna ladri e chierici. I due ruoli si escludono a vicenda. Fenwald, Sera e Pizzik entrano al rintocco se non sono il protagonista. Kaelos entra solo se lo si invita al mercato: con lui alla fontana, Hilde o Renzo resta indietro a proteggere i bambini e torna subito dopo.
 // Voci. Fenwald: dà del lei, si corregge («cioè»), chiede scusa agli oggetti. Pizzik: veloce, conta soldi, si vanta e poi si vergogna. Hilde: dà del tu e ordini, ha ragione anche quando ha torto.
@@ -311,7 +311,7 @@ frase esito
   Broken glasses and overturned pots glitter on the cobblestones
 frase origine
   [se protagonista=sera] A small side door of a seaside sanctuary on a rainy night, seen from above, from a little bronze bell: a hand holding an old iron key keeps the door open for a hooded pilgrim in a soaked cloak and long black velvet gloves, who holds an unlit candle, face hidden by the hood
-  [se protagonista=fenwald] A tall library shelf seen from inside a bronze lock: a young woman seen from behind practises opening the lock, her face turned away, while a teacher's ink-stained hands hold a lamp beside her, and a pot of mint stands on the shelf
+  [se protagonista=fenwald] A Tower laboratory seen from the centre of a practice rune on a worktable, looking up at a young woman tracing a stroke, her face turned away. Beside her, a teacher’s ink-stained hands hold a lamp. A pot of mint stands on the table
   [se protagonista=kaelos] A dawn market square seen from the dark still water of a stone fountain: a bronze dragonborn man rests his bare palm on the cold rim beside a wagon receipt, while three faint handprints linger in red sand at the bottom of the water
   [se protagonista=campana] Inside a coastal bell tower before sunrise, two still bronze bells with hanging clappers, a narrow gap of pale sky between them, a taut rope in the foreground
   [se protagonista=rete] Underwater view up through wet fishing mesh, an overturned wooden stool caught in the net with a long fishing knife wedged between its rungs, floral ribbon on the handle, a hand hauling the net above
@@ -352,9 +352,9 @@ tessera personale | peso: 98 | titolo: La tua storia
   [se protagonista=sera & chiave=sacca] Ho detto che la porta l’ho aperta io. Ho tolto la chiave dal calzino e l’ho lasciata sul comodino. Ora devo salire da Madre Alba e dirglielo con le stesse parole.
   [se protagonista=sera] Ho raccontato tutto a una persona e con me si comporta come prima. Da Madre Alba ci sono due ore a piedi. Ho preparato solo l’inizio: «Io ho aperto la porta.»
   [se protagonista=fenwald & confidente=nessuno & segno.conca] Ho ricopiato il sette col ricciolo quattro volte, sempre uguale al modello sul muro. A margine ho scritto che è un modo abbastanza diffuso di fare i sette. Agli altri ho detto che la grafia era bella.
-  [se protagonista=fenwald & confidente=nessuno] A chi mi ha chiesto del libro ho risposto che per quel furto ci voleva una mano esperta. Mi hanno creduto. Non ho dovuto spiegare dove potesse essersi fatta la mano.
-  [se protagonista=fenwald & segno.conca] Ho detto che avevo insegnato a qualcuno ad aprire lo scaffale. Un sette col mio ricciolo non basta per dire che sia stata lei a scrivere sul muro. La sua risata, quando mi ha corretto, me la ricordo ancora.
-  [se protagonista=fenwald] Ho detto che avevo insegnato a qualcuno ad aprire lo scaffale. Mi hanno chiesto com’era. Ho risposto per un’ora. Solo alla fine ho capito che ne parlavo ancora con orgoglio, al presente.
+  [se protagonista=fenwald & confidente=nessuno] A chi mi ha chiesto del libro ho risposto che la runa era intatta. Nessuno mi ha chiesto chi sapesse dove tenevo la chiave. Meno male.
+  [se protagonista=fenwald & segno.conca] Ho raccontato che solo la mia allieva sapeva dove tenevo la chiave. Un sette col mio ricciolo non basta per dire che sia stata lei a scrivere sul muro. La sua risata, quando mi ha corretto, me la ricordo ancora.
+  [se protagonista=fenwald] Ho raccontato della mia allieva. Solo a lei avevo detto dove tenevo la chiave. Mi hanno chiesto com’era. Ho risposto per un’ora. Solo alla fine ho capito che ne parlavo ancora con orgoglio, al presente.
   [se protagonista=kaelos & confidente=nessuno] La scadenza resta sul foglio e non ne ho parlato con nessuno. Di notte appoggio la mano sul bordo della brocca. L’acqua resta ferma.
   [se protagonista=kaelos & confidente=tea] Ho parlato del patto a Tea. Non mi ha chiesto di annullarlo. Mi ha chiesto se avevo già cenato e ha segnato la data sul muro.
   [se protagonista=kaelos] Ho detto a una persona della scadenza e delle tre firme che mancano. È il primo atto che non tengo soltanto io.
@@ -686,7 +686,7 @@ La bottonaia aspetta una risposta. Poi si sporge verso il banco accanto e domand
 ? [colore] Tiro dritto. -> mercato
   Al banco delle uova le voci si spengono.
 
-// ---------- CHI HA INSEGNATO LA SERRATURA ----------
+// ---------- CHI HA DETTO DOVE TENEVA LA CHIAVE ----------
 ```
 
 #### `inizio_fenwald` — La porta sbagliata
@@ -698,16 +698,16 @@ La bottonaia aspetta una risposta. Poi si sporge verso il banco accanto e domand
 ! monete+6
 [se !proprio] Quando il carro si ferma nella piazza del mercato di Brel, il sole sta appena spuntando dal mare. {nome} ha fatto il viaggio dalla Torre di Cinderwick per recuperare un libro rubato alla biblioteca. La strada per il porto è rimasta un bel pezzo indietro.
 [se proprio] All’alba il carro che viene dalla Torre di Cinderwick si ferma fra i banchi del mercato di Brel. Il carrettiere indica la strada per il porto, un bel pezzo indietro, e riparte prima che qualcuno possa chiedergli un passaggio per il ritorno.
-[adatta] Io (tra sé): «Dovevo scendere alla porta della città. Ma aveva una serratura magnifica e per capire come girasse il chiavistello ho perso la fermata.»
+[adatta] Io (tra sé): «Dovevo scendere alla porta della città. C’era un nodo nel legno che sembrava girare, come certe rune della Torre. Ho sporto la testa per vedere meglio. Dovevo sporgere un piede.»
 Io (tra sé): «Alla Torre mi hanno chiesto perché vengo a cercare proprio a Brel il Tomo delle Maree che ci hanno rubato. Basta leggere il capitolo sulla città sprofondata qui al largo. Ci sono le istruzioni per riportarla a galla.»
 
 Io (tra sé): «A dire il vero, se mi chiedessero come faccio a sapere che cosa c’è scritto in quel capitolo, sarei in imbarazzo.»
-[se !proprio] Io (tra sé): «Da bibliotecario ho scritto di mio pugno il divieto di aprire il Tomo. Poi una sera l’ho aperto.»
-[se proprio] Io (tra sé): «Una notte, quando insegnavo alla Torre, ho aperto il Tomo. Il regolamento diceva fin dove potevo leggere, ma ho continuato fino alla fine del capitolo.»
+[se !proprio] Io (tra sé): «Da bibliotecario ho scritto di mio pugno il divieto di aprire il Tomo. Poi una sera l’ho aperto. Mi costa ancora dirlo.»
+[se proprio] Io (tra sé): «Una notte, quando insegnavo alla Torre, ho aperto il Tomo. Il regolamento diceva fin dove potevo leggere. Ho letto fino alla fine del capitolo. Mi costa ancora dirlo.»
 
-[se !proprio] Io (tra sé): «In trent’anni alla Torre ho insegnato a una sola persona come aprire la serratura dello scaffale. Era la mia allieva migliore. Quando studiava teneva un vaso di menta sul tavolo.»
-[se proprio] Io (tra sé): «Al corso sui sigilli ho insegnato ad aprire la serratura dello scaffale soltanto alla mia allieva migliore. Studiava sempre con un vaso di menta sul tavolo.»
-Io (tra sé): «E al posto del libro ho trovato un vaso di menta ancora verde. Vorrei chiederle se è stata lei a prenderlo. Ho cominciato la lettera tre volte e ce l’ho ancora in tasca.»
+[se !proprio] Io (tra sé): «Una runa tiene chiuso lo scaffale del Tomo. In trent’anni alla Torre ho detto solo alla mia allieva migliore dove nascondevo la chiave incisa per aprirlo. Teneva sempre un vaso di menta sul tavolo dove studiava.»
+[se proprio] Io (tra sé): «Alla Torre insegnavo a leggere le rune. Per aprire lo scaffale protetto dalla runa serve una chiave incisa. Solo alla mia allieva migliore ho detto dove la nascondevo. Teneva sempre un vaso di menta sul tavolo dove studiava.»
+Io (tra sé): «La runa era intatta. Insieme al Tomo è sparito anche il suo vaso. Vorrei chiederle se è stata lei a prendere il libro. Ho cominciato tre volte la lettera che dovrei farle arrivare. Ce l’ho ancora in tasca.»
 ? [eco] Tengo la lettera in tasca finché non ho qualcosa di concreto da scrivere. -> fenwald_maniglia {lettera=tasca}
 ? [eco] Aggiungo una riga: «Come sta la menta?» -> fenwald_maniglia {lettera=menta}
   [adatta] Io (tra sé): «Messa così, sembra un’accusa. Ormai l’ho scritta. Aspetto che l’inchiostro asciughi.»
@@ -725,7 +725,7 @@ Io (tra sé): «E al posto del libro ho trovato un vaso di menta ancora verde. V
 == fenwald_maniglia | luogo: piazza | titolo: Quattordici secondi
 Sul fianco del magazzino delle reti, lungo la strada che riporta al porto, c’è una porta con una maniglia di bronzo. A intervalli regolari la placchetta intorno alla serratura si mette a ronzare.
 Io (tra sé): «Meno male che ho fatto una sosta qui. Con tutto il chiasso dei carri, per poco non mi sfuggiva.»
-Io (tra sé): «La maniglia vibra sotto le dita. Certi sigilli della Torre fanno lo stesso rumore e attirano il metallo. Se questo è uno di quelli, c’è un modo semplice per scoprirlo.»
+Io (tra sé): «La maniglia vibra sotto le dita. Alla Torre certi incantesimi fanno lo stesso ronzio e attirano il metallo. Chissà se anche qui… Be’, questo posso verificarlo.»
 ? [bivio] [prova arcano 12] Appendo il mio anello a un filo e lo tengo accanto alla maniglia. Voglio vedere se qualcosa lo attira. -> maniglia_si / maniglia_no
 ? [bivio] [se privilegio=campanaro] [prova percezione 12] Appendo il mio anello a un filo e lo avvicino alla maniglia. Se batte sul bronzo, ascolto la nota come facevo con le campane. -> maniglia_si / maniglia_no
 ? [bivio] [costa 2 monete] Compro un piombo da lenza. Lo appendo a un filo accanto alla maniglia per vedere da che parte si sposta. -> maniglia_si
@@ -745,7 +745,7 @@ Io (tra sé): «La maniglia vibra sotto le dita. Certi sigilli della Torre fanno
 == maniglia_si | luogo: piazza | titolo: Due dita verso il mare
 ! ronzio=mare
 Io (tra sé): «Il peso si sposta di due dita verso il mare. Resta lì per quattordici secondi, torna al centro e poi si sposta di nuovo. Anche stavolta conto quattordici secondi.»
-Io (tra sé): «Con certi sigilli succedeva quando qualcuno posava una mano dall’altra parte della porta.»
+Io (tra sé): «Con certi incantesimi della Torre succedeva lo stesso quando qualcuno posava una mano dall’altra parte della porta.»
 ? [colore] Lo scrivo. Poi cancello «qualcuno» e scrivo «qualcosa». -> mercato
 ? [colore] Rifaccio la misura altre tre volte. -> mercato
   Io (tra sé): «Ho rifatto la misura tre volte: sempre due dita. Nel frattempo hanno aperto i banchi.»
@@ -2112,9 +2112,9 @@ La maniglia vibra di nuovo. Fenwald si stacca appena in tempo per riprendere il 
   Fenwald: «Va bene anche questa. Anzi, scrive subito.»
   Io: «Adesso ne ha una di scorta. L’altra è dietro l’orecchio.»
 ? [colore] «Che cosa cerca, a Brel?» -> resta
-  Fenwald: «Cerco un libro. L’hanno preso dallo scaffale della biblioteca dove lavoravo e ci hanno lasciato una pianta.»
+  Fenwald: «Cerco un libro. L’hanno preso dalla biblioteca dove lavoravo. E insieme al libro è sparito un vaso di menta.»
 ? [colore] [se classe=ladro] «Vuole che provi ad aprire la porta?» -> resta
-  Fenwald: «È già aperta, guardi. Il rumore viene dalla maniglia, cioè dal metallo stesso.»
+  Fenwald: «È già aperta, guardi. Mi pare che ronzi la placchetta. Potrebbe esserci di mezzo un incantesimo.»
 ? [colore] [se protagonista=pizzik] «Se il rumore viene da sotto, so a chi chiedere. Lei sa seguirlo? Io cerco un lavoro a Sottoporto. Mi accompagna fin dove si sente?» -> mercato {entra fenwald}
   Fenwald: «Volentieri. Cerco un libro sparito dalla Torre. Se sa a chi chiedere anche di quello, meglio.»
 ? [colore] [se protagonista=sera] «Cerco una pellegrina. Mi aiuta a chiedere ai banchi? Posso cercare chi ha sentito il ronzio.» -> mercato {entra fenwald}
@@ -3553,7 +3553,7 @@ Tea: «Se ne ha un’altra la metta al bivio di sotto. Ieri sono finiti in tre n
 [se protagonista=sera] Io (tra sé): «Da dieci giorni cerco le parole. Quella notte ho aperto la porta piccola con la mia chiave. Ho lasciato entrare la pellegrina coi guanti neri.»
 [se protagonista=sera & chiave=collo] Io (tra sé): «Sotto la tunica la chiave è calda.»
 [se protagonista=sera & chiave=mano] Io (tra sé): «Ho la chiave in mano. Potrei cominciare mostrando questa.»
-[se protagonista=fenwald] Io (tra sé): «Il Tomo era nello scaffale alto. Ho insegnato ad aprire quella serratura a una persona sola. Era brava. Mi piaceva vederla imparare.»
+[se protagonista=fenwald] Io (tra sé): «Il Tomo era nello scaffale alto. Solo la mia allieva sapeva dove nascondevo la chiave. Gliel’ho detto io. Era così brava. Mi piaceva vederla imparare.»
 [se protagonista=pizzik] Io (tra sé): «A Sottoporto lo sanno tutti. Duecento monete. Qui nessuno mi ha ancora chiesto quanto devo.»
 [se protagonista=kaelos] Io (tra sé): «Un patto con il Creditore. Tre anime oneste entro un anno. Io ho già deciso di non consegnarle, ma il silenzio di questi dieci giorni non mi rassicura.»
 [se protagonista=campana] Io (tra sé): «Se provo a rifarla qui, con tutto questo rimbombo, magari la sento tornare indietro.»
@@ -3583,7 +3583,7 @@ Io (tra sé): «A chi lo dico?»
 ```text
 == confessione_dopo | luogo: corridoio | titolo: Dopo la confessione
 [se protagonista=sera] Io: «Quella notte pioveva. Ho aperto io la porta del santuario alla pellegrina. Ha detto che voleva accendere una candela per sua madre e l’ho lasciata passare. Madre Alba ancora non lo sa.»
-[se protagonista=fenwald] Io: «Per due inverni ho fatto esercitare la mia allieva sulla serratura dello scaffale. È l’unica a cui ho insegnato come si apre. Al posto del Tomo ho trovato un vaso di menta, come quello che teneva sul tavolo. Ho paura che l’abbia preso lei.»
+[se protagonista=fenwald] Io: «Per due inverni ho insegnato alla mia allieva a leggere, tracciare e sciogliere le rune. Quella dello scaffale era intatta. Solo lei sapeva dove tenevo la chiave. Gliel’ho detto io. Insieme al Tomo è sparito il suo vaso di menta. Ho paura che il libro l’abbia preso lei.»
 [se protagonista=pizzik & visto.pizzik_buttafuori] Io: «Devo duecento monete alla gilda. Sì, d’oro. Mi hanno già mandato qualcuno a salutarmi. Se nei prossimi giorni vi manca qualcosa, adesso sapete perché.»
 [se protagonista=pizzik & !visto.pizzik_buttafuori] Io: «Devo duecento monete alla gilda. Sì, d’oro. Il buttafuori sa dove trovarmi. Se nei prossimi giorni vi manca qualcosa, adesso sapete perché.»
 [se protagonista=kaelos] Io: «Ho un patto aperto con il Creditore. Mi ha chiesto tre anime oneste entro un anno. Non ho intenzione di consegnarle. Da dieci giorni non sento più la sua voce nei pozzi.»
@@ -3609,11 +3609,11 @@ Io (tra sé): «A chi lo dico?»
 [se confidente=hilde & presente.hilde & protagonista=fenwald] Hilde: «Ho insegnato a due ragazze a dosare la belladonna. Una è diventata un’ottima levatrice. L’altra no. Avevo insegnato a tutte e due lo stesso metodo.»
 [se confidente=hilde & presente.hilde & protagonista=pizzik] Hilde: «Io ne devo trecento, tra fornaio, vetraio e vescovo. A me per fortuna danno quasi sempre tempo fino a domenica.»
 [se confidente=hilde & presente.hilde & protagonista=kaelos] Hilde: «Tre anime? Non sono affari da fare al buio. Finché sei qui con noi non si consegna nessuno, chiaro?»
-[se confidente=fenwald & presente.fenwald & protagonista=sera] Fenwald: «Capisco. Anch’io ho dato a qualcuno modo di entrare dove non doveva. Magari le racconto della serratura quando torniamo.»
+[se confidente=fenwald & presente.fenwald & protagonista=sera] Fenwald: «Capisco. Anch’io ho dato a qualcuno modo di prendere una cosa che dovevo custodire. Magari le racconto della chiave quando torniamo.»
 [se confidente=fenwald & presente.fenwald & protagonista=pizzik] Fenwald: «Io ne devo trecentoquaranta alla biblioteca per aver tenuto i libri troppo a lungo. È diverso, certo. Però capisco come comincia.»
 [se confidente=fenwald & presente.fenwald & protagonista=kaelos] Fenwald: «Un patto senza clausola di recesso. Non saprei come annullarlo, ma in biblioteca ho letto che i silenzi lunghi cambiano i termini.»
 [se confidente=pizzik & presente.pizzik & protagonista=sera] Pizzik: «Furba, quella. Con la storia della candela sapeva come convincerti ad aprire. Comunque puoi stare tranquill{o|a}: non lo dirò a nessuno.»
-[se confidente=pizzik & presente.pizzik & protagonista=fenwald] Pizzik: «Quindi la sua allieva le apre a mano, quelle serrature di Cinderwick? Quando risaliamo me lo fa vedere come si fa?»
+[se confidente=pizzik & presente.pizzik & protagonista=fenwald] Pizzik: «Un momento. La sua allieva sa sciogliere le rune e lei le dice pure dov’è la chiave? Mi sarebbe piaciuto studiare da lei.»
 [se confidente=pizzik & presente.pizzik & protagonista=kaelos] Pizzik: «Anime no. Io già fatico a restituire le monete. Però se il suo Creditore si presenta alla porta, gli dico che è uscito.»
 [se confidente=sera & presente.sera & protagonista=fenwald] Sera: «Se la sua allieva le avesse chiesto il libro, glielo avrebbe dato? Io almeno avrei ascoltato le sue ragioni.»
 [se confidente=sera & presente.sera & protagonista=pizzik] Sera: «La ringrazio di avercelo detto. A me capita di aspettare finché è troppo tardi per fare qualcosa.»
@@ -3622,7 +3622,7 @@ Io (tra sé): «A chi lo dico?»
 [se confidente=renzo & presente.renzo & protagonista=sera] Renzo: «Una volta ho lasciato il mio turno di guardia a un amico. Eravamo in quaranta a dormire. Tu almeno quella donna non la conoscevi.»
 [se confidente=renzo & presente.renzo & protagonista=kaelos] Renzo: «Finché non consegni niente, la partita è ancora aperta. Scendiamo e teniamo la porta chiusa.»
 [se confidente=kaelos & presente.kaelos & protagonista=sera] Kaelos: «Lei ha aperto a una donna che chiedeva riparo. Prima di prendersi la colpa del furto, scopra chi ha aperto la teca.»
-[se confidente=kaelos & presente.kaelos & protagonista=fenwald] Kaelos: «Lei le ha insegnato un mestiere. Prima di accusarla vorrei capire chi altro poteva aprire lo scaffale. Quando risaliamo mi fa vedere come funziona la serratura?»
+[se confidente=kaelos & presente.kaelos & protagonista=fenwald] Kaelos: «Lei si fidava della sua allieva. Prima di accusarla vorrei sapere una cosa. Quando prendeva la chiave, chi poteva vederla?»
 [se confidente=kaelos & presente.kaelos & protagonista=pizzik] Kaelos: «Duecento monete sono un conto chiaro. Almeno lei conosce il nome del creditore.»
 [se confidente=tea & tea!=amica & protagonista=sera] Tea: «Pioveva e ha bussato. Qui di notte apro anch’io. Tenga uno straccio, di sotto gocciola.»
 [se confidente=tea & tea=amica & protagonista=sera] Tea: «Pioveva e ha bussato. Qui di notte apro anch’io. Tieni uno straccio, di sotto gocciola.»
@@ -3848,7 +3848,7 @@ Un’increspatura attraversa la superficie della Conca. Il cerchio di luce si al
 [se protagonista=commilitone] Io (tra sé): «Vedo Lupo dall’altra parte di un fuoco quasi spento. Ha già la mano sulla mia spalla per svegliarmi. Poi mi tira su la coperta e torna al suo posto.»
 [se protagonista=sera] Io (tra sé): «Sto guardando l’ingresso del santuario dall’alto, dal punto dove è appesa la campanella. Mi vedo aprire alla donna coi guanti neri. Ha in mano la candela spenta. Aspetta che io torni a letto per accenderla e solo molto più tardi si avvicina alla teca.»
 [se protagonista=sera] Io (tra sé): «Prima di aprire la teca si volta verso la porta. Muove le labbra. Mi pare che dica “grazie”.»
-[se protagonista=fenwald] Io (tra sé): «Da qui dentro, dalla serratura dello scaffale più alto, vedo la mia allieva che si esercita. Apre e richiude mentre le reggo la lampada. Adesso le suggerisco di proposito il passaggio sbagliato. Mi corregge subito e ci mettiamo a ridere.»
+[se protagonista=fenwald] Io (tra sé): «Dal centro di una runa sul tavolo del laboratorio vedo la mia allieva che si esercita. Seguo la punta della sua penna. Mi vedo accanto a lei con la lampada in mano. Le suggerisco di proposito il tratto sbagliato. Mi corregge subito e ci mettiamo a ridere.»
 [se protagonista=fenwald] Io (tra sé): «Ogni volta che si volta a guardarmi, l’immagine trema. Ah, sono io. Se tengo ferma la mano con l’altra, l’acqua torna calma.»
 [se protagonista=pizzik] Io (tra sé): «Dalla lampada vedo il tavolo di Sottoporto. Mi vedo con le carte in mano. A giudicare dalla faccia, contavo ancora di rifarmi.»
 [se protagonista=pizzik & classe=ladro] Io (tra sé): «Conosco quella faccia. La fanno tutti quando gli porto via i soldi.»
@@ -3875,7 +3875,7 @@ La luce della lanterna raggiunge il muro dietro il bacile. Dal pavimento fin qua
 [se protagonista=sera & compleanno=1] Io (tra sé): «Due righe sotto c’è il nove marzo. Il compleanno della bottonaia. La pellegrina aveva chiesto anche a lei quando compiva gli anni.»
 [se protagonista!=sera & presente.sera] Sera indica una data senza toccare il gesso: il ventidue di novembre.
 [se protagonista!=sera & presente.sera] Sera: «Il compleanno di Madre Alba. Una pellegrina coi guanti neri le aveva chiesto quando compiva gli anni.»
-[se protagonista=fenwald] Io (tra sé): «Il sette con la traversa e quel ricciolo in fondo lo faccio anch’io. Qualcuno dei miei allievi deve aver preso l’abitudine da me. Prima la menta, adesso la grafia. Mi servono altre prove.»
+[se protagonista=fenwald] Io (tra sé): «Il sette con la traversa e quel ricciolo in fondo lo faccio anch’io. Possibile che la mia allieva abbia preso da me anche quello? Prima la menta, adesso la grafia. Mi servono altre prove.»
 [se protagonista!=fenwald & presente.fenwald] Fenwald: «Vede quel sette col ricciolo? Lo scrivo anch’io così. Chi ha scritto queste date potrebbe aver imparato da me. Dovrei vedere il resto della grafia.»
 [se protagonista!=fenwald & presente.fenwald] Fenwald guarda ancora un momento i sette e non dice più niente.
 [se protagonista=kaelos] Io (tra sé): «Trecentododici righe e nessuna scadenza accanto al giorno. Un elenco senza totale non mi piace mai.»
@@ -4551,8 +4551,8 @@ Io (tra sé): «Di ieri sera non so più che cosa pensare. Ma il motivo per cui 
 [se protagonista=sera] Io (tra sé): «Al mattino la reliquia era sparita dalla teca. La serratura era intatta, e la porta era sotto la mia custodia.»
 [se protagonista=fenwald] Io (tra sé): «Cerco il Tomo delle Maree. L’hanno rubato dalla biblioteca della Torre di Cinderwick.»
 [se protagonista=fenwald] Io (tra sé): «Il Tomo descrive una città sprofondata al largo di Brel e spiega come riportarla a galla.»
-[se protagonista=fenwald] Io (tra sé): «Al corso sui sigilli ho insegnato ad aprire la serratura dello scaffale soltanto alla mia allieva migliore.»
-[se protagonista=fenwald] Io (tra sé): «Le serrature comuni la annoiavano. La lasciavo esercitare su quella dello scaffale e ora temo che abbia preso lei il Tomo. Al posto del Tomo ho trovato un vaso di menta, come quello che teneva sul tavolo. Ho cominciato tre volte la lettera per chiederglielo. È ancora in tasca.»
+[se protagonista=fenwald] Io (tra sé): «La runa che chiude lo scaffale era intatta. Solo la mia allieva migliore sapeva dove nascondevo la chiave incisa per aprirlo. Gliel’ho detto io.»
+[se protagonista=fenwald] Io (tra sé): «Le rune comuni la annoiavano. Si esercitava su quelle del laboratorio e le scioglieva più in fretta di me. Insieme al Tomo è sparito il suo vaso di menta. Temo che il libro l’abbia preso lei. Ho cominciato tre volte la lettera per chiederglielo. È ancora in tasca.»
 [se protagonista=pizzik] Io (tra sé): «Alla gilda di Sottoporto dovevo cinquanta monete d’oro. Con due scommesse dovevo rifarmi, invece adesso ne vogliono duecento. Io non arrivo a dieci. Il loro buttafuori sa dove trovarmi.»
 [se protagonista=campana] Io (tra sé): «Prima dell’alba, sulla strada per Brel, ho sentito una campana. Poi dal campanile sono arrivate due note diverse. Voglio chiedere a chi suona dove tengono la terza.»
 [se protagonista=rete] Io (tra sé): «Sotto la tettoia del molo di Brel ho tirato su uno sgabello con un coltello da rete incastrato fra le traverse. Ho in tasca il nastro a fiori che fasciava il manico. Al mercato voglio sapere chi mi ha tagliato la rete che avevo in prestito.»
