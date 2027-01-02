@@ -11,7 +11,8 @@ const CHIAVE_DI_PROVA = '0f5896eebd675a072c20b04e6557b2d84637ef16121e2a781874f64
 /** I pacchi per l’aggiornamento: come finisce il nome del file → il sistema, come lo chiama il launcher (avventura-rust/app/src/novita.rs). */
 const SISTEMI = {
   '-windows-x64.exe': 'windows-x86_64',
-  // Quando ci saranno: '-linux-x64.AppImage': 'linux-x86_64', '-macos-arm64.app.tar.gz': 'darwin-aarch64', '-android-arm64.apk': 'android-aarch64'
+  '-android-arm64.apk': 'android-aarch64',
+  // Quando ci saranno: '-linux-x64.AppImage': 'linux-x86_64', '-macos-arm64.app.tar.gz': 'darwin-aarch64'
 };
 const APP = fileURLToPath(new URL('../../avventura-rust/app/', import.meta.url)), conf = JSON.parse(readFileSync(path.join(APP, 'tauri.conf.json'), 'utf8')).plugins, chiave = conf.updater.pubkey.trim(), repository = conf.merenvale.repository;
 const no = (t) => { console.error((process.env.GITHUB_ACTIONS ? '::error::' : '') + t); process.exit(1); }, da64 = (t) => Buffer.from(t.trim(), 'base64');

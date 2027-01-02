@@ -1,5 +1,5 @@
 //! Gioca il primo capitolo vero (avventura/capitolo1.json) con le regole vere, dall'inizio all'epilogo, con ogni protagonista pronto e con personaggi creati di ogni background.
-use regole::{dist, p, schede::MAPPE, Azione, Battaglia, Definizione, Fase, Lato, Opzioni, Rng};
+use regole::{dist, p, catalogo::mappe, Azione, Battaglia, Definizione, Fase, Lato, Opzioni, Rng};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use storia::{creazione, origine, Avvio, Partita, Storia};
@@ -136,7 +136,7 @@ fn fino_in_fondo(s: &Storia, mut p: Partita, dove: &str, seme: i64, invita: bool
             non_si_incontra(&p, &v[k], dove);
         }
         let opzioni: Vec<&Value> = v["opzioni"].as_array().unwrap().iter().filter(|o| o["chiusa"].is_null() || o["chiusa"] == false).collect();
-        let kaelos = opzioni.iter().find(|o| invita && ["dragonide rilegge un contratto", "clausole piccole"].iter().any(|t| o["testo"].as_str().unwrap().contains(t)));
+        let kaelos = opzioni.iter().find(|o| invita && ["dragonide rilegge un contratto", "Mi aiuta a chiedere ai banchi?", "mi aiuta a chiedere ai banchi?", "mi accompagna a sentire perché?"].iter().any(|t| o["testo"].as_str().unwrap().contains(t)));
         let m = match v["tipo"].as_str().unwrap() {
             "livello" if v["livello"]["quante"].is_u64() => {
                 let l = &v["livello"];
@@ -335,7 +335,7 @@ fn un_creato_non_ha_l_inizio_di_kaelos() {
 /// Con Kaelos la fontana non dev'essere più facile: stessi dadi, il gruppo di prima e quello con lui.
 #[test]
 fn la_fontana_non_diventa_piu_facile() {
-    let def = Definizione::leggi(&MAPPE["fontana"]).unwrap();
+    let def = Definizione::leggi(&mappe()["fontana"]).unwrap();
     let misura = |gruppo: &[&str]| {
         let schede: Vec<Value> = gruppo.iter().map(|g| regole::schede::personaggio(g).unwrap()).collect();
         let (mut vinte, mut salve, mut a_terra, mut round) = (0, 0, 0, 0);

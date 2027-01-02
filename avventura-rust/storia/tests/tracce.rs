@@ -38,7 +38,7 @@ fn togli_nuovi(v: &mut Value) {
                     a.remove("atterra");
                 }
                 // il livello «Equilibrata» fa colpire un po' meglio i nemici della cisterna: qui si rimette il numero dei dati
-                if let Some(col) = o["tipo"].as_str().map(|t| regole::schede::CREATURE[t]["attacco"]["col"].clone()) {
+                if let Some(col) = o["tipo"].as_str().map(|t| regole::catalogo::creature()[t]["attacco"]["col"].clone()) {
                     o["attacco"]["col"] = col;
                 }
             }

@@ -39,7 +39,7 @@ pub fn viaggi_di(id: &str) -> &'static Value {
 /// I numeri di un livello in uno scontro: quelli generali, poi quelli scritti per quello scontro.
 fn numeri(id: &str, scontro: &str) -> Option<Oggetto> {
     let mut o = Map::from_iter([("id".to_string(), Value::from(id))]);
-    for (k, v) in livello(id)?["nemici"].as_object()?.iter().chain(DATI["scontri"][scontro][id].as_object().into_iter().flatten()) {
+    for (k, v) in livello(id)?["nemici"].as_object()?.iter().chain(crate::catalogo::mappe().get(scontro).and_then(|m| m["livelli"][id].as_object()).into_iter().flatten()) {
         o.insert(k.clone(), v.clone());
     }
     Some(o)
@@ -221,15 +221,15 @@ mod prove {
             assert!(["nome", "testo"].iter().all(|k| l[k].as_str().is_some_and(|t| !t.is_empty())) && l["nemici"].is_object());
             assert!(prove(l["id"].as_str().unwrap()).abs() <= 2);
         }
-        for (s, o) in DATI["scontri"].as_object().unwrap() {
-            let def = || Definizione::leggi(&crate::schede::MAPPE[s]).unwrap();
-            for id in o.as_object().unwrap().keys() {
+        for (s, m) in crate::catalogo::mappe() {
+            let Some(o) = m["livelli"].as_object() else { continue };
+            for id in o.keys() {
                 assert!(livello(id).is_some(), "{s}: {id}");
             }
             for id in &l {
-                assert!(def().con_difficolta(id).is_ok_and(|d| d.difficolta.is_some()));
+                assert!(Definizione::leggi(m).unwrap().con_difficolta(id).is_ok_and(|d| d.difficolta.is_some()));
             }
         }
-        assert!(Definizione::leggi(&crate::schede::MAPPE["fontana"]).unwrap().con_difficolta("boh").is_err());
+        assert!(Definizione::leggi(&crate::catalogo::mappe()["fontana"]).unwrap().con_difficolta("boh").is_err());
     }
 }

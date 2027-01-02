@@ -82,6 +82,13 @@
           "sha256": "d25d893b17c04028d3566f3c09ea106310b0dbe8f9a63de64f12f28eae167676",
           "file": 2741,
           "uscita": "voci-001"
+        },
+        {
+          "nome": "voci-c9369b15a23a20dfa7750f42e3f117871c91077da2d69416e533e13d5ed43504.zip",
+          "byte": 7129347,
+          "sha256": "c9369b15a23a20dfa7750f42e3f117871c91077da2d69416e533e13d5ed43504",
+          "file": 247,
+          "uscita": "voci-002"
         }
       ]
     }

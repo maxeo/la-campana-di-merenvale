@@ -65,6 +65,17 @@ node progetto/attrezzi/contenuti.mjs crea immagini immagini-002     # archivi nu
 
 Gli archivi escono in `progetto/lavori/contenuti` (quelli di prima devono esserci già) e l’elenco in `avventura/contenuti.json`. Chi manda una modifica non deve farlo: ci pensa chi pubblica.
 
+## Compilare per Android
+
+Servono JDK 17, l'SDK di Android con `platforms;android-36`, `build-tools;36.0.0` e `ndk;28.2.13676358`, le variabili `ANDROID_HOME`, `NDK_HOME`, `JAVA_HOME`, e `rustup target add aarch64-linux-android x86_64-linux-android`. Poi, da `avventura-rust/app`:
+
+```
+npx @tauri-apps/cli@2.13.1 android build --debug --apk --target x86_64    # per l'emulatore
+npx @tauri-apps/cli@2.13.1 android build --apk --target aarch64           # per i telefoni, da firmare
+```
+
+Le prove sull'emulatore sono in `avventura-rust/app/prove/android.mjs`.
+
 ## Pubblicare una versione
 
 Solo per chi mantiene il progetto.
@@ -75,6 +86,8 @@ Solo per chi mantiene il progetto.
 2. Metti la chiave **pubblica** in `plugins.updater.pubkey`.
 3. Metti la chiave **privata** e la sua password nei segreti del repository: `TAURI_SIGNING_PRIVATE_KEY` e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
 4. Conserva una copia della privata al sicuro: se si perde, chi ha già il gioco non riceve più aggiornamenti.
+
+**Per Android** serve anche una chiave sua: l’archivio `.p12` in base64 nel segreto `ANDROID_KEYSTORE` e la password in `ANDROID_KEYSTORE_PASSWORD`. Il nome della chiave è `merenvale`. Se si perde, chi ha il gioco deve disinstallarlo per avere le versioni nuove.
 
 **Ogni volta:**
 

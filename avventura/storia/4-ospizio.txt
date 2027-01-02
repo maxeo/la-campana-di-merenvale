@@ -12,13 +12,14 @@ Nel letto vicino alla porta un malato sussurra «Ascolta». Dall’altra parte d
 [se protagonista=sera & proprio & divinita!=sole] Io (tra sé): «Mi riconoscono dai turni alla porta.»
 [se protagonista=sera] Io (tra sé): «Ho fatto appena in tempo a stringere una mano e se ne sono tese altre nove. Come faccio a passare oltre?»
 [se protagonista!=sera & presente.sera] Appena vedono Sera, i malati le tendono la mano. Lei passa da un letto all’altro e le stringe tutte.
-[se !presente.sera] All’aprirsi della porta qualcuno alza la testa. Quando vede che non è una visita, torna a stendersi.
+[se !presente.sera] All’aprirsi della porta qualcuno alza la testa. Guarda chi è entrato, poi torna a stendersi.
 [se protagonista=kaelos] Io (tra sé): «Sul registro all’ingresso ho contato ventuno nomi. Prima di firmare che ognuno ha il suo letto vorrei vedere dove hanno messo il ventunesimo.»
 [se presente.hilde] Hilde conta i malati ad alta voce indicandoli uno per uno. Arriva a ventuno.
 [se presente.hilde] Hilde: «Quando sono partita erano sei.»
-[se razza=goblin] La signora del terzo letto, con quaranta di febbre, sposta il borsellino sotto il cuscino.
+
+[se razza=goblin] La signora del terzo letto vede {nome} e infila in fretta il borsellino sotto il cuscino.
 Tea: «Per le fasciature aspettate qui. Se qualcuno può aiutarmi, venga con me. E adesso lasciatemi passare, per favore.»
-[se brocche_tea=1] Tea indica lo sgabello con un cenno del mento.
+[se brocche_tea=1] Tea riconosce {nome} e, in segno di gratitudine per l’aiuto di prima, indica uno sgabello col mento.
 [se letto=rifatto] Io (tra sé): «Il mio letto è già occupato. Il lenzuolo è ancora rimboccato dove l’aveva sistemato Tea.»
 [se letto=sfatto] Io (tra sé): «Tea ha visto come ho lasciato le lenzuola. È passata al letto dopo.»
 ? [eco] [se privilegio=mandriano] Richiamo fuori il cane che si è infilato fra i letti e lo faccio accucciolare sulla soglia. -> letti {fiducia_tea+1}
@@ -28,7 +29,8 @@ Tea: «Per le fasciature aspettate qui. Se qualcuno può aiutarmi, venga con me.
 ? [colore] «Posso dare una mano. Da dove comincio?» -> letti
   Tea: «Faccia il giro dei letti e chieda a chi serve qualcosa.»
 ? [colore] «Siamo quelli della fontana.» -> letti
-  [se dopo=vivi & bambini_morti=0] Tea: «Mi hanno detto che ha guardato prima chi era ancora vivo. Di solito si fa ressa attorno ai morti.»
+  [se dopo=vivi & bambini_morti=0 & ferite>=1] Tea: «Mi hanno detto che ha cercato subito i feriti. Ha fatto bene: ogni minuto conta.»
+  [se dopo=vivi & bambini_morti=0 & ferite=0] Tea: «Mi hanno detto che ha guardato prima chi era ancora vivo. Di solito si fa ressa attorno ai morti.»
   [se dopo!=vivi & ferite>=1 & bambini_morti=0] Tea: «Lo so. Dalla fontana mi avete mandato un bel po’ di gente.»
   [se dopo!=vivi & perdita=no & ferite=0] Tea: «Lo so. Di chi era in piazza, quanti possono restare a darmi una mano?»
   [se dopo!=vivi & ferite=0 & perdita=adulto] Tea: «Lo so.»
@@ -118,7 +120,7 @@ Mina: «Ieri ho contato quarantacinque crepe sul soffitto. Oggi sono a quarantas
 ? [eco] [se privilegio=imbiancatetti] «Se salgo sul davanzale ti dico se quelle due crepe si toccano.» -> resta {mina_crepe=1}
   Mina: «Aspetta che ti indico quali. Quelle sopra il mio letto le so già tutte.»
   Io: «Da quassù si vede bene. Fra le punte ci passa appena un’unghia, ma un po’ di spazio c’è. Contane due.»
-? [eco] [se privilegio=cresciuto_strada & !ha.parola_mina] «Quando qui dici che qualcosa ha un sapore strano ti credono?» -> resta {+parola_mina}
+? [eco] [se privilegio=cresciuto_strada & !ha.parola_mina] «Qui ti ascoltano quando dici che qualcosa non va? Anche con quello che ti danno da bere?» -> resta {+parola_mina}
   Mina: «No. Ho detto a Tea che l’acqua sapeva di fango e lei dava la colpa alla febbre. Ma la febbre mi è venuta dopo.»
 ? [eco] Conto le crepe con lei. -> resta {mina_crepe=1}
   Io: «Quarantasette. Ah, ne hai trovata un’altra. È corta. La contiamo per mezza?»
@@ -135,13 +137,13 @@ Mina: «Ieri ho contato quarantacinque crepe sul soffitto. Oggi sono a quarantas
 [se curando=mina] ! guarito=mina
 [se curando=giusto] ! guarito=giusto
 [se classe=chierico & cura_sera=0] ! pf-3
-[se classe=paladino & cura_sera=0] Io (tra sé): «Il calore sta passando dalle mie mani alla sua fronte. Ecco, la pelle è fresca. Per oggi non riuscirò a farlo un’altra volta.»
+[se classe=paladino & cura_sera=0] Io (tra sé): «Sento la febbre diminuire sotto le mie mani. Per oggi ho esaurito le forze.»
 [se classe=chierico & cura_sera=0] Io (tra sé): «Conosco tutte e undici le parole del rito. Alla nona sento la febbre passare dalla sua mano alla mia. Devo aggrapparmi al letto per riuscire a dire le ultime due.»
 [se cura_sera=1] Sera chiude gli occhi e dalle dita le esce un filo di luce. Quando si spegne, rimane china ancora un po’. Oggi non potrà più curare nessuno in questo modo.
 [se curando=mina] La fronte di Mina si asciuga. Appena si sente meglio, ricomincia a contare le crepe per vedere se le tornano i conti.
 [se curando=giusto] Giusto stacca la mano dall’orecchio e si gira verso le voci degli altri letti. Ora riesce a sentirle.
 [se curando=giusto] Giusto: «Quel suono viene dal mare. Qui lo sento salire dal pavimento. Dev’esserci una stanza sotto di noi. Il suono si ferma lì.»
-Dall’altra parte della corsia qualcuno ha visto la cura e si sporge dal materasso per tendere una mano. Segue il vicino di letto. Quando la voce arriva fino alla porta, le mani tese sono diciannove.
+Dall’altra parte della corsia qualcuno ha visto la cura e si sporge dal materasso per tendere una mano. Segue il vicino di letto. La voce si sparge per la corsia. Presto quasi tutti tendono una mano verso di noi.
 ? [eco] [animo legge] Mi rivolgo a tutta la stanza. «Mi dispiace, per oggi non possiamo fare altre cure.» -> letti {dopo_cura=verita}
   Le mani scendono. Qualcuno dice grazie.
 ? [eco] [animo bene] Passo fra i letti e stringo la mano a chi la tende. -> letti {dopo_cura=gesto}
@@ -152,10 +154,10 @@ Dall’altra parte della corsia qualcuno ha visto la cura e si sporge dal matera
 == rito_no | luogo: ospizio | titolo: Il rito interrotto
 ! pf-3
 Io (tra sé): «Ho pronunciato solo le prime nove parole. La decima l’ha detta qualcun altro al posto mio. La voce veniva da sotto il pavimento.»
-Io (tra sé): «La fronte brucia ancora. A me manca il fiato e ho le labbra salate.»
+Io (tra sé): «Il rito non ha funzionato. Mi manca il fiato e ho le labbra salate.»
 ? [colore] «Domani ci riprovo.» -> letti
 ? [colore] «Chi l’ha detto?» -> letti
-  Nessuno risponde. Giusto alza un dito.
+  Nessuno risponde. Giusto punta il dito verso il pavimento.
 
 == brocche | luogo: ospizio | titolo: Venti brocche
 Le brocche di terracotta sono tutte dello stesso vasaio. Sotto il manico di ciascuna è rimasta l’impronta del pollice con cui l’ha fissato all’argilla.
@@ -176,8 +178,8 @@ Io (tra sé): «Se giro questa verso la finestra si vede una riga nera sul fondo
 == brocche_si | luogo: ospizio | titolo: L’acqua del Verno
 ! acqua=capito, +brocca_riga, +brocca_pulita
 Io (tra sé): «Dodici brocche hanno la riga nera e un leggero odore di fango. Le altre otto sono pulite. In queste l’acqua ha lo stesso sapore della pioggia raccolta nelle cisterne.»
-Io: «Quello che si deposita sul fondo è polvere di miniera. Se bevono quest’acqua, ecco perché si ammalano. Ma a monte di Brel, lungo il Verno, c’è solo la miniera di Pietragrigia. L’hanno chiusa dodici anni fa.»
-[se presente.hilde] Hilde (piano): «E io che da trent’anni gli faccio aprire le finestre.»
+Io: «Sembra polvere di miniera. Potrebbe essere questa a farli ammalare. A monte di Brel c’è la miniera di Pietragrigia, ma credevo fosse chiusa da dodici anni.»
+[se presente.hilde] Hilde (piano): «E io che continuavo a pensare che fosse l’aria della corsia.»
 [se protagonista!=fenwald & presente.fenwald] Fenwald: «Dodici col deposito e otto senza. Direi che dobbiamo capire dove hanno riempito le dodici.»
 ? [colore] Metto da parte una brocca per tipo. -> letti
 ? [colore] Guardo Tea, che sta versando da bere. -> letti
@@ -186,7 +188,7 @@ Io: «Quello che si deposita sul fondo è polvere di miniera. Se bevono quest’
 
 == brocche_orme | luogo: ospizio | titolo: Fango d’argine
 ! acqua=traccia, +brocca_riga, +fango
-[se protagonista!=pizzik & presente.pizzik] Pizzik: «Prova a capovolgerle. Quelle pulite sotto sono otto. Le altre dodici hanno ancora il fango dell’argine attaccato alla base. Ci sono perfino le alghe. Scommetti che se guardi dentro trovi la riga nera proprio in quelle dodici?»
+[se protagonista!=pizzik & presente.pizzik] Pizzik: «Guarda sotto. Otto sono pulite, le altre hanno ancora il fango attaccato. Vedi le alghe? Scommetto che sono proprio quelle con la riga nera.»
 [se protagonista=pizzik | !presente.pizzik] Io (tra sé): «Otto brocche sono pulite. Alle altre dodici è rimasto attaccato il fango grigio dell’argine, con qualche alga. E sono proprio quelle che hanno la riga nera sul fondo.»
 Io (tra sé): «Devo scoprire che cosa c’è nell’acqua del fiume. Chi sarà andato a prenderla? Fra tutti quelli che vanno e vengono qui dentro, solo Tea ha le scarpe bagnate.»
 ? [colore] Guardo le scarpe di Tea. -> letti
@@ -209,8 +211,8 @@ A metà del giro Tea si ferma fra due letti con una brocca per mano. Sposta il p
 [se presente.hilde] Hilde (sottovoce): «Guarda come si regge in piedi. Chissà da quante ore è qui. Parlale piano.»
 [se presente.renzo] Renzo (sottovoce): «È ancora di turno. Guarda come fa fatica a tenere gli occhi aperti.»
 [se presente.sera & protagonista!=sera] Sera (sottovoce): «Credo che abbia diritto di sapere. Può cominciare facendole una domanda.»
-[se presente.pizzik & protagonista!=pizzik] Pizzik (sottovoce): «Io terrei pronta la prova. A sentirla parlare così mi viene già voglia di darle ragione.»
-[se presente.kaelos & protagonista!=kaelos] Kaelos (sottovoce): «Le faccia una domanda per volta. Quando è stanca si firma tutto pur di finire.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik (sottovoce): «Tieni pronti gli indizi. Guarda com’è stanca: a me verrebbe voglia di lasciar perdere.»
+[se presente.kaelos & protagonista!=kaelos] Kaelos (sottovoce): «Una domanda per volta. Una persona così stanca le darebbe ragione pur di tornare al lavoro.»
 ? [bivio] «Dobbiamo parlare delle brocche.» -> confronto_tea
 ? [bivio] [animo bene] «Mi dia le brocche. Fino a stasera il giro lo faccio io.» -> tea_sera
   Tea passa una brocca alla volta e aspetta che siano ben ferme.
@@ -228,15 +230,15 @@ sbaglio: Tea: «Devo tornare ai letti. Se vuole aiutare, prenda le brocche.»
 # uguali
 Tea: «L’acqua è uguale in tutte le brocche. Ne metto una a ogni letto, venti in tutto.»
   incalza: Tea: «Sono tutte di terracotta, con un manico. Le ha fatte in una volta sola lo stesso vasaio. È morto, altrimenti potrebbe chiedere a lui.»
-  oppone brocca_riga: Io: «Allora dovrebbe esserci questa riga nera sul fondo di tutte e venti. Vogliamo controllare insieme?» -> avanti
+  oppone brocca_riga: Io: «Guardi questa riga nera. C’è anche nelle altre? Controlliamo insieme.» -> avanti
 # terra
-Tea: «Sarà terracotta che si stacca. Viene dal fondo della brocca.»
+Tea: «In alcune c’è, in altre no. Secondo me è solo terracotta che si stacca dal fondo.»
   incalza: Tea: «La prima volta che ho visto quella riga? Una settimana fa, forse dieci giorni. Prima non so. A malapena avevo il tempo di riempirle.»
   oppone polvere_nera: Io: «Confronti la riga con la polvere che ho raccolto alla fontana. È la stessa che usciva dalla bocca degli annegati. Come ci sarebbe arrivata la terracotta?» -> avanti
 # posto
 Tea: «Le riempio tutte alla cisterna. L’acqua del fiume la uso solo per lavarle.»
   incalza: Tea: «Sono sessantadue gradini per la cisterna, quattro per il fiume. Quelle in fondo le ho riempite alla cisterna lunedì. Lunedì riuscivo ancora a fare tutte quelle scale.» {tea_scale=1, +brocca_pulita}
-  oppone fango: Io: «Queste dodici hanno ancora il fango dell’argine attaccato sotto. Dentro c’è la riga nera. Se al fiume le ha solo lavate, perché ci ha lasciato dentro l’acqua?» -> avanti {tea_scale=1, +brocca_pulita}
+  oppone fango: Io: «Le dodici brocche sporche di fango sono anche quelle con la riga nera. È sicura di averle soltanto lavate al fiume?» -> avanti {tea_scale=1, +brocca_pulita}
 # febbre
 Tea: «Avevano già la febbre quando sono arrivati qui.»
   incalza: Tea: «Quasi tutti. Mina aveva un polso rotto. Quello gliel’abbiamo fatto guarire.»
@@ -275,7 +277,7 @@ Tea: «La cisterna è qui sotto. In primavera Hilde ha fatto murare l’apertura
 [se !presente.hilde & (classe=ladro | classe=chierico)] Tea: «Hilde è via da tre settimane a cercare soldi per l’ospizio. I topi sono entrati appena finiti i lavori.»
 ? [colore] «Andiamo a vedere che cosa c’è di sotto.» -> corridoio
   Tea: «Faccia attenzione vicino al bordo. Se cade, da qui non la sente nessuno.»
-? [colore] «Quanto pesava il secchio?» -> resta
+? [colore] «Che cosa è successo al secchio?» -> resta
   Tea: «Ho tirato. Il secchio si è alzato appena, poi qualcosa ha tirato dall’altra parte. Come quando qualcuno ti si aggrappa alla mano.»
 ? [colore] [se ascolta=1] «Ha sentito una nota bassa?» -> resta
   Tea guarda il letto di Giusto.
@@ -287,13 +289,14 @@ Tea: «La cisterna è qui sotto. In primavera Hilde ha fatto murare l’apertura
 [se visto.confronto_tea] Io: «Le domande possono aspettare. Dia qua le brocche.»
 [se visto.confronto_tea] Più tardi, dall’altro capo della stanza, Tea alza la voce.
 [se visto.confronto_tea] Tea: «Grazie per le brocche.»
-Io (tra sé): «Venti brocche, due alla volta. Sessantadue gradini per la cisterna, quattro per il fiume. Alla terza salita mi chiedo anch’io se fare il giro corto.»
+[se tea_notte=1] Io (tra sé): «Venti brocche, due alla volta. Per arrivare alla cisterna ci sono sessantadue gradini; al fiume ne bastano quattro. Alla terza salita capisco perché Tea abbia cercato una scorciatoia.»
+[se tea_notte=0] Io (tra sé): «Venti brocche, due alla volta. Per arrivare alla cisterna ci sono sessantadue gradini; al fiume ne bastano quattro. Alla terza salita la scorciatoia comincia a tentarmi.»
 [se presente.renzo] Renzo porta quattro brocche alla volta, due per mano, senza versare una goccia. Quando si accorge che lo guardano, ne prende anche una quinta.
 [se presente.hilde] Hilde lava e strizza le pezze bestemmiando piano in nanico. I malati si rilassano a sentirla.
 [se presente.pizzik & protagonista!=pizzik] Pizzik fa sparire una moneta dietro l’orecchio di Mina e si fruga invano nella manica. Mina apre il pugno e gliela mostra.
 [se presente.fenwald & protagonista!=fenwald] Fenwald legge a chi è ancora sveglio. Ha portato soltanto un trattato sulle rilegature e i malati lo ascoltano volentieri.
-[se presente.kaelos & protagonista!=kaelos & sorte.fornaia!=morta & bimbo.fornaia=salvo] Kaelos riscrive la colonna delle date sul registro di Tea. Le righe sono così dritte che la fornaia chiede se presta il righello.
-[se presente.kaelos & protagonista!=kaelos & (sorte.fornaia=morta | bimbo.fornaia=morto)] Kaelos riscrive la colonna delle date sul registro di Tea.
+[se presente.kaelos & protagonista!=kaelos & sorte.fornaia=ferita & bimbo.fornaia=salvo] Kaelos riscrive la colonna delle date sul registro di Tea. Le righe sono così dritte che la fornaia chiede se presta il righello.
+[se presente.kaelos & protagonista!=kaelos & (sorte.fornaia!=ferita | bimbo.fornaia=morto)] Kaelos riscrive la colonna delle date sul registro di Tea.
 [se !presente.renzo & !presente.hilde & !presente.pizzik & !presente.fenwald & !presente.kaelos & (protagonista=sera | !presente.sera)] Io (tra sé): «Per venti letti ci siamo solo io e Tea.»
 La chiazza di sole sul pavimento arriva fino agli ultimi letti.
 ? [eco] Cerco di imparare tutti e ventuno i nomi. -> brocche_sera {giro=nomi}
@@ -440,10 +443,10 @@ Io (tra sé): «A chi lo dico?»
 [se confidente=fenwald & presente.fenwald & protagonista=sera] Fenwald: «Capisco. Anch’io ho dato a qualcuno modo di entrare dove non doveva. Magari le racconto della serratura quando torniamo.»
 [se confidente=fenwald & presente.fenwald & protagonista=pizzik] Fenwald: «Io ne devo trecentoquaranta alla biblioteca per aver tenuto i libri troppo a lungo. È diverso, certo. Però capisco come comincia.»
 [se confidente=fenwald & presente.fenwald & protagonista=kaelos] Fenwald: «Un patto senza clausola di recesso. Non saprei come annullarlo, ma in biblioteca ho letto che i silenzi lunghi cambiano i termini.»
-[se confidente=pizzik & presente.pizzik & protagonista=sera] Pizzik: «Ti ha detto grazie ed è entrata? Quella ci sapeva fare. Senti, da me non lo viene a sapere nessuno. Nemmeno se pagano.»
+[se confidente=pizzik & presente.pizzik & protagonista=sera] Pizzik: «Furba, quella. Con la storia della candela sapeva come convincerti ad aprire. Comunque puoi stare tranquill{o|a}: non lo dirò a nessuno.»
 [se confidente=pizzik & presente.pizzik & protagonista=fenwald] Pizzik: «Quindi la sua allieva le apre a mano, quelle serrature di Cinderwick? Quando risaliamo me lo fa vedere come si fa?»
 [se confidente=pizzik & presente.pizzik & protagonista=kaelos] Pizzik: «Anime no. Io già fatico a restituire le monete. Però se il suo Creditore si presenta alla porta, gli dico che è uscito.»
-[se confidente=sera & presente.sera & protagonista=fenwald] Sera: «Se le avesse chiesto il libro, glielo avrebbe dato? Credo che io avrei almeno ascoltato la domanda.»
+[se confidente=sera & presente.sera & protagonista=fenwald] Sera: «Se la sua allieva le avesse chiesto il libro, glielo avrebbe dato? Io almeno avrei ascoltato le sue ragioni.»
 [se confidente=sera & presente.sera & protagonista=pizzik] Sera: «La ringrazio di avercelo detto. A me capita di aspettare finché è troppo tardi per fare qualcosa.»
 [se confidente=sera & presente.sera & protagonista=kaelos] Sera: «Non so come si sciolga un patto così. La ringrazio di averlo detto adesso, prima di scendere.»
 [se confidente=renzo & presente.renzo & protagonista=pizzik] Renzo: «Ho conti di stufato aperti in nove città. Se pagassi il primo dovrei ammettere gli altri. Quando quelli della gilda vengono a cercarti, conta pure su di me.»

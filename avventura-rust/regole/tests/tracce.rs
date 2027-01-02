@@ -74,7 +74,7 @@ fn squadra(l: &Value) -> Vec<Value> {
     v
 }
 fn definizione(m: &Value) -> Definizione {
-    Definizione::leggi(m.as_str().map_or(m, |id| &schede::MAPPE[id])).unwrap()
+    Definizione::leggi(m.as_str().map_or(m, |id| &regole::catalogo::mappe()[id])).unwrap()
 }
 fn ripeti(file: &Path) -> (usize, usize) {
     let nome = file.file_stem().unwrap().to_string_lossy().to_string();

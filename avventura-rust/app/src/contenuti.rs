@@ -37,6 +37,8 @@ pub struct Contenuti {
     attivita: Arc<Attivita>,
     lavora: AtomicBool,
     annulla: AtomicBool,
+    /// La carta dei viaggi di una storia scaricata, al posto di quella del programma.
+    carta: Option<Vec<u8>>,
 }
 fn lungo(f: &Path) -> u64 {
     f.metadata().map_or(0, |m| m.len())
@@ -124,7 +126,11 @@ impl Scaffale {
 impl Contenuti {
     pub fn nuovi(cartella: &Path, elenco: Elenco, base: String, attivita: Arc<Attivita>) -> Contenuti {
         let scaffali = elenco.gruppi.into_iter().map(|g| Scaffale { cartella: cartella.join(&g.nome), gruppo: g, dentro: Mutex::default(), prima: Once::new() }).collect();
-        Contenuti { scaffali, base, attivita, lavora: AtomicBool::new(false), annulla: AtomicBool::new(false) }
+        Contenuti { scaffali, base, attivita, lavora: AtomicBool::new(false), annulla: AtomicBool::new(false), carta: None }
+    }
+    pub fn con_carta(mut self, carta: Option<Vec<u8>>) -> Contenuti {
+        self.carta = carta;
+        self
     }
     pub fn stato(&self) -> Value {
         // prima questo: se il lavoro finisce a metà risposta, la pagina lo richiede ancora
@@ -190,6 +196,9 @@ impl Contenuti {
 }
 impl Fonte for Contenuti {
     fn leggi(&self, percorso: &str) -> Option<Option<Vec<u8>>> {
+        if let Some(c) = self.carta.as_ref().filter(|_| percorso == "viaggio-carta.json") {
+            return Some(Some(c.clone()));
+        }
         let s = self.scaffali.iter().find(|s| s.gruppo.suo(percorso))?;
         let aperti = s.dentro().aperti.clone();
         Some(aperti.and_then(|(p, _)| p.leggi(percorso)))

@@ -3,6 +3,7 @@
 // `uscita` è la Release dove si caricheranno gli archivi nuovi. MERENVALE_VERO indica la radice coi file; l'uscita è relativa alla cartella di lavoro.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { crc32 } from 'node:zlib';
 
@@ -28,7 +29,7 @@ function fermo() {
 const valido = (f, g) => f.length <= 250 && g.percorsi.some((p) => f.startsWith(p)) && f.split('/').every((p) => /^(?!\.)[\w.-]{1,100}(?<!\.)$/.test(p)) && /\.(avif|webp|png|jpe?g|svg|ogg|opus|json)$/.test(f);
 
 // ZIP32 stored, data fissa 1 gennaio 1980. Nessun campo facoltativo.
-function zip(file) {
+export function zip(file) {
   const parti = [], sommario = [];
   let pos = 0;
   for (const [nome, dati] of file) {
@@ -108,4 +109,5 @@ function esegui() {
   fs.writeFileSync(elenco + '.tmp', JSON.stringify({ versione: 2, gruppi }, null, 2) + '\n'); fs.renameSync(elenco + '.tmp', elenco);
   console.log(`${gruppo}: ${cambiati.length} file nuovi o cambiati, ${nuovo.length} archivi, ${Math.round(nuovo.reduce((n, a) => n + a.byte, 0) / 1e6)} MB.`);
 }
-try { esegui(); } catch (e) { console.error(e.message); process.exitCode = 1; }
+// `storia.mjs` ne usa lo zip: si esegue solo se lanciato
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) try { esegui(); } catch (e) { console.error(e.message); process.exitCode = 1; }

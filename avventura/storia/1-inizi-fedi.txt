@@ -18,10 +18,10 @@ Il facchino indica una donna che sale verso la piazza con una brocca per mano. A
 Io: «Questa la conosco. Lino ci cuoce le frittelle per tutta la casa ogni volta che torna a Vela Bassa.»
 Rina: «Sulla vela leggo “{dio}”. Il viaggio lo paga il tempio anche se sono soltanto in due?»
 Io: «Sì. Il mio lavoro è accompagnare chi non se la cava da solo.»
-[se culto=luce] Io: «Prima di partire conto i respiri per un minuto intero. A Lino devo tenere la mano sulla bocca, altrimenti mi racconta cosa ci mette nella pastella.»
+[se culto=luce] Io: «Prima di partire controllo come respirano i malati. Con Lino è sempre un’impresa: non smette mai di parlare delle sue frittelle.»
 [se culto=guerra] Io: «Prima di partire faccio provare il cambio a chi porta le brande. Sul pontile basta che uno lasci la presa troppo presto e finiamo tutti in acqua.»
 [se culto=mestieri] Io: «Guardi le gambe della branda. Le ho accorciate io perché Lino possa mettere i piedi a terra senza chiedere aiuto.»
-Io: «Rina, mi aiuta a girare la padella? C’è un foglio incastrato fra il fondo e la tela.»
+Io: «Aspetti, c’è un foglio sotto la padella. Me la tiene sollevata mentre provo a sfilarlo?»
 ? [bivio] [prova rapidita 11] Infilo due dita sotto il bordo e provo a sfilare il foglio senza strapparlo. -> fb_lista / fb_farina
 ? [bivio] [prova indagare 11] Cerco il capo della cucitura per aprire la sacca dal fondo. -> fb_lista / fb_farina
 
@@ -36,7 +36,7 @@ Io: «Lunedì pronti per partire, martedì febbre. Giovedì pronti, venerdì feb
 == fb_farina | luogo: molo | titolo: Un chilo di farina
 Il fondo della sacca si apre di colpo. Una nuvola di farina avvolge le scarpe di Rina. Il foglio cade fra due assi e si allontana sul pelo dell’acqua.
 Io: «Mi dispiace. Le spazzolo io appena asciugano.»
-Rina: «Ormai lo so anch’io che cosa c’era scritto. Lunedì erano pronti e martedì avevano la febbre. Giovedì e venerdì è successo di nuovo. Sua moglie ha cominciato a segnarsi i giorni perché credeva che sbagliassi io.»
+Rina: «Lasci stare il foglio. Sua moglie mi aveva già raccontato tutto: lunedì erano pronti, martedì avevano la febbre. Giovedì e venerdì è successo di nuovo. Si era messa a segnare i giorni per capire cosa succedeva.»
 Io: «E a me l’hanno detto solo ieri.»
 -> fb_marea
 

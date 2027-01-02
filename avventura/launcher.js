@@ -1,7 +1,7 @@
 // La prima schermata del gioco a sé stante: giocare, immagini e audio da scaricare, gli aggiornamenti, che cosa ha fatto il programma. Il lavoro lo fa avventura-rust/app; qui si chiede e si mostra.
 import { CREDITI } from './crediti.js';
 import { el } from './griglia.js';
-import { APP } from './programma.js';
+import { APP, TELEFONO } from './programma.js';
 import * as suoni from './suoni.js';
 import * as voce from './voce.js';
 
@@ -12,16 +12,19 @@ const mega = (b) => Math.max(1, Math.round(b / 1e6)) + ' MB', giorno = (d) => (d
 const viste = new Set(), LAVORI = ['scarica', 'controllo', 'installa'], NOMI = { immagini: 'Immagini', suoni: 'Musica ed effetti', voci: 'Voci' };
 const pronti = (nome) => ora.contenuti.gruppi.find((g) => g.nome === nome)?.stato === 'pronti', giocabile = () => ora.contenuti.gruppi.every((g) => !g.obbligatorio || g.stato === 'pronti'), somma = (l, k) => l.reduce((n, g) => n + g[k], 0), scarica = () => { ricorda({ scarica: true }); return chiedi('scarica'); };
 /** c: {avvisa, bottone, apri, sfondo, finita} */
-let ctx = null, ora = null, orologio = 0, zitta = 0, avvisato = false;
+let ctx = null, ora = null, orologio = 0, zitta = 0, avvisato = false, riprende = 0;
 
 /** Chiede al programma e ridisegna. Finché c’è un lavoro in corso richiede da sé, anche mentre si gioca. */
 async function chiedi(azione, quale) {
   const prima = ora; try { ora = await APP.invoke('launcher', { azione, quale }); } catch (e) { return ctx.avvisa('Il programma non risponde: ' + e, 'err'); }
-  for (const v of viste) v(); clearTimeout(orologio); if (ora.contenuti.lavora || LAVORI.includes(ora.gioco.stato)) orologio = setTimeout(() => chiedi('stato'), 500); if (!prima) return;
+  for (const v of viste) v(); clearTimeout(orologio); if (ora.contenuti.lavora || ora.storia?.lavora || LAVORI.includes(ora.gioco.stato)) orologio = setTimeout(() => chiedi('stato'), 500); if (!prima) return;
   for (const r of [...ora.attivita].reverse()) { const p = prima.attivita.find((x) => x.id === r.id); if (r.esito === 'corso' || (p && p.esito !== 'corso')) continue; if (r.id === zitta) { if (ora.gioco.nuova) ctx.avvisa(`C’è la versione ${ora.gioco.nuova.versione} del gioco: la trovi nel launcher.`); } else ctx.avvisa(r.testo, r.esito === 'male' ? 'err' : ''); }
   const arrivato = (nome) => prima.contenuti.gruppi.find((g) => g.nome === nome)?.stato !== ora.contenuti.gruppi.find((g) => g.nome === nome)?.stato;
   if (arrivato('immagini') && document.body.dataset.vista === 'launcher') fondale(); if (arrivato('suoni')) suoni.carica(); if (arrivato('voci')) voce.caricaIndice();
+  if (Date.now() < riprende && !ora.contenuti.lavora) { riprende = 0; if (pref.scarica && ora.contenuti.gruppi.some((g) => g.stato !== 'pronti')) chiedi('scarica'); }
 }
+/** Sul telefono uno scaricamento si ferma quando il gioco va dietro alle altre app: al ritorno riprende da sé, anche se l’errore di rete arriva solo adesso. */
+export function tornato() { if (ora) { riprende = Date.now() + 60000; chiedi('stato'); } }
 /** Il disegno dietro si vede solo quando le immagini ci sono. */
 const fondale = () => { if (giocabile()) ctx.sfondo('piazza'); };
 /** Un pezzo di pagina che si aggiorna da sé finché è in pagina. `rifai` dice se il pulsante col fuoco è sparito, e allora il fuoco passa al primo che resta. */
@@ -33,13 +36,17 @@ const avanzamento = (barra, x, va) => { barra.hidden = !va; if (x.totale) { barr
 
 function contenuti() {
   const { bottone } = ctx, righe = ora.contenuti.gruppi.map((g) => ({ nome: g.nome, detto: el('span', {}), errore: el('p', { class: 'stato' }), barra: el('progress', { 'aria-label': NOMI[g.nome] }) }));
+  const storia = { detto: el('span', {}), errore: el('p', { class: 'stato' }), barra: el('progress', { 'aria-label': 'Storia' }) };
   const si = bottone('', scarica, 'pri'), ferma = bottone('Annulla', () => { ricorda({ scarica: false }); chiedi('annulla'); }), guarda = bottone('Controlla i file', () => chiedi('verifica'));
-  return viva(el('div', { class: 'scarichi', 'data-voce': 'no' }, el('ul', {}, righe.map((r) => el('li', {}, el('div', {}, el('strong', {}, NOMI[r.nome]), r.detto), r.barra, r.errore))), el('div', { class: 'riga' }, si, ferma, guarda)), () => {
+  return viva(el('div', { class: 'scarichi', 'data-voce': 'no' }, el('ul', {}, righe.map((r) => el('li', {}, el('div', {}, el('strong', {}, NOMI[r.nome]), r.detto), r.barra, r.errore)), el('li', {}, el('div', {}, el('strong', {}, 'Storia'), storia.detto), storia.barra, storia.errore)), el('div', { class: 'riga' }, si, ferma, guarda)), () => {
     const { lavora, gruppi } = ora.contenuti, mancano = gruppi.filter((g) => g.stato !== 'pronti');
     for (const r of righe) {
       const g = gruppi.find((x) => x.nome === r.nome), manca = mega(g.mancano); avanzamento(r.barra, g, !!g.corso); r.errore.textContent = g.errore || ''; r.errore.hidden = !g.errore;
       r.detto.textContent = g.corso ? `${g.corso === 'verifica' ? 'controllo ' : ''}${mega(g.fatti)} di ${mega(g.totale)}` : g.stato === 'pronti' ? `${mega(g.totale)} ✓` : lavora ? `in coda, ${manca}` : g.stato === 'vecchi' ? `ci sono novità, ${manca}` : manca;
     }
+    // la storia si controlla insieme alle versioni e si scarica da sé: qui si vede soltanto
+    const s = ora.storia; avanzamento(storia.barra, s, s.lavora && s.totale > 0); storia.errore.textContent = s.detto; storia.errore.hidden = !s.detto;
+    storia.detto.textContent = s.lavora ? 'controllo…' : s.pronta ? 'nuova: entra alla prossima apertura' : '✓';
     si.textContent = mancano.some((g) => g.errore) ? 'Riprova' : mancano.some((g) => g.mancano < g.totale) ? 'Riprendi' : 'Scarica tutto'; si.hidden = lavora || !mancano.length; ferma.hidden = !lavora; guarda.hidden = lavora || gruppi.every((g) => g.stato === 'assenti');
   });
 }
@@ -62,10 +69,10 @@ function inizio(gioca) {
 async function installaOra() { if (!await ctx.finita() && !avvisato) { avvisato = true; return ctx.avvisa('L’ultima mossa non è salvata. Premi di nuovo per installare lo stesso.', 'err'); } return chiedi('aggiorna_installa'); }
 const note = (p) => el('p', { class: 'note' }, p.note.trim() || 'Nessuna nota.');
 function gioco() {
-  const { bottone } = ctx, detto = el('p', {}), barra = el('progress', { 'aria-label': 'Aggiornamento' }), novita = el('div', { class: 'novita-uscita' }), cerca = bottone('Controlla ora', () => chiedi('controlla')), prendi = bottone('', () => chiedi('aggiorna_scarica'), 'pri'), ferma = bottone('Annulla', () => chiedi('aggiorna_annulla')), installa = bottone('Installa e riapri', installaOra, 'pri'), apri = bottone('Apri la pagina della versione', () => pagina(ora.gioco.nuova.versione)()); let mostrata = '';
+  const { bottone } = ctx, detto = el('p', {}), barra = el('progress', { 'aria-label': 'Aggiornamento' }), novita = el('div', { class: 'novita-uscita' }), cerca = bottone('Controlla ora', () => chiedi('controlla')), prendi = bottone('', () => chiedi('aggiorna_scarica'), 'pri'), ferma = bottone('Annulla', () => chiedi('aggiorna_annulla')), installa = bottone(TELEFONO ? 'Installa' : 'Installa e riapri', installaOra, 'pri'), apri = bottone('Apri la pagina della versione', () => pagina(ora.gioco.nuova.versione)()); let mostrata = '';
   return viva(el('div', { class: 'scarichi' }, detto, novita, barra, el('div', { class: 'riga' }, prendi, installa, ferma, apri, cerca)), () => {
     const g = ora.gioco, n = g.nuova, s = g.stato; detto.className = ['fermo', 'nuova', 'pronto'].includes(s) && g.detto && (s !== 'nuova' || g.detto !== `C’è la versione ${n?.versione}.`) ? 'stato' : '';
-    detto.textContent = s === 'scarica' ? (g.totale ? `Scarico la versione ${n.versione}: ${mega(g.fatti)} di ${mega(g.totale)}.` : `Scarico la versione ${n.versione}.`) : s === 'installa' ? 'Installo la versione nuova: il gioco si chiude e si riapre da sé.' : s === 'pronto' && !g.detto ? `La versione ${n.versione} è pronta. Per installarla il gioco si chiude e si riapre; i salvataggi restano.` : s === 'controllo' ? 'Cerco versioni nuove…' : s === 'mai' ? 'Non ho ancora cercato versioni nuove.' : g.detto || `C’è la versione ${n?.versione}.`;
+    detto.textContent = s === 'scarica' ? (g.totale ? `Scarico la versione ${n.versione}: ${mega(g.fatti)} di ${mega(g.totale)}.` : `Scarico la versione ${n.versione}.`) : s === 'installa' ? (TELEFONO ? 'Apro l’installatore di Android.' : 'Installo la versione nuova: il gioco si chiude e si riapre da sé.') : s === 'pronto' && !g.detto ? `La versione ${n.versione} è pronta. ${TELEFONO ? 'Android ti chiede conferma, la prima volta anche il permesso, e chiude il gioco: alla fine riaprilo tu' : 'Per installarla il gioco si chiude e si riapre'}; i salvataggi restano.` : s === 'controllo' ? 'Cerco versioni nuove…' : s === 'mai' ? 'Non ho ancora cercato versioni nuove.' : g.detto || `C’è la versione ${n?.versione}.`;
     if (mostrata !== (n?.versione || '')) { mostrata = n?.versione || ''; novita.replaceChildren(...(n ? [el('h3', {}, `Novità della ${n.versione}`, el('small', {}, giorno(n.data))), note(n)] : [])); }
     avanzamento(barra, g, s === 'scarica' || s === 'installa'); prendi.textContent = `Scarica la ${n?.versione}`; prendi.hidden = s !== 'nuova' || !g.installabile; installa.hidden = s !== 'pronto'; ferma.hidden = s !== 'scarica'; apri.hidden = !n || (g.installabile && !g.rifiutato); cerca.hidden = LAVORI.includes(s) || s === 'pronto';
   });

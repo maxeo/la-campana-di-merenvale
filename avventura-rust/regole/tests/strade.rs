@@ -1,5 +1,5 @@
 //! Le strade a parità di metri, e gli id doppi.
-use regole::schede::{personaggio, MAPPE};
+use regole::{catalogo::mappe, schede::personaggio};
 use regole::{p, Battaglia, Definizione, Opzioni, Ostacoli, Rng};
 use serde_json::{json, Value};
 
@@ -20,7 +20,7 @@ fn su(b: &Battaglia, celle: Vec<String>, unita: Vec<Value>) -> Battaglia {
 }
 #[test]
 fn a_parita_di_metri_la_strada_e_la_piu_dritta() {
-    let b = lotta(&MAPPE["fontana"], &["sera"]).unwrap();
+    let b = lotta(&mappe()["fontana"], &["sera"]).unwrap();
     let sera = serde_json::to_value(&b).unwrap()["unita"][0].clone();
     let mut n = 0;
     for da in [p(4, 3), p(0, 0), p(6, 8)] {
@@ -45,7 +45,7 @@ fn a_parita_di_metri_la_strada_e_la_piu_dritta() {
 /// Fermarsi prima (`fino`) non deve cambiare la strada: né coi muri, né col terreno lento, né in mezzo alla folla.
 #[test]
 fn fermarsi_prima_da_la_stessa_strada() {
-    let b = lotta(&MAPPE["fontana"], &["sera"]).unwrap();
+    let b = lotta(&mappe()["fontana"], &["sera"]).unwrap();
     let sera = serde_json::to_value(&b).unwrap()["unita"][0].clone();
     let (mut r, mut n, mut storte) = (Rng { s: 5 }, 0, 0);
     let mut caso = move |m: u32| (r.caso() * m as f64) as u32;
@@ -78,11 +78,11 @@ fn fermarsi_prima_da_la_stessa_strada() {
 }
 #[test]
 fn due_id_uguali_non_si_accettano() {
-    let mut m = MAPPE["fontana"].clone();
+    let mut m = mappe()["fontana"].clone();
     m["civili"][0]["id"] = json!("sera");
     assert_eq!(lotta(&m, &["sera"]).err().as_deref(), Some("Ci sono due «sera»."));
     // chi arriva con un nome già preso passa al primo numero libero
-    let mut m = MAPPE["fontana"].clone();
+    let mut m = mappe()["fontana"].clone();
     m["nemici"][0]["id"] = json!("sera");
     let b = lotta(&m, &["sera"]).unwrap();
     assert_eq!(b.unita.iter().filter(|u| &*u.id == "sera").count(), 1);

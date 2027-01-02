@@ -202,7 +202,7 @@ const palco = (nodo, variabili = {}, protagonista = 'sera', compagni = []) => ({
 const figure = (chi) => attendi(`[...document.querySelectorAll('.figura')].map(e=>e.dataset.id).sort().join()===${JSON.stringify(chi)}`, 'sul palco: ' + chi + ', non ' , 6000).catch(async (e) => { throw new Error(e.message + ' | c’è: ' + (await js(`[...document.querySelectorAll('.figura')].map(e=>e.dataset.id).sort().join()`))); });
 const fermi = async () => { await pausa(60); await passato(); await attendi(`!document.querySelector('#palcoscenico').getAnimations({subtree:true}).some(a=>a.playState==='running')`, 'il palco si ferma'); await pausa(60); };
 /** Le figure stanno dentro il palco, il palco finisce dove comincia il testo, il protagonista si vede e nessuno resta sospeso. */
-const sopra = async (che) => { const l = await js(`(()=>{const p=document.querySelector('#palcoscenico').getBoundingClientRect(),c=document.querySelector('.carta').getBoundingClientRect(),o=[];if(p.bottom>c.top+4)o.push('il palco copre il testo');if(p.height<70)o.push('palco alto '+p.height);if(!document.querySelector('.figura[data-id=io]'))o.push('manca il protagonista');for(const e of document.querySelectorAll('.figura')){const r=e.getBoundingClientRect();if(r.bottom<p.bottom-8)o.push(e.dataset.id+' sospeso di '+Math.round(p.bottom-r.bottom));if(r.top>p.bottom-30)o.push(e.dataset.id+' non si vede');if(r.right<c.left+20||r.left>c.right-20)o.push(e.dataset.id+' fuori')}return o})()`); assert.deepEqual(l, [], che); };
+const sopra = async (che) => { const l = await js(`(()=>{const p=document.querySelector('#palcoscenico').getBoundingClientRect(),c=document.querySelector('.carta').getBoundingClientRect(),o=[];if(p.bottom>c.top+4)o.push('il palco copre il testo');if(p.height<70)o.push('palco alto '+p.height);if(!document.querySelector('.figura[data-id=io]'))o.push('manca il protagonista');for(const e of document.querySelectorAll('.figura')){const r=e.getBoundingClientRect();if(r.bottom<p.bottom-8)o.push(e.dataset.id+' sospeso di '+Math.round(p.bottom-r.bottom));if(r.top>p.bottom-30)o.push(e.dataset.id+' non si vede');if(r.right<c.left+20||r.left>c.right-20)o.push(e.dataset.id+' fuori')}return o})()`); assert(!l.length, che + ': ' + l.join(', ')); };
 
 /* ---------- le prove ---------- */
 const prove = {
@@ -929,7 +929,7 @@ const prove = {
     await js(`sessionStorage['merenvale:qui']=JSON.stringify({id:'nonesiste',posto:'auto',passi:0,blocco:0})`); await f5(`document.querySelector('.inizio')`); assert.match(await js('document.body.innerText'), /Non riesco a caricare/); await f5(`document.querySelector('.inizio')`);
   },
   async 'palco|la piazza da esplorare'() {
-    const { SCENE, strada } = await import('../esplora.js').catch(() => js(`import('./esplora.js').then((m)=>JSON.parse(JSON.stringify({SCENE:m.SCENE})))`)); // ogni pedina porta dove dice la storia, e nessuna scelta resta senza
+    const SCENE = vera().scene; // ogni pedina porta dove dice la storia, e nessuna scelta resta senza
     for (const [n, s] of Object.entries(SCENE)) { const o = vera().nodi[n].opzioni; assert.deepEqual(s.pedine.map((p) => o[p.i]?.a), s.pedine.map((p) => p.a), n); assert.equal(s.pedine.length, o.length, n + ': scelte senza pedina'); }
     const pedine = () => js(`document.querySelectorAll('.pedina').length`), sotto = () => testo('.cosa-faccio');
     await palco('mercato', { giri: 0 }, 'sera').apri('piazza1'); await finoA('.pedina'); await passa(3, 3); assert.equal(await pedine(), 10); assert.equal(await js(`document.querySelector('.altre')`), null); await guarda('90-piazza'); assert.match(await sotto(), /Scegli/);
@@ -946,6 +946,14 @@ const prove = {
     const r = palco('rintocco', {}, 'sera', ['fenwald', 'pizzik', 'hilde']); await r.apri('p2'); await figure('io,tessa'); await avanti(); await figure(disegno('cane') ? 'bastiano,cane,io' : 'bastiano,io'); await avanti(); await figure('fenwald,hilde,io,pizzik'); await tasto('1'); await pausa(300); await figure('fenwald,hilde,io,pizzik'); await js(`location.reload()`); await attendi(`document.querySelector('.scena')`, 'ricaricata'); await figure('fenwald,hilde,io,pizzik'); await sopra('risposta ricaricata');
     const q = palco('inizio_pizzik', {}, 'pizzik'); await q.apri('p3'); await figure('io'); await avanti(); await avanti(); await avanti(); await figure('io,renzo'); await finoA('.scelte'); await clicca('.scelta', 'Leggo i conti'); await figure('io,renzo');
     const z = palco('maniglia_si', { ronzio: 'mare' }, 'fenwald'), umore = () => js(`document.querySelector('.figura[data-id=io]').dataset.aspetto`); await z.apri('p4'); await figure('io'); const prima = await umore(); await avanti(); await avanti(); await palco('maniglia_no', { ronzio: 'rotto' }, 'fenwald').apri('pb'); await figure('bastiano,io'); await avanti(); await clicca('.carta button', 'Indietro').catch(() => {}); await fermi(); await figure('bastiano,io'); return prima;
+  },
+  async 'palco|sul telefono nessuno copre il viso di un altro'() {
+    // il perno di ogni figura è il centro del suo viso: fra due vicini ci deve stare almeno mezza testa per parte
+    for (const [w, h] of [[390, 844], [360, 620], [844, 390]]) for (const [nodo, gruppo, quanti] of [['incontro_kaelos', ['pizzik'], 2], ['fe_stoppini', ['pizzik', 'kaelos'], 3], ['incontro_hilde', [], 2]]) {
+      await misura(w, h); await palco(nodo, {}, 'fenwald', gruppo).apri('v' + w + 'g' + gruppo.length); if (nodo !== 'fe_stoppini') await finoA('.scelte'); await fermi(); await pausa(400);
+      const l = await js(`[...document.querySelectorAll('.figura')].filter(e=>e.dataset.id!=='mulo').map(e=>[e.dataset.id,parseFloat(e.style.getPropertyValue('--x'))+parseFloat(e.style.transformOrigin),e.offsetHeight]).sort((a,b)=>a[1]-b[1])`);
+      await foto(`92-visi-${w}-${nodo}`); assert(l.length >= quanti, `${nodo} ${w}: ${JSON.stringify(l)}`); for (let i = 1; i < l.length; i++) assert(l[i][1] - l[i - 1][1] > w * .17, `${nodo} ${w}: ${JSON.stringify(l)}`);
+    } await misura(1440, 900);
   },
   async 'palco|Kaelos, da protagonista e da compagno'() {
     await partite.svuota(); await daCapo(); await clicca('.voce', 'Nuova partita'); await clicca('.eroe', 'Kaelos Ardhane'); await guarda('78-kaelos-scelta');

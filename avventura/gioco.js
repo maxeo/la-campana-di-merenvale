@@ -10,13 +10,15 @@ import * as voce from './voce.js';
 import { creaDado, scalda } from './dado.js';
 import { conNuvola } from './nuvola.js';
 import * as palco from './palco.js';
-import { esplora, scenaDi } from './esplora.js';
+import { esplora, scenaDi, usaScene } from './esplora.js';
+import { usaRegia } from './regia.js';
 import * as scorta from './scorta.js';
 import * as suoni from './suoni.js';
 import { paginaCrea as creazione } from './crea.js';
 import { scheda as schedaIntera, schedeDelGruppo } from './scheda.js';
 import * as fede from './fede.js';
 import * as launcher from './launcher.js';
+import * as telefono from './telefono.js';
 import { nomeCapitolo, scelteLivello, titoloCapitolo } from './capitolo.js';
 
 const $ = (s) => document.querySelector(s), gioco = $('#gioco'), barra = $('#barra');
@@ -443,13 +445,23 @@ function ridividi() {
   const p = G.pagine?.v === v && G.pagine.l, allaFine = !!gioco.querySelector('.scelte'), l = impagina(v); if (JSON.stringify(p) === JSON.stringify(l) ) return; if (G.segno?.v !== v || G.segno.dopo !== G.blocco) G.segno = { v, prima: G.blocco }; G.blocco = allaFine ? n : G.segno.prima; voce.stessaScena(); pagina(); G.segno.dopo = G.blocco; // il punto resta quello scelto da chi legge, anche dopo più misure
 }
 
+/* ---------- sul telefono ---------- */
+telefono.avvia({
+  // in partita vale Esc: lascia stare ciò che si stava scegliendo, oppure apre la pausa; «Riprendi» è di nuovo il tasto indietro
+  indietro() {
+    if (G.st) { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; }
+    const b = document.body.dataset.vista === 'nuova' && [...gioco.querySelectorAll('button')].find((x) => x.textContent === 'Indietro'); if (b) b.click(); return !!b;
+  },
+  daParte(si) { voce.daParte(si); if (si) finita(); else launcher.tornato(); },
+});
+
 /* ---------- avvio ---------- */
 applicaTesto(); suoni.avvia(voce.aggiungiAudio);
 voce.avvia({ apri, avvisa, suoni, avanti: avanza, ancora: () => !!G.v && G.v.tipo !== 'battaglia' && (G.fine < (G.v.blocchi?.length || 0) || restaScelta()), suTesto, io: () => { const p = G.v && scheda(G.st.protagonista); return p ? { nome: p.nome, genere: p.genere, proprio: !!G.st.proprio } : {}; } });
 (async () => {
   if (APP) await launcher.avvia({ apri, avvisa, bottone, sfondo, finita }, !!leggiQui()?.id);
   await scorta.iniziale(gioco); const nome = new URLSearchParams(location.search).get('storia'); G.vera = !nome;
-  try { G.storia = await ponte.apri(nome && /^[\w-]+$/.test(nome) ? nome : null); G.pronti = await ponte.pronti(); }
+  try { G.storia = await ponte.apri(nome && /^[\w-]+$/.test(nome) ? nome : null); G.pronti = await ponte.pronti(); usaScene(G.storia.scene); usaRegia(G.storia.regia); }
   catch (e) { document.body.dataset.vista = 'inizio'; gioco.replaceChildren(el('div', { class: 'inizio' }, el('h1', {}, 'La campana di Merenvale'), el('p', { class: 'stato' }, APP ? 'Non riesco ad aprire la storia. ' + e.message : 'Non riesco ad aprire la storia. Controlla che lo Studio sia acceso e riprova.'), bottone('Riprova', () => location.reload(), 'pri'))); return; }
   const qui = leggiQui(); if (qui?.id) await riprendi(qui.id, qui.posto, qui); else await menuIniziale(); scorta.resto();
 })();

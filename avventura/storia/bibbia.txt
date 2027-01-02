@@ -382,7 +382,7 @@ tessera moneta | peso: 75 | titolo: Le monete degli annegati
   [se moneta_chi=sera & presente.sera] Ogni sera Sera scioglie il nodo del fazzoletto per controllare che ci siano entrambe le monete. Da un pezzo nessuno le affidava qualcosa. Riannoda il fazzoletto con cura.
   [se moneta_chi=kaelos & presente.kaelos] Kaelos tiene le due monete in una busta di carta spessa, separata dal resto. Ogni sera controlla la chiusura con il dito senza aprirla.
   [se moneta_chi=tessa] Tessa ha cucito le monete nel grembiule. Quando si china sulla fontana l’orlo si tira di un dito verso il mare. Lei lo tiene fermo col ginocchio e lavora.
-  [se moneta_chi=morti] Hanno sepolto gli annegati sulla scogliera, due con la loro moneta al collo. La bottonaia ha aggiunto il bottone che mancava. Sulla lapide, al posto dei nomi, si legge «ospiti».
+  [se moneta_chi=morti] Hanno sepolto i due annegati sulla scogliera, ciascuno con la sua moneta al collo. La bottonaia ha aggiunto il bottone che mancava. Sulla lapide, al posto dei nomi, si legge «ospiti».
   [se moneta_chi=vendute] Ho ancora dieci monete d’oro. Tre scale sotto il porto, le due di bronzo sono esposte sotto una lampada schermata. Sul cartellino il prezzo è già triplicato.
   Quando si è fatto buio, chi aveva le monete in tasca se le è tenute. A quell’ora nessuno aveva più voglia di prenderle in consegna.
 tessera conca | peso: 70 | titolo: La stanza rotonda
@@ -486,6 +486,7 @@ variabile ira_guida: no, pelor, nerull, fharlanghn, hextor = no
 variabile ira_sonno: 0..1 = 0
 variabile ira_segno: 0..1 = 0
 variabile ira_fatto: no, rammendo, ago, vetro, tea, nina, cintura, pugno, guscio, tazza, mulo, anticipo, baule, quietanza, stima, bronzi, compleanno, colonna, porta, smorfia, banditi, parola, drago, cucchiaio, murena, ivo, catena, piccone, paghe = no
+variabile ira_caso: no, senza, ricomprati = no
 variabile ira_esito_fede: no, grazia, pelor, nerull, fharlanghn, hextor = no
 luogo fe_carro: Il carro dei cambi
 variabile fe_rammendo: 0..1 = 0

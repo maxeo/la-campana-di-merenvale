@@ -1,7 +1,8 @@
 //! Preparazione, iniziativa e turni.
 use crate::dadi::Rng;
 use crate::griglia::{dist, p, Forma, P};
-use crate::schede::{num, testo, Oggetto, Scheda, Testo, CREATURE, DES};
+use crate::catalogo::creature;
+use crate::schede::{num, testo, Oggetto, Scheda, Testo, DES};
 use crate::stato::*;
 use crate::Esito;
 use serde_json::{Map, Value};
@@ -147,7 +148,7 @@ impl Battaglia {
     }
     /// Nome, Classe Armatura e scheda di una creatura, coi numeri di questo scontro.
     pub(crate) fn scheda_di(&mut self, tipo: &Testo, lato: Lato) -> Result<(Testo, i32, Arc<Scheda>), String> {
-        let dati = CREATURE.get(&**tipo).and_then(Value::as_object).ok_or_else(|| format!("Creatura sconosciuta: {tipo}."))?;
+        let dati = creature().get(&**tipo).and_then(Value::as_object).ok_or_else(|| format!("Creatura sconosciuta: {tipo}."))?;
         let mut fissi = dati.clone();
         self.in_quanti_siamo(tipo, &mut fissi);
         if lato == Lato::N {
@@ -306,7 +307,7 @@ impl Battaglia {
             .map(|(i, n)| {
                 let u = &self.unita[i];
                 let ini = u.ini.unwrap_or(0);
-                match u.scheda.tipo.as_ref().and_then(|t| CREATURE.get(&**t)).and_then(|c| c["nome"].as_str()) {
+                match u.scheda.tipo.as_ref().and_then(|t| creature().get(&**t)).and_then(|c| c["nome"].as_str()) {
                     Some(nome) if n > 1 => format!("{nome} ×{n} {ini}"),
                     _ => format!("{} {ini}", u.nome),
                 }
@@ -444,7 +445,7 @@ impl Battaglia {
     fn lancia_rete(&mut self) {
         let g: Vec<P> = self.unita.iter().filter(|u| u.lato == Lato::G).map(|u| u.pos).collect();
         // dopo un lutto i figli di Tessa non la tirano più
-        let in_lutto = ["tessa", "elio"].iter().filter_map(|c| self.trova(c)).any(|c| self.unita[c].lato == Lato::C && self.unita[c].morto());
+        let in_lutto = self.della_mappa("rete_lutto").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_str).filter_map(|c| self.trova(c)).any(|c| self.unita[c].lato == Lato::C && self.unita[c].morto());
         if !self.rete || in_lutto || !self.unita.iter().any(|u| u.lato == Lato::G && u.pf * 2 <= u.scheda.pf_max) {
             return;
         }
@@ -458,7 +459,8 @@ impl Battaglia {
         if let Some(nota) = nota {
             return self.scrivi(nota);
         }
-        self.scrivi(format!("Quattro ragazzi grandi e grossi tirano una rete su {}. Per una volta prende qualcosa.", self.unita[i].nome));
+        let detto = self.testo_mappa("rete", "Qualcuno tira una rete su {}.").replace("{}", &self.unita[i].nome);
+        self.scrivi(detto);
     }
     fn arrivi(&mut self) {
         for k in 0..self.arrivi.len() {
@@ -478,7 +480,7 @@ impl Battaglia {
         self.in_ordine(&l);
         let detto = match &a.testo {
             Some(t) => t.to_string(),
-            None if l.len() > 1 => format!("Arrivano {} creature: {}.", l.len(), CREATURE[&*a.chi.tipo]["nome"].as_str().unwrap_or("")),
+            None if l.len() > 1 => format!("Arrivano {} creature: {}.", l.len(), creature()[&*a.chi.tipo]["nome"].as_str().unwrap_or("")),
             None => format!("Arriva {}.", self.unita[l[0]].nome),
         };
         self.scrivi(detto);

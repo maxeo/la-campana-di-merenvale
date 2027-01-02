@@ -1,5 +1,5 @@
 //! Quanto costa un viaggio: 1, 3 e 6 giorni su strada sicura, normale e pericolosa, a ogni difficoltà, coi testi e gli incontri veri; poi lo scontro del vicolo con chi è appena arrivato.
-use regole::schede::{personaggio, Oggetto, MAPPE};
+use regole::{catalogo::mappe, schede::{personaggio, Oggetto}};
 use regole::{Battaglia, Definizione, Opzioni, Rng};
 use serde_json::{json, Value};
 use storia::{schede, Avvio, Partita, Storia};
@@ -100,7 +100,7 @@ fn viaggia(s: &Storia, seme: i64, livello: &str, giorni: i64, c: &mut Conto) -> 
     p.st.gruppo.clone()
 }
 fn vicolo(gruppo: &[Oggetto], livello: &str, seme: i64) -> bool {
-    let def = Definizione::leggi(&MAPPE["vicolo"]).unwrap().con_difficolta(livello).unwrap();
+    let def = Definizione::leggi(&mappe()["vicolo"]).unwrap().con_difficolta(livello).unwrap();
     let l: Vec<Value> = gruppo.iter().map(|p| p.clone().into()).collect();
     let mut b = Battaglia::nuova(&def, &l, Rng { s: (seme * 104_729) as _ }, &Opzioni { pozioni: 1, auto: Some(&|_| Some(true)) }).unwrap();
     while b.esito.is_none() && b.round < 60 {

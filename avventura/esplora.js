@@ -3,48 +3,13 @@
 import { BORDO, terreno } from './pianta.js';
 import { calmo, el, faccia, volto } from './griglia.js';
 
-const PIAZZA = [
-  '######..########..######',
-  '#......................#',
-  '#..BBB..........BBB....#',
-  '#......................#',
-  '.......%...............#',
-  '..........FFF.....B.....',
-  '#.........FFF.....B.....',
-  '#.........FFF..........#',
-  '#....................%.#',
-  '#..BB..............BB..#',
-  '#......................#',
-  '#......%........%......#',
-  '#......................#',
-  '#######..######..#######',
-];
 /** La gomena arrotolata, vuota, dove dormiva il gatto. */
 const GOMENA = `<svg viewBox="0 0 40 30" aria-hidden="true" style="display:block;width:100%"><g fill="#b98d54" stroke="#35271a" stroke-width="1.6">${[21, 17, 13].map((y) => `<ellipse cx="20" cy="${y}" rx="18" ry="7.5"/>`).join('')}<ellipse cx="20" cy="12.5" rx="10.5" ry="4" fill="#6b4a26"/></g><path d="M5 23l4 3M12 26l4 2.5M20 27l4 1.5M28 25.5l3.5 1M4 15l3 3.5M34 15l-2.5 4" stroke="#35271a" stroke-width="1.1" fill="none"/></svg>`;
-export const SCENE = {
-  mercato: {
-    celle: PIAZZA, da: [3.6, 4.2],
-    pedine: [
-      { i: 0, a: 'tessa', img: 'tessa', nome: 'Tessa', chi: 'Donna con la rete', x: 9, y: 8.6 },
-      { i: 1, a: 'bastiano', img: 'bastiano', nome: 'Bastiano', chi: 'L’oste e i suoi bicchieri', x: 16.6, y: 3.4 },
-      { i: 2, a: 'pere', img: 'bambina', nome: 'I bambini', chi: 'Bambini sporchi di calce', x: 4, y: 11, salta: true },
-      { i: 3, a: 'tea_piazza', img: 'tea', nome: 'Tea', chi: 'Donna con due brocche', x: 14.6, y: 9, giro: [[14.6, 9], [18.4, 7.8]] },
-      { i: 4, a: 'incontro_fenwald', img: 'fenwald', nome: 'Fenwald', chi: 'Vecchio gnomo alla porta', x: 1.6, y: 7.2, id: 'fenwald' },
-      { i: 5, a: 'incontro_sera', img: 'sera', nome: 'Sera', chi: 'Donna col sole ricamato', x: 8.6, y: 2.4, giro: [[8.6, 2.4], [11.6, 2.4]], id: 'sera' },
-      { i: 6, a: 'incontro_pizzik', img: 'pizzik', nome: 'Pizzik', chi: 'Goblin coi bussolotti', x: 20.4, y: 11.2, salta: true, id: 'pizzik' },
-      { i: 7, a: 'incontro_hilde', img: 'hilde', nome: 'Hilde', chi: 'Nana e mulattiere', x: 21, y: 3.6, id: 'hilde' },
-      { i: 8, a: 'incontro_renzo', img: 'renzo', nome: 'Renzo', chi: 'Uomo con lo stufato', x: 21, y: 3.6, id: 'renzo' },
-      { i: 9, a: 'incontro_kaelos', img: 'kaelos', nome: 'Kaelos', chi: 'Dragonide col contratto', x: 11, y: 11.4, id: 'kaelos' },
-      { i: 10, a: 'rintocco', nome: 'La fontana', chi: 'Mi siedo alla fontana', x: 11, y: 6, luogo: true },
-      { i: 11, a: 'fe_stoppini', img: 'contadina', nome: 'La pescivendola', chi: 'Donna con la lampada', x: 6.4, y: 5.6 },
-    ],
-    // fanno piazza e basta: non si cliccano
-    folla: [
-      { img: 'gatto', x: 16.9, y: 11, largo: 1.3, quando: (st) => (st.giri || 0) < 3, via: GOMENA }, // al terzo giro la storia dice che non c’è più: resta la gomena { img: 'mulo', x: 22, y: 5.6, se: 7, largo: 2.3 }, { img: 'cane', x: 6, y: 10.2, largo: 1.6 },
-      { img: 'fornaia', x: 3.9, y: 1 }, { img: 'pellegrino', giro: [[1, 4.4], [14, 4], [22, 5]], tempo: 46 }, { img: 'facchino', giro: [[16, 12], [14.4, 11], [8, 9.9], [1, 4.6]], tempo: 38 },
-    ],
-  },
-};
+/** Le scene stanno nella storia (storia/scene.json): chi sta dove, e a quale scelta del nodo porta (`i`). */
+export const SCENE = {};
+export const usaScene = (s) => { for (const k in SCENE) delete SCENE[k]; Object.assign(SCENE, s); };
+/** Ciò che resta per terra quando qualcuno se n’è andato. */
+const DISEGNI = { gomena: GOMENA };
 /** La scena da esplorare di questa vista, se c’è almeno una persona da cui andare. */
 export const scenaDi = (v) => { const s = SCENE[v.nodo]; return s && v.opzioni.some((o) => s.pedine.some((p) => p.i === o.i)) ? s : null; };
 
@@ -76,7 +41,7 @@ export function esplora(s, v, g) {
   const ultima = [...g.visti].reverse().map((n) => s.pedine.find((p) => p.a === n)).find(Boolean), parto = ultima && !ultima.luogo ? strada(s.celle, s.da, [ultima.x, ultima.y]).at(-1) : s.da;
   let qui = parto, corsa = null, andato = false;
 
-  for (const f of s.folla || []) { if (f.se !== undefined && !v.opzioni.some((o) => o.i === f.se)) continue; const manca = f.quando && !f.quando(g.variabili || {}); if (manca && !f.via) continue; const e = manca ? el('div', { class: 'bestia', style: `--w:${f.largo}`, 'data-manca': f.img }) : f.largo ? el('img', { class: 'bestia', src: `img/sagome/${f.img}.avif`, alt: '', style: `--w:${f.largo}` }) : el('div', { class: 'passante', 'aria-hidden': 'true' }, faccia(f.img, '')); if (manca) e.innerHTML = f.via; metti(e, ...(f.giro?.[0] || [f.x, f.y])); campo.append(e); if (f.giro && !fermo) cammina(e, f.giro, f.tempo * 1000, { iterations: Infinity, direction: 'alternate', easing: 'linear', delay: -f.tempo * 300 }); }
+  for (const f of s.folla || []) { if (f.se !== undefined && !v.opzioni.some((o) => o.i === f.se)) continue; const manca = Object.entries(f.finche || {}).some(([k, n]) => (g.variabili?.[k] || 0) >= n), via = DISEGNI[f.via]; if (manca && !via) continue; const e = manca ? el('div', { class: 'bestia', style: `--w:${f.largo}`, 'data-manca': f.img }) : f.largo ? el('img', { class: 'bestia', src: `img/sagome/${f.img}.avif`, alt: '', style: `--w:${f.largo}` }) : el('div', { class: 'passante', 'aria-hidden': 'true' }, faccia(f.img, '')); if (manca) e.innerHTML = via; metti(e, ...(f.giro?.[0] || [f.x, f.y])); campo.append(e); if (f.giro && !fermo) cammina(e, f.giro, f.tempo * 1000, { iterations: Infinity, direction: 'alternate', easing: 'linear', delay: -f.tempo * 300 }); }
 
   const mostra = (o) => { riga.textContent = o ? o.testo : ''; riga.classList.toggle('vuota', !o); if (!o) riga.textContent = innerWidth <= 700 ? 'Trascina la piazza e tocca chi vuoi raggiungere.' : 'Scegli da chi andare.'; const c = o && g.colpa(o); if (c) riga.append(c); };
   const traccia = (l) => via.setAttribute('points', l ? l.map(([x, y]) => `${x + 0.5},${y + 0.5}`).join(' ') : '');

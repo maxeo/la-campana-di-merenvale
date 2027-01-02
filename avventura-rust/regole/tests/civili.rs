@@ -1,12 +1,20 @@
-//! I civili della fontana: i passi dalla ferita alla morte, l'azione bonus per salvarli, il terzo annegato, i tre avvicinamenti, gli scontri salvati prima.
-use regole::schede::{personaggio, MAPPE};
+//! I civili della fontana: i passi dalla ferita alla morte, l'azione bonus per salvarli, i rinforzi, i tre avvicinamenti, gli scontri salvati prima.
+use regole::{catalogo::mappe, schede::personaggio};
 use regole::{dist, p, Azione, Battaglia, Definizione, Evento, Lato, Opzioni, Rng, P};
 use serde_json::{json, Value};
 
 const SQUADRA: [&str; 4] = ["sera", "fenwald", "pizzik", "hilde"];
 fn def(primo: &str, rete: bool) -> Definizione {
-    let mut d = Definizione::leggi(&MAPPE["fontana"]).unwrap();
+    let mut d = Definizione::leggi(&mappe()["fontana"]).unwrap();
     (d.primo, d.rete_subito) = (Some(primo.into()), rete);
+    d
+}
+/// La fontana con un terzo annegato in arrivo: nel gioco sono due, ma i rinforzi il motore li sa fare.
+fn con_rinforzo() -> Definizione {
+    let mut m = mappe()["fontana"].clone();
+    m["arrivi"] = json!([{"tipo": "annegato", "x": 9, "y": 5, "round": 3, "vuoto": true, "testo": "Un terzo annegato esce dalla vasca."}]);
+    let mut d = Definizione::leggi(&m).unwrap();
+    (d.primo, d.rete_subito) = (Some("no".into()), false);
     d
 }
 fn lotta(d: &Definizione, seme: i64) -> Battaglia {
@@ -124,19 +132,18 @@ fn salvare_costa_la_bonus() {
     c.agisci(&az(json!({"t": "usa", "cosa": "pentole"}))).unwrap();
     assert_eq!(c.unita[0].az.as_ref().map(|a| (a.azione, a.bonus)), Some((0, 1)));
 }
-/// Due all'inizio e uno dopo, a tutti i livelli: mai un quarto.
+/// Due dall'inizio alla fine, a tutti i livelli.
 #[test]
-fn due_piu_uno_a_ogni_livello() {
+fn due_a_ogni_livello() {
     for liv in ["racconto", "equilibrata", "tattica", "implacabile"] {
         for primo in ["voce", "conto", "armi"] {
             let mut b = lotta(&def(primo, false).con_difficolta(liv).unwrap(), 7);
             let annegati = |b: &Battaglia| b.unita.iter().filter(|u| u.lato == Lato::N).count();
             assert_eq!(annegati(&b), 2, "{liv} {primo}");
             while b.esito.is_none() && b.round < 9 {
-                assert_eq!(annegati(&b), if b.round < 3 { 2 } else { 3 }, "{liv} {primo}, round {}", b.round);
+                assert_eq!(annegati(&b), 2, "{liv} {primo}, round {}", b.round);
                 b.agisci(&az(json!({"t": "fine"}))).unwrap();
             }
-            assert!(b.round >= 3 && b.arrivi.iter().all(|a| a.fatto == Some(true)), "{liv} {primo}");
         }
     }
 }
@@ -144,14 +151,14 @@ fn due_piu_uno_a_ogni_livello() {
 fn il_terzo_annegato() {
     let annegati = |b: &Battaglia| b.unita.iter().filter(|u| u.lato == Lato::N).count();
     // al terzo round
-    let mut b = lotta(&def("no", false), 3);
+    let mut b = lotta(&con_rinforzo(), 3);
     while b.round < 3 {
         assert_eq!(annegati(&b), 2);
         b.agisci(&az(json!({"t": "fine"}))).unwrap();
     }
     assert_eq!(annegati(&b), 3);
     // o appena gli altri sono a terra: lo scontro non è finito
-    let b = lotta(&def("no", false), 3);
+    let b = lotta(&con_rinforzo(), 3);
     let (n1, n2) = (b.trova("annegato1").unwrap(), b.trova("annegato2").unwrap());
     for s in 1..100 {
         let mut b = cambia(&tocca(&b, "sera", p(12, 8)), |v| {
@@ -246,12 +253,11 @@ fn i_compagni_hanno_buonsenso() {
     let a = b.decidi();
     assert!(a.t == "muovi" || a.a.as_deref() == Some("pescatore"), "{a:?}");
 }
-/// Uno scontro cominciato prima: niente terzo annegato, i feriti di allora sono già via, e si finisce senza errori.
+/// Uno scontro cominciato prima: i feriti di allora sono già via, e si finisce senza errori.
 #[test]
 fn scontri_di_prima() {
     for s in 1..60 {
         let mut b = cambia(&lotta(&def("no", false), s), |v| {
-            v["arrivi"] = json!([]);
             let o = v["unita"].as_array_mut().unwrap();
             o.retain(|u| !["elio", "lina", "tito"].iter().any(|x| u["id"] == *x)); // allora erano quattro
             for u in o.iter_mut().filter(|u| u["id"] == "tessa" || u["id"] == "cordaio") {

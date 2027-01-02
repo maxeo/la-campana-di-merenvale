@@ -3,7 +3,8 @@
 //! Di chi è figlio (`figlio_di`, nei dati della mappa) lo sa solo la storia: nello scontro non cambia niente.
 use crate::azioni::no;
 use crate::griglia::{dist, P};
-use crate::schede::{Testo, MAPPE};
+use crate::catalogo::mappe;
+use crate::schede::Testo;
 use crate::stato::*;
 use crate::Esito;
 use serde_json::{json, Map, Value};
@@ -34,10 +35,17 @@ fn della_vasca(u: &Unita) -> bool {
 }
 
 impl Battaglia {
+    /// Ciò che la mappa di questo scontro dice di sé: vale anche per gli scontri salvati quando non c'era.
+    pub(crate) fn della_mappa(&self, k: &str) -> Option<&'static Value> {
+        mappe().get(self.id.as_deref()?)?.get(k)
+    }
+    /// Una frase della mappa, sotto `testi`.
+    pub(crate) fn testo_mappa(&self, k: &str, riserva: &str) -> String {
+        self.della_mappa("testi").and_then(|t| t[k].as_str()).unwrap_or(riserva).into()
+    }
     /// Un testo del civile, dai dati della mappa: vale anche per gli scontri salvati quando non c'era.
     fn del_civile(&self, c: usize, k: &str) -> Option<&'static str> {
-        let m: &'static Value = MAPPE.get(self.id.as_deref()?)?;
-        m["civili"].as_array()?.iter().find(|x| x["id"] == *self.unita[c].id)?[k].as_str()
+        self.della_mappa("civili")?.as_array()?.iter().find(|x| x["id"] == *self.unita[c].id)?[k].as_str()
     }
     fn civili(&self) -> impl Iterator<Item = usize> + '_ {
         (0..self.unita.len()).filter(|c| self.unita[*c].lato == Lato::C)
@@ -151,7 +159,7 @@ impl Battaglia {
                     self.porta_via(0, *c);
                 }
                 let nomi: Vec<&str> = fuori.iter().map(|c| &*self.unita[*c].nome).collect();
-                let detto = format!("La voce di {io} arriva in tempo: {} sono già lontano dalla vasca. Gli annegati si voltano verso chi ha gridato.", nomi.join(" e "));
+                let detto = self.testo_mappa("voce", "La voce di {io} arriva in tempo: {nomi} sono già lontano.").replace("{io}", &io).replace("{nomi}", &nomi.join(" e "));
                 self.altro.insert("richiamo".into(), (*self.unita[0].id).into());
                 self.scrivi(detto);
             }
@@ -162,13 +170,15 @@ impl Battaglia {
                     self.accosta(*u, self.unita[*c].pos);
                 }
                 if !coppie.is_empty() {
-                    self.scrivi(format!("{io} ha contato chi è rimasto indietro: ogni compagno corre da una persona diversa."));
+                    let detto = self.testo_mappa("conto", "{io} ha contato chi è rimasto indietro.").replace("{io}", &io);
+                    self.scrivi(detto);
                 }
             }
             Some("armi") => {
                 let fermi: Vec<Value> = self.unita.iter().filter(|u| della_vasca(u)).map(|u| json!(&*u.id)).collect();
                 self.altro.insert("sorpresi".into(), fermi.into());
-                self.scrivi(format!("{io} ha già le armi in mano. Gli annegati esitano sul bordo della vasca."));
+                let detto = self.testo_mappa("armi", "{io} ha già le armi in mano.").replace("{io}", &io);
+                self.scrivi(detto);
             }
             _ => {}
         }
@@ -186,16 +196,18 @@ impl Battaglia {
         self.unita[u].pos = p;
         self.occupa_casella(u);
     }
-    /// Chi l'ha aiutata al mercato se la ritrova accanto: la rete è una sola, e dopo non torna.
+    /// `rete_di`: chi l'ha aiutata prima se la ritrova accanto: la rete è una sola, e dopo non torna.
     fn rete_di_tessa(&mut self) {
-        let Some(t) = self.trova("tessa").filter(|t| self.unita[*t].lato == Lato::C && self.unita[*t].vivo()) else { return };
+        let Some(chi) = self.della_mappa("rete_di").and_then(Value::as_str) else { return };
+        let Some(t) = self.trova(chi).filter(|t| self.unita[*t].lato == Lato::C && self.unita[*t].vivo()) else { return };
         let qui = self.unita[t].pos;
         let Some(n) = (0..self.unita.len()).filter(|i| self.unita[*i].lato == Lato::N && self.unita[*i].vivo()).min_by_key(|i| dist(self.unita[*i].pos, qui)) else { return };
         self.rete = false;
         self.segni.insert("rete".into(), 1.into());
         self.unita[n].cond.trattenuto = true;
         self.ev.push(Evento::Rete { id: self.unita[n].id.clone() });
-        self.scrivi(format!("Tessa getta la rete rammendata su {}, che resta impigliato.", self.unita[n].nome));
+        let detto = self.testo_mappa("rete_subito", "Qualcuno getta una rete su {}.").replace("{}", &self.unita[n].nome);
+        self.scrivi(detto);
     }
     /// Nel primo turno chi è stato sorpreso non agisce.
     pub(crate) fn sorpreso(&self, u: usize) -> bool {

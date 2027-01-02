@@ -36,6 +36,7 @@ body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora) .testo{f
 /* telefono: più posto al testo, dita al posto dei tasti */
 .dal-telefono{display:none}
 @media(max-width:700px),(max-height:500px){
+.figura:not(.subito){transition-property:transform,filter,width,height,bottom;transition-duration:.3s}.fermo .figura{transition:none}
 kbd{display:none}#barra{padding:.3rem .6rem;gap:.3rem .6rem;flex-wrap:nowrap}#titolo{font-size:1.02rem}#barra nav{flex:none;overflow:visible}#barra nav button:not([data-apri=menu]):not(.voce-apri){display:none}#barra nav button{padding:.45rem .8rem;font-size:.95rem}.dal-telefono{display:inline-block}
 body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora){width:100%;grid-template-rows:minmax(0,1fr) 60%;padding:0}
 body:is([data-vista=scena],[data-vista=confronto]) .scena:not(.esplora) .carta{border-width:2px 0 0;border-radius:12px 12px 0 0;padding:.7rem .95rem max(.6rem,env(safe-area-inset-bottom))}

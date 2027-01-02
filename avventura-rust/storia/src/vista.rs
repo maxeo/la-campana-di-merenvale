@@ -3,7 +3,8 @@ use crate::lotta::da_solo;
 use crate::partita::{nome_oggetto, Partita};
 use crate::schede as sk;
 use crate::testi::{Blocco, Costo, Speciale, Storia};
-use regole::schede::{personaggio, MAPPE};
+use regole::catalogo::mappe;
+use regole::schede::personaggio;
 use serde_json::{json, Value};
 
 fn costo(storia: &Storia, c: &Costo) -> String {
@@ -85,7 +86,7 @@ impl Partita {
             return Ok(v);
         }
         if let Some(b) = &self.battaglia {
-            let d = b.id.as_deref().and_then(|id| MAPPE.get(id)).unwrap_or(&Value::Null);
+            let d = b.id.as_deref().and_then(|id| mappe().get(id)).unwrap_or(&Value::Null);
             (v["tipo"], v["titolo"], v["luogo"]) = (json!("battaglia"), d["titolo"].clone(), d["sfondo"].clone());
             v["battaglia"] = self.vista_battaglia();
             return Ok(v);

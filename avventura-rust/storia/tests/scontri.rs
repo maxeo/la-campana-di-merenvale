@@ -1,5 +1,5 @@
 //! Quanto sono difficili gli scontri dei capitoli, a ogni livello di difficoltà, con tutti in automatico. Quelli del primo capitolo al livello 1, gli altri al 2.
-use regole::{dist, p, schede::{personaggio, MAPPE}, Azione, Battaglia, Definizione, Fase, Lato, Opzioni, Rng};
+use regole::{dist, p, catalogo::mappe, schede::personaggio, Azione, Battaglia, Definizione, Fase, Lato, Opzioni, Rng};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 use storia::{creazione, schede, Avvio, Partita, Storia};
@@ -63,7 +63,7 @@ struct Esito {
 fn misura(mappa: &str, liv: &str, gruppo: &[&str], stanchi: bool, n: i32) -> Esito {
     let livello = if matches!(mappa, "fontana" | "cisterna") { 1 } else { 2 };
     let schede: Vec<Value> = gruppo.iter().map(|g| if stanchi { stanco(uno(g, livello)) } else { uno(g, livello) }).collect();
-    let def = Definizione::leggi(&MAPPE[mappa]).unwrap().con_difficolta(liv).unwrap();
+    let def = Definizione::leggi(&mappe()[mappa]).unwrap().con_difficolta(liv).unwrap();
     let (mut vinte, mut giu, mut round, mut pf, mut tot, mut salve, mut fermi) = (0, 0, 0, 0, 0, 0, 0);
     for s in 1..=n {
         let mut b = Battaglia::nuova(&def, &schede, Rng { s: (s * 104_729) as _ }, &Opzioni { pozioni: 1, auto: Some(&|_| Some(true)) }).unwrap();
@@ -122,6 +122,8 @@ fn atteso(mappa: &str, liv: &str) -> [[f64; 2]; 2] {
         "racconto" => [[0.98, 1.0], [0.96, 1.0]],
         "equilibrata" => [[0.9, if dolce { 1.0 } else { 0.98 }], [0.79, if dolce { 1.0 } else { 0.93 }]],
         "tattica" => [[0.74, if dolce { 1.0 } else { 0.9 }], [0.54, if dolce { 1.0 } else { 0.75 }]],
+        // alla fontana gli annegati sono due a ogni livello: qui il difficile è salvare la gente, e lo guarda avvicinamenti()
+        _ if mappa == "fontana" => [[0.9, 1.0], [0.75, 1.0]],
         _ => [[0.5, if dolce { 0.9 } else { 0.73 }], [0.28, if dolce { 0.75 } else { 0.56 }]],
     }
 }
@@ -177,7 +179,7 @@ struct Piazza {
     round: f64,
 }
 fn piazza(liv: &str, primo: &str, rete: bool, n: i32) -> Piazza {
-    let mut def = Definizione::leggi(&MAPPE["fontana"]).unwrap().con_difficolta(liv).unwrap();
+    let mut def = Definizione::leggi(&mappe()["fontana"]).unwrap().con_difficolta(liv).unwrap();
     (def.primo, def.rete_subito) = (Some(primo.into()), rete);
     let mut q = Piazza::default();
     for gruppo in GRUPPI.iter().filter(|g| g.len() == 4) {
@@ -191,7 +193,7 @@ fn piazza(liv: &str, primo: &str, rete: bool, n: i32) -> Piazza {
             let quanti = |come: &str| sorti.iter().filter(|x| x.figlio_di.is_none() && x.come == come).count() as f64;
             assert_eq!(quanti("salva") + quanti("ferita") + quanti("morta"), 4.0);
             if b.esito.as_deref() == Some("vinta") {
-                assert_eq!(b.unita.iter().filter(|u| u.lato == Lato::N).count(), 3, "{liv} {primo}: non si vince finché non sono usciti tutti");
+                assert_eq!(b.unita.iter().filter(|u| u.lato == Lato::N).count(), 2, "{liv} {primo}: gli annegati sono due");
             }
             q.partite += 1.0;
             q.vinte += (b.esito.as_deref() == Some("vinta")) as i32 as f64;

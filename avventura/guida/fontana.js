@@ -287,7 +287,7 @@ pianta: {"celle": ["######..########..######", "#......................#", "#..B
         {
           "id": "f06a",
           "umore": "preoccupato",
-          "testo": "Uno esce a destra, l’altro sotto la vasca. Il terzo arriva al terzo round, o appena i primi due sono a terra. Camminano piano. Cercano il più vicino, compresa la gente del mercato. A pari distanza, di solito fra te e il cordaio vengono a cercare te. In Implacabile, invece, vengono a cercare noi."
+          "testo": "Uno esce a destra, l’altro sotto la vasca. Camminano piano. Cercano il più vicino, compresa la gente del mercato. A pari distanza, di solito fra te e il cordaio vengono a cercare te. In Implacabile, invece, vengono a cercare noi."
         },
         {
           "id": "f06b",

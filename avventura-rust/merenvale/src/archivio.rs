@@ -197,6 +197,21 @@ impl Archivio {
         }
         Ok(())
     }
+    /// Copia il posto com'è in `prima/<posto>-<versione della storia>`: si fa prima di adattarlo a una storia nuova.
+    pub fn conserva(&self, d: Dove, posto: &str, versione: &str) -> Result<(), Errore> {
+        let Some((x, _)) = self.copie(d, posto)?.into_iter().next() else { return Ok(()) };
+        let c = self.cartella(d);
+        let versione: String = versione.chars().filter(char::is_ascii_alphanumeric).take(40).collect();
+        let (dir, nome) = (c.join("prima"), format!("{posto}-{versione}"));
+        if leggi(&dir.join(&nome))?.is_some() {
+            return Ok(());
+        }
+        fs::create_dir_all(&dir).map_err(disco)?;
+        let tmp = dir.join(format!("{nome}.tmp"));
+        fs::copy(c.join(format!("{posto}.{x}")), &tmp).map_err(disco)?;
+        fs::File::options().write(true).open(&tmp).and_then(|f| f.sync_all()).map_err(disco)?;
+        fs::rename(tmp, dir.join(nome)).map_err(disco)
+    }
     /// Toglie un posto o tutta la partita. Vero se non ne resta niente.
     pub fn elimina(&self, d: Dove, posto: Option<&str>) -> Result<bool, Errore> {
         let c = self.cartella(d);
@@ -210,7 +225,13 @@ impl Archivio {
                     _ => {}
                 }
             }
-            if fs::read_dir(&c).is_ok_and(|mut l| l.next().is_some()) {
+            // con il posto se ne vanno le sue copie di prima
+            for f in fs::read_dir(c.join("prima")).into_iter().flatten().flatten() {
+                if f.file_name().to_string_lossy().split_once('-').is_some_and(|(n, _)| n == p) {
+                    fs::remove_file(f.path()).map_err(disco)?;
+                }
+            }
+            if !self.posti(d).is_empty() {
                 return Ok(false);
             }
         }

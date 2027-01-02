@@ -10,14 +10,9 @@ export const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const TASTI = { ' ': ['Space', 32], Enter: ['Enter', 13], Escape: ['Escape', 27], F11: ['F11', 122] };
 const ZITTA = `Object.defineProperty(window,'speechSynthesis',{configurable:true,writable:true,value:{speaking:false,pending:false,paused:false,getVoices:()=>[],speak(u){setTimeout(()=>{u.onstart?.({});setTimeout(()=>u.onend?.({}),50)})},cancel(){},pause(){},resume(){},addEventListener(){},removeEventListener(){}}})`;
 
-export async function apri({ exe = EXE, dati, porta = 9333, ambiente = {}, muta = true }) {
-  // il programma è uno solo per volta: se chi usa il computer lo ha aperto, la prova comanderebbe il suo
-  if (execSync('tasklist /fo csv /nh', { encoding: 'utf8' }).includes('"La campana di Merenvale.exe"')) throw new Error('Il gioco è già aperto su questo computer: chiudilo e riprova.');
-  const p = spawn(exe, [], { stdio: 'ignore', env: { ...process.env, MERENVALE_APP_DATI: dati, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${porta}${muta ? ' --mute-audio' : ''}`, ...ambiente } });
-  const uscita = new Promise((ok) => p.once('exit', ok)), errori = [], rete = [], volo = new Map(); let pagina, mossa = 0;
-  for (let i = 0; i < 150 && !pagina; i++) { if (p.exitCode !== null) throw new Error('L’app è uscita con codice ' + p.exitCode); pagina = await fetch(`http://127.0.0.1:${porta}/json`).then((r) => r.json()).then((l) => l.find((x) => x.type === 'page' && x.url.includes('merenvale'))).catch(() => null); if (!pagina) await pausa(100); }
-  if (!pagina) { p.kill(); throw new Error('La finestra non si apre.'); }
-  const ws = new WebSocket(pagina.webSocketDebuggerUrl), attese = new Map(); let n = 0; await new Promise((ok) => { ws.onopen = ok; });
+/** Comanda una pagina già aperta, su questo computer o su un telefono (android.mjs). `muta`: senza la voce del sistema. */
+export async function comanda(indirizzo, muta = true) {
+  const ws = new WebSocket(indirizzo), attese = new Map(), errori = [], rete = [], volo = new Map(); let n = 0, mossa = 0; await new Promise((ok) => { ws.onopen = ok; });
   const manda = (method, params = {}) => new Promise((ok, no) => { const id = ++n; attese.set(id, { ok, no }); ws.send(JSON.stringify({ id, method, params })); });
   ws.onmessage = ({ data }) => {
     const m = JSON.parse(data); if (m.id) { const a = attese.get(m.id); attese.delete(m.id); return m.error ? a.no(new Error(m.error.message)) : a.ok(m.result); }
@@ -38,9 +33,20 @@ export async function apri({ exe = EXE, dati, porta = 9333, ambiente = {}, muta 
   const foto = async (f) => { const r = await manda('Page.captureScreenshot', { format: 'png' }); writeFileSync(f, Buffer.from(r.data, 'base64')); };
   /** Una domanda al motore, dalla pagina e con lo stesso comando che usa lei. */
   const motore = (d) => js(`window.__TAURI__.core.invoke('gioco',{richiesta:${JSON.stringify(JSON.stringify({ id: 'prova', ...d }))}})`);
+  return { errori, rete, js, attendi, quieta, tasto, premi, clicca, foto, motore, manda };
+}
+
+export async function apri({ exe = EXE, dati, porta = 9333, ambiente = {}, muta = true }) {
+  // il programma è uno solo per volta: se chi usa il computer lo ha aperto, la prova comanderebbe il suo
+  if (execSync('tasklist /fo csv /nh', { encoding: 'utf8' }).includes('"La campana di Merenvale.exe"')) throw new Error('Il gioco è già aperto su questo computer: chiudilo e riprova.');
+  const p = spawn(exe, [], { stdio: 'ignore', env: { ...process.env, MERENVALE_APP_DATI: dati, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${porta}${muta ? ' --mute-audio' : ''}`, ...ambiente } });
+  const uscita = new Promise((ok) => p.once('exit', ok)); let pagina;
+  for (let i = 0; i < 150 && !pagina; i++) { if (p.exitCode !== null) throw new Error('L’app è uscita con codice ' + p.exitCode); pagina = await fetch(`http://127.0.0.1:${porta}/json`).then((r) => r.json()).then((l) => l.find((x) => x.type === 'page' && x.url.includes('merenvale'))).catch(() => null); if (!pagina) await pausa(100); }
+  if (!pagina) { p.kill(); throw new Error('La finestra non si apre.'); }
+  const c = await comanda(pagina.webSocketDebuggerUrl, muta);
   /** Il pulsante che chiude la finestra, senza aspettare che si chiuda davvero. */
   const croce = () => new Promise((ok) => spawn('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${p.pid}).CloseMainWindow()`], { stdio: 'ignore' }).once('exit', ok));
   /** Chiude la finestra come farebbe chi gioca; `uccidi` ferma il programma di colpo. */
   const chiudi = async () => { await croce(); await Promise.race([uscita, pausa(15000).then(() => { throw new Error('La finestra non si chiude.'); })]); };
-  return { p, pid: p.pid, errori, rete, js, attendi, quieta, tasto, premi, clicca, foto, motore, manda, croce, chiudi, uscita, uccidi: async () => { p.kill(); await uscita; } };
+  return { ...c, p, pid: p.pid, croce, chiudi, uscita, uccidi: async () => { p.kill(); await uscita; } };
 }

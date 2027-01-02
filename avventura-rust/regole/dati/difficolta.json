@@ -41,32 +41,5 @@
       "cerca": { "pianura": 12, "costa": 12, "bosco": 10, "collina": 13, "sentiero": 13, "palude": 14, "fango": 15, "montagna": 16 }
     },
     "riposano_senza_dormire": ["elfo"]
-  },
-  "scontri": {
-    "fontana": {
-      "equilibrata": { "vita": 1, "colpire": 0 },
-      "tattica": { "vita": 1.1, "colpire": 1, "danni": -1, "attacchi": 2, "iniziativa": 3, "civili": 0 },
-      "implacabile": { "vita": 1.1, "colpire": 6, "danni": -1, "attacchi": 3, "iniziativa": 15, "civili": -6 }
-    },
-    "cisterna": {
-      "equilibrata": { "vita": 1 },
-      "tattica": { "in_piu": [{ "tipo": "ratto", "x": 13, "y": 5, "gruppo": "topi", "sveglio": false }, { "tipo": "ratto", "x": 11, "y": 1, "gruppo": "topi", "sveglio": false }, { "tipo": "ratto", "x": 14, "y": 3, "gruppo": "topi", "sveglio": false, "fino": 4 }] },
-      "implacabile": { "in_piu": [{ "tipo": "ratto", "x": 13, "y": 5, "gruppo": "topi", "sveglio": false }, { "tipo": "ratto", "x": 11, "y": 1, "gruppo": "topi", "sveglio": false }, { "tipo": "annegato", "x": 20, "y": 5, "gruppo": "annegato", "sveglio": false }] }
-    },
-    "vicolo": {
-      "implacabile": { "rinforzi": [{ "tipo": "bandito", "x": 21, "y": 7, "gruppo": "rinforzi", "round": 3, "testo": "Un altro bandito arriva di corsa dal fondo del vicolo." }] }
-    },
-    "grata": {
-      "equilibrata": { "in_piu": [{ "tipo": "ratto", "x": 9, "y": 5, "n": 2, "gruppo": "topi" }, { "tipo": "ratto", "x": 11, "y": 6, "gruppo": "topi", "fino": 4 }] },
-      "tattica": { "in_piu": [{ "tipo": "ratto", "x": 9, "y": 5, "n": 2, "gruppo": "topi" }, { "tipo": "ratto", "x": 11, "y": 6, "gruppo": "topi", "fino": 4 }] },
-      "implacabile": { "colpire": 1, "danni": 0, "in_piu": [{ "tipo": "ratto", "x": 9, "y": 5, "n": 2, "gruppo": "topi" }, { "tipo": "melma", "x": 5, "y": 5, "gruppo": "melma", "fino": 4 }] }
-    },
-    "binari": {
-      "equilibrata": { "colpire": 2, "danni": 1 },
-      "implacabile": { "rinforzi": [{ "tipo": "minatore", "x": 19, "y": 5, "gruppo": "rinforzi", "round": 2, "testo": "Un altro minatore esce dal buio della galleria." }] }
-    },
-    "pozzo": {
-      "implacabile": { "colpire": 2, "rinforzi": [{ "tipo": "scheletro", "x": 19, "y": 2, "gruppo": "rinforzi", "fino": 4, "round": 3, "testo": "Un altro scheletro si rialza accanto alla ruota." }] }
-    }
   }
 }

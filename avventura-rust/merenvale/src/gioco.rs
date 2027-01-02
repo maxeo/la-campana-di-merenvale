@@ -6,9 +6,10 @@
 use crate::archivio::{id_partita, posto, suo, Archivio, Dove, Errore};
 use crate::differenze::Istantanea;
 use regole::anteprima::{Bersaglio, Mezzo};
+use regole::catalogo::mappe;
 use regole::schede::{Chi, Genere};
 use regole::difficolta;
-use regole::schede::{livello5, personaggio, MAPPE};
+use regole::schede::{livello5, personaggio};
 use regole::{Definizione, Fase, Opzioni};
 use serde_json::{json, Map, Value};
 use std::collections::HashMap;
@@ -99,6 +100,8 @@ pub struct Gioco {
     caselle: Mutex<HashMap<String, Casella>>,
     occupati: Arc<AtomicUsize>,
     storie: Mutex<HashMap<String, StoriaLetta>>,
+    /// La storia scelta all'apertura del programma: se c'è, quella vera non si rilegge.
+    fissa: Option<Arc<Storia>>,
     /// Riparte dall'ora: dopo un riavvio una versione vecchia non può tornare buona.
     conta: AtomicU64,
 }
@@ -174,7 +177,7 @@ impl Aperta {
     fn mappa(&self) -> Value {
         let Some(b) = &self.partita.battaglia else { return Value::Null };
         let id = b.id.as_deref().unwrap_or("");
-        let m = MAPPE.get(id).unwrap_or(&Value::Null);
+        let m = mappe().get(id).unwrap_or(&Value::Null);
         json!({"id": id, "titolo": m["titolo"].as_str().unwrap_or(""), "stile": m["stile"].as_str().unwrap_or("piazza")})
     }
     fn salva(&mut self, archivio: &Archivio, posto: &str) -> Result<(), Errore> {
@@ -183,7 +186,11 @@ impl Aperta {
         }
         let v = self.vista()?;
         let luogo = v["luogo"].as_str().and_then(|l| self.storia.luoghi.get(l)).map_or("", String::as_str);
-        archivio.salva(self.dove(), posto, &self.partita, testo(&v, "titolo"), luogo, &self.dispositivo)?;
+        let mut stato = serde_json::to_value(&self.partita).map_err(|e| e.to_string())?;
+        if let Some(n) = self.partita.nomi_scelte(&self.storia) {
+            stato[storia::NOMI_SCELTE] = n;
+        }
+        archivio.salva(self.dove(), posto, &stato, testo(&v, "titolo"), luogo, &self.dispositivo)?;
         self.salvata = Some(self.versione);
         Ok(())
     }
@@ -203,19 +210,31 @@ impl Aperta {
 impl Gioco {
     pub fn nuovo(cartella: PathBuf, archivio: Archivio) -> Gioco {
         let ora = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
-        Gioco { cartella, archivio, caselle: Mutex::default(), occupati: Arc::default(), storie: Mutex::default(), conta: AtomicU64::new(ora) }
+        Gioco { cartella, archivio, caselle: Mutex::default(), occupati: Arc::default(), storie: Mutex::default(), fissa: None, conta: AtomicU64::new(ora) }
+    }
+    /// Usa questa storia al posto di capitolo1.json, per tutto il tempo che il programma è aperto.
+    pub fn con_storia(mut self, s: Arc<Storia>) -> Gioco {
+        regole::catalogo::usa(Some(&s.mappe), Some(&s.creature));
+        self.fissa = Some(s);
+        self
     }
     fn versione(&self) -> u64 {
         self.conta.fetch_add(1, Ordering::Relaxed) + 1
     }
     /// La storia vera, o una di prova in prove/. Si rilegge quando il file cambia.
     fn storia(&self, nome: &str) -> Result<Arc<Storia>, Errore> {
+        if let Some(s) = self.fissa.as_ref().filter(|_| nome.is_empty()) {
+            return Ok(s.clone());
+        }
         let f = if nome.is_empty() { self.cartella.join("capitolo1.json") } else { self.cartella.join("prove").join(format!("{nome}.json")) };
         let quando = f.metadata().and_then(|m| m.modified()).map_err(|_| Errore::from("Storia non trovata."))?;
         if let Some((_, s)) = chiudi(&self.storie).get(nome).filter(|(q, _)| *q == quando) {
             return Ok(s.clone());
         }
         let s = Arc::new(Storia::leggi(&std::fs::read_to_string(&f).map_err(|e| format!("Storia non trovata: {e}"))?)?);
+        if nome.is_empty() {
+            regole::catalogo::usa(Some(&s.mappe), Some(&s.creature));
+        }
         chiudi(&self.storie).insert(nome.into(), (quando, s.clone()));
         Ok(s)
     }
@@ -294,7 +313,7 @@ impl Gioco {
                 let s = self.storia(campagna(d)?)?;
                 // di un oggetto riservato la pagina sa qualcosa solo quando lo si trova
                 let oggetti: Map<String, Value> = s.oggetti.iter().filter(|(_, o)| o.get("riservato").is_none()).map(|(k, o)| (k.clone(), o.clone().into())).collect();
-                Ok(json!({"versione_storia": s.versione, "luoghi": s.luoghi, "oggetti": oggetti, "difficolta": difficolta::livelli().map(|l| json!({"id": l["id"], "nome": l["nome"], "testo": l["testo"]})).collect::<Vec<_>>(), "difficolta_predefinita": difficolta::predefinita()}))
+                Ok(json!({"versione_storia": s.versione, "scene": s.scene, "regia": s.regia, "luoghi": s.luoghi, "oggetti": oggetti, "difficolta": difficolta::livelli().map(|l| json!({"id": l["id"], "nome": l["nome"], "testo": l["testo"]})).collect::<Vec<_>>(), "difficolta_predefinita": difficolta::predefinita()}))
             }
             "elenco" => {
                 let nome = campagna(d)?;
@@ -419,7 +438,7 @@ impl Gioco {
     /// Uno scontro senza storia, per la Palestra e le prove.
     fn palestra(&self, d: &Value) -> Esito {
         let m = match &d["mappa"] {
-            Value::String(m) => MAPPE.get(m.as_str()).ok_or("Mappa sconosciuta.")?,
+            Value::String(m) => mappe().get(m.as_str()).ok_or("Mappa sconosciuta.")?,
             m => m,
         };
         let def = Definizione::leggi(m)?.con_difficolta(livello(d)?)?;
@@ -478,13 +497,18 @@ impl Gioco {
             let apri = |v: Value| {
                 let mut p = Partita::leggi(v)?;
                 p.st.id = id.into();
+                let prima = p.st.storia.clone();
                 let avviso = p.allinea(&storia)?;
-                Ok((p, avviso))
+                Ok((p, avviso, prima))
             };
-            let (partita, avviso) = match memoria {
+            let (partita, avviso, prima) = match memoria {
                 Some(v) => apri(v)?,
                 None => self.archivio.carica(Dove { campagna, partita: id }, &dove, apri)?,
             };
+            // il salvataggio com'era resta da parte prima che qualunque cosa ci scriva sopra
+            if avviso.is_some() {
+                self.archivio.conserva(Dove { campagna, partita: id }, &dove, &prima)?;
+            }
             let _posto = match c.take() {
                 Some(a) => a._posto,
                 None => self.prenota()?,

@@ -474,7 +474,7 @@ fn nessuno_muore_senza_un_avviso() {
 #[test]
 fn lo_sfinimento_pesa_davvero() {
     use regole::{Battaglia, Definizione, Opzioni, Rng};
-    let def = Definizione::leggi(&regole::schede::MAPPE["fontana"]).unwrap();
+    let def = Definizione::leggi(&regole::catalogo::mappe()["fontana"]).unwrap();
     let base = regole::schede::personaggio("sera").unwrap();
     let max = base["pfMax"].as_i64().unwrap() as i32;
     let vel = base["vel"].as_i64().unwrap() as i32;

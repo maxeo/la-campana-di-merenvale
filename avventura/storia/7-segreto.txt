@@ -16,7 +16,7 @@ Sotto due conti del vino e un debito del cordaio c’è scritto col gesso: «{no
   Bastiano: «Gli scherzi li lascio ai marinai. Io ho la cantina da scaricare e un letto già pagato.»
 ? [eco] «E io cosa le avrei pagato, esattamente?» -> segreto_banco
 
-== segreto_banco | luogo: banco_oste | titolo: Due soldi di resto
+== segreto_banco | luogo: banco_oste | titolo: Una moneta di resto
 ! +cucchiaino_sale
 Bastiano posa il bicchiere sul banco e si china a frugare nello scaffale di sotto. Accanto alla scodella dove tiene gli spiccioli trova una chiave di ferro con una targhetta di legno e un involto di tela legato con lo spago.
 Bastiano: «Tre monete per la stanza, due per il pane e la zuppa. Me ne ha date sei. Prima di salire mi ha lasciato qui il resto e questo pacchetto.»
@@ -24,13 +24,13 @@ Scioglie lo spago della tela. Dentro c’è un cucchiaino da sale, in osso, con 
 Bastiano: «Mi ha detto: “Lo tenga finché ripasso. Se mi perdo tra i banchi, lo lasci pure alla bottonaia, che sa cosa farsene.”»
 Io (tra sé): «È la prima volta che vedo questo cucchiaino. Eppure il pollice mi è andato dritto sulle tacche, prima ancora che lo girassi.»
 
-Bastiano: «Se fossi in lei andrei subito dalla bottonaia. Dovevate finire quel discorso prima che alzasse il telone.»
+Bastiano: «Al posto suo andrei subito dalla bottonaia. Dovevate finire quel discorso prima che alzasse il telone.»
 Io: «Quale discorso?»
 Bastiano: «E come faccio a saperlo? Io intanto ero qui a lavare i piatti.»
 ? [bivio] [prova indagare 12] Controllo la lavagnetta, la polvere sulla cornice e la riga del mio conto. -> segreto_indagine_si / segreto_indagine_no
 ? [bivio] Prendo la chiave e il cucchiaino e vado al banco della bottonaia. -> segreto_bottonaia
-? [colore] «Com’era il brodo che avrei preso?» -> resta
-  Bastiano: «Quello di pesce. Ha detto che sapeva di cenere e ne ha chiesto un mestolo di più.»
+? [colore] «Si ricorda qualcosa della conversazione di ieri sera?» -> resta
+  Bastiano: «Abbiamo parlato del brodo di pesce. Ha detto che sapeva di cenere, ma ne ha chiesto comunque un altro mestolo.»
 ? [colore] «Se rifiuto il cucchiaino, lei che fa?» -> resta
   Bastiano: «Lo metto nella cassetta delle posate spaiate. Non ci dormo male.»
 

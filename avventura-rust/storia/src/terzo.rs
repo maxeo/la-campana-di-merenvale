@@ -3,7 +3,8 @@ use crate::partita::{mappa, Fatto, Stato};
 use crate::schede::{self as sk, n, t};
 use crate::testi::{falso, Storia};
 use regole::crescita;
-use regole::schede::{arma, vero, Oggetto, MAPPE};
+use regole::catalogo::mappe;
+use regole::schede::{arma, vero, Oggetto};
 use regole::Definizione;
 use serde_json::{json, Value};
 
@@ -111,7 +112,7 @@ impl Stato {
     /// La mappa con ciò che c'è adesso, e come ci si è avvicinati: `avvicinamento` dice da quali variabili si capisce.
     pub(crate) fn mappa_di_adesso(&self, storia: &Storia, id: &str) -> Result<Definizione, String> {
         let mut def = self.mappa_con_le_sue_cose(storia, id)?;
-        let a = MAPPE.get(id).map_or(&Value::Null, |v| &v["avvicinamento"]);
+        let a = mappe().get(id).map_or(&Value::Null, |v| &v["avvicinamento"]);
         let leggi = |n: &Value| n.as_str().map(|n| self.leggi(storia, n));
         def.primo = leggi(&a["primo"]).and_then(|v| v.as_str().map(Into::into));
         def.rete_subito = leggi(&a["rete"][0]).is_some_and(|v| v == a["rete"][1]);
@@ -119,7 +120,7 @@ impl Stato {
     }
     /// Le cose con `quando` e la rete dipendono da come è andata la storia.
     fn mappa_con_le_sue_cose(&self, storia: &Storia, id: &str) -> Result<Definizione, String> {
-        let Some(v) = MAPPE.get(id).filter(|v| v["campo"].is_object()) else { return mappa(id) };
+        let Some(v) = mappe().get(id).filter(|v| v["campo"].is_object()) else { return mappa(id) };
         let mut v = v.clone();
         let vale = |n: &Value| n.as_str().is_none_or(|n| !falso(&self.leggi(storia, n)));
         if let Some(l) = v["cose"].as_array_mut() {

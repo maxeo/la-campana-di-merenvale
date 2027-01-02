@@ -1,6 +1,6 @@
 //! «La campana di Merenvale» come programma a sé: una finestra con la pagina di avventura/ e, dietro, il motore.
 //! Variabili di prova: MERENVALE_APP_DATI sposta salvataggi, contenuti e dati della finestra, MERENVALE_APP_CONTENUTI è un altro elenco dei contenuti,
-//! MERENVALE_APP_GITHUB un GitHub finto su questo computer (solo http://127.0.0.1:…).
+//! MERENVALE_APP_GITHUB un GitHub finto su questo computer (solo http://127.0.0.1:…), e con quello MERENVALE_APP_CHIAVE_STORIA un'altra chiave per la storia.
 mod attivita;
 #[cfg(desktop)]
 mod chiusura;
@@ -9,12 +9,16 @@ mod computer;
 mod contenuti;
 mod motore;
 mod novita;
+mod pacchetto;
 mod pagina;
+#[cfg(target_os = "android")]
+mod telefono;
 
 use attivita::{Attivita, Esito};
 use contenuti::Contenuti;
 use motore::Motore;
 use novita::{Installatore, Novita};
+use pacchetto::Pacchetto;
 use pagina::Pagina;
 use serde_json::{json, Value};
 use std::path::PathBuf;
@@ -62,7 +66,10 @@ async fn launcher(app: AppHandle, azione: String, quale: Option<String>) -> Resu
             "scarica" => contenuti.scarica(),
             "annulla" => contenuti.annulla(),
             "verifica" => contenuti.verifica(),
-            "controlla" => novita.controlla(),
+            "controlla" => {
+                app.state::<Arc<Pacchetto>>().controlla();
+                novita.controlla();
+            }
             "aggiorna_scarica" => novita.scarica(),
             "aggiorna_annulla" => novita.annulla(),
             "aggiorna_installa" => novita.installa(),
@@ -75,7 +82,7 @@ async fn launcher(app: AppHandle, azione: String, quale: Option<String>) -> Resu
             }
             _ => {}
         }
-        json!({"contenuti": contenuti.stato(), "gioco": novita.stato(), "attivita": attivita.righe()})
+        json!({"contenuti": contenuti.stato(), "gioco": novita.stato(), "storia": app.state::<Arc<Pacchetto>>().stato(), "attivita": attivita.righe()})
     };
     tauri::async_runtime::spawn_blocking(fai).await.map_err(|e| e.to_string())
 }
@@ -85,6 +92,8 @@ pub fn avvia() {
     let b = tauri::Builder::default();
     #[cfg(desktop)]
     let b = computer(b);
+    #[cfg(target_os = "android")]
+    let b = b.plugin(telefono::aggancio());
     let mut contesto = tauri::generate_context!();
     if finto().is_some() {
         contesto.config_mut().plugins.0.get_mut("updater").expect("c'è")["dangerousInsecureTransportProtocol"] = true.into();
@@ -131,8 +140,9 @@ fn del_gioco(u: &Url) -> bool {
 }
 
 fn prepara(app: &mut App) -> tauri::Result<()> {
-    // su Android le risorse non sono file veri: lì andranno copiate prima in una cartella
-    let radice = app.path().resource_dir()?.join("avventura").canonicalize()?;
+    // su Android le risorse non sono file veri: prima di arrivare qui le ha copiate in una cartella Risorse.kt
+    let risorse = if cfg!(target_os = "android") { app.path().app_data_dir()?.join("programma") } else { app.path().resource_dir()? };
+    let radice = risorse.join("avventura").canonicalize()?;
     let prova = dati_di_prova();
     // i contenuti pesano: nella cartella che Windows non porta da un computer all'altro
     let (dati, pesanti) = match &prova {
@@ -146,16 +156,27 @@ fn prepara(app: &mut App) -> tauri::Result<()> {
     let elenco = std::env::var_os("MERENVALE_APP_CONTENUTI").map_or_else(|| radice.join("contenuti.json"), PathBuf::from);
     let elenco = archivi::Elenco::leggi(&std::fs::read(elenco)?).map_err(std::io::Error::other)?;
     let base = format!("{}/{deposito}/releases/download/", finto().as_deref().unwrap_or("https://github.com"));
-    let contenuti = Arc::new(Contenuti::nuovi(&pesanti.join("contenuti"), elenco, base, attivita.clone()));
+    // la storia si sceglie qui, una volta: ciò che si scarica dopo entra alla prossima apertura
+    let mia = app.package_info().version.clone();
+    let di_base = pacchetto::di_base(&radice);
+    let scaricata = pacchetto::scegli(&pesanti.join("storia"), di_base, &mia, &attivita);
+    let chiave_storia = finto().and_then(|_| std::env::var("MERENVALE_APP_CHIAVE_STORIA").ok()).unwrap_or_else(|| testo(&config["updater"]["pubkey"]));
+    let numero = scaricata.as_ref().map_or(di_base, |s| s.numero);
+    app.manage(Arc::new(Pacchetto::nuovo(pesanti.join("storia"), base.clone(), chiave_storia, mia, numero, attivita.clone())));
+    let contenuti = Arc::new(Contenuti::nuovi(&pesanti.join("contenuti"), elenco, base, attivita.clone()).con_carta(scaricata.as_ref().and_then(|s| s.carta.clone())));
     #[cfg(desktop)]
     let installatore: Option<Box<dyn Installatore>> = Some(Box::new(computer::Computer(app.handle().clone())));
-    // Android: qui andrà chi consegna l'APK al sistema. iPhone: nessuno, le versioni le dà Apple
-    #[cfg(mobile)]
+    #[cfg(target_os = "android")]
+    let installatore: Option<Box<dyn Installatore>> = Some(Box::new(app.state::<telefono::Telefono>().inner().clone()));
+    // iPhone: nessuno, le versioni le dà Apple
+    #[cfg(target_os = "ios")]
     let installatore: Option<Box<dyn Installatore>> = None;
-    app.manage(Arc::new(Novita::nuove(deposito, testo(&config["updater"]["pubkey"]), app.package_info().version.clone(), pesanti.join("aggiornamento"), finto(), installatore, attivita.clone())));
+    // su Android l'installatore può leggere solo questa cartella (res/xml/file_paths.xml)
+    let aggiornamento = pesanti.join(if cfg!(target_os = "android") { "files/aggiornamento" } else { "aggiornamento" });
+    app.manage(Arc::new(Novita::nuove(deposito, testo(&config["updater"]["pubkey"]), app.package_info().version.clone(), aggiornamento, finto(), installatore, attivita.clone())));
     app.manage(attivita);
     app.manage(contenuti.clone());
-    app.manage(Arc::new(Motore::nuovo(radice.clone(), dati.join("salvataggi"))));
+    app.manage(Arc::new(Motore::nuovo(radice.clone(), dati.join("salvataggi")).con_storia(scaricata.map(|s| s.storia))));
     app.manage(Arc::new(Pagina::nuova(radice, contenuti)));
 
     let indirizzo = format!("{PROTOCOLLO}://localhost/avventura/").parse().expect("indirizzo valido");

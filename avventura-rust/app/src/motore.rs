@@ -4,23 +4,34 @@ use merenvale::gioco::{richiesta, servi, Gioco};
 use serde_json::{json, Map, Value};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
+use storia::Storia;
 
 pub struct Motore {
     radice: PathBuf,
     salvataggi: PathBuf,
+    /// Quella scaricata, se si gioca quella; altrimenti il motore legge capitolo1.json dal programma.
+    storia: Option<Arc<Storia>>,
     /// Si apre alla prima richiesta: se i salvataggi non si possono usare lo dice la pagina, e «Riprova» riprova.
     gioco: Mutex<Option<Arc<Gioco>>>,
 }
 impl Motore {
     pub fn nuovo(radice: PathBuf, salvataggi: PathBuf) -> Motore {
-        Motore { radice, salvataggi, gioco: Mutex::default() }
+        Motore { radice, salvataggi, storia: None, gioco: Mutex::default() }
+    }
+    pub fn con_storia(mut self, storia: Option<Arc<Storia>>) -> Motore {
+        self.storia = storia;
+        self
     }
     fn gioco(&self) -> Result<Arc<Gioco>, String> {
         let mut g = self.gioco.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(g) = g.as_ref() {
             return Ok(g.clone());
         }
-        Ok(g.insert(Arc::new(Gioco::nuovo(self.radice.clone(), Archivio::apri(self.salvataggi.clone())?))).clone())
+        let mut nuovo = Gioco::nuovo(self.radice.clone(), Archivio::apri(self.salvataggi.clone())?);
+        if let Some(s) = &self.storia {
+            nuovo = nuovo.con_storia(s.clone());
+        }
+        Ok(g.insert(Arc::new(nuovo)).clone())
     }
     /// La risposta a un messaggio della pagina.
     pub fn rispondi(&self, testo: &str) -> String {

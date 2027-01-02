@@ -7,7 +7,7 @@ Io: «Allora che campana ho sentito?»
 Bastiano posa la panca. Per un po’ si sente solo il crepitio della legna in cucina. Poi la campana piccola batte le cinque e quella grande ripete i colpi un momento dopo, più piano.
 
 Io: «Ce n’è un’altra, più bassa di queste due. Dove la tenete?»
-Bastiano: «A Brel ne abbiamo due. Se ce ne fosse un’altra pagherei anche per quella, può starne certissimo.»
+Bastiano: «A Brel ne abbiamo due. E ci fanno già pagare abbastanza per quelle.»
 [adatta] Io (tra sé): «Mi succede ancora di svegliarmi con la paura di aver fatto tardi al lavoro.»
 Io: «Mi fa uscire? Vorrei sentirla da fuori.»
 Bastiano: «Aspetti, {nome}, mi regga la porta che passo anch’io.»
@@ -21,10 +21,10 @@ Bastiano: «Che c’è? Le ho pestato un piede?»
 Io: «L’ha sentita adesso?»
 Bastiano: «Ho sentito battere la panca. Provi a tenerla ferma.»
 ? [bivio] [prova percezione 11] Appoggio l’orecchio al legno e sollevo una gamba alla volta. -> campana_pietra / campana_oste
-? [bivio] [prova indagare 12] Controllo in quale giuntura si muove la polvere fra le pietre. -> campana_pietra / campana_oste
+? [bivio] [prova indagare 12] Guardo se la polvere fra le pietre si muove quando risuona la nota. -> campana_pietra / campana_oste
 
 == campana_pietra | luogo: piazza_alba | titolo: La lastra
-Io: «Bastiano, guardi. Se sollevo la gamba dalla parte della fontana il suono smette. Appena la rimetto giù lo sento fin dentro la mandibola.»
+Io: «Bastiano, guardi. Alzo la panca da questa parte e il rumore sparisce. La rimetto giù… eccolo di nuovo. Mi vibrano perfino i denti.»
 Io: «Si sieda qui. Tenga i piedi su questa lastra.»
 Bastiano si siede. Dopo un poco solleva tutti e due i piedi insieme.
 Bastiano: «Oh. E io che volevo farci mettere un tavolo.»
@@ -37,9 +37,9 @@ Appena {nome} accosta l’orecchio al legno, Bastiano dà un colpo di martello s
 Io: «Aspetti un momento prima di dare l’altro.»
 Bastiano: «Ho finito. Guardi che se ha bisogno di dormire il tavolo è ancora libero.»
 Bastiano torna dalla cucina con un panno bagnato nell’acqua fresca. Quando finalmente il fischio all’orecchio si attenua, in piazza stanno già aprendo i banchi.
-Io: «Grazie, le rendo il panno.»
+Io: «Grazie, va già meglio.»
 Io: «Mi crede almeno un po’?»
-Bastiano: «Abbastanza da aver lasciato il tavolo dentro.»
+Bastiano: «Non dico che abbia ragione, ma nemmeno che se lo sia immaginato.»
 -> campana_ore
 
 == campana_ore | luogo: banco_oste | titolo: Il cambio

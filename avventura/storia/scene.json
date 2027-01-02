@@ -1,0 +1,41 @@
+{
+  "mercato": {
+    "da": [3.6,4.2],
+    "celle": [
+      "######..########..######",
+      "#......................#",
+      "#..BBB..........BBB....#",
+      "#......................#",
+      ".......%...............#",
+      "..........FFF.....B.....",
+      "#.........FFF.....B.....",
+      "#.........FFF..........#",
+      "#....................%.#",
+      "#..BB..............BB..#",
+      "#......................#",
+      "#......%........%......#",
+      "#......................#",
+      "#######..######..#######"
+    ],
+    "pedine": [
+      {"a":"tessa","img":"tessa","nome":"Tessa","chi":"Donna con la rete","x":9,"y":8.6},
+      {"a":"bastiano","img":"bastiano","nome":"Bastiano","chi":"L’oste e i suoi bicchieri","x":16.6,"y":3.4},
+      {"a":"pere","img":"bambina","nome":"I bambini","chi":"Bambini sporchi di calce","x":4,"y":11,"salta":true},
+      {"a":"tea_piazza","img":"tea","nome":"Tea","chi":"Donna con due brocche","x":14.6,"y":9,"giro":[[14.6,9],[18.4,7.8]]},
+      {"a":"incontro_fenwald","img":"fenwald","nome":"Fenwald","chi":"Vecchio gnomo alla porta","x":1.6,"y":7.2,"id":"fenwald"},
+      {"a":"incontro_sera","img":"sera","nome":"Sera","chi":"Donna col sole ricamato","x":8.6,"y":2.4,"giro":[[8.6,2.4],[11.6,2.4]],"id":"sera"},
+      {"a":"incontro_pizzik","img":"pizzik","nome":"Pizzik","chi":"Goblin coi bussolotti","x":20.4,"y":11.2,"salta":true,"id":"pizzik"},
+      {"a":"incontro_hilde","img":"hilde","nome":"Hilde","chi":"Nana e mulattiere","x":21,"y":3.6,"id":"hilde"},
+      {"a":"incontro_renzo","img":"renzo","nome":"Renzo","chi":"Uomo con lo stufato","x":21,"y":3.6,"id":"renzo"},
+      {"a":"incontro_kaelos","img":"kaelos","nome":"Kaelos","chi":"Dragonide col contratto","x":11,"y":11.4,"id":"kaelos"},
+      {"a":"rintocco","nome":"La fontana","chi":"Mi siedo alla fontana","x":11,"y":6,"luogo":true},
+      {"a":"fe_stoppini","img":"contadina","nome":"La pescivendola","chi":"Donna con la lampada","x":6.4,"y":5.6}
+    ],
+    "folla": [
+      {"img":"gatto","x":16.9,"y":11,"largo":1.3,"via":"gomena","finche":{"giri":3}},
+      {"img":"fornaia","x":3.9,"y":1},
+      {"img":"pellegrino","giro":[[1,4.4],[14,4],[22,5]],"tempo":46},
+      {"img":"facchino","giro":[[16,12],[14.4,11],[8,9.9],[1,4.6]],"tempo":38}
+    ]
+  }
+}

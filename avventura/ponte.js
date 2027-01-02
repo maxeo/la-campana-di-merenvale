@@ -106,7 +106,7 @@ function prendi(r, eventi = r.eventi || []) {
 async function recupera() { try { return await insisti('stato', { partita: io.id }); } catch (e) { if (e.codice !== 404) throw e; return insisti('carica', { partita: io.id, storia: campagna }); } }
 
 /** Apre una storia. @param {string|null} nome  null per il capitolo vero, altrimenti prove/nome.json @returns {Promise<{versione:string, luoghi:Object, oggetti:Object, difficolta:{id:string, nome:string, testo:string}[], predefinita:string}>} */
-export async function apri(nome) { campagna = nome || undefined; const r = await insisti('storia', { storia: campagna }, 3); await creazione(); return { versione: r.versione_storia, luoghi: r.luoghi, oggetti: r.oggetti, difficolta: r.difficolta, predefinita: r.difficolta_predefinita }; }
+export async function apri(nome) { campagna = nome || undefined; const r = await insisti('storia', { storia: campagna }, 3); await creazione(); return { versione: r.versione_storia, luoghi: r.luoghi, oggetti: r.oggetti, scene: r.scene, regia: r.regia, difficolta: r.difficolta, predefinita: r.difficolta_predefinita }; }
 /** @param {{protagonista:string, modo:'normale'|'senza_ritorno', difficolta:string, seme:number, id:string, proprio?:Scelte|null}} o @returns {Promise<Quadro>} */
 export async function nuova({ id, ...o }) { const r = await chiedi('nuova', { ...o, partita: id, storia: campagna }); io = { id }; return prendi(r, r.stato.eventi); }
 /** Riprende un salvataggio. Se la partita è ancora aperta nel server e ha passi non salvati, dal posto automatico si riparte da quelli. @returns {Promise<Quadro>} */

@@ -63,7 +63,7 @@ Ogni richiesta porta `dispositivo`: da 8 a 64 lettere e cifre che la pagina sceg
 
 | op | Campi | Risposta |
 |---|---|---|
-| `storia` | `storia?` | `versione_storia`, `luoghi`, `oggetti`, `difficolta` (i livelli, dal più facile: `{id, nome, testo}`), `difficolta_predefinita` |
+| `storia` | `storia?` | `versione_storia`, `scene` (i luoghi esplorabili), `regia` (i ritocchi ai disegni), `luoghi`, `oggetti`, `difficolta` (i livelli, dal più facile: `{id, nome, testo}`), `difficolta_predefinita` |
 | `elenco` | `storia?` | `partite`, la più recente per prima |
 | `leggi` | `partita`, `posto?` (`auto`), `storia?` | per la guida, solo dal disco: `protagonista`, `nome`, `classe`, `variabili`, `percorso` (le scene viste, in ordine; l’ultima è quella di adesso), `scelte` (per scena, gli indici delle opzioni già usate). Non apre la partita, non cambia versione e non scrive; se è aperta, i passi non salvati restano dove sono e non si vedono |
 | `nuova` | `partita`, `protagonista`, `modo`, `difficolta?`, `seme`, `proprio?`, `storia?` | partita intera |

@@ -369,6 +369,9 @@ export const audioAcceso = () => pref.attiva;
 /** Le voci partono da sole appena compare una pagina di storia. */
 export const leggeDaSola = () => pref.attiva && pref.quando === 'automatica' && (pref.leggi.dialoghi || pref.leggi.narrazione);
 export const inPausa = () => !!lettore?.inPausa;
+/** Il gioco sul telefono va dietro alle altre app, o torna: le voci si fermano e riprendono, se non le aveva già fermate chi gioca. */
+let messaDaParte = false;
+export function daParte(si) { const ferma = inPausa() || !!seguito?.ferma; if (si) { messaDaParte = !ferma && !!(lettore?.parla || seguito); if (messaDaParte) pausa(); } else if (messaDaParte) { messaDaParte = false; if (ferma) pausa(); } }
 /** Un’altra parte dell’audio (effetti, ambiente, musica): sezione() dà il pezzo di pannello, cambia(acceso) segue l’interruttore generale, parla(si) dice quando c’è una voce, azzera() rimette i valori di partenza. */
 export function aggiungiAudio(x) { altri.add(x); x.cambia?.(pref.attiva); x.parla?.(!!lettore?.ora); }
 function osserva() { osservatore?.disconnect(); if (pref.attiva) osservatore?.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['open', 'hidden'] }); }

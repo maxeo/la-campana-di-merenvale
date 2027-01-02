@@ -1,11 +1,10 @@
 // Ricava da riferimento/ i dati in JSON che la libreria `regole` include nel programma: node prove/dati.mjs
 import { writeFileSync } from 'node:fs';
-import { ARMI, MAGIE, CREATURE, PERSONAGGI, ABILITA, livello5 } from '../riferimento/schede.js';
+import { ARMI, MAGIE, PERSONAGGI, ABILITA, livello5 } from '../riferimento/schede.js';
 import { RAZZE, CLASSI } from '../riferimento/creazione.js';
 import '../riferimento/motore.js'; // aggiunge ad ARMI la spada dello stile Duello
-import { MAPPE } from '../riferimento/mappe.js';
 const scrivi = (nome, v, dove = 'regole') => writeFileSync(new URL(`../${dove}/dati/${nome}.json`, import.meta.url), JSON.stringify(v, null, 1) + '\n');
-scrivi('armi', ARMI); scrivi('magie', MAGIE); scrivi('creature', CREATURE); scrivi('mappe', MAPPE); scrivi('abilita', ABILITA);
+scrivi('armi', ARMI); scrivi('magie', MAGIE);  scrivi('abilita', ABILITA);
 scrivi('personaggi', Object.fromEntries(Object.entries(PERSONAGGI).map(([k, f]) => [k, f()])));
 scrivi('livello5', Object.fromEntries(Object.entries(PERSONAGGI).map(([k, f]) => [k, livello5(f())]))); // solo per la prova di schede::livello5
 scrivi('razze', RAZZE, 'storia'); scrivi('classi', CLASSI, 'storia');

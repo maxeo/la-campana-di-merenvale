@@ -5,6 +5,7 @@ pub mod arti;
 mod azioni;
 mod battaglia;
 mod campo;
+pub mod catalogo;
 mod civili;
 pub mod classi;
 mod colpi;

@@ -286,6 +286,23 @@ pub struct Storia {
     pub confronti: Tavola<Disputa>,
     pub viaggi: Option<crate::viaggio::Viaggi>,
     pub nodi: Tavola<Nodo>,
+    /// Le mappe e le creature di questa storia: sostituiscono quelle dentro il programma, o se ne aggiungono.
+    #[serde(default)]
+    pub mappe: serde_json::Map<String, Value>,
+    #[serde(default)]
+    pub creature: serde_json::Map<String, Value>,
+    /// Per la pagina: le scene da esplorare e ciò che si aggiunge alla regia.
+    #[serde(default)]
+    pub scene: Value,
+    #[serde(default)]
+    pub regia: Value,
+    /// Nodi che hanno cambiato nome (o tolti, con una stringa vuota): serve ai salvataggi.
+    #[serde(default)]
+    pub rinominati: Tavola<String>,
+    /// Il numero di questo pacchetto, e il programma più vecchio che lo sa giocare.
+    #[serde(default)]
+    pub pacchetto: u64,
+    pub motore: Option<String>,
 }
 impl Storia {
     /// Nel nodo finisce un capitolo ma non la storia.

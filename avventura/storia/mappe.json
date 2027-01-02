@@ -67,69 +67,69 @@
    }
   ],
   "civili": [
-    {
-      "id": "tessa",
-      "nome": "Tessa",
-      "x": 9,
-      "y": 9,
-      "img": "tessa",
-      "ferito": "Il colpo apre un braccio a Tessa. Lei stringe i denti e resta in piedi.",
-      "morto": "Tessa cade e non respira più. Il sangue scende fra le pietre fino alla vasca."
-    },
-    {
-      "id": "elio",
-      "nome": "Nico",
-      "x": 7,
-      "y": 10,
-      "figlio_di": "tessa",
-      "ferito": "Il colpo butta a terra Nico. Lui si aggrappa alla ruota di un carro.",
-      "morto": "Qualcuno chiama Nico. Nico non risponde."
-    },
-    {
-      "id": "cordaio",
-      "nome": "il cordaio",
-      "x": 15,
-      "y": 4,
-      "img": "cordaio",
-      "ferito": "Il colpo spezza un braccio al cordaio, che cade in ginocchio.",
-      "morto": "Il cordaio cade e non respira più. Ha la camicia piena di sangue."
-    },
-    {
-      "id": "lina",
-      "nome": "Lina",
-      "x": 8,
-      "y": 3,
-      "figlio_di": "cordaio",
-      "ferito": "Il colpo butta a terra Lina. Lei si copre la testa con le mani.",
-      "morto": "Qualcuno chiama Lina. Lina non risponde."
-    },
-    {
-      "id": "fornaia",
-      "nome": "la fornaia",
-      "x": 17,
-      "y": 8,
-      "img": "fornaia",
-      "ferito": "Il colpo spezza un braccio alla fornaia, che si aggrappa al banco.",
-      "morto": "La fornaia cade e non respira più. Il grembiule è rosso di sangue."
-    },
-    {
-      "id": "tito",
-      "nome": "Tito",
-      "x": 8,
-      "y": 12,
-      "figlio_di": "fornaia",
-      "ferito": "Il colpo butta a terra Tito. Lui striscia dietro una cesta.",
-      "morto": "Qualcuno chiama Tito. Tito non risponde."
-    },
-    {
-      "id": "pescatore",
-      "nome": "il vecchio pescatore",
-      "x": 12,
-      "y": 11,
-      "img": "pescatore",
-      "ferito": "Il vecchio pescatore cade contro lo sgabello. Ha un braccio rotto e non riesce ad alzarsi.",
-      "morto": "Il vecchio pescatore non respira più. Ha ancora la lenza stretta in mano."
-    }
+   {
+    "id": "tessa",
+    "nome": "Tessa",
+    "x": 9,
+    "y": 9,
+    "img": "tessa",
+    "ferito": "Il colpo apre un braccio a Tessa. Lei stringe i denti e resta in piedi.",
+    "morto": "Tessa cade e non respira più. Il sangue scende fra le pietre fino alla vasca."
+   },
+   {
+    "id": "elio",
+    "nome": "Nico",
+    "x": 7,
+    "y": 10,
+    "figlio_di": "tessa",
+    "ferito": "Il colpo butta a terra Nico. Lui si aggrappa alla ruota di un carro.",
+    "morto": "Qualcuno chiama Nico. Nico non risponde."
+   },
+   {
+    "id": "cordaio",
+    "nome": "il cordaio",
+    "x": 15,
+    "y": 4,
+    "img": "cordaio",
+    "ferito": "Il colpo spezza un braccio al cordaio, che cade in ginocchio.",
+    "morto": "Il cordaio cade e non respira più. Ha la camicia piena di sangue."
+   },
+   {
+    "id": "lina",
+    "nome": "Lina",
+    "x": 8,
+    "y": 3,
+    "figlio_di": "cordaio",
+    "ferito": "Il colpo butta a terra Lina. Lei si copre la testa con le mani.",
+    "morto": "Qualcuno chiama Lina. Lina non risponde."
+   },
+   {
+    "id": "fornaia",
+    "nome": "la fornaia",
+    "x": 17,
+    "y": 8,
+    "img": "fornaia",
+    "ferito": "Il colpo spezza un braccio alla fornaia, che si aggrappa al banco.",
+    "morto": "La fornaia cade e non respira più. Il grembiule è rosso di sangue."
+   },
+   {
+    "id": "tito",
+    "nome": "Tito",
+    "x": 8,
+    "y": 12,
+    "figlio_di": "fornaia",
+    "ferito": "Il colpo butta a terra Tito. Lui striscia dietro una cesta.",
+    "morto": "Qualcuno chiama Tito. Tito non risponde."
+   },
+   {
+    "id": "pescatore",
+    "nome": "il vecchio pescatore",
+    "x": 12,
+    "y": 11,
+    "img": "pescatore",
+    "ferito": "Il vecchio pescatore cade contro lo sgabello. Ha un braccio rotto e non riesce ad alzarsi.",
+    "morto": "Il vecchio pescatore non respira più. Ha ancora la lenza stretta in mano."
+   }
   ],
   "cose": [
    {
@@ -142,23 +142,48 @@
    }
   ],
   "rete": true,
-  "arrivi": [
-   {
-    "tipo": "annegato",
-    "x": 9,
-    "y": 5,
-    "round": 3,
-    "vuoto": true,
-    "testo": "Un terzo annegato esce dalla vasca."
-   }
-  ],
+  "arrivi": [],
   "avvicinamento": {
    "primo": "primo",
    "rete": [
     "rammendo",
     "aiuto"
    ]
-  }
+  },
+  "livelli": {
+   "equilibrata": {
+    "vita": 1,
+    "colpire": 0
+   },
+   "tattica": {
+    "vita": 1.1,
+    "colpire": 1,
+    "danni": -1,
+    "attacchi": 2,
+    "iniziativa": 3,
+    "civili": 0
+   },
+   "implacabile": {
+    "vita": 1.1,
+    "colpire": 6,
+    "danni": -1,
+    "attacchi": 3,
+    "iniziativa": 15,
+    "civili": -6
+   }
+  },
+  "testi": {
+   "voce": "La voce di {io} arriva in tempo: {nomi} sono già lontano dalla vasca. Gli annegati si voltano verso chi ha gridato.",
+   "conto": "{io} ha contato chi è rimasto indietro: ogni compagno corre da una persona diversa.",
+   "armi": "{io} ha già le armi in mano. Gli annegati esitano sul bordo della vasca.",
+   "rete_subito": "Tessa getta la rete rammendata su {}, che resta impigliato.",
+   "rete": "Quattro ragazzi grandi e grossi tirano una rete su {}. Per una volta prende qualcosa."
+  },
+  "rete_di": "tessa",
+  "rete_lutto": [
+   "tessa",
+   "elio"
+  ]
  },
  "cisterna": {
   "id": "cisterna",
@@ -357,7 +382,63 @@
     "finisce": "conca",
     "testo": "Un bacile di bronzo largo quanto un abbraccio. L’acqua dentro trema, ma nessuno l’ha toccata."
    }
-  ]
+  ],
+  "livelli": {
+   "equilibrata": {
+    "vita": 1
+   },
+   "tattica": {
+    "in_piu": [
+     {
+      "tipo": "ratto",
+      "x": 13,
+      "y": 5,
+      "gruppo": "topi",
+      "sveglio": false
+     },
+     {
+      "tipo": "ratto",
+      "x": 11,
+      "y": 1,
+      "gruppo": "topi",
+      "sveglio": false
+     },
+     {
+      "tipo": "ratto",
+      "x": 14,
+      "y": 3,
+      "gruppo": "topi",
+      "sveglio": false,
+      "fino": 4
+     }
+    ]
+   },
+   "implacabile": {
+    "in_piu": [
+     {
+      "tipo": "ratto",
+      "x": 13,
+      "y": 5,
+      "gruppo": "topi",
+      "sveglio": false
+     },
+     {
+      "tipo": "ratto",
+      "x": 11,
+      "y": 1,
+      "gruppo": "topi",
+      "sveglio": false
+     },
+     {
+      "tipo": "annegato",
+      "x": 20,
+      "y": 5,
+      "gruppo": "annegato",
+      "sveglio": false
+     }
+    ]
+   }
+  }
  },
  "vicolo": {
   "id": "vicolo",
@@ -502,7 +583,21 @@
     "testo": "La zeppa salta e le botti rotolano giù per il vicolo."
    }
   ],
-  "rete": true
+  "rete": true,
+  "livelli": {
+   "implacabile": {
+    "rinforzi": [
+     {
+      "tipo": "bandito",
+      "x": 21,
+      "y": 7,
+      "gruppo": "rinforzi",
+      "round": 3,
+      "testo": "Un altro bandito arriva di corsa dal fondo del vicolo."
+     }
+    ]
+   }
+  }
  },
  "grata": {
   "id": "grata",
@@ -611,7 +706,65 @@
     "effetto": "rumore",
     "testo": "I gusci si spargono sul pavimento. La melma volta la gobba da quella parte."
    }
-  ]
+  ],
+  "livelli": {
+   "equilibrata": {
+    "in_piu": [
+     {
+      "tipo": "ratto",
+      "x": 9,
+      "y": 5,
+      "n": 2,
+      "gruppo": "topi"
+     },
+     {
+      "tipo": "ratto",
+      "x": 11,
+      "y": 6,
+      "gruppo": "topi",
+      "fino": 4
+     }
+    ]
+   },
+   "tattica": {
+    "in_piu": [
+     {
+      "tipo": "ratto",
+      "x": 9,
+      "y": 5,
+      "n": 2,
+      "gruppo": "topi"
+     },
+     {
+      "tipo": "ratto",
+      "x": 11,
+      "y": 6,
+      "gruppo": "topi",
+      "fino": 4
+     }
+    ]
+   },
+   "implacabile": {
+    "colpire": 1,
+    "danni": 0,
+    "in_piu": [
+     {
+      "tipo": "ratto",
+      "x": 9,
+      "y": 5,
+      "n": 2,
+      "gruppo": "topi"
+     },
+     {
+      "tipo": "melma",
+      "x": 5,
+      "y": 5,
+      "gruppo": "melma",
+      "fino": 4
+     }
+    ]
+   }
+  }
  },
  "binari": {
   "id": "binari",
@@ -759,7 +912,25 @@
     "quando": "ha.pg_ruolo",
     "testo": "Al primo nome i picconi si fermano."
    }
-  ]
+  ],
+  "livelli": {
+   "equilibrata": {
+    "colpire": 2,
+    "danni": 1
+   },
+   "implacabile": {
+    "rinforzi": [
+     {
+      "tipo": "minatore",
+      "x": 19,
+      "y": 5,
+      "gruppo": "rinforzi",
+      "round": 2,
+      "testo": "Un altro minatore esce dal buio della galleria."
+     }
+    ]
+   }
+  }
  },
  "pozzo": {
   "id": "pozzo",
@@ -900,7 +1071,23 @@
     "finisce": "ruota",
     "testo": "La ruota cede di mezzo giro. Da qui si può fermare l’acqua."
    }
-  ]
+  ],
+  "livelli": {
+   "implacabile": {
+    "colpire": 2,
+    "rinforzi": [
+     {
+      "tipo": "scheletro",
+      "x": 19,
+      "y": 2,
+      "gruppo": "rinforzi",
+      "fino": 4,
+      "round": 3,
+      "testo": "Un altro scheletro si rialza accanto alla ruota."
+     }
+    ]
+   }
+  }
  },
  "strada_lupi": {
   "id": "strada_lupi",

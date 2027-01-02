@@ -3,6 +3,7 @@
 pub mod adatta;
 pub mod allineamento;
 mod campo;
+pub mod controllo;
 pub mod creazione;
 pub mod fede;
 pub mod fato;
@@ -19,7 +20,7 @@ pub mod viaggio;
 mod terzo;
 mod vista;
 
-pub use partita::{Avvio, Partita, Stato, TIRO};
+pub use partita::{Avvio, Partita, Stato, NOMI_SCELTE, TIRO};
 pub use lotta::protetti;
 pub use testi::Storia;
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- il disegno è tutto nello sfondo: progetto/originali/icona/icona-finale-android.png, già largo quanto la tela -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_sfondo" />
+    <foreground android:drawable="@android:color/transparent" />
+</adaptive-icon>

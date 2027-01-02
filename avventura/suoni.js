@@ -102,7 +102,7 @@ class Fondo {
   constructor(f, [vol, scuro], uscita) { this.c = campione(f); this.g = ctx.createGain(); this.g.gain.value = vol; this.fine = 0; this.pezzi = new Set(); if (scuro) { this.f = ctx.createBiquadFilter(); this.f.type = 'lowpass'; this.f.frequency.value = scuro; this.f.Q.value = .3; this.g.connect(this.f).connect(uscita); } else this.g.connect(uscita); }
   passo() {
     const b = this.c.b; if (!b || this.chiuso) return; const ora = ctx.currentTime; if (this.fine && ora < this.fine - INCROCIO - .6) return; const da = Math.max(ora + .02, this.fine ? this.fine - INCROCIO : 0), taglio = caso(0, b.duration * .45), dura = b.duration - taglio - .05, s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.connect(g).connect(this.g);
-    g.gain.value = 0; g.gain.setValueCurveAtTime(SALE, da, INCROCIO); g.gain.setValueCurveAtTime(SCENDE, da + dura - INCROCIO, INCROCIO); s.start(da, taglio); s.stop(da + dura); this.pezzi.add(s); s.onended = () => { this.pezzi.delete(s); s.disconnect(); g.disconnect(); }; this.fine = da + dura;
+    g.gain.setValueCurveAtTime(SALE, da, INCROCIO); g.gain.setValueCurveAtTime(SCENDE, da + dura - INCROCIO, INCROCIO); s.start(da, taglio); s.stop(da + dura); this.pezzi.add(s); s.onended = () => { this.pezzi.delete(s); s.disconnect(); g.disconnect(); }; this.fine = da + dura;
   }
   chiudi() { this.chiuso = true; for (const s of this.pezzi) s.stop(); this.g.disconnect(); this.f?.disconnect(); }
 }

@@ -8,10 +8,10 @@
 Bastiano si fa avanti con un sacchetto e la lista delle offerte raccolte in piazza.
 [se perdita=no] Accanto a ogni nome c’è una cifra. Solo l’ultima riga, quella in cui ha scritto «il cane», è rimasta senza importo.
 [se perdita=no] Bastiano: «La gente del mercato ha messo insieme cinquanta monete d’oro per voi, per quello che avete fatto stamattina alla fontana. Le contiamo qui davanti a tutti, così dopo nessuno ha da ridire.»
-[se morti=1 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono quaranta monete d’oro, tutte per voi.»
-[se morti=2 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono trenta monete d’oro, tutte per voi.»
-[se morti=3 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono venti monete d’oro, tutte per voi.»
-[se morti=4 & bambini_morti=0] Bastiano: «Ho rifatto il conto con quelli del mercato. Sono dieci monete d’oro, tutte per voi.»
+[se morti=1 & bambini_morti=0] Bastiano: «Una parte della raccolta servirà alle famiglie. Per voi sono rimaste quaranta monete d’oro.»
+[se morti=2 & bambini_morti=0] Bastiano: «Una parte della raccolta servirà alle famiglie. Per voi sono rimaste trenta monete d’oro.»
+[se morti=3 & bambini_morti=0] Bastiano: «Una parte della raccolta servirà alle famiglie. Per voi sono rimaste venti monete d’oro.»
+[se morti=4 & bambini_morti=0] Bastiano: «Una parte della raccolta servirà alle famiglie. Per voi sono rimaste dieci monete d’oro.»
 
 [se bambini_morti>=1] Bastiano mette da parte dieci monete e richiude il sacchetto.
 [se bambini_morti>=1] Bastiano: «La raccolta del mercato va a chi ha perso qualcuno alla fontana. Queste dieci me le hanno rimandate indietro per voi, per il viaggio.»
@@ -22,10 +22,10 @@ Bastiano si fa avanti con un sacchetto e la lista delle offerte raccolte in piaz
 [se perdita=no] La fornaia dice che cinquanta monete per quattro famiglie salvate sono poche. Il cordaio le dà una gomitata.
 [se protagonista=kaelos & firma=voce & perdita=no] Bastiano: «Sul foglio ho segnato anche la sua lettura di stamattina. Il garzone è passato a lasciarle due noci per il disturbo.»
 [se protagonista=kaelos & firma=corretta & perdita=no] Bastiano: «Il mercante ha mandato a dire che quel foglio lo fa rileggere a un notaio. Ho risposto che qui le monete sono contate giuste.»
-[se protagonista=kaelos & firma=pagata & perdita=no] Bastiano: «Qui ho scritto due monete in più per il garante che paga al posto del ragazzo. Così siamo pari.»
+[se protagonista=kaelos & firma=pagata & perdita=no] Bastiano: «Accanto al suo nome ho segnato anche le due monete che ha pagato per il ragazzo. È giusto che lo sappiano tutti.»
 
 Dalla porta dell’ospizio Tea guarda il magazzino delle reti, dall’altra parte del cortile. Sulla parete accanto alla sua spalla c’è ancora il conto fatto a matita per trasformare lo stanzone in una seconda corsia. Per altri venti letti ci vorrebbero quarantotto monete.
-[se privilegio=garante_carovane & perdita=no] Io (tra sé): «Rifaccio la somma mentre Bastiano conta. Il totale torna se per il cane conto zero.»
+[se privilegio=garante_carovane & perdita=no] Io (tra sé): «Rifaccio la somma mentre Bastiano conta. Non manca una moneta.»
 [se privilegio=scrivano & perdita=no] Io (tra sé): «Riconosco la mano di Bastiano anche in fondo alla pagina. Per scrivere “il cane” ha fatto la stessa coda lunga che mette nei conti del vino.»
 ? [colore] [se privilegio=soldato & perdita=no] «Chi ha già dato faccia un passo indietro, così vediamo se manca qualcuno.» -> resta
   Fanno tutti un passo indietro. Bastiano controlla la lista e indica il cane, che è rimasto al suo posto.

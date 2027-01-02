@@ -216,8 +216,6 @@ pub static ARMI_DATI: LazyLock<Oggetto> = LazyLock::new(|| json(include_str!("..
 pub static MAGIE: LazyLock<Vec<Magia>> = LazyLock::new(|| {
     MAGIE_DATI.iter().map(|(id, v)| magia_da(id, v).expect("magie.json")).collect()
 });
-pub static CREATURE: LazyLock<Oggetto> = LazyLock::new(|| json(include_str!("../dati/creature.json")));
-pub static MAPPE: LazyLock<Oggetto> = LazyLock::new(|| json(include_str!("../dati/mappe.json")));
 pub static PERSONAGGI: LazyLock<Oggetto> = LazyLock::new(|| json(include_str!("../dati/personaggi.json")));
 pub static ABILITA: LazyLock<Oggetto> = LazyLock::new(|| json(include_str!("../dati/abilita.json")));
 

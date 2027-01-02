@@ -1,7 +1,7 @@
 // Il rintocco, la fontana e quello che resta quando finisce.
 
 == rintocco | luogo: piazza | titolo: Il primo rintocco | perla
-Sul bordo della fontana Tessa Ago interrompe il rammendo. L’ago che ha appena posato sulla pietra si è messo a girare. Tessa lo ferma fra due dita. Quando lo lascia andare, la punta descrive lentamente un altro mezzo giro e si ferma in direzione del mare.
+Sul bordo della fontana Tessa, la rammendatrice, posa l’ago sulla pietra. L’ago si mette a girare da solo. Lei lo ferma con due dita. Appena lo lascia, l’ago fa un altro mezzo giro e si ferma con la punta verso il mare.
 
 Al banco dell’oste i bicchieri vibrano così forte che scivolano sul canovaccio bagnato. Il primo della fila si rompe sul selciato. Prima che Bastiano possa afferrare gli altri, un rintocco lungo e profondo riempie la piazza. Un cane si rifugia sotto un carro.
 [se proprio & protagonista=campana] Io (tra sé): «È la nota che ho sentito prima delle cinque. Ora so che la sentono anche gli altri.»
@@ -26,22 +26,22 @@ Per un istante dalla fontana non cade più una goccia. Nella vasca sale una nuvo
 [se privilegio=mandriano] Io (tra sé): «Il cane ha la coda fra le gambe, ma tiene il muso fuori da sotto il carro. Seguo il suo sguardo fino all’acqua.»
 ? [colore] [se privilegio=soldato] «Ai lati dei carri! Lasciate libero il centro!» -> resta
   Due carrettieri spostano le stanghe e in mezzo alla piazza si apre un passaggio.
-? [eco] [animo bene] [se privilegio=imbiancatetti] Salgo sulla traversa di un carro e cerco il gatto del cordaio fra i comignoli. -> resta {gatto=1}
-  Io: «È sul campanile! Lasciatelo dov’è, lassù sta meglio di noi.»
-? [eco] [se classe!=ladro & classe!=chierico] Grido «Via dalla vasca!» per far scappare chi è più vicino. Gli annegati verranno da me. -> fontana {primo=voce, entra fenwald, entra sera, entra pizzik, entra hilde}
+? [eco] [animo bene] [se privilegio=imbiancatetti] Salgo sulla traversa di un carro per controllare se qualcuno è rimasto intrappolato. Tra i tetti scorgo un gatto sul campanile. -> resta {gatto=1}
+  Io: «Il gatto è sul campanile! Lassù è al sicuro.»
+? [eco] [se classe!=ladro & classe!=chierico] Grido «Via dalla vasca!» per allontanare la gente e attirare su di me l’attenzione di qualunque cosa stia uscendo dall’acqua. -> fontana {primo=voce, entra fenwald, entra sera, entra pizzik, entra hilde}
   Metà della piazza obbedisce. L’altra metà si volta a vedere chi ha gridato.
-? [eco] [se classe=ladro | classe=chierico] Grido «Via dalla vasca!» per far scappare chi è più vicino. Gli annegati verranno da me. -> fontana {primo=voce, entra fenwald, entra sera, entra pizzik, entra renzo}
+? [eco] [se classe=ladro | classe=chierico] Grido «Via dalla vasca!» per allontanare la gente e attirare su di me l’attenzione di qualunque cosa stia uscendo dall’acqua. -> fontana {primo=voce, entra fenwald, entra sera, entra pizzik, entra renzo}
   Metà della piazza obbedisce. L’altra metà si volta a vedere chi ha gridato.
 ? [eco] [se classe!=ladro & classe!=chierico] Mando ogni compagno accanto a una persona diversa, cominciando dalle più esposte. -> fontana {primo=conto, entra fenwald, entra sera, entra pizzik, entra hilde}
-  Io (tra sé): «Vicino alla vasca ne conto sette, tutti separati. Gli altri figli e nipoti sono già dietro i carri.»
+  Io (tra sé): «Conto sette persone ancora vicino alla vasca. Gli altri si stanno riparando dietro i carri.»
 ? [eco] [se classe=ladro | classe=chierico] Mando ogni compagno accanto a una persona diversa, cominciando dalle più esposte. -> fontana {primo=conto, entra fenwald, entra sera, entra pizzik, entra renzo}
-  Io (tra sé): «Vicino alla vasca ne conto sette, tutti separati. Gli altri figli e nipoti sono già dietro i carri.»
-? [eco] [se classe!=ladro & classe!=chierico] Sfodero le armi e li attacco mentre si arrampicano sul bordo della vasca. -> fontana {primo=armi, entra fenwald, entra sera, entra pizzik, entra hilde}
+  Io (tra sé): «Conto sette persone ancora vicino alla vasca. Gli altri si stanno riparando dietro i carri.»
+? [eco] [se classe!=ladro & classe!=chierico] Sfodero le armi e mi preparo a colpire ciò che sta uscendo dalla vasca. -> fontana {primo=armi, entra fenwald, entra sera, entra pizzik, entra hilde}
   Io (tra sé): «Sento dei passi anche al mio fianco.»
-? [eco] [se classe=ladro | classe=chierico] Sfodero le armi e li attacco mentre si arrampicano sul bordo della vasca. -> fontana {primo=armi, entra fenwald, entra sera, entra pizzik, entra renzo}
+? [eco] [se classe=ladro | classe=chierico] Sfodero le armi e mi preparo a colpire ciò che sta uscendo dalla vasca. -> fontana {primo=armi, entra fenwald, entra sera, entra pizzik, entra renzo}
   Io (tra sé): «Sento dei passi anche al mio fianco.»
 ? [colore] [se protagonista=fenwald] Annoto l’ora esatta. -> resta
-  Io (tra sé): «Le dieci e sette. Mi trema la matita. La mano è ferma.»
+  Io (tra sé): «Le dieci e sette. La mano è ferma, ma la matita vibra.»
 ? [colore] [se protagonista=sera] Dico il nome di Santa Maren. -> resta
   Io: «Santa Maren.»
   L’acqua si solleva nel mezzo della vasca.
@@ -171,7 +171,7 @@ Quando l’ultimo annegato cade sul selciato, l’acqua ricomincia a gocciolare 
 
 [se sorte.fornaia=morta & bimbo.fornaia=salvo] Tito vuole accendere lui il forno della nonna. Per quanto si alzi sulle punte non arriva al chiavistello. Bastiano lo solleva. Tito apre lo sportello e guarda dentro per un po’. «Adesso mi può mettere giù.»
 
-[se casa=fornaia & perdita=adulto & scampato=io] Tito si avvicina a {nome}. «Quando mi ha preso in braccio lei, la nonna era rimasta indietro. Le tenevo il posto vicino a me.»
+[se casa=fornaia & perdita=adulto & scampato=io] Tito si avvicina a {nome}. «Quando mi ha preso in braccio, la nonna era ancora là. Pensavo che venisse anche lei.»
 
 [se da_tessa=io & sorte.tessa!=morta & perdita!=no & bimbo.tessa=salvo] Tessa mette i quattro figli in fila per altezza. Anche se li ha già contati, li conta un’altra volta.
 [se da_tessa=io & sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «Se le si strappa qualcosa, me lo porti. Anche fra dieci anni, per quel che ha fatto oggi.»
@@ -197,7 +197,7 @@ Quando l’ultimo annegato cade sul selciato, l’acqua ricomincia a gocciolare 
 ? [colore] [animo bene] [se da_tessa=io & sorte.tessa!=morta & bimbo.tessa=salvo] «Tessa, per quello che è successo alla vasca non mi deve niente.» -> resta
   Tessa: «Lo faccio volentieri. Mi porti il vestito quando le cede una manica.»
 ? [colore] [se da_tessa=nessuno & sorte.tessa!=morta & bimbo.tessa=salvo] «Tessa, mi dispiace che il più piccolo si sia fatto male.» -> resta
-  Tessa: «Domenica c’è il ballo. Vediamo se per sabato riesco a fargli tenere quel piede alzato un po’.»
+  Tessa: «Domenica c’è il ballo. Se riesco a farlo riposare col piede alzato fino a sabato, magari potrà andarci anche lui.»
 ? [colore] [se ferite>=1] «Dove portano i feriti?» -> resta
   [se sorte.tessa!=morta & bimbo.tessa=salvo] Tessa: «All’ospizio. I letti sono finiti ieri, ma Tea un angolo glielo trova.»
   [se sorte.tessa=morta | bimbo.tessa=morto] Bastiano: «All’ospizio. I letti sono finiti ieri, ma Tea un angolo glielo trova.»
@@ -286,7 +286,7 @@ Io: «Che fine hanno fatto quelli che sono usciti dalla fontana?»
 [se visto.indizi & polvere=no] Un lembo della vela si solleva al vento.
 [se visto.indizi & polvere=no] Io (tra sé): «Controllo che sotto sia tutto fermo.»
 [se visto.indizi & polvere!=no] Qualcuno ha messo due candele accanto alla vela. Il vento le spegne, e un bambino le riaccende.
-[se !visto.indizi] Sotto la vela gli annegati indossano abiti di buona stoffa, cuciti a mano. Al collo di due di loro, in mezzo alle pieghe del colletto, c’è una monetina di bronzo appesa a un cordino. Su entrambe è impressa la stessa campana. Un altro ha soltanto il cordino, strappato.
+[se !visto.indizi] Sotto la vela gli annegati indossano abiti di buona stoffa, cuciti a mano. Al collo di ciascuno, in mezzo alle pieghe del colletto, c’è una monetina di bronzo appesa a un cordino. Su entrambe è impressa la stessa campana.
 [se proprio & protagonista=rete & !visto.indizi & sorte.tessa!=morta & bimbo.tessa=salvo] Io (tra sé): «Il più giovane dei figli di Tessa ha il fodero vuoto. Mi vede guardare e ci posa sopra la mano.»
 [se proprio & protagonista=tetti & !visto.indizi] Io (tra sé): «Sotto la vela spuntano le scarpe degli annegati. Dietro di me sento qualcuno strofinarsi le mani con la sabbia.»
 [se moneta_sa!=no & polvere=no] Io (tra sé): «Devo ancora capire quando e come sono morti.»
@@ -395,7 +395,7 @@ Io (tra sé): «Se premo qui sotto le costole dovrebbe uscire l’acqua… Sento
 [se presente.hilde] Hilde: «Trent’anni di porto e non ne avevo mai visto uno asciutto.»
 Io: «Aspetta, sulle labbra c’è della polvere nera. È uscita insieme all’aria. Luccica e sa di sale. Ne raccolgo un po’ in questa tela.»
 ? [colore] «Questa polvere l’ha respirata.» -> indizi
-  Io: «Dove stavano, c’era aria.»
+  Io: «Ha respirato la polvere, non l’acqua. Nel posto da cui vengono questi annegati doveva esserci aria.»
 ? [colore] Gli richiudo il colletto, bottone per bottone. -> indizi
   Io (tra sé): «Nove bottoni. Chi l’ha chiuso l’ultima volta ne ha saltato uno.»
 

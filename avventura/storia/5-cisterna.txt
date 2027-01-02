@@ -12,14 +12,16 @@
 [se protagonista=pizzik & !presente.renzo & presente.hilde] ! chiede=hilde
 [se protagonista=pizzik & !presente.renzo & !presente.hilde & presente.sera] ! chiede=sera
 [se protagonista=pizzik & !presente.renzo & !presente.hilde & !presente.sera & presente.fenwald] ! chiede=fenwald
+[se protagonista=fenwald & !presente.pizzik & !presente.sera & !presente.hilde & presente.renzo] ! chiede=renzo
 [se protagonista=sera & !presente.fenwald & !presente.hilde & !presente.pizzik & !presente.renzo & presente.kaelos] ! chiede=kaelos
-[se protagonista=fenwald & !presente.pizzik & !presente.sera & !presente.hilde & presente.kaelos] ! chiede=kaelos
+[se protagonista=fenwald & !presente.pizzik & !presente.sera & !presente.hilde & !presente.renzo & presente.kaelos] ! chiede=kaelos
 [se protagonista=pizzik & !presente.renzo & !presente.hilde & !presente.sera & !presente.fenwald & presente.kaelos] ! chiede=kaelos
 [se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & presente.sera] ! chiede=sera
 [se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & presente.fenwald] ! chiede=fenwald
 [se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & !presente.fenwald & presente.pizzik] ! chiede=pizzik
 [se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & !presente.fenwald & !presente.pizzik & presente.hilde] ! chiede=hilde
 [se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik) & !presente.sera & !presente.fenwald & !presente.pizzik & !presente.hilde & presente.renzo] ! chiede=renzo
+[se (protagonista!=sera & protagonista!=fenwald & protagonista!=pizzik & protagonista!=kaelos) & !presente.sera & !presente.fenwald & !presente.pizzik & !presente.hilde & !presente.renzo & presente.kaelos] ! chiede=kaelos
 A metà dei sessantadue gradini che scendono sotto l’ospizio non si sentono più le voci dei malati. In fondo alla scala, alla luce di una lanterna, si distinguono due porte. Davanti a quella che usa Tea il pavimento è bagnato. Dietro l’altra qualcosa rosicchia il legno, si ferma e ricomincia.
 [se proprio & protagonista=campana] [adatta] Io (tra sé): «Sto contando le pause fra un morso e l’altro come stamattina contavo i secondi tra i rintocchi.»
 [se proprio & protagonista=rete] [adatta] Io (tra sé): «Quando un legno scricchiola sotto il piede mi viene ancora da cercare l’acqua fra le assi.»
@@ -30,16 +32,16 @@ A metà dei sessantadue gradini che scendono sotto l’ospizio non si sentono pi
 [se proprio & protagonista=commilitone] [adatta] Io (tra sé): «Quando scendo al buio tengo il passo di chi mi precede. L’ho imparato a forza di pestare talloni.»
 [se privilegio=mandriano] Io (tra sé): «Ogni volta che poso il piede sul gradino, là dietro smettono di rosicchiare. Provo a tenerlo sollevato. Stavolta continuano.»
 [se privilegio=gente_rete] Io (tra sé): «Al porto a quest’ora la marea sale. Qui mi fermo a sentire se lo sciabordio si avvicina. Resta lontano, in fondo alle scale.»
-[se ora=sera] A quest’ora di sera il ronzio è più forte. La fiamma della lanterna si piega da un lato, benché non ci sia corrente.
+[se ora=sera] Con il calare della sera il ronzio si è fatto più forte. La fiamma della lanterna si piega da un lato, benché non ci sia corrente.
 
 [se chiede=fenwald] Fenwald si ferma sulla scala e abbassa la voce.
-[se chiede=fenwald & presente.fenwald & protagonista!=fenwald] Fenwald: «Mi fa un cenno quando posso lanciare Onda Tonante? Spinge via anche gli amici se mi stanno davanti. Alla fontana sono andato a intuito. Quando lancio chiudo gli occhi, è una cattiva abitudine.»
+[se chiede=fenwald & presente.fenwald & protagonista!=fenwald] Fenwald: «Mi faccia un cenno quando ho spazio per lanciare Onda Tonante. Non vorrei scaraventare via anche voi.»
 [se chiede=pizzik] Pizzik si avvicina e parla sottovoce, tutto d’un fiato.
-[se chiede=pizzik & presente.pizzik & protagonista!=pizzik] Pizzik: «Se devo scommettere su chi corre più forte fra me e un topo, punto su di me. Però se mi prende la fifa fammi un cenno da che parte andare, che al buio gli corro in bocca.»
+[se chiede=pizzik & presente.pizzik & protagonista!=pizzik] Pizzik: «Se spunta un topo, indicami da che parte scappare. Al buio finisce che gli corro incontro.»
 [se chiede=renzo] Renzo si ferma sull’ultimo gradino ed esita prima di parlare.
-[se chiede=renzo & presente.renzo] Renzo: «Ho dato ordini per vent’anni. L’ultima volta ho lasciato un amico di guardia mentre noi quaranta dormivamo. Stamattina tu tenevi d’occhio tutta la piazza, io solo il mio settore. Qui dimmi tu dove mi metto.»
+[se chiede=renzo & presente.renzo] Renzo: «Per vent’anni ho dato ordini io. Stavolta preferisco seguire i tuoi. Dimmi dove vuoi che mi metta.»
 [se chiede=sera] Sera cerca di vedere oltre la lanterna, poi si volta.
-[se chiede=sera & presente.sera & protagonista!=sera] Sera: «Quando qualcuno grida, gli corro incontro. Alla fontana ho lasciato scoperti due lati, facendo così. Qui mi può dire lei dove c’è bisogno di me?»
+[se chiede=sera & presente.sera & protagonista!=sera] Sera: «Se qualcuno è in pericolo, mi viene istintivo correre ad aiutarlo. Qui sotto però dobbiamo restare uniti. Mi dica dove vuole che stia.»
 [se chiede=hilde] Hilde alza una mano prima dell’ultimo gradino.
 [se chiede=hilde & presente.hilde] Hilde: «Se qualcuno si fa male, io corro a curarlo e perdo di vista il resto. Tieni d’occhio la stanza e chiamami se c’è da spostarsi.»
 [se chiede=kaelos] Kaelos si ferma due gradini sopra e controlla la corda della balestra.
@@ -76,9 +78,9 @@ In cima ai sessantadue gradini Tea aspetta con la lampada. Conta a voce bassa le
 La prima cosa che torna a fuoco è una lunga crepa sul soffitto dell’ospizio. Accanto al letto c’è Tea con una lampada in mano.
 Io: «Quanto tempo è passato? Chi mi ha tirato fuori di là?»
 [se persa_fontana=1] Tea: «È la seconda volta oggi. A questo punto le tengo il letto.»
-[se persa_fontana=0] Tea: «Resti giù ancora un momento. Adesso ho tutti a letto.»
-[se sorte.tessa!=morta & bimbo.tessa=salvo] I figli di Tessa si affacciano alla porta, ancora bagnati. Hanno calato la rete dall’apertura che serve a tirar su i secchi e poi hanno tirato tutti e quattro insieme. Dicono che era un mese che non pescavano niente di così pesante.
-[se sorte.tessa=morta | bimbo.tessa=morto] I figli di Tessa si affacciano alla porta, ancora bagnati. Hanno calato la rete dall’apertura che serve a tirar su i secchi e poi hanno tirato tutti insieme.
+[se persa_fontana=0] Tea: «Non si alzi ancora. Le spiego tutto appena si riprende.»
+[se sorte.tessa!=morta & bimbo.tessa=salvo] I figli di Tessa si affacciano alla porta, ancora bagnati. Tea li ha mandati a chiamare quando ha visto che nessuno risaliva dalla cisterna. Hanno calato la rete dall’apertura che serve a tirar su i secchi e poi hanno tirato tutti e quattro insieme. Dicono che era un mese che non pescavano niente di così pesante.
+[se sorte.tessa=morta | bimbo.tessa=morto] I figli di Tessa si affacciano alla porta, ancora bagnati. Tea li ha mandati a chiamare quando ha visto che nessuno risaliva dalla cisterna. Hanno calato la rete dall’apertura che serve a tirar su i secchi e poi hanno tirato tutti insieme.
 [se tea=amica] Io (tra sé): «Tea ha messo i miei stivali ad asciugare vicino ai suoi.»
 ? [bivio] [se rientri<2] Mi tiro su. «Facciamo un altro tentativo, con più calma.» -> cisterna {rientri+1, riposo breve}
   Tea ha già alzato lo stoppino e porge la lanterna.
@@ -90,7 +92,7 @@ Io: «Quanto tempo è passato? Chi mi ha tirato fuori di là?»
 ! ora=sera, acqua=capito, riva=1
 Per raggiungere la parete dell’ospizio che dà sul Verno ci vuole un’ora di cammino fra le canne. Dopo l’ultima curva l’argine si fa così stretto che la traccia del sentiero sparisce nell’acqua.
 Io (tra sé): «Qui anche chi ha le gambe lunghe affonda nel fango fino al ginocchio.»
-[se razza=goblin | razza=gnomo | razza=halfling | razza=nano] Io (tra sé): «Nei punti peggiori non tocco. Passo a nuoto.»
+[se razza=goblin | razza=gnomo | razza=halfling | razza=nano] Io (tra sé): «Nei punti più profondi non tocco il fondo. Mi tocca nuotare.»
 [se !visto.tea_sera] Io (tra sé): «Ecco l’apertura. Ancora un po’ e faceva troppo buio per vederla.»
 [se visto.tea_sera] Io (tra sé): «Ho dovuto passare due volte con la lanterna per trovare l’apertura. È quasi tutta nascosta dalle canne.»
 Il Verno scorre davanti a un arco basso, chiuso da un muro di mattoni con la calce ancora bianca. Sul lato esposto alla corrente, all’altezza raggiunta dall’acqua quando il fiume si alza, c’è una fascia nera e lucida alta un palmo.
@@ -128,7 +130,7 @@ Io (tra sé): «Quello è il bordo della fontana di Brel. Vedo le facce di stama
 [se primo=voce] Io (tra sé): «In mezzo alle altre facce c’è la mia. Da qui sotto il mio grido copre tutto.»
 [se primo=conto] Io (tra sé): «Quella è la mia faccia. Dalle labbra vedo che sto contando.»
 [se primo=armi] Io (tra sé): «Mi vedo in mezzo agli altri. Loro indietreggiano e io mi avvicino.»
-Nell’acqua della Conca appaiono anche gli annegati. Per trecento anni hanno sentito soltanto la campana. Al primo grido che arriva dalla piazza alzano la testa. Poi si sollevano verso il cerchio di luce, le mani tese in direzione delle voci.
+Nell’acqua della Conca appaiono anche gli annegati. Sembrano in ascolto, immobili nel buio. Al primo grido che arriva dalla piazza alzano la testa. Poi si sollevano verso il cerchio di luce, le mani tese in direzione delle voci.
 
 [se persa_fontana=1 & sorte.tessa=salva & bimbo.tessa=salvo] Io (tra sé): «Mi vedo cadere. Tessa mi afferra per uno stivale. Il più vecchio si tira su la veste e mi scavalca piano, senza toccarmi.»
 [se persa_fontana=1 & (sorte.tessa!=salva | bimbo.tessa=morto)] Io (tra sé): «Mi vedo cadere. Bastiano mi afferra per uno stivale. Il più vecchio si tira su la veste e mi scavalca piano, senza toccarmi.»

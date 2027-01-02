@@ -5,7 +5,8 @@ use crate::incanti::Attivo;
 use crate::viaggio::Viaggio;
 use crate::{creazione, origine, PROTAGONISTI};
 use regole::difficolta::{livello, predefinita};
-use regole::schede::{intero, personaggio, pf_massimi, vero, Oggetto, ABILITA, CAR, MAPPE, NOMI_CAR, PERSONAGGI};
+use regole::catalogo::mappe;
+use regole::schede::{intero, personaggio, pf_massimi, vero, Oggetto, ABILITA, CAR, NOMI_CAR, PERSONAGGI};
 use regole::{Battaglia, Definizione, Opzioni, Rng};
 use serde::ser::SerializeMap;
 use serde::{Serialize, Serializer};
@@ -14,6 +15,8 @@ use std::collections::BTreeMap;
 
 /// Dove resta scritto l'inizio uscito. Sta nel salvataggio e non si manda mai alla pagina.
 pub const TIRO: &str = "tiro_inizio";
+/// I testi delle scelte fatte: si scrivono salvando e si leggono solo per adattare il salvataggio.
+pub const NOMI_SCELTE: &str = "nomi_scelte";
 /// Prima della caratteristica, fra i campi in più dello stato: `peso_sag`.
 pub(crate) const PESO: &str = "peso_";
 const MASSIMO_GRUPPO: usize = 8;
@@ -95,7 +98,7 @@ fn a_testo(v: &Value) -> String {
     v.as_str().map_or_else(|| v.to_string(), String::from)
 }
 pub(crate) fn mappa(id: &str) -> Result<Definizione, String> {
-    Definizione::leggi(MAPPE.get(id).ok_or_else(|| interno(format!("mappa sconosciuta: {id}")))?).map_err(interno)
+    Definizione::leggi(mappe().get(id).ok_or_else(|| interno(format!("mappa sconosciuta: {id}")))?).map_err(interno)
 }
 
 /* ---------- lettura dello stato ---------- */
@@ -1040,11 +1043,67 @@ impl Partita {
         }
         Ok(Partita { st, battaglia, mappe })
     }
+    /// Le scelte già fatte, col loro testo e dove portano: nel salvataggio, per ritrovarle se la storia cambia.
+    pub fn nomi_scelte(&self, storia: &Storia) -> Option<Value> {
+        let nomi: Map<String, Value> = self.st.usate.iter().filter_map(|(id, l)| {
+            let n = storia.nodi.get(id)?;
+            Some((id.clone(), l.iter().map(|i| n.opzioni.get(*i).map_or(Value::Null, |o| json!([o.testo, o.a]))).collect()))
+        }).collect();
+        (!nomi.is_empty()).then(|| nomi.into())
+    }
+    /// Porta i nodi che hanno cambiato nome sotto quello nuovo e ritrova le scelte già fatte: prima per testo, poi per
+    /// destinazione. I salvataggi di prima della 0.1.2 non dicono i testi e tengono le posizioni.
+    fn rinomina(&mut self, storia: &Storia, nomi: &Value) {
+        let nuovo = |id: &str| {
+            let mut x = id;
+            for _ in 0..storia.rinominati.len() {
+                match storia.rinominati.get(x).filter(|a| !a.is_empty()) {
+                    Some(a) if !storia.nodi.contains_key(x) => x = a,
+                    _ => break,
+                }
+            }
+            x.to_string()
+        };
+        let st = &mut self.st;
+        for n in st.percorso.iter_mut().chain(st.nodo.iter_mut()).chain(st.dopo.iter_mut()) {
+            *n = nuovo(n);
+        }
+        // dove sono finite le scelte, per ritrovare anche quelle già contate per l'allineamento
+        let mut spostate = BTreeMap::new();
+        for (id, l) in std::mem::take(&mut st.usate) {
+            let ora = nuovo(&id);
+            let ritrovate: Vec<usize> = match (storia.nodi.get(&ora), nomi[&id].as_array()) {
+                (Some(n), Some(nomi)) => l.iter().zip(nomi).filter_map(|(i, x)| {
+                    let (testo, a) = (x[0].as_str()?, nuovo(x[1].as_str()?));
+                    let dove = |f: &dyn Fn(&Opzione) -> bool| n.opzioni.iter().position(f);
+                    let sole = n.opzioni.iter().filter(|o| o.a == a).count() == 1;
+                    let qui = dove(&|o| o.testo == testo && o.a == a)
+                        .or_else(|| dove(&|o| o.testo == testo))
+                        .or_else(|| n.opzioni.get(*i).filter(|o| o.a == a).map(|_| *i))
+                        .or_else(|| dove(&|o| o.a == a).filter(|_| sole))?;
+                    spostate.insert(format!("{id}:{i}"), format!("{ora}:{qui}"));
+                    Some(qui)
+                }).collect(),
+                _ => l,
+            };
+            st.usate.entry(ora).or_default().extend(ritrovate);
+        }
+        for x in st.altro.get_mut(crate::allineamento::PUNTO).and_then(|v| v["contate"].as_array_mut()).into_iter().flatten() {
+            let Some(c) = x.as_str() else { continue };
+            *x = match (spostate.get(c), c.rsplit_once(':')) {
+                (Some(ora), _) => json!(ora),
+                (None, Some((id, i))) => json!(format!("{}:{i}", nuovo(id))),
+                _ => continue,
+            };
+        }
+    }
     /// Adatta un salvataggio alla storia di adesso. Non ripete gli effetti dei nodi. None se non è cambiato niente.
     pub fn allinea(&mut self, storia: &Storia) -> Result<Option<String>, String> {
+        let nomi = self.st.altro.remove(NOMI_SCELTE).unwrap_or(Value::Null);
         if self.st.storia == storia.versione {
             return Ok(None);
         }
+        self.rinomina(storia, &nomi);
         let mut detto = vec!["La storia è stata aggiornata dopo questo salvataggio."];
         let st = &mut self.st;
         st.storia = storia.versione.clone();
@@ -1088,7 +1147,7 @@ impl Partita {
         st.usate.remove(st.nodo.as_deref().unwrap_or(""));
         if let Some(b) = self.battaglia.as_ref().filter(|_| !da_capo) {
             let mia = b.id.as_deref().unwrap_or("");
-            if !(MAPPE.contains_key(mia) && matches!(&nodo.speciale, Some(Speciale::Battaglia { id, .. }) if id == mia)) {
+            if !(mappe().contains_key(mia) && matches!(&nodo.speciale, Some(Speciale::Battaglia { id, .. }) if id == mia)) {
                 da_capo = true;
                 detto.push("Lo scontro in corso non esiste più: la scena ricomincia, con le forze di prima.");
             }

@@ -6,7 +6,8 @@
 ! monete+6
 [se !proprio] Dalla scalinata che scende al porto di Brel si vede tutta la piazza del mercato. È quasi l’alba e per ora, fra i banchi chiusi, c’è un solo pellegrino. {nome}, che custodisce la porta del santuario di Santa Maren, sperava di trovarci una donna.
 [se proprio] La scalinata che scende al porto di Brel finisce nella piazza del mercato. È quasi l’alba e fra i banchi chiusi c’è un solo pellegrino, un vecchio seduto sul bordo della fontana.
-Io (tra sé): «“Custodisco la porta del santuario di Santa Maren. Cerco una pellegrina coi guanti neri.” In due ore di strada ho trovato il modo di dire solo questo. E quando mi chiedono perché?»
+[se !proprio] Io (tra sé): «Cerco una pellegrina coi guanti neri. Fin qui è facile. Ma come spiego perché la sto cercando?»
+[se proprio] Io (tra sé): «Custodisco la porta del santuario di Santa Maren e sto cercando una pellegrina coi guanti neri. Fin qui è facile da spiegare. Ma cosa rispondo se mi chiedono perché la cerco?»
 
 Io (tra sé): «Dieci giorni fa l’ho vista pregare davanti alla reliquia. Mi ricordo che prima di andarsene ha chiesto a Madre Alba quando compiva gli anni. Che strana domanda da fare a una sconosciuta.»
 Io (tra sé): «Quella notte è tornata sotto la pioggia. Voleva accendere una candela per sua madre. Madre Alba dormiva e le ho aperto io.»
@@ -35,8 +36,8 @@ Pellegrino: «Mi sa dire quanta strada rimane? Sono in cammino da sei giorni. Mi
   Pellegrino: «Ah. Be’, tocco il vetro lo stesso. A Ida avevo promesso di arrivare fin lì.»
 ? [eco] [animo bene] Mi inginocchio e gli rifaccio la fasciatura. La risposta può aspettare. -> sera_bottoni {pellegrino=fasciato}
   Pellegrino: «Così tiene, sì. L’ultima volta me la sono fatta da me e si è sciolta alla prima salita.»
-? [colore] «E se trovasse chiuso?» -> resta
-  Pellegrino: «Ho aspettato sei mesi che Ida si decidesse a mandarmi. Una porta non mi spaventa.»
+? [colore] «E se non riuscisse a vedere la reliquia?» -> resta
+  Pellegrino: «Sono venuto fin qui per Ida. Almeno una preghiera davanti alla teca la dirò.»
 
 == sera_bottoni | luogo: piazza | titolo: La bottonaia
 Dall’altra parte della fontana la bottonaia è la prima ad aprire il banco. Tira fuori da sotto il telo una scatola di guanti e ne infila uno su una mano di legno. Il pollice si piega all’indietro. Lei lo raddrizza e si guarda intorno per vedere se qualcuno se n’è accorto.

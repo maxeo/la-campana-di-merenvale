@@ -145,7 +145,7 @@ La donna posa il canestro e tira fuori uno stoppino nuovo.
 ? [colore] Cerco la vela a righe fra le case prima di riprendere il giro. -> mercato
   Tessa: «È dietro la dogana. L’ho cucita io quella toppa. La vedo anche con la nebbia.»
 
-=+ tessa | dopo «Che gli manca il mare»
+=+ tessa | dopo «Dicono che sia stato un pesce»
 Tessa: «Ho spostato il banco di tre passi e già mi mancano due aghi. Se ne trova uno me lo porti qui. A casa mia seguiamo la Parentela Verde. A Fronda bisogna insegnare la strada nuova anche per una cosa piccola così.»
 
 =+ bastiano | dopo «Per due monete avrei»
@@ -478,10 +478,16 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 ? [colore] [se ira_dove=pg_campo] Per ora torno alle mie cose. -> pg_campo
 
 == ira_riparo | luogo: fe_carro | titolo: La ricevuta
+! ira_caso=no
+[se ira_passo=0 & (ira_fatto=anticipo | ira_fatto=rammendo | ira_fatto=nina) & monete<1] ! ira_caso=senza
+[se ira_passo=0 & ira_fatto=bronzi & moneta_chi=io] ! ira_caso=ricomprati
 [se ira_passo=0 & ira_fatto=paghe & paghe=tenute & monete<80] ! monete=0
 [se ira_passo=0 & ira_fatto=paghe & paghe=tenute & monete>=80] ! monete-80
 [se ira_passo=0 & ira_fatto=paghe & paghe=tenute] ! paghe=rese
+[se ira_passo=0 & ira_caso=senza] Io: «Adesso non ho nemmeno una moneta. Farò un turno di lavoro per guadagnarla e, appena l’avrò, la restituirò.»
 [se ira_passo=0 & (ira_fatto=anticipo | ira_fatto=rammendo | ira_fatto=nina) & monete>=1] ! monete-1
+[se ira_passo=0 & ira_caso=ricomprati] Io: «Ho ricomprato le due monete di bronzo. Le consegno al becchino perché le rimetta al collo dei due morti prima della sepoltura.»
+[se ira_passo=0 & ira_fatto=bronzi & ira_caso!=ricomprati] Io: «Chiedo al becchino di ritirare i due bronzi per la sepoltura. Il banco pretende trenta monete per la coppia. Sul conto faccio segnare soltanto quanto resta da pagare e lavoro per la differenza.»
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete<30] ! monete=0
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete>=30] ! monete-30
 [se ira_passo=0 & ira_fatto=bronzi & (moneta_chi=vendute | moneta_chi=io)] ! moneta_chi=morti
@@ -502,7 +508,6 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 [se ira_passo=0 & ira_fatto=baule] Io: «Mi presento ad Ada perché aggiunga la mia deposizione a quella di Ugo. In officina preparo un fermo nuovo e resto a provarlo con la squadra finché si apre una sola custodia alla volta.»
 [se ira_passo=0 & ira_fatto=quietanza] Io: «Chiedo al vettore e al garzone di rileggere con me la quietanza. Dichiaro al mercante quale parola ho cercato di sostituire e preparo una copia fedele per ciascuno.»
 [se ira_passo=0 & ira_fatto=stima] Io: «Ritiro l’offerta al banco delle ostriche. Consegno al becchino il disegno dei due bronzi e gli indico dove cercarli, così le famiglie potranno riconoscerli.»
-[se ira_passo=0 & ira_fatto=bronzi] Io: «Chiedo al becchino di ritirare i due bronzi per la sepoltura. Il banco pretende trenta monete per la coppia. Sul conto faccio segnare soltanto quanto resta da pagare e lavoro per la differenza.»
 [se ira_passo=0 & ira_fatto=compleanno] Io: «Mostro a Tea dove ho aggiunto il mio compleanno. Cancello soltanto le cifre scritte da me e le lascio una copia della colonna corretta.»
 [se ira_passo=0 & ira_fatto=colonna] Io: «Con Tea ricopio le colonne rimaste per chi verrà a consultarle. Al posto delle date perdute lascio uno spazio bianco e firmo una nota che spiega come sono andate perse.»
 [se ira_passo=0 & ira_fatto=porta] Io: «Avverto Tea che chi torna alla conca può seguire le nostre tracce fino all’ospizio. Richiudo la porta e faccio la guardia alle scale mentre lei avverte il turno di notte.»
@@ -527,10 +532,10 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 ? [svolta] [se ira_passo=1 & fede=disgrazia & ha.pg_spada] Lascio la spada alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-pg_spada, ira_passo=2}
 ? [svolta] [se ira_passo=1 & fede=disgrazia & ha.pg_martello] Lascio il martello alla squadra che presta soccorso. Chiedo che il mio nome sia cancellato dall’elenco dei proprietari. -> ira_rito {-pg_martello, ira_passo=2}
 ? [svolta] [se ira_passo=1 & fede=disgrazia & soldi=tenute & monete>=50] [costa 50 monete] Rinuncio alla raccolta della piazza. Porto le cinquanta monete al reparto e passo la sera a montare letti. -> ira_rito {ira_passo=2, soldi=reparto}
-? [colore] [se ira_passo!=0] Ripongo il foglio e torno al carro. -> ira_appello
+? [colore] [se ira_passo>=2 | (ira_passo=1 & fede!=ammonito)] Ripongo il foglio e torno al carro. -> ira_appello
 
 == ira_rito | luogo: fe_carro | titolo: A mani vuote
-Io: «Poso la ricevuta accanto al simbolo. Ripeto l’impegno preso {dio:davanti a} e dico il nome della persona che ho danneggiato.»
+{nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
 ? [svolta] [se ira_errori=0] [prova religione 13] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=1] [prova religione 12] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=2] [prova religione 11] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
@@ -645,7 +650,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
 ? [svolta] [se !fe_tea] [animo male 2] [colpa luce grave] «Se da oggi mi cura gratis, nessuno saprà che cosa ha dato da bere a quei dodici.» -> tea_dopo {fe_tea=1, fiducia_tea-1, ira_fatto=tea}
   Tea: «Giusto, ha un momento? Mercoledì le ho dato l’acqua del fiume. Ora le spiego perché le porto via la brocca.»
 
-=+ cinquanta | dopo «Qui ho scritto due monete»
+=+ cinquanta | dopo «Accanto al suo nome ho segnato»
 [se fe_conto & perdita=no] La fornaia legge i nomi dei portatori e distribuisce il pane. Arrivata a {nome} ripiega il foglio e chiude la cesta.
 [se fe_vetro] Bastiano: «Ho qui il conto del vetraio. Le dieci monete le prendiamo dalla sua parte, appena riscuote.»
 ? [eco] [se !fe_quota & perdita=no] [animo male] Copro col dito la cifra del cordaio e gli faccio versare un’altra moneta nella mia mano. -> resta {fe_quota=1, monete+1}
@@ -819,8 +824,8 @@ La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’e
 // Capitolo 1
 
 =+ prima_di_tea
-? [colore] [se credente & pantheon=terre] «Prima di cominciare il giro, da noi si dice il nome di chi ci dà il cambio. Lei chi aspetta?» -> resta
-  Tea: «Anche qui a Brel. Io dico il mio, così almeno sanno chi chiamare.»
+? [colore] [se credente & pantheon=terre] «Da noi, prima del giro, si dice il nome di chi verrà a darci il cambio. Chi viene dopo di lei?» -> resta
+  Tea: «Nessuno. Per ora ci sono solo io.»
 ? [colore] [se credente & pantheon=classico] «Posso fare il saluto che usano i soldati degli scudi rossi al tempio? Basta aprire la mano.» -> resta
   Tea: «Quello dei guaritori venuti con la fanteria? Provi col vecchio in fondo. A loro rispondeva.»
 ? [colore] [se credente & pantheon=reami] «Le reggo una brocca mentre saluto i malati. Per il saluto che si fa nei templi dei Reami mi bastano due dita.» -> resta
@@ -939,7 +944,7 @@ La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’e
 =+ pg_riposo | dopo «La luce si ritira»
 [se credente & divinita=e_anubi] Io (tra sé): «Anubi, ti affido tutti e quattro. Darun è quello col fazzoletto a quadri. Ha fatto tardi per salutare un amico.»
 
-=+ rintocco | dopo «Sul bordo della fontana Tessa Ago»
+=+ rintocco | dopo «Sul bordo della fontana Tessa, la rammendatrice»
 [se credente & divinita=e_bastet] Io (tra sé): «Bastet, il gatto del cordaio dev’essersi accorto di qualcosa prima di tutti. Dove si sarà cacciato?»
 
 =+ tessa | dopo «Sul bordo della fontana Tessa Ago»

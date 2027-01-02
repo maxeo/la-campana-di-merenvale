@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- solo la versione nuova del gioco, da passare all'installatore di Android -->
+<paths>
+    <files-path name="aggiornamento" path="aggiornamento/" />
+</paths>

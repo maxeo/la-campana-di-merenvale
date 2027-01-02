@@ -10,11 +10,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join, dirname, resolve } from 'node:path';
 import { PERSONAGGI, ABILITA, CAR, MAGIE, bonusAbilita, passivo } from './schede.js';
 import { RAZZE, CLASSI, GENERI } from './creazione.js';
-import { MAPPE } from './mappe.js';
 import { ritocca, innesta } from './agganci.mjs';
 import { valuta, chiave, GENERE, PROTAGONISTI as PRONTI_ID } from './motore.js';
 import { conViaggi, FILE as VIAGGI, CASUALI } from './compila-viaggi.mjs';
 /** I ruoli che ha solo chi si crea il personaggio: nessun personaggio pronto. */
+const FUORI = ['pacchetto', 'motore', 'rinominati', 'scene', 'regia'];
 const NUOVI = ['campana', 'rete', 'corsia', 'miniera', 'tetti', 'carico', 'commilitone', 'fede_buona', 'fede_neutra', 'fede_malvagia'], PROTAGONISTI = [...PRONTI_ID, ...NUOVI];
 
 const PESI = ['colore', 'eco', 'bivio', 'svolta'], MODI = ['normale', 'senza_ritorno'], COSTI = ['monete', 'mani', 'pozione', 'pozzo'], DOTI = ['creditore', 'immondo'];
@@ -30,14 +30,23 @@ const ORIGINI = JSON.parse(readFileSync(new URL('../avventura-rust/storia/dati/b
 /** Chi può essere il protagonista: i tre pronti, e ogni classe con ogni razza. p è la vicenda: chi si crea ha quella del suo background. */
 const PRONTI = PRONTI_ID.map((p) => { const s = PERSONAGGI[p](); return { chi: p, p, proprio: 0, genere: GENERE[p], classe: chiave(s, 'classe'), razza: chiave(s, 'razza') }; });
 const PROPRI = CLASSI_PRONTE.flatMap((classe) => VICENDE.map((p) => ({ chi: `un personaggio proprio ${classe} (${p})`, p, proprio: 1, classe }))), PERSONE = [...PRONTI, ...PROPRI], OGNUNO = [...PRONTI, ...PROPRI.flatMap((x) => Object.keys(RAZZE).map((razza) => ({ ...x, chi: `${x.chi} ${razza}`, razza })))];
-const CIVILI = Object.values(MAPPE).flatMap((m) => (m.civili || []).map((c) => c.id)).concat('elio', 'lina', 'tito'), CON_BAMBINI = ['tessa', 'cordaio', 'fornaia'], SEGNI = ['rete', ...Object.values(MAPPE).flatMap((m) => (m.cose || []).map((c) => c.id))];
+const CON_BAMBINI = ['tessa', 'cordaio', 'fornaia'];
 const ID = /^[\p{L}\d_]+$/u, FALSI = [0, 'no', 'nessuno', 'nessuna'];
 const numero = (t) => (/^-?\d+$/.test(t) ? +t : t), piano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** I dati che non sono testo: se la cartella non ne ha di suoi, valgono quelli di storia/. */
+export const DATI = { 'mappe.json': {}, 'creature.json': {}, 'scene.json': {}, 'regia.json': {}, 'rinominati.json': {}, 'pacchetto.json': {} };
+const ESPRESSIONI = ['neutro', 'sorriso', 'preoccupato', 'arrabbiato', 'sorpreso', 'triste', 'pensieroso'];
+function dato(testi, nome, E) {
+  const f = testi.find((x) => x.nome === nome), qui = new URL('storia/' + nome, import.meta.url);
+  try { return JSON.parse((f ? f.testo : readFileSync(qui, 'utf8')).replace(/^\uFEFF/, '')); } catch (e) { E(nome, 'JSON illeggibile: ' + e.message); return {}; }
+}
 
 /** testi: [{nome, testo}], fra cui bibbia.txt. Restituisce {storia, errori, avvisi, conti}; storia è null se ci sono errori. */
 export function compila(testi) {
   const errori = [], avvisi = [], E = (q, t) => errori.push({ q, t }), A = (q, t) => avvisi.push({ q, t });
   const S = { v: 1, versione: '', inizio: {}, variabili: {}, oggetti: {}, parlanti: {}, luoghi: {}, diario: {}, tessere: [], visioni: {}, frasi: {}, confronti: {}, nodi: {} };
+  const MAPPE = dato(testi, 'mappe.json', E), CREATURE = dato(testi, 'creature.json', E), CIVILI = Object.values(MAPPE).flatMap((m) => (m.civili || []).map((c) => c.id)), SEGNI = ['rete', ...Object.values(MAPPE).flatMap((m) => (m.cose || []).map((c) => c.id))];
   const dove = new Map(), letti = new Map(), scritti = new Map(), daVerificare = [];
   const aggiungi = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
   let contesto = 'bibbia'; // nodo, confronto o tessera a cui appartiene la riga: serve per sapere dove si legge e si scrive un nome
@@ -281,7 +290,7 @@ export function compila(testi) {
   }
 
   const b = testi.find((f) => f.nome === 'bibbia.txt'); if (!b) { E('bibbia.txt', 'manca il file bibbia.txt'); return { storia: null, errori, avvisi, conti: conta() }; } bibbia(b); V.leggi(testi.find((f) => f.nome === VIAGGI), (id) => testi.some((f) => new RegExp(`^==\\s*${id}(?![\\p{L}\\d_])`, 'mu').test(f.testo))); V.leggiCasuali(testi.find((f) => f.nome === CASUALI));
-  const ultimo = (f) => +(f.nome === 'agganci.txt'); for (const f of testi.filter((x) => x !== b && ![VIAGGI, CASUALI].includes(x.nome)).sort((x, y) => ultimo(x) - ultimo(y) || (x.nome < y.nome ? -1 : 1))) storia(f);
+  const ultimo = (f) => +(f.nome === 'agganci.txt'); for (const f of testi.filter((x) => x !== b && ![VIAGGI, CASUALI].includes(x.nome) && !(x.nome in DATI)).sort((x, y) => ultimo(x) - ultimo(y) || (x.nome < y.nome ? -1 : 1))) storia(f);
   for (const f of daVerificare) f();
   for (const c of Object.values(S.confronti)) {
     if (!c.dichiarazioni.some((d) => d.oppone?.a === 'vinto')) E(c.q, 'confronto che non si può vincere: nessuna dichiarazione porta a «-> vinto»'); if (!c.sbaglio.length) A(c.q, 'confronto senza righe «sbaglio:»: si userà una frase generica');
@@ -295,10 +304,41 @@ export function compila(testi) {
     if (['visione', 'livello'].includes(s?.t)) { if (!n.passaggi.some((p) => !p.se)) E(s.q, `dopo @${s.t} serve un passaggio «-> nodo» senza condizione`); if (n.opzioni.length) E(s.q, `un nodo con @${s.t} non può avere opzioni`); }
     if (['battaglia', 'confronto'].includes(s?.t) && !s.se && (n.opzioni.length || n.passaggi.length)) E(s.q, `dopo @${s.t} si va dove dicono i suoi esiti: opzioni e passaggi non si vedrebbero mai`);
   }
+  accessori();
   if (!errori.length) grafo();
   const conti = conta(); if (errori.length) return { storia: null, errori, avvisi, conti };
   // i segni [animo …] e [colpa …] non cambiano la storia: le partite cominciate non devono ricominciare la scena
-  S.versione = createHash('sha256').update(JSON.stringify(S, (k, v) => (k === 'animo' || k === 'colpe' ? undefined : v))).digest('hex').slice(0, 12); return { storia: S, errori, avvisi, conti };
+  S.versione = createHash('sha256').update(JSON.stringify(S, function (k, v) { return k === 'animo' || k === 'colpe' || (this === S && FUORI.includes(k)) ? undefined : v; })).digest('hex').slice(0, 12); return { storia: S, errori, avvisi, conti };
+
+  /* ---------- ciò che accompagna i testi: mappe, creature, scene, regia, nomi cambiati, numero del pacchetto ---------- */
+  function accessori() {
+    Object.assign(S, { mappe: MAPPE, creature: CREATURE });
+    for (const [id, m] of Object.entries(MAPPE)) {
+      if (m.id !== id) E('mappe.json', `la mappa «${id}» ha un id diverso: «${m.id}»`);
+      for (const n of [...(m.nemici || []), ...(m.alleati || []), ...(m.arrivi || []), ...Object.values(m.livelli || {}).flatMap((l) => [...(l.in_piu || []), ...(l.rinforzi || [])])]) if (!CREATURE[n.tipo]) E('mappe.json', `mappa «${id}»: creatura sconosciuta «${n.tipo}»`);
+    }
+    const p = dato(testi, 'pacchetto.json', E);
+    if (!Number.isInteger(p.versione) || p.versione < 1 || !/^\d+\.\d+\.\d+$/.test(p.motore || '')) E('pacchetto.json', 'servono «versione» (un numero intero da 1) e «motore» (per esempio "0.1.2")');
+    Object.assign(S, { pacchetto: p.versione, motore: p.motore });
+    const rinominati = dato(testi, 'rinominati.json', E).nodi || {};
+    for (const [da, a] of Object.entries(rinominati)) { if (S.nodi[da]) E('rinominati.json', `«${da}» esiste ancora: non va fra i rinominati`); if (a && !S.nodi[a] && !(a in rinominati)) E('rinominati.json', `«${da}» porta a «${a}», che non esiste`); }
+    S.rinominati = rinominati;
+    // le pedine dicono dove portano; qui si scrive quale scelta del nodo è (quella che la pagina conosce)
+    S.scene = dato(testi, 'scene.json', () => {});
+    if (testi.some((x) => x.nome === 'scene.json') || S.nodi.mercato) for (const [nodo, s] of Object.entries(S.scene)) {
+      const n = S.nodi[nodo]; if (!n) { E('scene.json', `scena di un nodo che non esiste: «${nodo}»`); continue; }
+      const indice = (a) => { const i = n.opzioni.findIndex((o) => o.a === a); if (i < 0) E('scene.json', `«${nodo}»: nessuna scelta porta a «${a}»`); return i; };
+      for (const q of s.pedine || []) q.i = indice(q.a);
+      for (const q of s.folla || []) if (q.se !== undefined) q.se = indice(q.se);
+    } else S.scene = {};
+    const r = dato(testi, 'regia.json', E);
+    for (const [nodo, x] of Object.entries(r.nodi || {})) {
+      if (!S.nodi[nodo]) E('regia.json', `regia di un nodo che non esiste: «${nodo}»`);
+      for (const k in x) if (!['fondale', 'figure', 'espressioni'].includes(k)) E('regia.json', `«${nodo}»: voce sconosciuta «${k}»`);
+      for (const y of x.espressioni || []) if (!ESPRESSIONI.includes(y.e)) E('regia.json', `«${nodo}»: espressione sconosciuta «${y.e}»`);
+    }
+    S.regia = r;
+  }
 
   /* ---------- controlli sul grafo ---------- */
   function grafo() {
@@ -395,7 +435,7 @@ export function compila(testi) {
     for (const t of S.tessere) blk(t.varianti); Object.values(S.diario).forEach(somma); return { nodi: Object.keys(S.nodi).length, confronti: Object.keys(S.confronti).length, parole, opzioni: pesi };
   }
 }
-const testiDi = (cartella) => readdirSync(cartella).filter((f) => f.endsWith('.txt') || f === VIAGGI || f === CASUALI).map((nome) => ({ nome, testo: readFileSync(join(cartella, nome), 'utf8') }));
+const testiDi = (cartella) => readdirSync(cartella).filter((f) => f.endsWith('.txt') || f === VIAGGI || f === CASUALI || f in DATI).map((nome) => ({ nome, testo: readFileSync(join(cartella, nome), 'utf8') }));
 /** I testi della cartella e dei capitoli dopo il primo, in capitolo2, capitolo3…: la loro 00-bibbia.txt si aggiunge a quella comune. */
 export function leggiCartella(cartella) {
   const l = testiDi(cartella), b = l.find((f) => f.nome === 'bibbia.txt');

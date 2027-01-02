@@ -2,6 +2,7 @@
 import { BORDO, terreno } from '../pianta.js';
 import { guarda as chiedi } from '../ponte.js';
 import { APP } from '../programma.js';
+import * as telefono from '../telefono.js';
 (() => {
   const $ = (s) => document.querySelector(s), IMG = '../img/', CHIAVE = 'merenvale:guida', capitoli = window.GUIDA || [];
   const calmo = matchMedia('(prefers-reduced-motion: reduce)'), stretto = matchMedia('(max-width: 52rem)');
@@ -277,11 +278,12 @@ import { APP } from '../programma.js';
   new ResizeObserver(() => { if (S.iniziata) percorso(); }).observe($('#percorso'));
 
   /* ---------- si comincia ---------- */
-  const esci = (...testo) => APP && el('button', { type: 'button', onclick: () => { Voce.taci(); location.href = '../#launcher'; } }, testo); if (APP) $('nav').append(esci(svg('<svg viewBox="0 0 16 16"><path d="M8 1.5L1 8h2v6h4v-4h2v4h4V8h2z"/></svg>'), el('span', {}, 'Launcher')));
+  const torna = () => { Voce.taci(); location.href = '../#launcher'; }, esci = (...testo) => APP && el('button', { type: 'button', onclick: torna }, testo); if (APP) $('nav').append(esci(svg('<svg viewBox="0 0 16 16"><path d="M8 1.5L1 8h2v6h4v-4h2v4h4V8h2z"/></svg>'), el('span', {}, 'Launcher')));
   spiaVoce(); const avviso = $('#avviso');
   if (!capitoli.length) { avvisa('Mancano i testi della guida.'); return; }
   const c = Math.max(0, capitoli.findIndex((x) => x.id === memoria.punto?.capitolo)), p = capitoli[c].passi.findIndex((x) => x.id === memoria.punto?.passo), comincia = (i, k) => { S.iniziata = S.gira = true; document.body.dataset.iniziata = ''; avviso.close(); vai(i, { c: k }); $('#via').focus({ preventScroll: true, focusVisible: false }); };
   document.body.dataset.tipo = 'racconto'; $('#titolo').textContent = 'La campana di Merenvale'; $('#capitolo').textContent = 'Guida'; fondale(capitoli[c].passi[Math.max(0, p)].sfondo);
   avviso.append(el('img', { src: `${IMG}sagome/tessa-sorriso.avif`, alt: '' }), el('div', {}, el('h2', { id: 'titolo-avviso' }, 'La guida di Tessa'), el('p', {}, 'Qui si racconta tutto: le scelte e dove portano, i nemici, le prove, i segreti.'), el('p', {}, el('strong', {}, 'Se non hai ancora finito il primo capitolo, gioca prima.')), spuntaVoce(), el('div', { class: 'riga' }, p > 0 && el('button', { type: 'button', class: 'pri', onclick: () => comincia(p, c) }, 'Riprendi'), el('button', { type: 'button', class: p > 0 ? '' : 'pri', onclick: () => comincia(0, 0) }, p > 0 ? 'Dall’inizio' : 'Comincia'), esci('Torna al launcher'))));
-  avviso.addEventListener('cancel', (e) => e.preventDefault()); avviso.showModal(); avviso.querySelector('.riga button').focus();
+  telefono.avvia({ indietro() { if (S.scelta) chiudiScelta(); else torna(); return true; }, daParte(si) { if (si && S.gira) alterna(); } });
+  avviso.addEventListener('cancel', (e) => { e.preventDefault(); if (!e.isTrusted) torna(); /* il tasto indietro del telefono */ }); avviso.showModal(); avviso.querySelector('.riga button').focus();
 })();

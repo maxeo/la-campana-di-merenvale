@@ -63,9 +63,10 @@ let elenco = null; const disegni = fetch('./img/elenco.json').then((r) => (r.ok 
 
 /* ---------- la scena ---------- */
 const BUIO = ['sera', 'riva', 'tavolata', 'cisterna', 'conca', 'nove', 'banchi', 'tavolo', 'ponte', 'rotaie', 'paratoia', 'camino', 'collina', 'campo_notte', 'pozzo_stelle']; // qui anche le figure prendono meno luce
-const TAGLIO = .45, VITA = .52, ENTRA = 350, ESCE = 180, FONDALE = 300; // il riquadro del testo copre le figure fin qui: 0.45 dell’altezza di un adulto. Le figure della creazione sono intere: se ne mostra la parte sopra la VITA, come gli altri
+const TAGLIO = .45, VITA = .52, VISO = .1, ENTRA = 350, ESCE = 180, FONDALE = 300; // il riquadro del testo copre le figure fin qui: 0.45 dell’altezza di un adulto. Le figure della creazione sono intere: se ne mostra la parte sopra la VITA, come gli altri. VISO è mezza testa, orecchie comprese
 /** Dove stanno i centri, in frazioni della larghezza del riquadro del testo: a sinistra il protagonista, a destra gli altri nell’ordine in cui sono entrati. */
 const POSTI = [[], [.8], [.62, .87], [.47, .68, .89]], SINISTRA = [[], [.36], [.3, .46]];
+const TELEFONO = matchMedia('(max-width:700px),(max-height:500px)'); // come in palco.css
 const S = { palco: null, figure: new Map(), guardata: null, occhio: null, giro: 0, visita: null, testo: null, passaggio: null, subito: false };
 const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms)), carta = () => document.querySelector('.scena .carta');
 function monta() {
@@ -171,18 +172,30 @@ function disponi() {
   const c = carta(); if (!c || !S.palco) return; if (S.guardata !== c) { S.occhio.disconnect(); S.occhio.observe(c); S.guardata = c; }
   const r = c.getBoundingClientRect(), su = document.querySelector('#gioco').getBoundingClientRect().top, spazio = r.top - su; if (!r.width) return;
   S.palco.style.top = su + 'px'; S.palco.style.height = spazio + 3 + 'px'; S.palco.classList.toggle('fermo', calmo());
-  const visibile = spazio * .94, H = visibile / (1.04 - TAGLIO), vive = [...S.figure.values()].filter((x) => !x.via && !x.nuova).sort((a, b) => a.ordine - b.ordine), grandi = vive.filter((x) => !BESTIE.includes(x.f.id));
+  const visibile = spazio * .94, intera = visibile / (1.04 - TAGLIO), vive = [...S.figure.values()].filter((x) => !x.via && !x.nuova).sort((a, b) => a.ordine - b.ordine), grandi = vive.filter((x) => !BESTIE.includes(x.f.id));
   const destra = grandi.filter((x) => x.k !== 'io' && x.f.lato !== 'sinistra'), sinistra = grandi.filter((x) => x.k !== 'io' && x.f.lato === 'sinistra'), centro = (x) => (x.k === 'io' ? .13 : x.f.id === 'mulo' ? .56 : BESTIE.includes(x.f.id) ? (x.f.lato === 'sinistra' ? .3 : destra.length > 2 ? .33 : .45) : destra.includes(x) ? POSTI[destra.length][destra.indexOf(x)] : SINISTRA[sinistra.length][sinistra.indexOf(x)]);
   // una bestiola si mette per ultima, nello spazio rimasto fra chi sta a sinistra e chi sta a destra; se non basta, nel mezzo
   const minuta = (x) => BESTIE.includes(x.f.id) && x.f.id !== 'mulo', libero = [-Infinity, Infinity]; vive.sort((x, y) => minuta(x) - minuta(y));
-  for (const x of vive) {
-    const m = x.misure, bestia = BESTIE.includes(x.f.id), piccola = minuta(x), st = x.f.id !== 'io' && !bestia && !x.e.classList.contains('luce') ? .97 : 1; let w, h, sotto, asse, sx, dx;
+  const misura = (x, H) => {
+    const m = x.misure, bestia = BESTIE.includes(x.f.id), piccola = minuta(x); let w, h, sotto, asse, sx, dx;
     if (m) {
       // una mezza figura arriva solo fino alla vita: si ingrandisce quanto basta perché il taglio resti dietro il riquadro
       const busto = /\/aspetto\//.test(x.base || ''), alto = piccola ? x.statura * H : m.tagliata || busto ? Math.max((x.statura - TAGLIO) * H * 1.06, x.statura * H * .5) : x.statura * H, s = alto / ((m.y1 - m.y0 + 1) * (busto ? VITA : 1)); w = m.w * s; h = m.h * s; sotto = piccola ? (m.y1 + 1) * s - h - 5 : (x.statura - TAGLIO) * H + m.y0 * s - h; [asse, sx, dx] = x.f.copia ? [m.w - m.asse, m.w - m.x1, m.w - m.x0] : [m.asse, m.x0, m.x1]; asse *= s; sx *= s; dx *= s;
     } else { h = Math.min(visibile * .8, H * .5); w = h * 5 / 6; sotto = 0; asse = w / 2; sx = 0; dx = w; }
-    x.largo = dx; let meta = centro(x) * r.width; if (piccola && x.f.lato !== 'sinistra') { const da = libero[0] + asse - sx, al = libero[1] - dx + asse; meta = da > al ? (da + al) / 2 : Math.max(da, Math.min(al, meta)); }
-    const bordo = Math.min(8, r.width * .01), a = r.left + bordo - sx, b = r.right - bordo - dx, posto = Math.max(a, Math.min(Math.max(a, b), r.left + meta - asse)), q = x.e.style; if (grandi.includes(x)) { if (destra.includes(x)) libero[1] = Math.min(libero[1], posto + sx - r.left); else libero[0] = Math.max(libero[0], posto + dx - r.left); }
+    return { w, h, sotto, asse, sx, dx, bestia, piccola };
+  };
+  // sul telefono nessuno copre il viso di un altro: da sinistra a destra ci si scosta e, se non basta, si rimpiccioliscono tutti insieme
+  const fila = grandi.map((x) => ({ x, c: centro(x) * r.width })).sort((a, b) => a.c - b.c), orlo = Math.min(8, r.width * .01), assi = new Map(); let H = intera;
+  for (let k = 1; TELEFONO.matches && fila.length > 1; k -= .04) {
+    H = intera * k; const viso = H * VISO, l = fila.map(({ x, c }) => ({ x, c, ...misura(x, H) })), passo = (a, b) => viso + Math.max(b.asse - b.sx, a.dx - a.asse), massimi = [];
+    for (let i = l.length - 1; i >= 0; i--) massimi[i] = Math.min(r.width - orlo - l[i].dx + l[i].asse, i + 1 < l.length ? massimi[i + 1] - passo(l[i], l[i + 1]) : Infinity);
+    const primo = orlo + l[0].asse - l[0].sx; if (massimi[0] < primo && k > .66) continue;
+    l.forEach((f, i) => assi.set(f.x, Math.max(i ? assi.get(l[i - 1].x) + passo(l[i - 1], f) : primo, Math.min(massimi[i], f.c)))); break;
+  }
+  for (const x of vive) {
+    const { w, h, sotto, asse, sx, dx, bestia, piccola } = misura(x, H), st = x.f.id !== 'io' && !bestia && !x.e.classList.contains('luce') ? .97 : 1;
+    x.largo = dx; let meta = assi.get(x) ?? centro(x) * r.width; if (piccola && x.f.lato !== 'sinistra') { const da = libero[0] + asse - sx, al = libero[1] - dx + asse; meta = da > al ? (da + al) / 2 : Math.max(da, Math.min(al, meta)); }
+    const a = r.left + orlo - sx, b = r.right - orlo - dx, posto = Math.max(a, Math.min(Math.max(a, b), r.left + meta - asse)), q = x.e.style; if (grandi.includes(x)) { if (destra.includes(x)) libero[1] = Math.min(libero[1], posto + sx - r.left); else libero[0] = Math.max(libero[0], posto + dx - r.left); }
     q.width = w + 'px'; q.height = h + 'px'; q.bottom = sotto + 'px'; q.transformOrigin = `${asse}px ${h + sotto}px`; q.setProperty('--k', st); q.zIndex = piccola ? 6 : x.e.classList.contains('luce') ? 5 : x.f.id === 'mulo' ? 1 : x.k === 'io' ? 4 : 2;
     const prima = x.posto === undefined; if (prima) x.e.classList.add('subito'); x.posto = posto; q.setProperty('--x', posto + 'px'); if (prima) { x.e.offsetWidth; x.e.classList.remove('subito'); } // il primo posto si prende senza scivolarci
   }

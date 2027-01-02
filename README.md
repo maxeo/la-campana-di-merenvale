@@ -26,7 +26,17 @@ Serve Windows 10 o 11 a 64 bit.
 
 Quando esce una versione nuova lo dice la prima schermata. Si installa solo se lo chiedi tu.
 
-Per Linux, Mac, Android e iPhone non c’è ancora niente da scaricare.
+## Installarlo su Android
+
+Serve un telefono a 64 bit (arm64). Il gioco è provato su Android 15 e 17.
+
+1. Dal telefono apri la stessa pagina delle versioni.
+2. Scarica il file che finisce con `-android-arm64.apk` e aprilo.
+3. Android chiede il permesso di installare app da questa fonte: concedilo al browser, poi torna indietro e installa.
+
+Le versioni nuove le propone il gioco stesso all’apertura, e le partite restano. Anche qui al primo avvio si scaricano circa 400 MB: meglio in Wi-Fi.
+
+Per Linux, Mac e iPhone non c’è ancora niente da scaricare.
 
 ## Dove stanno le partite
 
