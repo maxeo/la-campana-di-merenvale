@@ -1,4 +1,5 @@
 // Il launcher del gioco per telefono e per computer, col programma finto: `stato` è ciò che risponde il comando `launcher`.
+import { readdirSync, readFileSync } from 'node:fs';
 import { assert, attendi, clicca, js, manda, pausa, riparti, tasto } from './aiuti.mjs';
 const PESI = { immagini: 76e6, suoni: 14e6, voci: 314e6 }, gruppo = (nome, stato = 'pronti', x = {}) => ({ nome, obbligatorio: nome === 'immagini', stato, corso: '', fatti: 0, totale: PESI[nome], mancano: stato === 'pronti' ? 0 : PESI[nome], errore: null, ...x });
 const gioco = (x = {}) => ({ versione: '0.1.3', deposito: 'github.com/prova/prova', stato: 'aggiornato', detto: 'Hai la versione più nuova.', installabile: true, rifiutato: false, fatti: 0, totale: 0, nuova: null, pubblicate: [], ...x });
@@ -40,5 +41,12 @@ export default {
   },
   async 'launcher|computer: le schede restano in vista'() {
     await con(stato(TUTTO, false, gioco({ stato: 'fermo', detto: 'Non c’è rete: per ora non so se ci sono versioni nuove.' })), false, async () => { const v = await vede(); assert.equal(v.che, 'Tutto pronto'); assert.match(v.poi, /^Non c’è rete.*Puoi giocare lo stesso\.$/); assert.equal(v.gioca, true); assert.equal(await js(`document.querySelectorAll('.carta-launcher').length`), 4); assert.equal(await js(`document.querySelector('.launcher header p').textContent`), 'Versione 0.1.3'); });
+  },
+  /** Il foglio del launcher resta caricato anche in partita: una sua classe sciolta non deve chiamarsi come una del gioco («passo» rendeva invisibili le figure). */
+  async 'launcher|le sue regole non toccano il gioco'() {
+    const qui = new URL('../../', import.meta.url), leggi = (f) => readFileSync(new URL(f, qui), 'utf8'), nomi = new Set(), file = readdirSync(qui).filter((f) => /\.(js|css)$/.test(f) && !f.startsWith('launcher')).map((f) => [f, leggi(f)]);
+    for (const m of leggi('launcher.css').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)) for (const s of m[1].split(',')) { const c = s.trim().match(/^\.([\w-]+)/); if (c) nomi.add(c[1]); }
+    const doppi = [...nomi].flatMap((c) => { const k = `(?<![\\w-])${c}(?![\\w-])`, js = new RegExp(`class: ?['"\`(][^,}\\n]{0,80}${k}|(className|classList)[^;\\n]{0,40}['"\` ]${k}['"\` ]`), css = new RegExp(`\\.${k}`); return file.filter(([f, t]) => (f.endsWith('.css') ? css : js).test(t)).map(([f]) => `.${c} in ${f}`); });
+    assert(nomi.size > 10); assert.deepEqual(doppi, []);
   },
 };
