@@ -20,6 +20,10 @@ if (PARLA) {
   };
 }
 
+/* ---------- il verso dello schermo ---------- */
+/** Il launcher sta solo di traverso, in tutti e due i versi; il gioco segue il telefono (MainActivity.kt). */
+export const orizzontale = (si) => globalThis.SchermoTelefono?.orizzontale(si);
+
 /* ---------- indietro, e da parte ---------- */
 /** «Indietro» su ciò che sta davanti alla pagina: fa come Esc, o torna al pannello da cui si era arrivati. Vero se c’era qualcosa. */
 function chiudiDavanti() {

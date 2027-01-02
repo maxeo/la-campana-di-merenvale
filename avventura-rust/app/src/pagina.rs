@@ -78,7 +78,7 @@ mod prove {
     fn serve_la_pagina_e_non_la_storia() {
         let radice = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../avventura").canonicalize().unwrap();
         let p = Pagina::nuova(radice.clone(), Arc::new(Finti(false)));
-        for via in ["/avventura/", "/avventura/index.html", "/avventura/gioco.js", "/avventura/guida/", "/avventura/guida/guida.js", "/avventura/img/elenco.json", "/avventura/im%67/elenco.json", "/avventura/suoni/suoni.json"] {
+        for via in ["/avventura/", "/avventura/index.html", "/avventura/gioco.js", "/avventura/copertine/molo.avif", "/avventura/guida/", "/avventura/guida/guida.js", "/avventura/img/elenco.json", "/avventura/im%67/elenco.json", "/avventura/suoni/suoni.json"] {
             assert_eq!(chiedi(&p, "GET", via).0, 200, "{via}");
         }
         for via in ["/", "/avventura", "/gioco", "/api/stato", "/file/x.png", "/avventura/capitolo1.json", "/avventura/CAPITOLO1.JSON", "/avventura/capitolo%31.json", "/avventura/storia/bibbia.txt", "/avventura/prove/storia-prova.json", "/avventura/compila.mjs", "/avventura/salvataggi/", "/avventura/../avventura-rust/Cargo.toml", "/avventura/..%2favventura-rust%2fCargo.toml", "/avventura/..%5cavventura-rust%5cCargo.toml", "/avventura/voci/registro.json", "/avventura/voci-partita/registro.json", "/avventura/voci/a.ogg", "/avventura/img/piazza.jpg", "/avventura/suoni/musica/titolo.ogg"] {

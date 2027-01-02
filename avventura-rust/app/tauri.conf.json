@@ -29,6 +29,7 @@
       "../../avventura/viaggio-carta.json": "avventura/viaggio-carta.json",
       "../../avventura/contenuti.json": "avventura/contenuti.json",
       "../../avventura/app/": "avventura/app/",
+      "../../avventura/copertine/": "avventura/copertine/",
       "../../avventura/guida/index.html": "avventura/guida/index.html",
       "../../avventura/guida/*.js": "avventura/guida/",
       "../../avventura/guida/*.css": "avventura/guida/",

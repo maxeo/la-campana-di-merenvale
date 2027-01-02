@@ -361,6 +361,30 @@ pub fn ripresa<T>(r: &ureq::http::Response<T>, da: u64) -> Option<u64> {
     (fine.checked_add(1) == Some(totale) && da < totale).then_some(totale)
 }
 
+/// Lo spazio che gli scaricamenti in corso devono ancora riempire: due insieme non contano sugli stessi byte liberi.
+static PROMESSI: Mutex<u64> = Mutex::new(0);
+struct Posto(u64);
+impl Posto {
+    fn tieni(p: &Path, byte: u64) -> Esito<Self> {
+        let mut promessi = PROMESSI.lock().unwrap_or_else(|e| e.into_inner());
+        if fs2::available_space(p).is_ok_and(|libero| libero < promessi.saturating_add(byte)) {
+            return Err(Spazio);
+        }
+        *promessi += byte;
+        Ok(Self(byte))
+    }
+    fn usa(&mut self, byte: u64) {
+        let n = byte.min(self.0);
+        self.0 -= n;
+        *PROMESSI.lock().unwrap_or_else(|e| e.into_inner()) -= n;
+    }
+}
+impl Drop for Posto {
+    fn drop(&mut self) {
+        self.usa(self.0);
+    }
+}
+
 fn scarica(
     a: &Archivio,
     base: &str,
@@ -392,9 +416,7 @@ fn scarica(
     if let Some(len) = risposta.headers().get("Content-Length") {
         verifica(len.to_str().ok().and_then(|s| s.parse::<u64>().ok()) == Some(a.byte - pos))?;
     }
-    if fs2::available_space(p).is_ok_and(|libero| libero < a.byte - pos) {
-        return Err(Spazio);
-    }
+    let mut posto = Posto::tieni(p, a.byte - pos)?;
     f.seek(SeekFrom::Start(pos))?;
     avanza(pos);
     let mut dati = risposta.body_mut().as_reader();
@@ -408,6 +430,7 @@ fn scarica(
         pos += n as u64;
         verifica(pos <= a.byte)?;
         f.write_all(&b[..n])?;
+        posto.usa(n as u64);
         avanza(pos);
     }
     f.sync_all()?;
@@ -535,6 +558,18 @@ mod prove {
         ] {
             assert!(locale(base).is_err());
         }
+    }
+
+    #[test]
+    fn due_insieme_non_contano_sullo_stesso_spazio() {
+        let d = std::env::temp_dir();
+        let parte = fs2::available_space(&d).unwrap() / 10;
+        let mut uno = Posto::tieni(&d, parte * 6).unwrap();
+        assert!(matches!(Posto::tieni(&d, parte * 6), Err(Spazio)));
+        uno.usa(parte * 4);
+        drop(Posto::tieni(&d, parte * 6).unwrap());
+        drop(uno);
+        assert_eq!(*PROMESSI.lock().unwrap(), 0);
     }
 
     #[test]

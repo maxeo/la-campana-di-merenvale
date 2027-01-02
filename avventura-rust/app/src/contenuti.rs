@@ -1,5 +1,5 @@
 //! Immagini, suoni e voci non stanno nel programma: si scaricano una volta in archivi (crate `contenuti`) e poi valgono senza rete.
-//! Si scarica sempre tutto, nell'ordine dell'elenco: prima le immagini, senza cui non si gioca, poi l'audio mentre si gioca.
+//! Si scarica sempre tutto: prima le immagini, senza cui non si gioca, poi musica e voci insieme, mentre si gioca.
 use crate::attivita::{mega, Attivita, Esito};
 use archivi::{aggiorna, controlla, scarta, Elenco, Errore, Gruppo, Pacchetti};
 use serde_json::{json, Value};
@@ -30,12 +30,18 @@ struct Scaffale {
     /// Gli archivi si aprono alla prima domanda, non all'avvio: sono migliaia di file da guardare.
     prima: Once,
 }
+/// Quanti fili lavorano adesso, e se scaricano o controllano.
+#[derive(Default)]
+struct Lavori {
+    fili: usize,
+    scarica: bool,
+}
 pub struct Contenuti {
     scaffali: Vec<Scaffale>,
     /// Dove stanno le Release, con la barra in fondo.
     base: String,
     attivita: Arc<Attivita>,
-    lavora: AtomicBool,
+    lavori: Mutex<Lavori>,
     annulla: AtomicBool,
     /// La carta dei viaggi di una storia scaricata, al posto di quella del programma.
     carta: Option<Vec<u8>>,
@@ -126,7 +132,7 @@ impl Scaffale {
 impl Contenuti {
     pub fn nuovi(cartella: &Path, elenco: Elenco, base: String, attivita: Arc<Attivita>) -> Contenuti {
         let scaffali = elenco.gruppi.into_iter().map(|g| Scaffale { cartella: cartella.join(&g.nome), gruppo: g, dentro: Mutex::default(), prima: Once::new() }).collect();
-        Contenuti { scaffali, base, attivita, lavora: AtomicBool::new(false), annulla: AtomicBool::new(false), carta: None }
+        Contenuti { scaffali, base, attivita, lavori: Mutex::default(), annulla: AtomicBool::new(false), carta: None }
     }
     pub fn con_carta(mut self, carta: Option<Vec<u8>>) -> Contenuti {
         self.carta = carta;
@@ -134,60 +140,107 @@ impl Contenuti {
     }
     pub fn stato(&self) -> Value {
         // prima questo: se il lavoro finisce a metà risposta, la pagina lo richiede ancora
-        let lavora = self.lavora.load(Ordering::SeqCst);
+        let lavora = self.lavori().fili > 0;
         json!({"lavora": lavora, "gruppi": self.scaffali.iter().map(Scaffale::stato).collect::<Vec<_>>()})
     }
-    /// Un lavoro lungo per volta, in un filo suo. `fai` riceve i gruppi uno alla volta e dice la riga per le attività; None: niente da fare.
-    fn corri(self: &Arc<Self>, inizio: &'static str, fai: impl Fn(&Contenuti, &Scaffale) -> Option<Result<(String, Esito), Errore>> + Send + 'static) {
-        if self.lavora.swap(true, Ordering::SeqCst) {
-            return;
+    fn lavori(&self) -> MutexGuard<'_, Lavori> {
+        self.lavori.lock().unwrap_or_else(|e| e.into_inner())
+    }
+    /// Un filo già contato in `lavori`: quando finisce si toglie dal conto, comunque vada.
+    fn filo(self: &Arc<Self>, fai: impl FnOnce(&Arc<Contenuti>) + Send + 'static) {
+        struct Fine(Arc<Contenuti>);
+        impl Drop for Fine {
+            fn drop(&mut self) {
+                self.0.lavori().fili -= 1;
+            }
         }
+        let c = Fine(self.clone());
+        std::thread::spawn(move || fai(&c.0));
+    }
+    /// Comincia un lavoro, se non ce n'è già uno.
+    fn comincia(self: &Arc<Self>, l: &mut Lavori, scarica: bool, fai: impl FnOnce(&Arc<Contenuti>) + Send + 'static) {
+        *l = Lavori { fili: 1, scarica };
         self.annulla.store(false, Ordering::SeqCst);
         for s in &self.scaffali {
             s.dentro().errore = None;
         }
-        let c = self.clone();
-        std::thread::spawn(move || {
-            for s in &c.scaffali {
-                let id = c.attivita.segna(format!("{}: {inizio}.", s.titolo()), Esito::Corso);
-                let Some(r) = fai(&c, s) else {
-                    c.attivita.togli(id);
-                    continue;
-                };
-                let errore = r.as_ref().err().map(perche).filter(|t| !t.is_empty());
-                let (testo, esito) = match &r {
-                    Ok((t, e)) => (t.clone(), *e),
-                    Err(Errore::Annullato) => (format!("{}: fermato. Riprende da dov’era.", s.titolo()), Esito::Fermo),
-                    Err(e) => (format!("{}: {}", s.titolo(), perche(e)), if matches!(e, Errore::Rete | Errore::Assenti) { Esito::Fermo } else { Esito::Male }),
-                };
-                let mut d = s.chiudi();
-                (d.corsa, d.errore) = (None, errore);
-                drop(d);
-                c.attivita.finisci(id, testo, esito);
-                // senza rete, o fermato da chi gioca, non ha senso passare al prossimo; e senza le immagini l’audio non serve
-                if matches!(r, Err(Errore::Annullato | Errore::Rete | Errore::Spazio)) || r.is_err() && s.gruppo.obbligatorio {
-                    break;
-                }
-            }
-            c.lavora.store(false, Ordering::SeqCst);
-        });
+        self.filo(fai);
     }
-    /// Tutto ciò che manca.
-    pub fn scarica(self: &Arc<Self>) {
-        self.corri("scarico", |c, s| {
+    /// Il lavoro su un gruppo. `fai` dice la riga per le attività; None: niente da fare. Torna l'errore, se c'è stato.
+    fn uno(&self, s: &Scaffale, inizio: &str, fai: impl FnOnce() -> Option<Result<(String, Esito), Errore>>) -> Option<Errore> {
+        let id = self.attivita.segna(format!("{}: {inizio}.", s.titolo()), Esito::Corso);
+        let Some(r) = fai() else {
+            self.attivita.togli(id);
+            return None;
+        };
+        let errore = r.as_ref().err().map(perche).filter(|t| !t.is_empty());
+        let (testo, esito) = match &r {
+            Ok((t, e)) => (t.clone(), *e),
+            Err(Errore::Annullato) => (format!("{}: fermato. Riprende da dov’era.", s.titolo()), Esito::Fermo),
+            Err(e) => (format!("{}: {}", s.titolo(), perche(e)), if matches!(e, Errore::Rete | Errore::Assenti) { Esito::Fermo } else { Esito::Male }),
+        };
+        let mut d = s.chiudi();
+        (d.corsa, d.errore) = (None, errore);
+        drop(d);
+        self.attivita.finisci(id, testo, esito);
+        r.err()
+    }
+    /// Scarica un gruppo solo; i suoi archivi vanno sempre uno alla volta, nell'ordine dell'elenco.
+    fn prendi(&self, i: usize) -> Option<Errore> {
+        let s = &self.scaffali[i];
+        self.uno(s, "scarico", || {
             let mut d = s.dentro();
             if s.giusti(&d) {
                 return None;
             }
             d.corsa = Some(("scarica", s.totale() - s.mancano(), s.totale()));
             drop(d);
-            Some(s.scarica(&c.base, &c.annulla).map(|t| (t, Esito::Bene)))
+            Some(s.scarica(&self.base, &self.annulla).map(|t| (t, Esito::Bene)))
+        })
+    }
+    /// Tutto ciò che manca: prima ciò che serve per giocare, da solo; poi musica e voci insieme, e se una si ferma l'altra continua.
+    /// Mentre si scarica, riprova solo i gruppi che si sono fermati.
+    pub fn scarica(self: &Arc<Self>) {
+        let mut l = self.lavori();
+        if l.fili > 0 {
+            if l.scarica && !self.annulla.load(Ordering::SeqCst) {
+                for (i, s) in self.scaffali.iter().enumerate().filter(|(_, s)| !s.gruppo.obbligatorio) {
+                    if s.chiudi().errore.take().is_some() {
+                        l.fili += 1;
+                        self.filo(move |c| drop(c.prendi(i)));
+                    }
+                }
+            }
+            return;
+        }
+        self.comincia(&mut l, true, |c| {
+            let (prima, poi): (Vec<usize>, Vec<usize>) = (0..c.scaffali.len()).partition(|i| c.scaffali[*i].gruppo.obbligatorio);
+            // senza le immagini l’audio non serve
+            if prima.into_iter().any(|i| c.prendi(i).is_some()) {
+                return;
+            }
+            for i in poi {
+                c.lavori().fili += 1;
+                c.filo(move |c| drop(c.prendi(i)));
+            }
         });
     }
+    /// Uno alla volta: qui il lento è il disco.
     pub fn verifica(self: &Arc<Self>) {
-        self.corri("controllo i file", |c, s| {
-            s.dentro().corsa = Some(("verifica", 0, s.totale()));
-            Some(s.verifica(&c.annulla))
+        let mut l = self.lavori();
+        if l.fili > 0 {
+            return;
+        }
+        self.comincia(&mut l, false, |c| {
+            for s in &c.scaffali {
+                let e = c.uno(s, "controllo i file", || {
+                    s.dentro().corsa = Some(("verifica", 0, s.totale()));
+                    Some(s.verifica(&c.annulla))
+                });
+                if e.is_some_and(|e| matches!(e, Errore::Annullato) || s.gruppo.obbligatorio) {
+                    break;
+                }
+            }
         });
     }
     pub fn annulla(&self) {
@@ -313,5 +366,139 @@ mod prove {
             let l = chieste.lock().unwrap();
             assert!(l.len() == volta && l.iter().all(|r| r.contains("/immagini-")), "{l:?}");
         }
+    }
+
+    /// Un GitHub finto con immagini, suoni e voci piccoli. `chieste`: nome del gruppo e da che byte.
+    /// `insieme`: l'audio risponde solo quando sono arrivate tutte e due le richieste. `manca`: quel gruppo non c'è. `meta`: manda metà file e poi aspetta.
+    #[derive(Default)]
+    struct Finto {
+        chieste: Vec<(String, u64)>,
+        insieme: bool,
+        manca: &'static str,
+        meta: bool,
+    }
+    fn finto(d: &Path) -> (Arc<Contenuti>, Arc<Mutex<Finto>>) {
+        use std::io::{Read, Write};
+        for (f, t) in [("img/a.png", "immagine"), ("suoni/suoni.json", r#"{"musica":{},"effetti":{}}"#), ("suoni/a.ogg", "suono"), ("voci/indice.json", r#"{"file":{"aaa":[]}}"#), ("voci/aaa.ogg", "voce")] {
+            let f = d.join("avventura").join(f);
+            std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+            std::fs::write(f, t).unwrap();
+        }
+        let attrezzo = concat!(env!("CARGO_MANIFEST_DIR"), "/../../progetto/attrezzi/contenuti.mjs");
+        for g in ["immagini", "suoni", "voci"] {
+            let r = std::process::Command::new("node").args([attrezzo, "crea", g]).current_dir(d).env_remove("MERENVALE_VERO").output().unwrap();
+            assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+        }
+        let elenco = Elenco::leggi(&std::fs::read(d.join("avventura/contenuti.json")).unwrap()).unwrap();
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}/", server.local_addr().unwrap());
+        let (stato, zip) = (Arc::new(Mutex::new(Finto::default())), d.join("progetto/lavori/contenuti"));
+        let st = stato.clone();
+        std::thread::spawn(move || {
+            for s in server.incoming() {
+                let (mut s, st, zip) = (s.unwrap(), st.clone(), zip.clone());
+                std::thread::spawn(move || {
+                    let mut b = [0; 4096];
+                    let n = s.read(&mut b).unwrap();
+                    let q = String::from_utf8_lossy(&b[..n]).to_lowercase();
+                    let nome = q.split(' ').nth(1).unwrap().rsplit('/').next().unwrap().to_string();
+                    let da = q.split("range: bytes=").nth(1).map_or(0, |r| r.split('-').next().unwrap().parse::<usize>().unwrap());
+                    let gruppo = nome.split('-').next().unwrap().to_string();
+                    let (insieme, manca, meta) = {
+                        let mut f = st.lock().unwrap();
+                        f.chieste.push((gruppo.clone(), da as u64));
+                        (f.insieme, f.manca == gruppo, f.meta)
+                    };
+                    if manca {
+                        let _ = s.write_all(b"HTTP/1.1 404 No\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+                        return;
+                    }
+                    if insieme && gruppo != "immagini" {
+                        aspetta(|| ["suoni", "voci"].iter().all(|g| st.lock().unwrap().chieste.iter().any(|c| c.0 == *g)));
+                    }
+                    let f = std::fs::read(zip.join(nome)).unwrap();
+                    let testa = if da > 0 { format!("206 Parte\r\nContent-Range: bytes {da}-{}/{}", f.len() - 1, f.len()) } else { "200 Ok".into() };
+                    let _ = s.write_all(format!("HTTP/1.1 {testa}\r\nConnection: close\r\nContent-Length: {}\r\n\r\n", f.len() - da).as_bytes());
+                    if meta && gruppo != "immagini" {
+                        // un byte ogni tanto, così chi scarica si accorge che si è annullato
+                        for b in &f[da..f.len() - 1] {
+                            if s.write_all(&[*b]).is_err() {
+                                return;
+                            }
+                            std::thread::sleep(std::time::Duration::from_millis(15));
+                        }
+                    } else {
+                        let _ = s.write_all(&f[da..]);
+                    }
+                });
+            }
+        });
+        (Arc::new(Contenuti::nuovi(&d.join("dati"), elenco, base, Arc::default())), stato)
+    }
+    fn aspetta(si: impl Fn() -> bool) {
+        let t = std::time::Instant::now();
+        while !si() {
+            assert!(t.elapsed().as_secs() < 20, "non succede");
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    }
+    fn stati(c: &Contenuti) -> Vec<String> {
+        c.stato()["gruppi"].as_array().unwrap().iter().map(|g| g["stato"].as_str().unwrap().to_string()).collect()
+    }
+    fn fermo(c: &Contenuti) -> bool {
+        c.stato()["lavora"] == false
+    }
+    #[test]
+    fn musica_e_voci_insieme_dopo_le_immagini() {
+        let d = tempfile::tempdir().unwrap();
+        let (c, f) = finto(d.path());
+        f.lock().unwrap().insieme = true;
+        c.scarica();
+        c.scarica(); // premere due volte non ne fa partire altri
+        aspetta(|| fermo(&c));
+        assert_eq!(stati(&c), ["pronti"; 3]);
+        let chieste = &f.lock().unwrap().chieste;
+        assert!(chieste.len() == 3 && chieste[0].0 == "immagini", "{chieste:?}");
+        assert_eq!(c.leggi("suoni/a.ogg").unwrap().unwrap(), b"suono");
+        assert_eq!(c.leggi("voci/aaa.ogg").unwrap().unwrap(), b"voce");
+    }
+    #[test]
+    fn se_la_musica_manca_le_voci_continuano_e_si_riprova() {
+        let d = tempfile::tempdir().unwrap();
+        let (c, f) = finto(d.path());
+        f.lock().unwrap().manca = "suoni";
+        f.lock().unwrap().meta = true;
+        c.scarica();
+        let suoni = |c: &Contenuti| c.stato()["gruppi"][1].clone();
+        aspetta(|| !suoni(&c)["errore"].is_null() && f.lock().unwrap().chieste.iter().any(|c| c.0 == "voci"));
+        assert!(!fermo(&c), "le voci continuano");
+        // mentre arrivano le voci si riprova la musica, che si può usare subito
+        f.lock().unwrap().manca = "";
+        f.lock().unwrap().meta = false;
+        c.scarica();
+        aspetta(|| suoni(&c)["stato"] == "pronti");
+        assert!(!fermo(&c) && suoni(&c)["errore"].is_null() && c.leggi("suoni/a.ogg").unwrap().is_some());
+        assert_eq!(f.lock().unwrap().chieste.iter().filter(|c| c.0 == "voci").count(), 1);
+        c.annulla();
+        aspetta(|| fermo(&c));
+        assert_eq!(stati(&c), ["pronti", "pronti", "assenti"]);
+    }
+    #[test]
+    fn annullati_insieme_riprendono_da_dov_erano() {
+        let d = tempfile::tempdir().unwrap();
+        let (c, f) = finto(d.path());
+        f.lock().unwrap().meta = true;
+        c.scarica();
+        aspetta(|| (1..3).all(|i| c.stato()["gruppi"][i]["corso"] == "scarica" && c.stato()["gruppi"][i]["fatti"].as_u64() > Some(3)));
+        c.annulla();
+        aspetta(|| fermo(&c));
+        assert_eq!(stati(&c), ["pronti", "assenti", "assenti"]);
+        assert!((1..3).all(|i| c.stato()["gruppi"][i]["errore"].is_null()), "annullare non è un errore");
+        *f.lock().unwrap() = Finto::default();
+        c.scarica();
+        aspetta(|| fermo(&c));
+        assert_eq!(stati(&c), ["pronti"; 3]);
+        let chieste = &f.lock().unwrap().chieste;
+        assert!(chieste.len() == 2 && chieste.iter().all(|c| c.1 > 0), "{chieste:?}");
     }
 }

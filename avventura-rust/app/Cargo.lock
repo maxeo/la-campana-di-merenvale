@@ -495,7 +495,7 @@ dependencies = [
 
 [[package]]
 name = "contenuti"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "crc32fast",
  "fs2",
@@ -1970,7 +1970,7 @@ dependencies = [
 
 [[package]]
 name = "merenvale"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "regole",
  "serde",
@@ -1981,7 +1981,7 @@ dependencies = [
 
 [[package]]
 name = "merenvale-app"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "base64 0.22.1",
  "contenuti",
@@ -2716,7 +2716,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "regole"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "serde",
  "serde_json",
@@ -3257,7 +3257,7 @@ checksum = "ff7589a1859b09232522bb9edf076ca7fcf14ded96685d3fa629db73023ffbb7"
 
 [[package]]
 name = "storia"
-version = "0.1.3"
+version = "0.1.4"
 dependencies = [
  "regole",
  "serde",
