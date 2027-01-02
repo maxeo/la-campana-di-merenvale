@@ -9,7 +9,7 @@ Dal bordo della rupe sporge una chiglia nera. Sopra la murata, una accanto all�
 
 Io: «Quanto pesano tutte quelle pecore? Siamo sicuri che basti salire a bordo per farle scendere?»
 [se presente.renzo] Renzo: «Ne conto sette. A occhio, trecento chili.»
-Remo: «Dipende. Le avranno tosate?»
+Remo: «Dovrebbe bastare. Se manca un po’ di peso, aggiungiamo un sacco di crusca.»
 Remo indica col mento le orme dipinte di bianco sulla roccia, dove il cavo sfiora la parete.
 Remo: «Mi farebbe comodo anche qualcuno lassù, a controllare che la fune non si impigli.»
 ? [colore] «Da quanto fa questo mestiere?» -> resta
@@ -29,7 +29,7 @@ Remo: «Quello l’hanno rifatto dopo il fulmine. Se guardi bene si vede dove…
 Una pecora si sporge dalla barca in discesa e resta appesa per il collare. La cordicella del collare si avvolge attorno al cavo che sostiene la barca di Remo. A ogni strattone gli scafi si avvicinano.
 Remo: «Non toccare quella grossa! È quella che ci tiene su!»
 Io: «Ho la cima di poppa qui ai piedi. Remo, tenga d’occhio il campanile, che fra poco ci sbattiamo contro!»
-[se presente.pizzik & protagonista!=pizzik] Pizzik: «Per la cronaca, quella pecora ha ancora tutta la lana.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Remo, se quella cade, noi dove finiamo?»
 ? [bivio] [prova acrobazia 12] Passo sul bordo e salto sull’altra barca per liberare la pecora. -> sp_salto / sp_lana
 ? [bivio] [prova atletica 13] Tiro la cima di poppa per allontanare gli scafi. -> sp_salto / sp_lana
 ? [bivio] [se presente.renzo] [prova atletica 13 di renzo] «Renzo, reggi la poppa. Io prendo la corda della pecora.» -> sp_salto / sp_lana
@@ -131,7 +131,7 @@ Leda: «Che numero porti?»
 Io: «Perché?»
 Leda: «Perché se peschiamo due scarpe diverse ti lascio scegliere.»
 Per liberare il carro e stendere sui sassi il contenuto delle sacche ci vogliono tre ore. Alla fine Leda è ancora sul pianale, intenta a scrutare la corrente in cerca della scarpa.
-! sp_perso=1
+! sp_perso=1, sp_ruota_persa=1
 ? [colore] Offro a Leda il braccio per scendere. -> sp_guado
 ? [colore] «Ci passano spesso i carri di qui?» -> sp_guado
   Leda: «Di sopra sì. Di sotto questo è il primo.»
@@ -139,8 +139,8 @@ Per liberare il carro e stendere sui sassi il contenuto delle sacche ci vogliono
 == sp_guado | luogo: brocche | titolo: La biancheria di corte
 Le lavandaie stendono il lenzuolo sui sassi della riva. La parte rimasta fuori dall’acqua è bianca. Il resto è di un grigio così scuro che si distingue perfino la sagoma chiara del pesce rimasto impigliato nelle pieghe.
 Leda: «Lo pieghiamo con la parte sporca dentro o poi dicono che lo abbiamo trascinato nella polvere. Se vedete il Duca, glielo aprite davanti.»
-[se sp_perso=1] Mentre lo piega, dalla tasca le cade un pesciolino d’argento. Lo rimette in acqua.
-[se sp_perso=0] Il carrettiere smonta la ruota prima che la corrente se la porti via. Sotto il sedile trova un mazzo di pezze asciutte.
+[se sp_ruota_persa=1] Mentre lo piega, dalla tasca le cade un pesciolino d’argento. Lo rimette in acqua.
+[se sp_ruota_persa=0] Il carrettiere smonta la ruota prima che la corrente se la porti via. Sotto il sedile trova un mazzo di pezze asciutte.
 
 Sul fianco del carro, sotto il fango, ricompare il marchio dell’ospizio del porto. Al sedile è inchiodato un ordine della gilda. Il ghiaccio va consegnato al molo delle reti prima di ogni altro carico.
 Io: «Ecco perché il carro è partito prima dell’alba. Per arrivare fin qui e tornare a Brel ci vuole una giornata intera anche senza la consegna del ghiaccio.»

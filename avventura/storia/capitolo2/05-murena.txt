@@ -43,11 +43,11 @@ sbaglio: Murena: «Questo lo rimetta via. Sta facendo vedere gli affari suoi a t
 sbaglio: Murena: «Se lo guardi bene. Le pare che ci sia scritto qui chi ha preso i soldi?»
 sbaglio: Murena: «Chiamiamo Bice quando avremo qualcosa da darle.»
 # turno
-Murena: «I miei hanno fatto il viaggio di andata. Per il ritorno chi l’ha vista, questa squadra?»
+Murena: «La seconda metà della ricevuta potrebbe non essere mai tornata qui.»
   incalza: Murena: «La cassa vuota me l’hanno rimessa sotto il banco. Può avercela portata chiunque.»
-  oppone sp_quietanza: Io: «Le due metà le ha riunite Bice. Una l’ha staccata qui. L’altra riporta il timbro della dispensa di palazzo. Quel timbro lo mettono solo lassù. Quindi il foglio è tornato indietro con la cassa.» -> avanti
+  oppone sp_quietanza: Io: «Bice ha ritrovato entrambe le metà qui a Sottoporto. Su quella restituita c’è il timbro della dispensa di palazzo.» -> avanti
 # firma
-Murena: «Va bene, concediamole il ritorno. Ma con quella firma ha già riscosso tutto alla partenza.»
+Murena: «Va bene, ammettiamo che Bice abbia fatto anche il ritorno. Ma quella firma dice che ha già riscosso tutto alla partenza.»
   incalza: Murena: «Qui sotto la cera. C’è la croce dei facchini. Chi non sa firmare si fa aiutare dal capoturno.»
   oppone sp_quietanza: Io: «Guardi da dove parte la croce. Un braccio è sulla metà del porto, l’altro sopra il timbro del palazzo. Alla partenza i fogli erano già separati. La croce l’hanno fatta dopo.» -> vinto
 
@@ -118,31 +118,33 @@ Ghigo posa le carte coperte e indica con gli occhi la zia.
 Ghigo: «Ti ha detto lei di venire qui?»
 [se protagonista=pizzik & soldi=debito] Io (tra sé): «Centocinquanta monete. Con quelle che ho già dato ci compravo una barca.»
 [se protagonista=pizzik & soldi!=debito] Io (tra sé): «Se riesco a perdere questa mano senza farmi scoprire, la Murena mi cancella duecento monete d’oro di debito.»
-? [colpa fortuna lieve] [svolta] [animo caos] [prova inganno 14] «Vuoi che ti dica anche le carte che ho?» Sveglio il drago fingendo di aver sbagliato il conto. -> sp_grazia / sp_scoperto {ira_fatto=drago}
-? [colpa fortuna lieve] [svolta] [animo caos] [se visto.sp_occhi] [prova inganno 14 con vantaggio] Lascio che veda la secca nel riflesso del cucchiaio. «Tu cos’avresti fatto al mio posto?» -> sp_grazia / sp_scoperto {ira_fatto=cucchiaio}
+? [colpa fortuna lieve] [svolta] [animo caos] [prova inganno 14] «Vuoi che ti dica anche le carte che ho?» Sveglio il drago fingendo di aver sbagliato il conto. -> sp_grazia / sp_scoperto {ira_fatto=drago, sp_mossa=drago}
+? [colpa fortuna lieve] [svolta] [animo caos] [se visto.sp_occhi] [prova inganno 14 con vantaggio] Lascio che veda la secca nel riflesso del cucchiaio. «Tu cos’avresti fatto al mio posto?» -> sp_grazia / sp_scoperto {ira_fatto=cucchiaio, sp_mossa=cucchiaio}
 ? [colpa tenebra grave] [eco] [animo legge] «Sì. Mi ha chiesto di perdere apposta. Se vuoi finiamo per conto nostro.» -> sp_aperte {sp_ghigo=fiducia, sp_debito=1, ira_fatto=murena}
 ? [colore] [animo legge] Metto giù il vento che mi fa vincere. Gli devo almeno una partita vera. -> sp_aperte {sp_ghigo=sa, sp_debito=1}
 
 == sp_grazia | luogo: tavolo | titolo: Il drago di carta
-Dall’isola si leva un gran fumo dorato. Il drago scavalca il bordo della carta, mette una zampa nel piatto delle briciole e soffia.
-Il soffio rimanda le navi alla partenza. Ghigo copre il mazzo con entrambe le mani, ma una carta vola sotto la sedia della venditrice di bottoni che la blocca col tacco. Quando il fumo si dirada, la donna la raccoglie e la restituisce a Ghigo.
+[se sp_mossa!=drago] {nome} gioca la secca. Ghigo pesca un vento doppio e la sua nave raggiunge l’isola.
+[se sp_mossa=drago] Dall’isola si leva un gran fumo dorato. Il drago scavalca il bordo della carta, mette una zampa nel piatto delle briciole e soffia.
+[se sp_mossa=drago] Il soffio rimanda le navi alla partenza. Ghigo copre il mazzo con entrambe le mani, ma una carta vola sotto la sedia della venditrice di bottoni che la blocca col tacco. Quando il fumo si dirada, la donna la raccoglie e la restituisce a Ghigo.
 
-Ghigo: «Non ci credo. Avevi il vento buono?»
-Ghigo volta la carta appena recuperata.
-Ghigo: «Ce l’avevi! Ti ha fregato il drago!»
-Ghigo ride tanto che gli va la saliva di traverso. Si versa da bere, si bagna la camicia e finisce la mano in piedi, gocciolando sul tavolo. Con un vento doppio e uno semplice arriva all’isola e corre dalla zia a raccontarle la partita.
+[se sp_mossa=drago] Ghigo: «Non ci credo. Avevi il vento buono?»
+[se sp_mossa=drago] Ghigo volta la carta appena recuperata.
+[se sp_mossa=drago] Ghigo: «Ce l’avevi! Ti ha fregato il drago!»
+[se sp_mossa=drago] Ghigo ride tanto che gli va la saliva di traverso. Si versa da bere, si bagna la camicia e finisce la mano in piedi, gocciolando sul tavolo. Con un vento doppio e uno semplice arriva all’isola e corre dalla zia a raccontarle la partita.
 Da sopra la spalla del nipote la Murena fa un piccolo cenno d’intesa.
 [se protagonista=pizzik | presente.pizzik] Poi ripiega in quattro il conto di Pizzik, lungo due anni, e lo lascia sul tavolo da gioco. In fondo c’è scritto «Saldato».
 ! sp_grazia=1
-? [colore] «Posso tenere il drago un attimo?» -> resta
+? [colore] [se sp_mossa=drago] «Posso tenere il drago un attimo?» -> resta
   Io: «Pesa poco più di un passero. Che zampe calde!»
   Il drago si rimette a dormire con un occhio aperto.
 ? [svolta] [animo legge] Lo raggiungo prima che vada a vantarsene con gli amici. «Ghigo, devo dirti perché ho giocato quella carta.» -> sp_verita {sp_ghigo=fiducia}
 ? [eco] Lo lascio raccontare la partita. È stata questa la promessa. -> sp_conto {sp_ghigo=sospetta}
 
 == sp_scoperto | luogo: tavolo | titolo: La carta in mano
-Ghigo copre con la mano la carta del drago prima che la bestiola si svegli.
-Ghigo: «Fammi vedere.»
+[se sp_mossa!=drago] Ghigo ferma la mano di {nome} prima che la carta tocchi il tavolo. «Aspetta. Fammi vedere che cos’altro avevi.»
+[se sp_mossa=drago] Ghigo copre con la mano la carta del drago prima che la bestiola si svegli.
+[se sp_mossa=drago] Ghigo: «Fammi vedere.»
 Gira il vento e la secca. Poi, partendo dalla nave avversaria, conta ad alta voce quanti posti mancano all’isola.
 Ghigo: «Uno. Scommetto che lo sapevi.»
 La venditrice di bottoni si allontana con l’aria di chi vorrebbe essere dall’altra parte della piazza. La Murena posa il coltello.
@@ -164,7 +166,7 @@ Ghigo: «E così ho perso.»
 Io: «Tutto bene?»
 Ghigo: «Mi dà un fastidio incredibile.»
 Ghigo si caccia le carte in tasca senza rimetterle nella scatola. Dall’altra tasca tira fuori una matita e scrive il risultato direttamente sul legno, sopra una fila di segni bianchi.
-Ghigo: «Una a zero per te. Da oggi conto solo quelle che faccio con qualcuno che ci prova.»
+Ghigo: «Da oggi ricomincio a contare. Una vittoria per te. Voglio segnare solo le partite in cui ci proviamo tutti e due.»
 [se presente.renzo] Renzo: «Fai una croce di fianco alla prima. Altrimenti fra un mese non sai più da dove hai cominciato.»
 ? [eco] «Ti spiego cosa mi aveva offerto tua zia. Poi decidi se la prossima la vuoi giocare con me.» -> sp_verita {sp_ghigo=fiducia}
 ? [colore] «La prossima volta mi fai vedere come hai fatto a tenerti i due venti?» -> sp_conto

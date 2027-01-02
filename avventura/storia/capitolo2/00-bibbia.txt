@@ -36,6 +36,13 @@ variabile sp_restituito: 0..1 = 0
 variabile sp_segno: 0..1 = 0
 variabile funerale: no, si = no
 variabile promessa: no, si = no
+// Stati locali: il valore di partenza lascia com’erano le partite già salvate.
+variabile sp_mossa: drago, cucchiaio, smorfia = drago
+variabile sp_ruota_persa: 0..1 = 0
+variabile sp_tuffo: 0..1 = 0
+variabile sp_lancio: 0..1 = 0
+variabile sp_impronta: 0..1 = 0
+variabile sp_ivo: 0..1 = 0
 parlante Alba: Madre Alba, custode del santuario di Santa Maren
 parlante Murena: La Murena, a capo della gilda di Sottoporto
 parlante Ghigo: Ghigo, suo nipote

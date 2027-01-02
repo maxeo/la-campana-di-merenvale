@@ -2,7 +2,8 @@
 Io (tra sé): «Per un attimo avrei giurato che lassù ci fosse la luna. Poi ho visto il timone.»
 Sopra la piazza di Sottoporto galleggia una nave dalla chiglia tonda, incrostata di conchiglie bianche. Dal selciato gli archi di pietra salgono fino alla superficie del mare. Fra i pilastri aspettano i pesci di rame, ritti sulla coda, e un ragazzo con una scala passa a caricarli uno alla volta.
 Sull’arco d’ingresso è inciso «Qui nessuno ha visto niente». Sotto qualcuno ha aggiunto a matita «Ma si può chiedere quanto costa».
-Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al porto la chiamano la Murena.»
+[se protagonista=pizzik] Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al porto la chiamano la Murena.»
+[se protagonista!=pizzik] Io (tra sé): «Per il conto della cassa mi serve chi dirige la gilda. Provo a chiedere qui.»
 [se sp_via=grata] Un venditore vede arrivare le prime impronte bagnate dalla grata e sposta il cesto delle ostriche all’altro capo del banco.
 [se sp_via=amico] Basta un cenno del buttafuori in cima alla scala perché il ragazzo di guardia si faccia da parte.
 [se sp_allarme=1] Dietro la guardiola un uomo si riallaccia il fazzoletto sul naso e sparisce dietro l’angolo.
@@ -21,14 +22,14 @@ Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al
 [se !visto.sp_mercato] Sul lato asciutto della piazza Bice tiene il banco dei facchini sotto una tenda a righe. Di fronte, fra due venditori di conchiglie, il ricettatore ha aperto un chiosco di ostriche. Su ogni guscio ha legato con lo spago una perla.
 [se visto.sp_mercato] Qualcuno sopra la volta ha gettato una cima in acqua. La sua ombra serpeggia fra i banchi.
 Dal fondo della piazza arriva lo schiocco di una carta buttata sul tavolo. Al banco del pane, intanto, passano di mano foglietti piegati in quattro.
-[se moneta_chi=vendute & !visto.sp_ostriche] Io (tra sé): «Quelle sotto la lampada sono le monete degli annegati. Le ho vendute a dieci e adesso ne vuole trenta.»
+[se moneta_chi=vendute & !visto.sp_ostriche] Io (tra sé): «Quelle sotto la lampada sono le monete degli annegati. Sul cartellino c’è scritto trenta. Le ho vendute a dieci.»
 [se sp_prova=facchini] Le due parti della quietanza combaciano anche controluce. Il segno in fondo all’ultima riga è ancora coperto di cera.
 [se visto.sp_occhi] Il ragazzo delle carte ha cambiato posizione a tutti i bicchieri.
 [se sp_pane=avviso] Il pesce che ha preso la via di Panperso ha lasciato una traccia di bollicine sotto lo scafo.
 ? [eco] [se !visto.sp_facchini] Vado a cercare Bice al banco dei turni. -> sp_facchini
 ? [colore] [se !visto.sp_ostriche] Guardo che cos’ha da vendere oggi il ricettatore. -> sp_ostriche
 ? [eco] [se !visto.sp_occhi] Mi fermo dietro a quello che sta perdendo a carte. -> sp_occhi
-? [eco] [se !visto.sp_pane] Cerco di capire perché qui si compra il pane a fogli. -> sp_pane
+? [eco] [se !visto.sp_pane] Cerco di capire perché al banco del pane si scambiano foglietti invece di pagnotte. -> sp_pane
 ? [colore] [se !visto.sp_conchiglia] Accosto all’orecchio una delle conchiglie appese al muro. -> sp_conchiglia
 ? [bivio] Vado a sedermi davanti alla Murena. -> sp_burro
 
@@ -60,7 +61,7 @@ Il cassetto si ferma con un sobbalzo. Fra le ricevute più vecchie, scritte su s
 [se sp_rete=1] Bice si toglie la scarpa e punta il piede sul bordo per tenere fermo il cassetto. «Comincio da questa parte. Tu controlla il fondo.»
 ? [bivio] [prova indagare 13] Cerco la stessa filigrana sul rovescio dei fogli. -> sp_unione / sp_culla
 ? [bivio] [se presente.fenwald & protagonista!=fenwald] [prova indagare 13 di fenwald] «Professore, ha mai catalogato qualcosa che si muove?» -> sp_unione / sp_culla
-? [colore] [se sp_rete=1 | ha.sp_targa] Sovrappongo il bordo alla pila dei fogli del turno di Bice. -> sp_unione
+? [colore] [se sp_rete=1 | ha.sp_targa] Confronto il bordo strappato con quello dei fogli del turno di Bice. -> sp_unione
 ? [colore] [se classe=mago | protagonista=fenwald] Cerco sul legno la sigla di chi l’ha costruito. -> resta
   Sul fondo c’è il timbro della Torre di Cinderwick. Qualcuno ha raschiato via la raccomandazione di inchiodare i mobili al pavimento.
 ? [eco] «Ci vorrà un pezzo e ci vedranno tutti. Ma se mi dai una mano li controlliamo uno per uno.» -> sp_unione {sp_perso=1, sp_allarme=1}
@@ -90,8 +91,9 @@ Sotto la paglia c’è un’imbottitura di velluto con un incavo a forma di gocc
 Bice: «La riprendono stasera. Ho sentito che la rivogliono al palazzo del Duca. Mi fai il piacere di non dire che ci ho fatto sedere dentro uno con la febbre?»
 ? [colore] «Come sta adesso?» -> resta
   Bice: «L’ho portato all’ospizio. Quando sono passata a chiedere di lui dormiva. Anche la ragazza a cui l’ho chiesto.»
-? [eco] «Quello lo tengo per me. Però lasciami prendere l’impronta del marchio sul fondo.» -> sp_mercato {sp_copia=1}
+? [eco] «Quello lo tengo per me. Però lasciami prendere l’impronta del marchio sul fondo.» -> sp_mercato {sp_copia=1, sp_impronta=1}
 ? [colore] [se visto.sp_pezzi & !ha.sp_quietanza] «Riapriamo il cassetto. Stavolta un foglio alla volta.» -> sp_unione {sp_perso=1, sp_allarme=1}
+? [bivio] [se !visto.sp_pezzi & !ha.sp_quietanza] «Possiamo cercare insieme la seconda metà. A chi l’hai consegnata?» -> sp_pezzi
 ? [colore] La aiuto a rimettere la paglia e richiudo il coperchio. -> sp_mercato
 
 == sp_ostriche | luogo: banchi | titolo: Il prezzo esposto
@@ -99,8 +101,8 @@ Ricettatore: «Un’ostrica?»
 Io: «Quale? Quella di stoffa?»
 Ricettatore: «Quella è l’unica che non si vende. Le altre le ho finite da poco.»
 Sul banco del ricettatore ci sono sei valve lucidate a specchio. Da una spunta una linguetta di stoffa rosa e proprio accanto, su un cuscino di velluto, c’è posto per due monete.
-[se protagonista=carico] Ricettatore: «Sei balle di tela. L’hai riavuta, no?»
-[se protagonista=carico] Io: «Sì. Legata a mio nome.»
+[se protagonista=carico] Ricettatore: «Le sei balle di tela. Le hai riavute, no?»
+[se protagonista=carico] Io: «Sì. Erano segnate a mio nome.»
 [se moneta_chi=vendute] Sul cuscino le due monetine degli annegati stanno appoggiate l’una all’altra. Il ricettatore sposta appena la lampada per illuminare il prezzo. Trenta monete d’oro per la coppia.
 [se moneta_chi=vendute] Ricettatore: «Se le prendi tutte e due te le incarto insieme. Fa un bell’effetto, se è per un regalo.»
 [se moneta_chi!=vendute] Un cartello sopra la cassa offre dieci monete d’oro per una coppia di pezzi di bronzo con una campana. Sul retro del cartello, già pronto per essere girato, il prezzo è trenta.

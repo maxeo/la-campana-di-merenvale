@@ -60,6 +60,9 @@ jobs:
       # le partite del vecchio motore, che quello in Rust deve rifare uguali
       - run: node prove/tracce.mjs
       - run: cargo test --locked
+      # la pagina col browser finto e il server vero
+      - run: cargo build --release --locked -p merenvale
+      - run: node ../avventura/prove/veloci.mjs
 
   app:
     name: App per Windows

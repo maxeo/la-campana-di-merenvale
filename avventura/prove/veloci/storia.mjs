@@ -1,0 +1,34 @@
+import { BAT, al, assert, attendi, avanti, clicca, combatti, finoA, fontana, fresca, js, legge, manda, parte, passa, passato, passi, pausa, pronta, punto, riga, riprendi, scontro, st, tasto, testo, turno, vera } from './aiuti.mjs';
+export default {
+  async 'storia|scene, scelte, prove'() {
+    await clicca('.voce', 'Nuova partita'); await clicca('.eroe', 'Sera Lumenne'); await clicca('.nuova button', 'Comincia'); await attendi(`document.querySelector('.scena')`, 'scena'); await avanti(); await finoA('.scelte'); assert.match(await testo('.scelte'), /1/);
+    await clicca('.scelta', 'Compro una pozione'); await finoA('.scelte'); assert.equal(st().pozioni, 1); await clicca('.scelta', 'nana'); await attendi(`document.querySelector('.scena')`, 'Hilde'); await pausa(150); assert(st().gruppo.some((p) => p.id === 'hilde'));
+    await tasto('g'); await attendi(`document.querySelector('.scheda')`, 'gruppo'); await tasto('Escape'); await tasto('t'); await attendi(`document.querySelector('#finestra').open`, 'taccuino'); await tasto('Escape');
+    await tasto('s'); await attendi(`document.querySelector('.posti .pri')&&!document.querySelector('.posto')`, 'nessun salvataggio'); for (let i = 1; i < 13; i++) { await clicca('.posti button', 'Nuovo salvataggio'); await attendi(`document.querySelectorAll('.posto').length===${i}`, 'salvataggio ' + i); } await clicca('.posto button', 'Elimina'); await attendi(`document.querySelector('#conferma').open`, 'conferma'); await clicca('#conferma button', 'Elimina'); await attendi(`document.querySelectorAll('.posto').length===11`, 'uno di meno'); await clicca('.posto button', 'Sovrascrivi'); await attendi(`document.querySelector('#conferma').open`, 'conferma'); await clicca('#conferma button', 'Sovrascrivi'); await pausa(400); assert.equal(await js(`document.querySelectorAll('.posto').length`), 11); await clicca('.posto button', 'Sovrascrivi'); await attendi(`document.querySelector('#conferma').open`, 'conferma'); await clicca('#conferma button', 'Annulla'); await tasto('Escape');
+  },
+  async 'storia|battaglia alla fontana'() {
+    for (let i = 0; i < 14 && !(await js(`!!document.querySelector('.battaglia')`)); i++) { await passato(); if (await js(`!!document.querySelector('.scelte')`)) { const p = await js(`document.querySelector('.scelte .prosegui')?.textContent||''`); await clicca(p ? '.prosegui' : '.scelta:not(.chiusa)'); } else await avanti(); await pausa(80); }
+    await attendi(`document.querySelector('.battaglia')`, 'battaglia'); await js(`(document.querySelector('#velocita').value='veloce',document.querySelector('#velocita').dispatchEvent(new Event('change')))`); await pronta(); const q = await js(`(()=>{const b=${BAT},u=b.u,k=Object.entries(b.ant.raggi).filter(([k,v])=>!v.pieno&&v.c>=4)[0][0].split(',').map(Number);return{k,mov:u.az.mov}})()`), p = await punto(...q.k); await passa(p.x, p.y); await attendi(`!document.querySelector('.fumetto').hidden&&/ su /.test(document.querySelector('.fumetto').textContent)`, 'costo del percorso'); await passa(p.x + 1, p.y); 
+    const nem = await js(`(()=>{const b=${BAT},c=b.b.unita.find(c=>c.lato==='n'&&c.pf>0);return[c.x,c.y]})()`), a = await punto(...nem); await tasto('2'); await passa(a.x, a.y); await attendi(`/%|Troppo/.test(document.querySelector('.fumetto').textContent)`, 'probabilità'); await tasto('Escape');
+    const passi = st().passi; await turno(); await pronta(); assert(st().passi > passi, 'salvataggio dopo la mossa');
+    // a metà battaglia si ricarica la pagina: si riparte dallo stesso punto
+    const prima = JSON.stringify(st().battaglia); await js('window.vecchia=1'); await manda('Page.reload'); await attendi(`!window.vecchia&&document.querySelector('.battaglia')`, 'ritorno in battaglia'); assert.equal(JSON.stringify(st().battaglia), prima); 
+    const e = await combatti(); await attendi(`document.querySelector('.fine-scontro:not([hidden])')`, 'fine'); await clicca('.fine-scontro button', 'Continua'); await attendi(`document.querySelector('.scena')`, 'scena dopo la battaglia'); return 'esito ' + e;
+  },
+  async 'storia|i suggerimenti li disegniamo noi'() {
+    await riprendi('nuvola1', 'Mercato', fresca('nuvola1', { nodo: 'hilde', percorso: ['hilde'] })); await attendi(`document.querySelector('.scena')`, 'scena'); const p = await js(`(()=>{const r=document.querySelector('#gruppetto button').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+    await passa(p.x, p.y); await attendi(`document.querySelector('.nuvola:popover-open')`, 'compare'); await pausa(300); assert.match(await testo('.nuvola'), /Punti ferita/); const d = await js(`(()=>{const r=document.querySelector('.nuvola').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()`); assert(d, 'dentro la finestra'); await passa(700, 400); await pausa(100); assert(!(await js(`!!document.querySelector('.nuvola:popover-open')`)), 'se ne va');
+    // un title qualsiasi: si mostra il nostro, e uscendo l’attributo torna al suo posto
+    await js(`(()=>{const b=document.querySelector('#barra nav button');b.title='Prova\\nseconda riga'})()`); const q = await js(`(()=>{const r=document.querySelector('#barra nav button').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`); await passa(q.x, q.y); await attendi(`document.querySelector('.nuvola:popover-open')?.children.length===2`, 'title'); assert.equal(await js(`document.querySelector('#barra nav button').title`), ''); await passa(700, 400); assert.match(await js(`document.querySelector('#barra nav button').title`), /^Prova/);
+  },
+  async 'storia|taccuino: prima gli appunti nuovi'() {
+    await riprendi('appunti1', 'Mercato', fresca('appunti1', { diario: ['mercato', 'polvere'] })); await attendi(`document.querySelector('.scena')`, 'scena'); await tasto('t'); await attendi(`document.querySelector('#finestra').open`, 'taccuino');
+    const l = await js(`[...document.querySelectorAll('.appunto')].map(e=>e.textContent)`); assert.equal(l.length, 2, l.join(' | ')); assert.match(l[0], /polvere nera/); await tasto('Escape');
+  },
+  async 'storia|il motore rifiuta una mossa: lo si legge e nulla cambia'() {
+    await riprendi('rifiuto1', 'Mercato', fresca('rifiuto1')); await finoA('.scelte'); const passi = st().passi, prima = await testo('.scelte');
+    // la richiesta parte davvero dal clic, ma arriva al motore con una risposta che non esiste
+    await js(`(()=>{const P=WebSocket.prototype,vera=P.send;P.send=function(t){if(/"scegli"/.test(t)){P.send=vera;t=t.replace(/"i":\\d+/,'"i":99')}return vera.call(this,t)}})()`);
+    await clicca('.scelta:not(.chiusa)'); await attendi(`document.querySelector('.avviso.err')`, 'l’avviso'); assert((await testo('.avviso.err')).length > 5); assert.equal(st().passi, passi); assert.equal(await testo('.scelte'), prima);
+  },
+};

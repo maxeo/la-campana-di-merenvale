@@ -616,6 +616,13 @@ variabile sp_restituito: 0..1 = 0
 variabile sp_segno: 0..1 = 0
 variabile funerale: no, si = no
 variabile promessa: no, si = no
+// Stati locali: il valore di partenza lascia com’erano le partite già salvate.
+variabile sp_mossa: drago, cucchiaio, smorfia = drago
+variabile sp_ruota_persa: 0..1 = 0
+variabile sp_tuffo: 0..1 = 0
+variabile sp_lancio: 0..1 = 0
+variabile sp_impronta: 0..1 = 0
+variabile sp_ivo: 0..1 = 0
 parlante Alba: Madre Alba, custode del santuario di Santa Maren
 parlante Murena: La Murena, a capo della gilda di Sottoporto
 parlante Ghigo: Ghigo, suo nipote
@@ -686,6 +693,7 @@ tessera sp_viatico | peso: 75 | titolo: La via di Pietragrigia
 [se pista!=sonno] Alle prime luci dell’alba, nella locanda di Bastiano, qualcuno bussa alle imposte di una camera al piano di sopra.
 Io: «Un momento, che il chiavistello… Ahi!»
 Appena si apre la finestra, un tonno sferza l’aria con la coda e si ferma a mezz’aria sopra la piazza. Per un istante resta lì, col sole che gli tinge di rosa le branchie. Poi con un guizzo scavalca il tetto della locanda.
+Bastiano, in strada in camicia e con una padella in mano, alza gli occhi verso la finestra.
 Bastiano: «È passato anche da lei?»
 Io: «Mi ha preso in piena faccia! Che ci fa in strada in camicia, con una padella in mano?»
 
@@ -708,7 +716,7 @@ Sul pavimento, fra le pentole ammaccate, il pesce si dibatte in una pozza d’ac
 
 #### `sp_tonno` — Una pancia di rame
 
-*capitolo2/01-mattino.txt, riga 20.* Si arriva da: `sp_mattino`. Porta a: `sp_scritta`, `sp_libero`.
+*capitolo2/01-mattino.txt, riga 21.* Si arriva da: `sp_mattino`. Porta a: `sp_scritta`, `sp_libero`.
 
 ```text
 == sp_tonno | luogo: banco_oste | titolo: Una pancia di rame
@@ -717,7 +725,7 @@ Bastiano: «Quanto ci vorrà a cuocere un pesce così grosso?»
 Io: «Lo tenga così. Qui sotto c’è un fermo, se ci passo il dito…»
 Il fermo scatta. Una grossa vite rotola sulle mattonelle insieme a un tappo di sughero e il pesce si sgonfia. La pelle, sottile come la carta di una lanterna, si tende qua e là sotto i colpi di qualcosa che gratta per uscire.
 Bastiano: «Mi pareva che pesasse poco.»
-[se presente.pizzik & protagonista!=pizzik] Pizzik: «Adesso lo dici. Prima chiedevi quanto ci mette a cuocere.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «E tu volevi metterlo in padella! Qui non c’è nemmeno un boccone.»
 ? [colore] «Tenga lei la vite. Se scappa qualcosa, mi avverte.» -> sp_scritta
   Bastiano: «Se scappa verso di me sì.»
 ? [colore] Guardo dal foro tenendomi a distanza. -> resta
@@ -730,7 +738,7 @@ Bastiano: «Mi pareva che pesasse poco.»
 
 #### `sp_scritta` — Il fattorino
 
-*capitolo2/01-mattino.txt, riga 36.* Si arriva da: `sp_tonno`, `sp_mattino`. Porta a: `sp_colazione`.
+*capitolo2/01-mattino.txt, riga 37.* Si arriva da: `sp_tonno`, `sp_mattino`. Porta a: `sp_colazione`.
 
 ```text
 == sp_scritta | luogo: banco_oste | titolo: Il fattorino
@@ -750,7 +758,7 @@ Bastiano: «Una. Ci vado io, porto il coltello del prosciutto.»
 
 #### `sp_libero` — La strada più corta
 
-*capitolo2/01-mattino.txt, riga 50.* Si arriva da: `sp_tonno`, `sp_mattino`. Porta a: `sp_colazione`.
+*capitolo2/01-mattino.txt, riga 51.* Si arriva da: `sp_tonno`, `sp_mattino`. Porta a: `sp_colazione`.
 
 ```text
 == sp_libero | luogo: banco_oste | titolo: La strada più corta
@@ -771,12 +779,12 @@ Un uomo col grembiule di cuoio alza la mano. La bambina gli spiega come tenere i
 
 #### `sp_colazione` — Prima di mettersi in cammino
 
-*capitolo2/01-mattino.txt, riga 65.* Si arriva da: `ira_appello`, `sp_libero`, `sp_scritta`. Porta a: `sp_funerale`, `vg_mattino`, `ira_appello`.
+*capitolo2/01-mattino.txt, riga 66.* Si arriva da: `ira_appello`, `sp_libero`, `sp_scritta`. Porta a: `sp_funerale`, `vg_mattino`, `ira_appello`.
 
 ```text
 == sp_colazione | luogo: banco_oste | titolo: Prima di mettersi in cammino
 // (va dopo la battuta che comincia con «Glielo dica che tiene»)
-// ↓ aggiunta (agganci.txt, riga 679)
+// ↓ aggiunta (agganci.txt, riga 689)
 [se fe_banco] Bastiano spinge un tavolino zoppo verso {nome}. «A lei non metto la zeppa. Sa già come fare.»
 // ↑ fine aggiunta
 Nella sala della locanda Tea, che assiste i malati all’ospizio del porto, taglia il pane per la colazione. Ai suoi piedi, sulla pedana del banco, i bagagli sono al riparo dall’acqua che dalla cucina si allarga sotto i tavoli.
@@ -794,8 +802,8 @@ Io: «Come vanno le cose all’ospizio?»
 [se soldi=argano] Tea: «Per montare l’argano alla cisterna sono venuti due cugini del cordaio. Uno ha paura del buio, l’altro dell’altezza. Ci abbiamo messo un po’ a decidere chi andava giù.»
 [se presente.kaelos & protagonista!=kaelos] Kaelos: «Quanto a me, l’accordo scadeva ieri al tramonto. Se le sta bene, rimango finché avremo finito le nostre faccende al porto.»
 [se soldi=tenute | soldi=debito | soldi=famiglia | soldi=offerta] Tea: «I letti per adesso non li ho ordinati.»
-// ↓ aggiunta (agganci.txt, riga 1098)
-[se morti>=1 & bambini_morti=0] Tea: «Il funerale per chi è morto alla fontana è domani alle sei, sulla scogliera. Non serve che ci siate anche voi.»
+// ↓ aggiunta (agganci.txt, riga 1108)
+[se morti>=1 & bambini_morti=0] Tea: «Il funerale per chi è morto alla fontana è domani alle sei, sulla scogliera. Se a quell’ora sarete già in viaggio, nessuno ve ne farà una colpa.»
 [se sorte.pescatore=ferita & bambini_morti=0] Tea: «Il pescatore ha già venduto la stessa storia a tre malati. Al terzo ho dovuto spiegare che la pera non la passa l’ospizio.»
 // ↑ fine aggiunta
 // ↓ aggiunta (agganci.txt, riga 333)
@@ -834,14 +842,14 @@ Tea: «Vicino al terzo ponte sul Verno, dove si può guadare il fiume. A piedi c
 ~ devia sp_via -> vg_mattino
 ~ devia sp_banchina -> vg_mattino
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 383)
+// ↓ aggiunta (agganci.txt, riga 385)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=sp_colazione}
 // ↑ fine aggiunta
 ```
 
 #### `sp_funerale` — Alle dieci
 
-*capitolo2/01-mattino.txt, riga 104.* Si arriva da: `sp_colazione`. Porta a: `vg_mattino`.
+*capitolo2/01-mattino.txt, riga 105.* Si arriva da: `sp_colazione`. Porta a: `vg_mattino`.
 
 ```text
 == sp_funerale | luogo: scogliera | titolo: Alle dieci
@@ -862,7 +870,7 @@ Alle dieci sulla scogliera tira vento. Bastiano aspetta che siano saliti tutti.
 
 #### `sp_latte` — Il posto della chiave
 
-*capitolo2/01-mattino.txt, riga 119.* Si arriva da: `sp_giro`, `sp_dorso`, `sp_lana`, `sp_salto`, `sp_bivio`. Porta a: `sp_chiave`, `sp_due`, `sp_velluto`.
+*capitolo2/01-mattino.txt, riga 120.* Si arriva da: `sp_giro`, `sp_dorso`, `sp_lana`, `sp_salto`, `sp_bivio`. Porta a: `sp_chiave`, `sp_due`, `sp_velluto`.
 
 ```text
 == sp_latte | luogo: teca | titolo: Il posto della chiave
@@ -880,7 +888,7 @@ Alba: «Il letto mettetelo di traverso. Lì ci vuole una sedia per chi veglia le
 [se protagonista!=sera & !presente.sera & caduto.sera] Sullo sgabello accanto al fuoco c’è un fodero vuoto. Alba lo raccoglie e lo posa con cura sul cuscino.
 [se protagonista!=sera & !presente.sera] Alba: «Entrate, c’è posto. La porta la rimettono dopo.»
 Alba versa nelle tazze il latte caldo. In fondo al pentolino resta una lunga scorza di limone.
-// ↓ aggiunta (agganci.txt, riga 975)
+// ↓ aggiunta (agganci.txt, riga 985)
 [se divinita=ao | divinita=ao_classico] Madre Alba benedice il latte. Mentre passa la tazza a {nome} abbassa la voce.
 [se divinita=ao | divinita=ao_classico] Alba: «Hai chinato la testa, ma non hai detto una parola. Tu ci credi o no?»
 [se divinita=ao | divinita=ao_classico] Io: «Io prego Ao. Non risponde a nessuno, quindi lo faccio in silenzio. Però la testa l’ho chinata per lei, che stava pregando anche per me.»
@@ -895,7 +903,7 @@ Alba versa nelle tazze il latte caldo. In fondo al pentolino resta una lunga sco
 
 #### `sp_chiave` — Quando ha smesso di piovere
 
-*capitolo2/01-mattino.txt, riga 138.* Si arriva da: `sp_latte`. Porta a: `sp_detta`, `sp_taciuta`.
+*capitolo2/01-mattino.txt, riga 139.* Si arriva da: `sp_latte`. Porta a: `sp_detta`, `sp_taciuta`.
 
 ```text
 == sp_chiave | luogo: teca | titolo: Quando ha smesso di piovere
@@ -916,7 +924,7 @@ Io: «Non lo sapevo. Tornando a letto ho guardato sotto la sua porta. Era buio.�
 
 #### `sp_detta` — Il turno di stanotte
 
-*capitolo2/01-mattino.txt, riga 153.* Si arriva da: `sp_chiave`, `sp_taciuta`. Porta a: `sp_velluto`.
+*capitolo2/01-mattino.txt, riga 154.* Si arriva da: `sp_chiave`, `sp_taciuta`. Porta a: `sp_velluto`.
 
 ```text
 == sp_detta | luogo: teca | titolo: Il turno di stanotte
@@ -944,7 +952,7 @@ Alba: «E adesso me lo dici che cosa hai mangiato?»
 
 #### `sp_taciuta` — Il latte freddo
 
-*capitolo2/01-mattino.txt, riga 175.* Si arriva da: `sp_chiave`. Porta a: `sp_detta`, `sp_velluto`.
+*capitolo2/01-mattino.txt, riga 176.* Si arriva da: `sp_chiave`. Porta a: `sp_detta`, `sp_velluto`.
 
 ```text
 == sp_taciuta | luogo: teca | titolo: Il latte freddo
@@ -962,7 +970,7 @@ Alba prende dalla mensola il foglio dei turni e lo stende sul tavolo accanto all
 
 #### `sp_due` — Dalla parte del cortile
 
-*capitolo2/01-mattino.txt, riga 187.* Si arriva da: `sp_latte`. Porta a: `sp_velluto`.
+*capitolo2/01-mattino.txt, riga 188.* Si arriva da: `sp_latte`. Porta a: `sp_velluto`.
 
 ```text
 == sp_due | luogo: teca | titolo: Dalla parte del cortile
@@ -980,7 +988,7 @@ Alba: «Certo, Sera. Diglielo tu. Io intanto cerco qualcuno che ti dia il cambio
 
 #### `sp_velluto` — Il volo delle candele
 
-*capitolo2/01-mattino.txt, riga 199.* Si arriva da: `sp_latte`, `sp_due`, `sp_taciuta`, `sp_detta`. Porta a: `sp_discesa`.
+*capitolo2/01-mattino.txt, riga 200.* Si arriva da: `sp_latte`, `sp_due`, `sp_taciuta`, `sp_detta`. Porta a: `sp_discesa`.
 
 ```text
 == sp_velluto | luogo: teca | titolo: Il volo delle candele
@@ -1008,7 +1016,7 @@ Dal libro delle preghiere Alba estrae un cartellino di cartone strappato lungo u
 
 #### `sp_discesa` — Il cancello di sotto
 
-*capitolo2/01-mattino.txt, riga 221.* Si arriva da: `sp_velluto`. Porta a: `vg_discesa`.
+*capitolo2/01-mattino.txt, riga 222.* Si arriva da: `sp_velluto`. Porta a: `vg_discesa`.
 
 ```text
 == sp_discesa | luogo: scogliera | titolo: Il cancello di sotto
@@ -1032,9 +1040,12 @@ Io: «Queste impronte sono così piccole che ne copro una con l’unghia del pol
 
   Per un poco dalla scogliera si sente soltanto il mare. Alba blocca il cancello con una pietra.
   Alba: «Mi lasci la chiave, per favore?»
-  Sul palmo che si apre davanti ad Alba non c’è niente.
-  Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
-  Alba: «Lo vedo. Vieni qui.»
+  [se chiave!=sacca] Sul palmo che si apre davanti ad Alba non c’è niente.
+  [se chiave!=sacca] Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
+  [se chiave!=sacca] Alba: «Lo vedo. Vieni qui.»
+
+  [se chiave=sacca] {nome} cerca la chiave nella sacca e la porge ad Alba.
+
   Alba stringe fra le sue la mano chiusa sulla chiave e aspetta che le dita si distendano.
 ? [svolta] [animo legge 2] [se protagonista=sera & alba=attesa & visto.sp_conto] Mi fermo al cancello. «Senta, la notte del furto devo raccontargliela dall’inizio.» -> sp_partenza {alba=detto}
   La molla del cancello è così forte che per tenerlo aperto Alba deve puntare il piede sano contro lo stipite.
@@ -1047,9 +1058,12 @@ Io: «Queste impronte sono così piccole che ne copro una con l’unghia del pol
 
   Per un poco dalla scogliera si sente soltanto il mare. Alba blocca il cancello con una pietra.
   Alba: «Mi lasci la chiave, per favore?»
-  Sul palmo che si apre davanti ad Alba non c’è niente.
-  Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
-  Alba: «Lo vedo. Vieni qui.»
+  [se chiave!=sacca] Sul palmo che si apre davanti ad Alba non c’è niente.
+  [se chiave!=sacca] Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
+  [se chiave!=sacca] Alba: «Lo vedo. Vieni qui.»
+
+  [se chiave=sacca] {nome} cerca la chiave nella sacca e la porge ad Alba.
+
   Alba stringe fra le sue la mano chiusa sulla chiave e aspetta che le dita si distendano.
 ? [colore] [se !visto.sp_conto] Scendo al molo delle reti. -> sp_banchina
 ? [bivio] [se visto.sp_conto] Riprendo la strada per la porta di terra. -> sp_partenza
@@ -1071,7 +1085,7 @@ Io: «Queste impronte sono così piccole che ne copro una con l’unghia del pol
 [se bimbo.tessa=morto & sorte.tessa=morta] Al posto di Tessa lavorano i tre fratelli rimasti. Hanno portato da casa gli aghi della madre per finire la rete da carico. Ne devono ancora pagare metà.
 
 Al molo delle reti gli scaricatori di Brel stanno tirando su una cassa di ghiaccio quando dal fondo del porto arriva un boato. La banchina si solleva di un palmo e i barili in fila davanti al magazzino cominciano a rotolare verso il mare.
-// ↓ aggiunta (agganci.txt, riga 1102)
+// ↓ aggiunta (agganci.txt, riga 1112)
 [se sorte.tessa=morta & bimbo.tessa=salvo] I figli di Tessa sono al lavoro al posto della madre. Devono finire di rammendare la rete da carico e ne devono ancora pagare metà.
 // ↑ fine aggiunta
 [se al_molo=tessa] Tessa: «Giù!»
@@ -1081,8 +1095,8 @@ Mentre la rete la solleva fin sopra i tetti delle baracche, la donna si stringe 
 [se sp_segno=1] Io: «Bice! Dov’è la lama?»
 [se sp_segno=1] Bice sputa la treccia.
 [se sp_segno=1] Bice: «Nello stivale! Quello che ho ancora addosso!»
-[se al_molo=tessa & sp_segno=0] Tessa: «Bice! Molla la treccia, ti tengo io!»
-[se sp_segno=0 & al_molo=figli] Il maggiore dei figli di Tessa corre sotto la rete. «Bice, lascia la treccia! Ti prendo io!»
+[se al_molo=tessa & sp_segno=0] Tessa: «Bice! Tieniti forte alla rete, ti veniamo a prendere!»
+[se sp_segno=0 & al_molo=figli] Il maggiore dei figli di Tessa corre sotto la rete. «Bice, tieniti forte! Ti veniamo a prendere!»
 
 Sotto di lei emerge dalla schiuma un’ala larga quanto la piazza del mercato. Fra le macchie luminose a forma di stella si apre un occhio scuro grande come una ruota. Segue Bice a ogni oscillazione della rete.
 [se visto.sp_salto] Io: «È la razza che ho visto dalla barca di Remo! Ha un gancio della rete conficcato nell’ala.»
@@ -1138,13 +1152,14 @@ Io: «Se devo saltare, passami il coltello. Provo a liberarla.»
 
 ```text
 == sp_presa | luogo: molo | titolo: Una maglia alla volta
-[se (da_tessa!=nessuno | rammendo!=no) & al_molo=tessa] Tessa: «Si ricorda quanto stringono queste maglie? Se le passi sul gomito, così la mano le resta libera.»
+[se (da_tessa!=nessuno | rammendo!=no) & al_molo=tessa] Tessa: «Si ricorda quanto stringono queste maglie? Se le passi attorno al gomito, così le resta una mano libera.»
 [se da_tessa=nessuno & rammendo=no & al_molo=tessa] Tessa: «Metta il gomito qui. La mano la lasci libera. La vuole usare anche domani, sì?»
-[se al_molo=tessa] Tessa tende una seconda rete fra la banchina e la prua di una chiatta. Appena Tessa dà il segnale, Bice piomba nella rete di schiena, col coltello ancora in pugno. La rete si abbassa fin quasi a toccare l’acqua e il fasciame della chiatta scricchiola sotto lo strappo.
-[se al_molo=figli] I figli di Tessa tendono una seconda rete fra la banchina e la prua di una chiatta. Il maggiore aspetta che Bice sia proprio sopra di loro e grida «Ora!» Bice cade di schiena nella rete, col coltello in pugno. Le maglie sfiorano l’acqua e il fasciame della chiatta scricchiola.
-Per un attimo nessuno si muove. Poi dalla rete spunta una mano che stringe un coltello.
-Bice: «Qualcuno lo prende? Non riesco a girarmi.»
-Io: «Tienilo per il manico e dammi l’altra mano. Appoggia un piede sul bordo. Così, adesso tira.»
+[se visto.sp_volo] Bice scende lungo la fune finché riesce ad appoggiare i piedi sulla rete tesa sopra la chiatta.
+[se al_molo=tessa & !visto.sp_volo] Tessa tende una seconda rete fra la banchina e la prua di una chiatta. Appena Tessa dà il segnale, Bice piomba nella rete di schiena, col coltello ancora in pugno. La rete si abbassa fin quasi a toccare l’acqua e il fasciame della chiatta scricchiola sotto lo strappo.
+[se al_molo=figli & !visto.sp_volo] I figli di Tessa tendono una seconda rete fra la banchina e la prua di una chiatta. Il maggiore aspetta che Bice sia proprio sopra di loro e grida «Ora!» Bice cade di schiena nella rete, col coltello in pugno. Le maglie sfiorano l’acqua e il fasciame della chiatta scricchiola.
+[se !visto.sp_volo] Per un attimo nessuno si muove. Poi dalla rete spunta una mano che stringe un coltello.
+[se !visto.sp_volo] Bice: «Qualcuno lo prende? Non riesco a girarmi.»
+[se !visto.sp_volo] Io: «Tienilo per il manico e dammi l’altra mano. Appoggia un piede sul bordo. Così, adesso tira.»
 Bice riesce a reggersi in piedi. Sulla caviglia si distinguono già i segni delle maglie.
 [se presente.hilde] Hilde: «Siediti. Se dici che non hai niente, giuro che ti ci metto io.»
 Bice: «Va bene. Ma staccatela da quel ferro o ci porta via il molo.»
@@ -1159,7 +1174,7 @@ Bice: «Va bene. Ma staccatela da quel ferro o ci porta via il molo.»
 
 #### `sp_strappo` — Fra i pali
 
-*capitolo2/02-molo.txt, riga 67.* Si arriva da: `sp_banchina`, `sp_tardi`. Porta a: `sp_chiglia`, `sp_negata`, `sp_taglio`.
+*capitolo2/02-molo.txt, riga 68.* Si arriva da: `sp_banchina`, `sp_tardi`. Porta a: `sp_chiglia`, `sp_negata`, `sp_taglio`.
 
 ```text
 == sp_strappo | luogo: molo | titolo: Fra i pali
@@ -1187,7 +1202,7 @@ Sotto il molo la razza dà un altro strattone. Dalle fessure fra le assi l’acq
 
 #### `sp_negata` — Sui due tronchi
 
-*capitolo2/02-molo.txt, riga 89.* Si arriva da: `sp_presa`, `sp_strappo`. Porta a: `sp_chiglia`, `sp_taglio`, `sp_ala`, `sp_fondo`.
+*capitolo2/02-molo.txt, riga 90.* Si arriva da: `sp_presa`, `sp_strappo`. Porta a: `sp_chiglia`, `sp_taglio`, `sp_ala`, `sp_fondo`.
 
 ```text
 == sp_negata | luogo: molo | titolo: Sui due tronchi
@@ -1204,7 +1219,7 @@ Sotto il molo la razza dà un altro strattone. Dalle fessure fra le assi l’acq
 
 #### `sp_ala` — Sulla schiena della razza
 
-*capitolo2/02-molo.txt, riga 100.* Si arriva da: `sp_presa`, `sp_negata`, `sp_volo`. Porta a: `sp_scia`, `sp_fondo`.
+*capitolo2/02-molo.txt, riga 101.* Si arriva da: `sp_presa`, `sp_negata`, `sp_volo`. Porta a: `sp_scia`, `sp_fondo`.
 
 ```text
 == sp_ala | luogo: molo | titolo: Sulla schiena della razza
@@ -1224,13 +1239,13 @@ Io (tra sé): «Il gancio è penetrato fino alla curva. Per far uscire la punta 
 
 #### `sp_chiglia` — Il lato che tira
 
-*capitolo2/02-molo.txt, riga 114.* Si arriva da: `sp_presa`, `sp_negata`, `sp_strappo`. Porta a: `sp_scia`, `sp_fondo`.
+*capitolo2/02-molo.txt, riga 115.* Si arriva da: `sp_presa`, `sp_negata`, `sp_strappo`. Porta a: `sp_scia`, `sp_fondo`.
 
 ```text
 == sp_chiglia | luogo: molo | titolo: Il lato che tira
 ! sp_fune=larga
 La barca di Tessa è in secca su due tronchi. Ci vogliono tutte le spalle disponibili per spingerla in acqua.
-// ↓ aggiunta (agganci.txt, riga 1105)
+// ↓ aggiunta (agganci.txt, riga 1115)
 [se sorte.tessa=morta & bimbo.tessa=salvo] Il maggiore dei figli di Tessa ripete le parole di sua madre. «Tenetela un po’ a destra, che a sinistra ci va da sola.»
 // ↑ fine aggiunta
 [se visto.sp_negata & sp_accordo=no] Arriva un cenno d’assenso. Il maggiore chiama i fratelli. «Prendetela a poppa. A prua spingo io.»
@@ -1252,7 +1267,7 @@ A prua l’ala della razza copre tutto il cielo. Fra la pelle dell’animale e i
 
 #### `sp_fondo` — A occhi aperti
 
-*capitolo2/02-molo.txt, riga 133.* Si arriva da: `sp_negata`, `sp_ala`, `sp_chiglia`. Porta a: `sp_ghiaccio`.
+*capitolo2/02-molo.txt, riga 134.* Si arriva da: `sp_negata`, `sp_ala`, `sp_chiglia`. Porta a: `sp_ghiaccio`.
 
 ```text
 == sp_fondo | luogo: nove | titolo: A occhi aperti
@@ -1276,7 +1291,7 @@ Bice: «Mio fratello. Gli hai fatto prendere un colpo.»
 
 #### `sp_scia` — Dietro la coda
 
-*capitolo2/02-molo.txt, riga 151.* Si arriva da: `sp_ala`, `sp_chiglia`. Porta a: `sp_ghiaccio`.
+*capitolo2/02-molo.txt, riga 152.* Si arriva da: `sp_ala`, `sp_chiglia`. Porta a: `sp_ghiaccio`.
 
 ```text
 == sp_scia | luogo: molo | titolo: Dietro la coda
@@ -1296,7 +1311,7 @@ La bestia fa un giro attorno al campanile e si lascia cadere oltre i frangiflutt
 
 #### `sp_taglio` — La parte che resta
 
-*capitolo2/02-molo.txt, riga 165.* Si arriva da: `sp_presa`, `sp_negata`, `sp_strappo`. Porta a: `sp_ghiaccio`.
+*capitolo2/02-molo.txt, riga 166.* Si arriva da: `sp_presa`, `sp_negata`, `sp_strappo`. Porta a: `sp_ghiaccio`.
 
 ```text
 == sp_taglio | luogo: molo | titolo: La parte che resta
@@ -1324,7 +1339,7 @@ Bice si siede con la schiena contro l’argano e si toglie le alghe dai capelli.
 
 #### `sp_ghiaccio` — La consegna
 
-*capitolo2/02-molo.txt, riga 187.* Si arriva da: `sp_taglio`, `sp_fondo`, `sp_scia`. Porta a: `sp_accessi`.
+*capitolo2/02-molo.txt, riga 188.* Si arriva da: `sp_taglio`, `sp_fondo`, `sp_scia`. Porta a: `sp_accessi`.
 
 ```text
 == sp_ghiaccio | luogo: molo | titolo: La consegna
@@ -1343,7 +1358,8 @@ Bice: «Prenda quello sotto. Quello sopra se lo butta in mare torna al banco da 
 [se sp_viaggio=guado] Io: «Per il vostro ghiaccio il carro dell’ospizio è finito nel Verno.»
 [se sp_viaggio!=guado] Io: «Tea mi ha chiesto di informarmi sul carro dell’ospizio. Sai se ieri è arrivato al lavatoio?»
 [se sp_viaggio!=guado] Bice: «Sì, l’ho portato io. Quando sono arrivata avevano già chiuso. Ci hanno tolto un turno e adesso devo anche consegnare il ghiaccio prima dei panni. E devono ancora pagarmi per quella cassa che cantava.»
-[se sp_viaggio=guado] Bice: «Lo so. Finito il giro qui sotto procuro una ruota al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
+[se sp_viaggio=guado & sp_ruota_persa=0] Bice: «Lo so. Finito il giro qui sotto vado a vedere che cosa serve al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
+[se sp_viaggio=guado & sp_ruota_persa=1] Bice: «Lo so. Finito il giro qui sotto procuro una ruota al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
 [se ha.sp_targa] Bice prende il cartellino del santuario, asciuga con la manica il numero sotto il prezzo e se lo avvicina agli occhi.
 [se !ha.sp_targa] Io: «La cassa che hanno portato giù a Sottoporto? Ti ricordi il numero della spedizione?»
 Bice: «Il diciassette. Quel numero l’ho scritto tante di quelle volte per chiedere la paga che me lo ricordo anche di notte.»
@@ -1356,7 +1372,7 @@ Bice: «Il diciassette. Quel numero l’ho scritto tante di quelle volte per chi
   Bice: «Con me è arrabbiato. Di solito gli fai annusare un pezzo di stoffa e lui ti trova chi la portava. Se non trova nessuno va da Bastiano, perché gli dà da mangiare.»
 ? [bivio] «Ci vediamo al banco dei facchini. Voglio sapere chi vi deve la paga.» -> sp_accessi
 ? [eco] [animo bene] «Porto io una cassa. Così tu vai a spiegare a Tea cosa è successo al carro.» -> sp_accessi {sp_turno=1}
-// ↓ aggiunta (agganci.txt, riga 682)
+// ↓ aggiunta (agganci.txt, riga 692)
 ? [eco] [se !fe_ghiaccio] [animo male] «Se mi dai un soldo non dico a Tea che hai fatto passare il ghiaccio prima dei panni.» -> sp_accessi {fe_ghiaccio=1}
   Bice stringe il soldo nel pugno. «Mi costa meno mandarle un pesce. Tea lo sa aprire.»
 // ↑ fine aggiunta
@@ -1364,7 +1380,7 @@ Bice: «Il diciassette. Quel numero l’ho scritto tante di quelle volte per chi
 
 #### `sp_accessi` — Sotto le cantine
 
-*capitolo2/02-molo.txt, riga 209.* Si arriva da: `sp_ghiaccio`, `sp_firma`. Porta a: `sp_spugna`, `sp_parola`, `sp_grata`, `sp_firma`.
+*capitolo2/02-molo.txt, riga 211.* Si arriva da: `sp_ghiaccio`, `sp_firma`. Porta a: `sp_spugna`, `sp_parola`, `sp_grata`, `sp_firma`.
 
 ```text
 == sp_accessi | luogo: molo | titolo: Sotto le cantine
@@ -1392,7 +1408,7 @@ Io (tra sé): «Per arrivare al banco dei facchini mi serve la parola d’ordine
 
 #### `sp_firma` — Una persona che lo sappia
 
-*capitolo2/02-molo.txt, riga 223.* Si arriva da: `sp_accessi`. Porta a: `sp_accessi`.
+*capitolo2/02-molo.txt, riga 225.* Si arriva da: `sp_accessi`. Porta a: `sp_accessi`.
 
 ```text
 == sp_firma | luogo: molo | titolo: Una persona che lo sappia
@@ -1407,7 +1423,7 @@ Io (tra sé): «Per arrivare al banco dei facchini mi serve la parola d’ordine
 // ↑ fine aggiunta
 [se al_molo=tessa] Tessa trova una matita e un pezzo di carta da pacchi. Sul lato buono c’è ancora l’indirizzo di una fabbrica di galleggianti.
 [se al_molo=figli] Il maggiore dei figli di Tessa rimedia una matita e spiana un pezzo di carta da pacchi. Su un lato si legge ancora l’indirizzo di una fabbrica di galleggianti.
-[se al_molo=tessa] Tessa: «Come la devo segnare?»
+[se al_molo=tessa] Tessa: «Che nome devo scrivere?»
 [se al_molo=figli] Il ragazzo appoggia la punta sul foglio. «Che nome scrivo?»
 Io: «{nome}.»
 Lo ripete mentre scrive. Quando arriva al bordo gira il foglio e continua sul retro.
@@ -1416,7 +1432,7 @@ Lo ripete mentre scrive. Quando arriva al bordo gira il foglio e continua sul re
 [se background=personalizzato] [adatta] Io (tra sé): «Di quelli che potrebbero venire a cercarmi qui, a uno vorrei proprio far sapere cosa ho visto.»
 [se privilegio=campanaro] Io: «L’anello di bronzo sul palo della scala ha dato la stessa nota che ho sentito in piazza. Mi presti la matita, la segno sopra il mio nome.»
 [se privilegio=mani_corsia] Io: «Accanto all’indirizzo disegno la croce che Tea ricama sulle lenzuola di chi deve restare a letto. Se il foglio arriva all’ospizio capirà da dove vengo.»
-? [eco] «Se non torno lasci una copia del foglio all’ospizio. Ci scrivo anche quello che so della cassa.» -> sp_accessi {sp_pegno=copia}
+? [eco] «Lasci una copia del foglio all’ospizio. Ci scrivo anche quello che so della cassa.» -> sp_accessi {sp_pegno=copia}
 ? [eco] «Lo dica a chi viene a chiedere. Se non viene nessuno, lo racconti lei a cena.» -> sp_accessi {sp_pegno=voce}
 ? [eco] «Solo a me, quando torno. Non so ancora di chi posso fidarmi.» -> sp_accessi {sp_pegno=privato}
   [se al_molo=tessa] Tessa piega la carta e la cuce con due punti nella fodera del grembiule.
@@ -1440,7 +1456,8 @@ Il buttafuori finisce di incartare la spugna e passa un dito sulla carta per tir
 [se protagonista!=pizzik & presente.pizzik] Buttafuori: «Per i soldi invece sei già qui. Guarda che bella cosa.»
 [se protagonista!=pizzik & !presente.pizzik & protagonista!=commilitone] Buttafuori: «Il banco del ghiaccio chiude tra poco. Avete il contrassegno?»
 [se protagonista=commilitone] Buttafuori: «Tu sei della compagnia di Lupo. Alla porta del magazzino stanotte c’era lui.»
-[se protagonista=kaelos & accanto=pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e preferirei farlo prima che si metta a contare i debiti di Pizzik.»
+[se protagonista=kaelos & accanto=pizzik & !presente.pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e adesso ne ho l’occasione.»
+[se protagonista=kaelos & accanto=pizzik & presente.pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e preferirei farlo prima che si metta a contare i debiti di Pizzik.»
 ? [eco] [animo legge] [se protagonista=kaelos & accanto=pizzik] «Prima le devo rendere questo. Era in deposito da me.» -> sp_soldo {sp_restituito=1}
 ? [bivio] [se sp_turno=1] «Tocchi qui. Se aspettiamo ancora, il ghiaccio lo consegno in un bicchiere.» -> sp_scala {sp_via=amico}
 ? [bivio] [se protagonista=pizzik | presente.pizzik] «Per pagare dobbiamo scendere a parlare con chi può darci lavoro.» -> sp_scala {sp_via=amico}
@@ -1450,13 +1467,13 @@ Il buttafuori finisce di incartare la spugna e passa un dito sulla carta per tir
 
 #### `sp_soldo` — L’interesse
 
-*capitolo2/03-grata.txt, riga 18.* Si arriva da: `sp_spugna`. Porta a: `sp_scala`.
+*capitolo2/03-grata.txt, riga 19.* Si arriva da: `sp_spugna`. Porta a: `sp_scala`.
 
 ```text
 == sp_soldo | luogo: molo | titolo: L’interesse
 Il buttafuori si mette il soldo nel palmo. Lo gira dall’altra parte, poi apre un cassettino del banco e prende un secondo soldo. Li fa combaciare lungo il bordo.
 Buttafuori: «Sì, è il mio. Vede il taglietto? Li segno tutti da quella volta che ho dato due volte il resto alla stessa persona.»
-[se presente.pizzik & protagonista!=pizzik] Pizzik: «Mi pare che la seconda volta tu abbia insistito.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «La seconda volta il resto gliel’hai dato tu, senza che te lo chiedesse.»
 [se presente.pizzik & protagonista!=pizzik] Buttafuori: «Mi pare che la seconda volta avessi i baffi.»
 [se !presente.pizzik] Il buttafuori aspetta un momento, come se a quel punto della storia di solito intervenisse qualcun altro. Poi ripone il soldo nel cassetto.
 Buttafuori: «Quanto le devo per avermelo riportato?»
@@ -1472,7 +1489,7 @@ Si toglie dal passaggio. Sotto il banco, dietro le spugne, c’è un campanello 
 
 #### `sp_parola` — Quello che bevono gli altri
 
-*capitolo2/03-grata.txt, riga 34.* Si arriva da: `sp_accessi`. Porta a: `sp_sete`, `sp_pedaggio`, `sp_grata`.
+*capitolo2/03-grata.txt, riga 35.* Si arriva da: `sp_accessi`. Porta a: `sp_sete`, `sp_pedaggio`, `sp_grata`.
 
 ```text
 == sp_parola | luogo: banco_oste | titolo: Quello che bevono gli altri
@@ -1482,7 +1499,7 @@ Io: «È per la scala dietro al magazzino.»
 La forchetta scivola. Il tappo cade nella damigiana.
 Bastiano: «Si può sapere perché quella scala vi interessa tanto?»
 [se guanti=scala] Io: «La bottonaia ha visto una donna con i guanti scendere dietro la cassa. Voglio sapere da che parte è uscita.»
-[se guanti!=scala] Io: «Cerchiamo chi ha portato la cassa a Sottoporto. Per scendere serve una parola d’ordine e mi hanno detto che qui da lei la conoscono tutti.»
+[se guanti!=scala] Io: «Cerchiamo chi ha portato la cassa a Sottoporto. Per scendere serve una parola d’ordine. Pensavo che qualcuno dei suoi clienti potesse conoscerla.»
 Bastiano: «Io la so. Ma se la dico a chiunque me la chieda, gli scaricatori vanno a bere da un altro.»
 Al tavolo vicino due scaricatori hanno posato i bicchieri. Uno porta al bavero un fazzoletto pieno di briciole.
 ? [colore] «Perché gli scaricatori dovrebbero bere da un altro?» -> resta
@@ -1495,7 +1512,7 @@ Al tavolo vicino due scaricatori hanno posato i bicchieri. Uno porta al bavero u
 
 #### `sp_sete` — Un goccio di pioggia
 
-*capitolo2/03-grata.txt, riga 51.* Si arriva da: `sp_parola`. Porta a: `sp_scala`.
+*capitolo2/03-grata.txt, riga 52.* Si arriva da: `sp_parola`. Porta a: `sp_scala`.
 
 ```text
 == sp_sete | luogo: banco_oste | titolo: Un goccio di pioggia
@@ -1519,7 +1536,7 @@ Bastiano: «Allora ha capito il trucco. A quel punto si arrangi.»
 
 #### `sp_pedaggio` — Cinque a testa
 
-*capitolo2/03-grata.txt, riga 69.* Si arriva da: `sp_parola`. Porta a: `sp_scala`, `sp_fatica`, `sp_grata`.
+*capitolo2/03-grata.txt, riga 70.* Si arriva da: `sp_parola`. Porta a: `sp_scala`, `sp_fatica`, `sp_grata`.
 
 ```text
 == sp_pedaggio | luogo: banco_oste | titolo: Cinque a testa
@@ -1542,7 +1559,7 @@ Io: «Aspetti a tirar fuori i soldi. Magari ci mettiamo d’accordo.»
 
 #### `sp_fatica` — La stanza fredda
 
-*capitolo2/03-grata.txt, riga 86.* Si arriva da: `sp_pedaggio`. Porta a: `sp_scala`.
+*capitolo2/03-grata.txt, riga 87.* Si arriva da: `sp_pedaggio`. Porta a: `sp_scala`.
 
 ```text
 == sp_fatica | luogo: molo | titolo: La stanza fredda
@@ -1564,7 +1581,7 @@ Io (tra sé): «Non sento più le dita. Per chiudere la sacca mi tocca tirare la
 
 #### `sp_scala` — Le tre scale
 
-*capitolo2/03-grata.txt, riga 102.* Si arriva da: `sp_pedaggio`, `sp_fatica`, `sp_sete`, `sp_spugna`, `sp_soldo`. Porta a: `sp_arco`.
+*capitolo2/03-grata.txt, riga 103.* Si arriva da: `sp_pedaggio`, `sp_fatica`, `sp_sete`, `sp_spugna`, `sp_soldo`. Porta a: `sp_arco`.
 
 ```text
 == sp_scala | luogo: banchi | titolo: Le tre scale
@@ -1572,6 +1589,7 @@ Io (tra sé): «Non sento più le dita. Per chiudere la sacca mi tocca tirare la
 [se sp_via=scala & sp_allarme=0] Buttafuori: «Magari.»
 [se sp_via=scala & sp_allarme=0] Io: «Allora una pioggia lunga.»
 [se sp_via=scala & sp_allarme=0] Il buttafuori alza il braccio quel tanto che basta per lasciar passare una persona alla volta a testa bassa.
+[se sp_via=scala & sp_allarme=1] Il buttafuori riconosce il gruppo e solleva il braccio. «Passate pure.»
 [se sp_via=amico & sp_restituito=0] Buttafuori: «Va bene. Se non vi vedo risalire prima del cambio, vengo giù e vi cerco io.»
 [se sp_restituito=1] In cima alla scala il buttafuori fa tintinnare il soldo contro il coperchio del cassetto prima di rimettersi al suo posto.
 La prima rampa scende in una cantina che sa di mele. Oltre le botti comincia la seconda, scavata in uno strato di conchiglie che si frantumano sotto le suole. Alla terza, dove dovrebbe esserci il muro di fondo, si apre il mare.
@@ -1587,7 +1605,7 @@ I gradini girano attorno a una torre sommersa. Fra la scala e il mare c’è app
 
 #### `sp_grata` — La nona sbarra
 
-*capitolo2/03-grata.txt, riga 119.* Si arriva da: `sp_accessi`, `sp_parola`, `sp_pedaggio`, `sp_spugna`. Porta a: `sp_melma`.
+*capitolo2/03-grata.txt, riga 121.* Si arriva da: `sp_accessi`, `sp_parola`, `sp_pedaggio`, `sp_spugna`. Porta a: `sp_melma`.
 
 ```text
 == sp_grata | luogo: nove | titolo: La nona sbarra
@@ -1605,7 +1623,7 @@ Io: «Conto nove sbarre. Quelle otto hanno tutte le cozze attaccate alla base. P
 
 #### `sp_melma` — Una pozzanghera in salita
 
-*capitolo2/03-grata.txt, riga 131.* Si arriva da: `sp_grata`. Porta a: `sp_mela`, `sp_colata`, `sp_acido`.
+*capitolo2/03-grata.txt, riga 133.* Si arriva da: `sp_grata`. Porta a: `sp_mela`, `sp_colata`, `sp_acido`.
 
 ```text
 == sp_melma | luogo: nove | titolo: Una pozzanghera in salita
@@ -1628,7 +1646,7 @@ Io (tra sé): «Se riesco ad afferrarla e a farmi vedere, può tirarmi su.»
 
 #### `sp_acido` — Il rumore della catena
 
-*capitolo2/03-grata.txt, riga 144.* Si arriva da: `sp_colata`, `sp_melma`. Porta a: `sp_arco`.
+*capitolo2/03-grata.txt, riga 146.* Si arriva da: `sp_colata`, `sp_melma`. Porta a: `sp_arco`.
 
 ```text
 == sp_acido | luogo: nove | titolo: Il rumore della catena
@@ -1648,7 +1666,7 @@ In tre si mettono a tirare finché l’ultimo anello non arriva sul pavimento di
 
 #### `sp_mela` — Il lettore
 
-*capitolo2/03-grata.txt, riga 158.* Si arriva da: `sp_colata`, `sp_melma`. Porta a: `sp_arco`.
+*capitolo2/03-grata.txt, riga 160.* Si arriva da: `sp_colata`, `sp_melma`. Porta a: `sp_arco`.
 
 ```text
 == sp_mela | luogo: nove | titolo: Il lettore
@@ -1657,7 +1675,7 @@ In cima alla rampa l’uomo con la mela tiene il giornale aperto sulle ginocchia
 [se !visto.sp_fondo] «Non vi hanno insegnato a bussare?»
 Io: «Alla grata?»
 L’uomo indica la catena che pende sopra le melme.
-«No, a quella. Pianino, però.»
+«No, basta dare un colpetto alla catena. Piano, però.»
 Quando richiude il giornale, sul retro compare una pianta della piazza al piano di sotto. Accanto a una macchia di sugo c’è un banco cerchiato a matita.
 Io: «È lì che gli scaricatori vanno a riscuotere la paga?»
 «Sì, quando ce la danno.»
@@ -1679,11 +1697,11 @@ Io: «È lì che gli scaricatori vanno a riscuotere la paga?»
 Io (tra sé): «Per un attimo avrei giurato che lassù ci fosse la luna. Poi ho visto il timone.»
 Sopra la piazza di Sottoporto galleggia una nave dalla chiglia tonda, incrostata di conchiglie bianche. Dal selciato gli archi di pietra salgono fino alla superficie del mare. Fra i pilastri aspettano i pesci di rame, ritti sulla coda, e un ragazzo con una scala passa a caricarli uno alla volta.
 Sull’arco d’ingresso è inciso «Qui nessuno ha visto niente». Sotto qualcuno ha aggiunto a matita «Ma si può chiedere quanto costa».
-// ↓ aggiunta (agganci.txt, riga 980)
+// ↓ aggiunta (agganci.txt, riga 990)
 [se divinita=ao | divinita=ao_classico] Sotto l’arco, {nome} alza gli occhi verso la superficie del mare. Il ragazzo con la scala si toglie il berretto e aspetta in silenzio.
 [se divinita=ao | divinita=ao_classico] Io: «Passa pure, non sto pregando. Sto contando i pesci. Mi manca sempre quello che hai dietro la schiena.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 860)
+// ↓ aggiunta (agganci.txt, riga 870)
 [se credente & pantheon=terre] Al saluto che si usa alle porte dei santuari di Brel, il ragazzo con la scala risponde con un cenno del mento. Sposta la scala per lasciar passare {nome}.
 [se credente & pantheon=classico] Il ragazzo con la scala sente {nome} intonare le prime note di un inno che i soldati di guarnigione hanno portato a Brel. Tiene il tempo girando la chiave di un pesce. All’ultima nota gli avanza mezzo giro.
 [se credente & pantheon=reami] Il ragazzo con la scala vede {nome} toccare la pietra dell’arco con due dita e completa il saluto dei mercanti dei Reami. Sulla pietra restano quattro impronte, due nere di grasso.
@@ -1692,7 +1710,8 @@ Sull’arco d’ingresso è inciso «Qui nessuno ha visto niente». Sotto qualcu
 [se credente & pantheon=egizie] Il ragazzo con la scala riconosce il saluto dei barcaioli del grande fiume. Per rispondere deve incrociare le braccia sul petto e per un momento la scala resta in piedi da sola.
 [se credente & pantheon=celtiche] Al saluto dei pellegrini delle isole verdi il ragazzo con la scala scosta i fili di lana che pendono dall’arco perché {nome} possa annodarne un altro. Quelli lasciati dai tessitori arrivano ormai fino a terra.
 // ↑ fine aggiunta
-Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al porto la chiamano la Murena.»
+[se protagonista=pizzik] Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al porto la chiamano la Murena.»
+[se protagonista!=pizzik] Io (tra sé): «Per il conto della cassa mi serve chi dirige la gilda. Provo a chiedere qui.»
 [se sp_via=grata] Un venditore vede arrivare le prime impronte bagnate dalla grata e sposta il cesto delle ostriche all’altro capo del banco.
 [se sp_via=amico] Basta un cenno del buttafuori in cima alla scala perché il ragazzo di guardia si faccia da parte.
 [se sp_allarme=1] Dietro la guardiola un uomo si riallaccia il fazzoletto sul naso e sparisce dietro l’angolo.
@@ -1709,7 +1728,7 @@ Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al
 
 #### `sp_mercato` — Il giro dei banchi
 
-*capitolo2/04-banchi.txt, riga 19.* Si arriva da: `sp_arco`, `fe_tela`, `ira_appello`, `fe_suola`, `sp_conchiglia`, `sp_garanzia`, `sp_pane`, `sp_occhi`, `sp_ostriche`, `sp_riprese`, `sp_facchini`, `sp_culla`, `sp_unione`. Porta a: `sp_facchini`, `sp_ostriche`, `sp_occhi`, `sp_pane`, `sp_conchiglia`, `sp_burro`, `fe_suola`, `ira_appello`, `fe_tela`.
+*capitolo2/04-banchi.txt, riga 20.* Si arriva da: `sp_arco`, `fe_tela`, `ira_appello`, `fe_suola`, `sp_conchiglia`, `sp_garanzia`, `sp_pane`, `sp_occhi`, `sp_ostriche`, `sp_riprese`, `sp_facchini`, `sp_culla`, `sp_unione`. Porta a: `sp_facchini`, `sp_ostriche`, `sp_occhi`, `sp_pane`, `sp_conchiglia`, `sp_burro`, `fe_suola`, `ira_appello`, `fe_tela`.
 
 ```text
 == sp_mercato | luogo: banchi | titolo: Il giro dei banchi
@@ -1720,14 +1739,14 @@ Io (tra sé): «Per il conto della cassa mi serve la persona che comanda qui. Al
 // ↑ fine aggiunta
 [se visto.sp_mercato] Qualcuno sopra la volta ha gettato una cima in acqua. La sua ombra serpeggia fra i banchi.
 Dal fondo della piazza arriva lo schiocco di una carta buttata sul tavolo. Al banco del pane, intanto, passano di mano foglietti piegati in quattro.
-[se moneta_chi=vendute & !visto.sp_ostriche] Io (tra sé): «Quelle sotto la lampada sono le monete degli annegati. Le ho vendute a dieci e adesso ne vuole trenta.»
+[se moneta_chi=vendute & !visto.sp_ostriche] Io (tra sé): «Quelle sotto la lampada sono le monete degli annegati. Sul cartellino c’è scritto trenta. Le ho vendute a dieci.»
 [se sp_prova=facchini] Le due parti della quietanza combaciano anche controluce. Il segno in fondo all’ultima riga è ancora coperto di cera.
 [se visto.sp_occhi] Il ragazzo delle carte ha cambiato posizione a tutti i bicchieri.
 [se sp_pane=avviso] Il pesce che ha preso la via di Panperso ha lasciato una traccia di bollicine sotto lo scafo.
 ? [eco] [se !visto.sp_facchini] Vado a cercare Bice al banco dei turni. -> sp_facchini
 ? [colore] [se !visto.sp_ostriche] Guardo che cos’ha da vendere oggi il ricettatore. -> sp_ostriche
 ? [eco] [se !visto.sp_occhi] Mi fermo dietro a quello che sta perdendo a carte. -> sp_occhi
-? [eco] [se !visto.sp_pane] Cerco di capire perché qui si compra il pane a fogli. -> sp_pane
+? [eco] [se !visto.sp_pane] Cerco di capire perché al banco del pane si scambiano foglietti invece di pagnotte. -> sp_pane
 ? [colore] [se !visto.sp_conchiglia] Accosto all’orecchio una delle conchiglie appese al muro. -> sp_conchiglia
 ? [bivio] Vado a sedermi davanti alla Murena. -> sp_burro
 // ↓ aggiunta (agganci.txt, riga 185)
@@ -1737,17 +1756,17 @@ Dal fondo della piazza arriva lo schiocco di una carta buttata sul tavolo. Al ba
 ? [colore] [se credente & culto=legge] Controllo sulla lavagna a chi tocca servire per primo. -> resta
   Bice: «A me. Quello che ha scritto il suo nome sopra il mio non sa che la lavagna la giro io.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 386)
+// ↓ aggiunta (agganci.txt, riga 388)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=sp_mercato}
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 775)
+// ↓ aggiunta (agganci.txt, riga 785)
 ? [colore] [se !visto.fe_tela] Guardo perché una donna sta tagliando in due una vela mentre un uomo ne misura l’orlo. -> fe_tela
 // ↑ fine aggiunta
 ```
 
 #### `sp_facchini` — La squadra scomparsa
 
-*capitolo2/04-banchi.txt, riga 35.* Si arriva da: `sp_mercato`. Porta a: `sp_pezzi`, `sp_culla`, `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 36.* Si arriva da: `sp_mercato`. Porta a: `sp_pezzi`, `sp_culla`, `sp_mercato`.
 
 ```text
 == sp_facchini | luogo: banchi | titolo: La squadra scomparsa
@@ -1763,7 +1782,7 @@ Io: «Dov’è Ivo?»
 Bice: «Me lo chiedo anch’io da due giorni. È sparito col libro e adesso dicono che il turno in cui abbiamo scaricato la cassa diciassette non c’è mai stato.»
 [se sp_rete=1] Bice apre il pugno. Nella mano ha la metà superiore di un foglio pieno di cifre.
 [se sp_rete=0] Bice aspetta che la tenda sia di nuovo abbassata prima di mostrare la sua metà della ricevuta. La tiene ben coperta col palmo, lontana dagli occhi della fila.
-// ↓ aggiunta (agganci.txt, riga 1108)
+// ↓ aggiunta (agganci.txt, riga 1118)
 [se sorte.tessa=morta & bimbo.tessa=salvo] Bice: «Conoscevo Tessa. Prima di fare un nodo voleva sapere quanto le davo. I figli sanno già fare tutti i nodi, ma a farsi pagare devono ancora imparare.»
 [se bimbo.tessa=morto] Bice: «I figli di Tessa oggi hanno fatto il lavoro della madre. Ho segnato tutte le ore, anche quella che ci hanno messo a preparare le reti.»
 [se sorte.cordaio=morta] Bice: «Le corde del cordaio le controllava lui prima di darcele. Da oggi le controlliamo due volte, io e chi ci si deve appendere.»
@@ -1774,7 +1793,7 @@ Bice: «Me lo chiedo anch’io da due giorni. È sparito col libro e adesso dico
 ? [colore] «Non voglio metterti in difficoltà. Mi basta sapere cosa c’era dentro.» -> sp_culla
 ? [colore] [se ha.sp_targa] Appoggio il diciassette al lato strappato del foglio. -> sp_pezzi
   Bice: «E tu questo dove l’hai trovato? C’era perfino il segno del coltello, qui. Mi sono tagliata per levarlo.»
-// ↓ aggiunta (agganci.txt, riga 686)
+// ↓ aggiunta (agganci.txt, riga 696)
 ? [eco] [se !fe_parte] [animo male] «Per testimoniare mi tengo una moneta ogni dieci che recuperi. Ti sta bene?» -> sp_mercato {fe_parte=1}
   Bice scrive la cifra accanto al nome di {nome}. «Così quando ti richiamo mi ricordo quanto costi.»
 // ↑ fine aggiunta
@@ -1782,7 +1801,7 @@ Bice: «Me lo chiedo anch’io da due giorni. È sparito col libro e adesso dico
 
 #### `sp_pezzi` — Il cassetto dei resi
 
-*capitolo2/04-banchi.txt, riga 55.* Si arriva da: `sp_facchini`. Porta a: `sp_unione`, `sp_culla`.
+*capitolo2/04-banchi.txt, riga 56.* Si arriva da: `sp_facchini`, `sp_culla`. Porta a: `sp_unione`, `sp_culla`.
 
 ```text
 == sp_pezzi | luogo: banchi | titolo: Il cassetto dei resi
@@ -1793,7 +1812,7 @@ Il cassetto si ferma con un sobbalzo. Fra le ricevute più vecchie, scritte su s
 [se sp_rete=1] Bice si toglie la scarpa e punta il piede sul bordo per tenere fermo il cassetto. «Comincio da questa parte. Tu controlla il fondo.»
 ? [bivio] [prova indagare 13] Cerco la stessa filigrana sul rovescio dei fogli. -> sp_unione / sp_culla
 ? [bivio] [se presente.fenwald & protagonista!=fenwald] [prova indagare 13 di fenwald] «Professore, ha mai catalogato qualcosa che si muove?» -> sp_unione / sp_culla
-? [colore] [se sp_rete=1 | ha.sp_targa] Sovrappongo il bordo alla pila dei fogli del turno di Bice. -> sp_unione
+? [colore] [se sp_rete=1 | ha.sp_targa] Confronto il bordo strappato con quello dei fogli del turno di Bice. -> sp_unione
 ? [colore] [se classe=mago | protagonista=fenwald] Cerco sul legno la sigla di chi l’ha costruito. -> resta
   Sul fondo c’è il timbro della Torre di Cinderwick. Qualcuno ha raschiato via la raccomandazione di inchiodare i mobili al pavimento.
 ? [eco] «Ci vorrà un pezzo e ci vedranno tutti. Ma se mi dai una mano li controlliamo uno per uno.» -> sp_unione {sp_perso=1, sp_allarme=1}
@@ -1804,7 +1823,7 @@ Il cassetto si ferma con un sobbalzo. Fra le ricevute più vecchie, scritte su s
 
 #### `sp_unione` — Pagato alla partenza
 
-*capitolo2/04-banchi.txt, riga 68.* Si arriva da: `sp_culla`, `sp_pezzi`. Porta a: `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 69.* Si arriva da: `sp_culla`, `sp_pezzi`. Porta a: `sp_mercato`.
 
 ```text
 == sp_unione | luogo: banchi | titolo: Pagato alla partenza
@@ -1826,7 +1845,7 @@ Bice: «A me hanno detto che pagavano all’arrivo. Ho fatto tutta la strada sed
 
 #### `sp_culla` — La cassa da restituire
 
-*capitolo2/04-banchi.txt, riga 84.* Si arriva da: `sp_facchini`, `sp_pezzi`. Porta a: `sp_mercato`, `sp_unione`.
+*capitolo2/04-banchi.txt, riga 85.* Si arriva da: `sp_facchini`, `sp_pezzi`. Porta a: `sp_mercato`, `sp_unione`, `sp_pezzi`.
 
 ```text
 == sp_culla | luogo: banchi | titolo: La cassa da restituire
@@ -1838,14 +1857,15 @@ Sotto la paglia c’è un’imbottitura di velluto con un incavo a forma di gocc
 Bice: «La riprendono stasera. Ho sentito che la rivogliono al palazzo del Duca. Mi fai il piacere di non dire che ci ho fatto sedere dentro uno con la febbre?»
 ? [colore] «Come sta adesso?» -> resta
   Bice: «L’ho portato all’ospizio. Quando sono passata a chiedere di lui dormiva. Anche la ragazza a cui l’ho chiesto.»
-? [eco] «Quello lo tengo per me. Però lasciami prendere l’impronta del marchio sul fondo.» -> sp_mercato {sp_copia=1}
+? [eco] «Quello lo tengo per me. Però lasciami prendere l’impronta del marchio sul fondo.» -> sp_mercato {sp_copia=1, sp_impronta=1}
 ? [colore] [se visto.sp_pezzi & !ha.sp_quietanza] «Riapriamo il cassetto. Stavolta un foglio alla volta.» -> sp_unione {sp_perso=1, sp_allarme=1}
+? [bivio] [se !visto.sp_pezzi & !ha.sp_quietanza] «Possiamo cercare insieme la seconda metà. A chi l’hai consegnata?» -> sp_pezzi
 ? [colore] La aiuto a rimettere la paglia e richiudo il coperchio. -> sp_mercato
 ```
 
 #### `sp_ostriche` — Il prezzo esposto
 
-*capitolo2/04-banchi.txt, riga 97.* Si arriva da: `sp_mercato`. Porta a: `sp_riprese`, `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 99.* Si arriva da: `sp_mercato`. Porta a: `sp_riprese`, `sp_mercato`.
 
 ```text
 == sp_ostriche | luogo: banchi | titolo: Il prezzo esposto
@@ -1853,8 +1873,8 @@ Ricettatore: «Un’ostrica?»
 Io: «Quale? Quella di stoffa?»
 Ricettatore: «Quella è l’unica che non si vende. Le altre le ho finite da poco.»
 Sul banco del ricettatore ci sono sei valve lucidate a specchio. Da una spunta una linguetta di stoffa rosa e proprio accanto, su un cuscino di velluto, c’è posto per due monete.
-[se protagonista=carico] Ricettatore: «Sei balle di tela. L’hai riavuta, no?»
-[se protagonista=carico] Io: «Sì. Legata a mio nome.»
+[se protagonista=carico] Ricettatore: «Le sei balle di tela. Le hai riavute, no?»
+[se protagonista=carico] Io: «Sì. Erano segnate a mio nome.»
 [se moneta_chi=vendute] Sul cuscino le due monetine degli annegati stanno appoggiate l’una all’altra. Il ricettatore sposta appena la lampada per illuminare il prezzo. Trenta monete d’oro per la coppia.
 [se moneta_chi=vendute] Ricettatore: «Se le prendi tutte e due te le incarto insieme. Fa un bell’effetto, se è per un regalo.»
 [se moneta_chi!=vendute] Un cartello sopra la cassa offre dieci monete d’oro per una coppia di pezzi di bronzo con una campana. Sul retro del cartello, già pronto per essere girato, il prezzo è trenta.
@@ -1867,7 +1887,7 @@ Sul banco del ricettatore ci sono sei valve lucidate a specchio. Da una spunta u
   Ricettatore: «Quella è per mia moglie. Ci mette gli aghi.»
 ? [colore] Lascio stare la merce e torno in piazza. -> sp_mercato
 ? [eco] [se moneta_chi=vendute] «Tienimele finché torno con la paga. Se non torno puoi venderle.» -> sp_mercato {sp_patto=1}
-// ↓ aggiunta (agganci.txt, riga 713)
+// ↓ aggiunta (agganci.txt, riga 723)
 ? [svolta] [se !fe_guscio & (allineamento=legale_malvagio | allineamento=neutrale_malvagio | allineamento=caotico_malvagio)] [animo male 2] [colpa mestieri grave] «Chi compra il bronzo?» Schiaccio l’ostrica di stoffa di sua moglie e spezzo gli aghi che ci tiene dentro per costringerlo a parlare. -> sp_mercato {fe_guscio=1, ira_fatto=guscio}
   Ricettatore: «Questa l’aveva cucita lei.»
   La serranda si abbassa. Una guardia della gilda scrive quindici monete di danni sul foglio dei pagamenti.
@@ -1876,7 +1896,7 @@ Sul banco del ricettatore ci sono sei valve lucidate a specchio. Da una spunta u
 
 #### `sp_riprese` — Di nuovo in tasca
 
-*capitolo2/04-banchi.txt, riga 117.* Si arriva da: `sp_ostriche`. Porta a: `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 119.* Si arriva da: `sp_ostriche`. Porta a: `sp_mercato`.
 
 ```text
 == sp_riprese | luogo: banchi | titolo: Di nuovo in tasca
@@ -1898,7 +1918,7 @@ Sotto il banco qualcosa fa un piccolo rumore di passi. Il ricettatore infila la 
 
 #### `sp_occhi` — Il re nel bicchiere
 
-*capitolo2/04-banchi.txt, riga 133.* Si arriva da: `sp_mercato`. Porta a: `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 135.* Si arriva da: `sp_mercato`. Porta a: `sp_mercato`.
 
 ```text
 == sp_occhi | luogo: tavolo | titolo: Il re nel bicchiere
@@ -1926,7 +1946,7 @@ Ghigo: «Mi chiamo Ghigo. Ti va di fare una prova? Siediti al posto suo e dimmi 
   Ghigo: «E se poi perde lo stesso? Va bene, ci provo.»
 ? [colore] «Se te lo dico e poi giochiamo insieme, a me che vantaggio resta?» -> sp_mercato
   Ghigo sorride e mette da parte un mazzo ancora chiuso.
-// ↓ aggiunta (agganci.txt, riga 708)
+// ↓ aggiunta (agganci.txt, riga 718)
 ? [eco] [se !fe_carte] [animo caos] Giro il tavolo verso gli spettatori. «La prossima mano la giochiamo tutti a carte scoperte.» -> sp_mercato {fe_carte=1}
   Ghigo: «Chi punta sul primo che sbaglia?»
   L’uomo col bicchiere se lo porta al banco più lontano.
@@ -1935,7 +1955,7 @@ Ghigo: «Mi chiamo Ghigo. Ti va di fare una prova? Siediti al posto suo e dimmi 
 
 #### `sp_pane` — Pane da leggere
 
-*capitolo2/04-banchi.txt, riga 156.* Si arriva da: `sp_mercato`. Porta a: `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 158.* Si arriva da: `sp_mercato`. Porta a: `sp_mercato`.
 
 ```text
 == sp_pane | luogo: banchi | titolo: Pane da leggere
@@ -1954,7 +1974,7 @@ Io: «Qui sotto c’è il nome di Nina Mestolo. E dice che chi presenta la ricev
   L’impiegato allunga il collo per leggere il messaggio. La donna gli offre una caramella, tenendogliela proprio davanti agli occhi. Il pesce parte per Panperso prima che lui riesca a scostarle la mano.
 ? [eco] [animo bene] Tengo fermo il foglio perché la donna possa firmare con una mano sola e portare a casa la cena. -> sp_mercato {sp_pane=vendita}
   Il bambino prende una caramella. La mette in tasca alla madre.
-// ↓ aggiunta (agganci.txt, riga 693)
+// ↓ aggiunta (agganci.txt, riga 703)
 ? [svolta] [se !fe_nina] [animo male 2] [colpa fortuna grave] «Per una moneta vi faccio passare anche il voto. A Nina dirò che avete comprato solo il pane.» -> sp_mercato {fe_nina=1, monete+1, ira_fatto=nina}
   L’impiegato paga. La donna avvicina la bocca all’orecchio del pesce di rame. «Nina, segnati anche questo nome.»
 // ↑ fine aggiunta
@@ -1962,7 +1982,7 @@ Io: «Qui sotto c’è il nome di Nina Mestolo. E dice che chi presenta la ricev
 
 #### `sp_conchiglia` — Una voce nel muro
 
-*capitolo2/04-banchi.txt, riga 173.* Si arriva da: `sp_mercato`. Porta a: `sp_garanzia`, `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 175.* Si arriva da: `sp_mercato`. Porta a: `sp_garanzia`, `sp_mercato`.
 
 ```text
 == sp_conchiglia | luogo: banchi | titolo: Una voce nel muro
@@ -1984,7 +2004,7 @@ Al banco vicino un uomo sta infilando un altro guscio in una crepa della parete.
 
 #### `sp_garanzia` — Il garante
 
-*capitolo2/04-banchi.txt, riga 189.* Si arriva da: `sp_conchiglia`. Porta a: `sp_mercato`.
+*capitolo2/04-banchi.txt, riga 191.* Si arriva da: `sp_conchiglia`. Porta a: `sp_mercato`.
 
 ```text
 == sp_garanzia | luogo: banchi | titolo: Il garante
@@ -2077,11 +2097,11 @@ sbaglio: Murena: «Questo lo rimetta via. Sta facendo vedere gli affari suoi a t
 sbaglio: Murena: «Se lo guardi bene. Le pare che ci sia scritto qui chi ha preso i soldi?»
 sbaglio: Murena: «Chiamiamo Bice quando avremo qualcosa da darle.»
 # turno
-Murena: «I miei hanno fatto il viaggio di andata. Per il ritorno chi l’ha vista, questa squadra?»
+Murena: «La seconda metà della ricevuta potrebbe non essere mai tornata qui.»
   incalza: Murena: «La cassa vuota me l’hanno rimessa sotto il banco. Può avercela portata chiunque.»
-  oppone sp_quietanza: Io: «Le due metà le ha riunite Bice. Una l’ha staccata qui. L’altra riporta il timbro della dispensa di palazzo. Quel timbro lo mettono solo lassù. Quindi il foglio è tornato indietro con la cassa.» -> avanti
+  oppone sp_quietanza: Io: «Bice ha ritrovato entrambe le metà qui a Sottoporto. Su quella restituita c’è il timbro della dispensa di palazzo.» -> avanti
 # firma
-Murena: «Va bene, concediamole il ritorno. Ma con quella firma ha già riscosso tutto alla partenza.»
+Murena: «Va bene, ammettiamo che Bice abbia fatto anche il ritorno. Ma quella firma dice che ha già riscosso tutto alla partenza.»
   incalza: Murena: «Qui sotto la cera. C’è la croce dei facchini. Chi non sa firmare si fa aiutare dal capoturno.»
   oppone sp_quietanza: Io: «Guardi da dove parte la croce. Un braccio è sulla metà del porto, l’altro sopra il timbro del palazzo. Alla partenza i fogli erano già separati. La croce l’hanno fatta dopo.» -> vinto
 ```
@@ -2150,7 +2170,7 @@ Ghigo: «A turno mettiamo una carta davanti alla nostra nave. Un vento la fa and
 Io: «E il drago?»
 Ghigo: «Puoi svegliarlo una volta per mano. Con un soffio rimanda tutte e due le navi alla partenza.»
 Prende un mazzetto, lo apre a ventaglio. Il drago dipinto sbadiglia e si gratta un’ala.
-// ↓ aggiunta (agganci.txt, riga 926)
+// ↓ aggiunta (agganci.txt, riga 936)
 [se credente & divinita=tymora] Io (tra sé): «Tymora, stavolta pesco la prima che capita. Fa’ che sia vento doppio.»
 // ↑ fine aggiunta
 [se sp_ghigo=sa] Ghigo: «Se avevi ragione prima e qui si lasciano battere tutti, tu come pensi di giocare?»
@@ -2179,12 +2199,12 @@ Ghigo posa le carte coperte e indica con gli occhi la zia.
 Ghigo: «Ti ha detto lei di venire qui?»
 [se protagonista=pizzik & soldi=debito] Io (tra sé): «Centocinquanta monete. Con quelle che ho già dato ci compravo una barca.»
 [se protagonista=pizzik & soldi!=debito] Io (tra sé): «Se riesco a perdere questa mano senza farmi scoprire, la Murena mi cancella duecento monete d’oro di debito.»
-? [colpa fortuna lieve] [svolta] [animo caos] [prova inganno 14] «Vuoi che ti dica anche le carte che ho?» Sveglio il drago fingendo di aver sbagliato il conto. -> sp_grazia / sp_scoperto {ira_fatto=drago}
-? [colpa fortuna lieve] [svolta] [animo caos] [se visto.sp_occhi] [prova inganno 14 con vantaggio] Lascio che veda la secca nel riflesso del cucchiaio. «Tu cos’avresti fatto al mio posto?» -> sp_grazia / sp_scoperto {ira_fatto=cucchiaio}
+? [colpa fortuna lieve] [svolta] [animo caos] [prova inganno 14] «Vuoi che ti dica anche le carte che ho?» Sveglio il drago fingendo di aver sbagliato il conto. -> sp_grazia / sp_scoperto {ira_fatto=drago, sp_mossa=drago}
+? [colpa fortuna lieve] [svolta] [animo caos] [se visto.sp_occhi] [prova inganno 14 con vantaggio] Lascio che veda la secca nel riflesso del cucchiaio. «Tu cos’avresti fatto al mio posto?» -> sp_grazia / sp_scoperto {ira_fatto=cucchiaio, sp_mossa=cucchiaio}
 ? [colpa tenebra grave] [eco] [animo legge] «Sì. Mi ha chiesto di perdere apposta. Se vuoi finiamo per conto nostro.» -> sp_aperte {sp_ghigo=fiducia, sp_debito=1, ira_fatto=murena}
 ? [colore] [animo legge] Metto giù il vento che mi fa vincere. Gli devo almeno una partita vera. -> sp_aperte {sp_ghigo=sa, sp_debito=1}
 // ↓ aggiunta (agganci.txt, riga 68)
-? [colpa fortuna lieve] [svolta] [animo caos] [se privilegio=teatrante] [prova inganno 14 con vantaggio] Fingo una delusione prima ancora di scoprire la carta. Lascio che sia lui a notare la secca. -> sp_grazia / sp_scoperto {ira_fatto=smorfia}
+? [colpa fortuna lieve] [svolta] [animo caos] [se privilegio=teatrante] [prova inganno 14 con vantaggio] Fingo una delusione prima ancora di scoprire la carta. Lascio che sia lui a notare la secca. -> sp_grazia / sp_scoperto {ira_fatto=smorfia, sp_mossa=smorfia}
 // ↑ fine aggiunta
 ```
 
@@ -2194,17 +2214,18 @@ Ghigo: «Ti ha detto lei di venire qui?»
 
 ```text
 == sp_grazia | luogo: tavolo | titolo: Il drago di carta
-Dall’isola si leva un gran fumo dorato. Il drago scavalca il bordo della carta, mette una zampa nel piatto delle briciole e soffia.
-Il soffio rimanda le navi alla partenza. Ghigo copre il mazzo con entrambe le mani, ma una carta vola sotto la sedia della venditrice di bottoni che la blocca col tacco. Quando il fumo si dirada, la donna la raccoglie e la restituisce a Ghigo.
+[se sp_mossa!=drago] {nome} gioca la secca. Ghigo pesca un vento doppio e la sua nave raggiunge l’isola.
+[se sp_mossa=drago] Dall’isola si leva un gran fumo dorato. Il drago scavalca il bordo della carta, mette una zampa nel piatto delle briciole e soffia.
+[se sp_mossa=drago] Il soffio rimanda le navi alla partenza. Ghigo copre il mazzo con entrambe le mani, ma una carta vola sotto la sedia della venditrice di bottoni che la blocca col tacco. Quando il fumo si dirada, la donna la raccoglie e la restituisce a Ghigo.
 
-Ghigo: «Non ci credo. Avevi il vento buono?»
-Ghigo volta la carta appena recuperata.
-Ghigo: «Ce l’avevi! Ti ha fregato il drago!»
-Ghigo ride tanto che gli va la saliva di traverso. Si versa da bere, si bagna la camicia e finisce la mano in piedi, gocciolando sul tavolo. Con un vento doppio e uno semplice arriva all’isola e corre dalla zia a raccontarle la partita.
+[se sp_mossa=drago] Ghigo: «Non ci credo. Avevi il vento buono?»
+[se sp_mossa=drago] Ghigo volta la carta appena recuperata.
+[se sp_mossa=drago] Ghigo: «Ce l’avevi! Ti ha fregato il drago!»
+[se sp_mossa=drago] Ghigo ride tanto che gli va la saliva di traverso. Si versa da bere, si bagna la camicia e finisce la mano in piedi, gocciolando sul tavolo. Con un vento doppio e uno semplice arriva all’isola e corre dalla zia a raccontarle la partita.
 Da sopra la spalla del nipote la Murena fa un piccolo cenno d’intesa.
 [se protagonista=pizzik | presente.pizzik] Poi ripiega in quattro il conto di Pizzik, lungo due anni, e lo lascia sul tavolo da gioco. In fondo c’è scritto «Saldato».
 ! sp_grazia=1
-? [colore] «Posso tenere il drago un attimo?» -> resta
+? [colore] [se sp_mossa=drago] «Posso tenere il drago un attimo?» -> resta
   Io: «Pesa poco più di un passero. Che zampe calde!»
   Il drago si rimette a dormire con un occhio aperto.
 ? [svolta] [animo legge] Lo raggiungo prima che vada a vantarsene con gli amici. «Ghigo, devo dirti perché ho giocato quella carta.» -> sp_verita {sp_ghigo=fiducia}
@@ -2213,12 +2234,13 @@ Da sopra la spalla del nipote la Murena fa un piccolo cenno d’intesa.
 
 #### `sp_scoperto` — La carta in mano
 
-*capitolo2/05-murena.txt, riga 143.* Si arriva da: `sp_mano`. Porta a: `sp_verita`, `sp_conto`.
+*capitolo2/05-murena.txt, riga 144.* Si arriva da: `sp_mano`. Porta a: `sp_verita`, `sp_conto`.
 
 ```text
 == sp_scoperto | luogo: tavolo | titolo: La carta in mano
-Ghigo copre con la mano la carta del drago prima che la bestiola si svegli.
-Ghigo: «Fammi vedere.»
+[se sp_mossa!=drago] Ghigo ferma la mano di {nome} prima che la carta tocchi il tavolo. «Aspetta. Fammi vedere che cos’altro avevi.»
+[se sp_mossa=drago] Ghigo copre con la mano la carta del drago prima che la bestiola si svegli.
+[se sp_mossa=drago] Ghigo: «Fammi vedere.»
 Gira il vento e la secca. Poi, partendo dalla nave avversaria, conta ad alta voce quanti posti mancano all’isola.
 Ghigo: «Uno. Scommetto che lo sapevi.»
 La venditrice di bottoni si allontana con l’aria di chi vorrebbe essere dall’altra parte della piazza. La Murena posa il coltello.
@@ -2234,7 +2256,7 @@ Ghigo: «Aspetta, lo voglio rifare io. Dimmi quando si vede che sto guardando da
 
 #### `sp_aperte` — La prima sconfitta
 
-*capitolo2/05-murena.txt, riga 158.* Si arriva da: `sp_mano`. Porta a: `sp_verita`, `sp_conto`.
+*capitolo2/05-murena.txt, riga 160.* Si arriva da: `sp_mano`. Porta a: `sp_verita`, `sp_conto`.
 
 ```text
 == sp_aperte | luogo: tavolo | titolo: La prima sconfitta
@@ -2246,7 +2268,7 @@ Ghigo: «E così ho perso.»
 Io: «Tutto bene?»
 Ghigo: «Mi dà un fastidio incredibile.»
 Ghigo si caccia le carte in tasca senza rimetterle nella scatola. Dall’altra tasca tira fuori una matita e scrive il risultato direttamente sul legno, sopra una fila di segni bianchi.
-Ghigo: «Una a zero per te. Da oggi conto solo quelle che faccio con qualcuno che ci prova.»
+Ghigo: «Da oggi ricomincio a contare. Una vittoria per te. Voglio segnare solo le partite in cui ci proviamo tutti e due.»
 [se presente.renzo] Renzo: «Fai una croce di fianco alla prima. Altrimenti fra un mese non sai più da dove hai cominciato.»
 ? [eco] «Ti spiego cosa mi aveva offerto tua zia. Poi decidi se la prossima la vuoi giocare con me.» -> sp_verita {sp_ghigo=fiducia}
 ? [colore] «La prossima volta mi fai vedere come hai fatto a tenerti i due venti?» -> sp_conto
@@ -2256,7 +2278,7 @@ Ghigo: «Una a zero per te. Da oggi conto solo quelle che faccio con qualcuno ch
 
 #### `sp_verita` — Senza la zia
 
-*capitolo2/05-murena.txt, riga 174.* Si arriva da: `sp_aperte`, `sp_scoperto`, `sp_grazia`. Porta a: `sp_conto`.
+*capitolo2/05-murena.txt, riga 176.* Si arriva da: `sp_aperte`, `sp_scoperto`, `sp_grazia`. Porta a: `sp_conto`.
 
 ```text
 == sp_verita | luogo: tavolo | titolo: Senza la zia
@@ -2294,7 +2316,7 @@ A un chiodo che sporge sotto la passerella è rimasta appesa per il laccio una b
 [se presente.renzo & borsa=vuota] Renzo si prende la borsa dalla cintura e se la infila sotto la camicia prima di chinarsi.
 [se presente.pizzik & protagonista!=pizzik] Pizzik: «Se vuoi il libro, ora. Prima che ritiri le braccia.»
 ? [colore] «Quanto c’è dentro?» -> resta
-  Ivo: «Quarantatré chiodini d’ottone, un metro di nastro e la cosa per cui mi sto rovinando una camicia nuova. Mi regge per le caviglie o devo spiegarglielo tutto qui?»
+  Ivo: «Chiodini, un nastro e un granchio che mi serve per il lavoro. Mi regge per le caviglie? Il laccio sta per cedere.»
 ? [bivio] [animo caos] [prova rapidita 13] Sfilo il libro da sotto la giacca finché è occupato. -> sp_libro / sp_beccato
 ? [bivio] [animo caos] [se presente.pizzik & protagonista!=pizzik] [prova rapidita 13 di pizzik] Faccio un cenno a Pizzik. Io distraggo Ivo, lui prende il registro. -> sp_libro / sp_beccato
 ? [eco] [animo bene] Lo afferro per la cintura. «Si sporga pure. Se cado anch’io, almeno siamo in due a cercarla.» -> sp_borsa
@@ -2311,7 +2333,7 @@ A un chiodo che sporge sotto la passerella è rimasta appesa per il laccio una b
 Al colpo del pistone la borsa si solleva abbastanza da arrivare a portata di mano. Ivo la strappa dal chiodo con una tirata che gli fa sbattere la nuca contro il ferro.
 Ivo si siede sul bordo del ponte a riprendere fiato. Dalla borsa tira fuori un lungo nastro bagnato. Legata in fondo al nastro c’è una gabbietta d’ottone con un granchio piccolissimo, riconoscibile per una pinza tutta bianca.
 Io: «È per lui che ha rischiato di finire sotto il pistone?»
-Ivo: «È il fattorino della cassa diciassette. Una volta imparata la strada, questi qui continuano a fare la spola anche se li tiri fuori dal pesce di rame.»
+Ivo: «È il fattorino della cassa diciassette. Conosce così bene la strada per il palazzo che cerca di tornarci anche quando lo tolgo dal pesce di rame.»
 
 Poggia la gabbietta sul parapetto. Il granchio si volta verso l’uscita del canale che dà a nord. Comincia a camminare con ostinazione contro le sbarre.
 Ivo: «Lo vede dove vuole andare? Dritto a palazzo. L’ultima volta è tornato con questo.»
@@ -2341,11 +2363,13 @@ Con due dita Ivo riesce ad afferrare il passante della borsa. Per arrivarci ha d
 ? [eco] [animo bene, legge] «Mi scusi, le ho preso il registro. Appena le libero il braccio glielo rendo.» Mi inginocchio per aiutarlo. -> sp_tallone {sp_copia=1}
 ? [colpa luce lieve] [bivio] [animo male] Approfitto del braccio incastrato per tenermi il libro. Faccio chiamare aiuto dal banco più vicino e porto il registro alla Murena prima che Ivo possa fermarmi. -> sp_sola {+sp_matrice, ira_fatto=ivo}
   Uno scaricatore lascia la zuppa sul banco e corre con una leva. Prima ancora che arrivi, Ivo ha già cominciato a dargli istruzioni.
+
+  Prima di consegnare il registro, {nome} sfila il tallone di trasporto e lo ripone nella sacca.
 ```
 
 #### `sp_beccato` — Una manica cucita
 
-*capitolo2/06-libro.txt, riga 46.* Si arriva da: `sp_ponte`. Porta a: `sp_tallone`, `sp_ruota`.
+*capitolo2/06-libro.txt, riga 48.* Si arriva da: `sp_ponte`. Porta a: `sp_tallone`, `sp_ruota`.
 
 ```text
 == sp_beccato | luogo: ponte | titolo: Una manica cucita
@@ -2359,7 +2383,7 @@ Per un lungo momento nell’acqua passano solo bucce di cipolla. Poi spunta una 
 [se presente.hilde] Hilde: «Tieni! Legalo attorno alla vita!»
 [se !presente.hilde] Dal banco accanto il cuoco lancia una corda. A un’estremità c’è già un cappio abbastanza largo per passarci le spalle.
 ! sp_debito=1
-? [bivio] [animo bene] [prova atletica 11] Mi calo dalla parte da cui è sparito. Lo voglio vedere prima che scenda il pistone. -> sp_tallone / sp_ruota
+? [bivio] [animo bene] [prova atletica 11] Mi calo dalla parte da cui è sparito. Lo voglio vedere prima che scenda il pistone. -> sp_tallone / sp_ruota {sp_tuffo=1}
 ? [colore] [animo bene] Blocco l’ingranaggio infilando il libro fra i denti. Le pagine andranno perse. -> sp_ruota
 ? [colore] [animo bene] [se classe=mago | classe=warlock] Allungo la giacca nel canale e uso la luce che passa dalle grate per seguire la sua ombra. -> sp_tallone
   Ivo si aggrappa alla manica della giacca. Il cuoco corre a dare una mano e insieme riescono a tirarlo fuori un istante prima che riparta la pompa.
@@ -2367,11 +2391,12 @@ Per un lungo momento nell’acqua passano solo bucce di cipolla. Poi spunta una 
 
 #### `sp_ruota` — Sotto il pistone
 
-*capitolo2/06-libro.txt, riga 62.* Si arriva da: `sp_beccato`. Porta a: `sp_tallone`.
+*capitolo2/06-libro.txt, riga 64.* Si arriva da: `sp_beccato`. Porta a: `sp_tallone`.
 
 ```text
 == sp_ruota | luogo: ponte | titolo: Sotto il pistone
-[se visto.sp_beccato] Il registro scivola fra i denti della ruota. La copertina si piega in due e per un istante sembra che l’ingranaggio riesca a inghiottire anche quella.
+[se visto.sp_beccato & sp_tuffo=1] Il cuoco afferra il registro rimasto sul parapetto e lo spinge fra i denti della ruota per fermare il pistone.
+[se visto.sp_beccato & sp_tuffo=0] Il registro scivola fra i denti della ruota. La copertina si piega in due e per un istante sembra che l’ingranaggio riesca a inghiottire anche quella.
 Poi la ruota si blocca. L’acqua intrappolata sotto il ponte risale attraverso i fori del ferro e la passerella si trasforma in una fontana lunga venti passi.
 Ivo ricompare dall’altro lato del parapetto. Ha in bocca la copertina del registro. Il resto del libro si sta disfacendo contro la ruota.
 Io: «Si tenga al parapetto! La prendo sotto le braccia. Adesso, dia una spinta coi piedi!»
@@ -2388,11 +2413,11 @@ Dal banco della cucina il cuoco spinge sul ponte una cassa vuota. Ivo ci si appo
 
 #### `sp_tallone` — Chi prende la paga
 
-*capitolo2/06-libro.txt, riga 77.* Si arriva da: `sp_borsa`, `sp_beccato`, `sp_ruota`, `sp_libro`. Porta a: `sp_conto`.
+*capitolo2/06-libro.txt, riga 80.* Si arriva da: `sp_borsa`, `sp_beccato`, `sp_ruota`, `sp_libro`. Porta a: `sp_conto`.
 
 ```text
 == sp_tallone | luogo: ponte | titolo: Chi prende la paga
-[se visto.sp_beccato & !visto.sp_ruota] Ivo torna sul ponte sputando acqua. Si lascia cadere sul ferro accanto alla borsa e resta lì finché la pompa non ha finito il giro. La carta che gli spunta di tasca ha perso quasi tutto l’inchiostro.
+[se visto.sp_beccato & !visto.sp_ruota] Ivo resta seduto sul ponte accanto alla borsa. L’acqua ha cancellato la firma sul tallone, ma le righe della destinazione e del pagamento si leggono ancora.
 [se visto.sp_libro] Ivo si massaggia il braccio, riprende il registro e lo riapre alla pagina col sigillo di cera azzurra.
 [se visto.sp_borsa] Ivo accosta il granchio alla bocca e gli sussurra qualcosa. La pinza bianca si apre e lascia cadere la striscia di carta.
 [se visto.sp_borsa] Ivo: «Gli ho promesso due fette di prosciutto. Questa è la copia per il vettore. La lasciamo al fattorino perché con la sua pinza ci si mette anche un’ora a levargliela. Se uno ci vuole fregare, deve avere tempo.»
@@ -2404,14 +2429,14 @@ Ivo: «Cinque. Uno mi ha perfino chiesto se avevo visto passare me.»
 ! +sp_matrice
 [se ha.sp_quietanza] ! sp_prova=entrambi
 [se !ha.sp_quietanza] ! sp_prova=tallone
-? [eco] [animo bene] «Glielo spieghiamo insieme. Se viene con me non le possono far dire una cosa diversa.» -> sp_conto {sp_patto=1}
+? [eco] [animo bene] «Glielo spieghiamo insieme. Se viene con me non le possono far dire una cosa diversa.» -> sp_conto {sp_patto=1, sp_ivo=1}
   Ivo allaccia la borsa dalla parte interna della cintura. «Mi lascia andare dalla parte del muro?»
 ? [colore] «Stia qui finché non siamo usciti. Il libro, o quel che resta, lo porto io.» -> sp_conto
 ```
 
 #### `sp_sola` — Un libro senza il proprietario
 
-*capitolo2/06-libro.txt, riga 94.* Si arriva da: `sp_libro`. Porta a: `sp_conto`.
+*capitolo2/06-libro.txt, riga 97.* Si arriva da: `sp_libro`. Porta a: `sp_conto`.
 
 ```text
 == sp_sola | luogo: tavolo | titolo: Un libro senza il proprietario
@@ -2433,7 +2458,7 @@ Murena: «Il foglietto. Se l’avesse venduto, qui non lo facevo più entrare. V
 
 #### `sp_segreto` — Il prezzo di una confidenza
 
-*capitolo2/06-libro.txt, riga 110.* Si arriva da: `sp_prezzo`. Porta a: `sp_boccone`, `sp_credito`.
+*capitolo2/06-libro.txt, riga 113.* Si arriva da: `sp_prezzo`. Porta a: `sp_boccone`, `sp_credito`.
 
 ```text
 == sp_segreto | luogo: tavolo | titolo: Il prezzo di una confidenza
@@ -2456,7 +2481,7 @@ Murena: «Ora può parlare tranquillamente. Da qui in poi lo saprà soltanto chi
 
 #### `sp_boccone` — Una cosa vera
 
-*capitolo2/06-libro.txt, riga 127.* Si arriva da: `sp_segreto`. Porta a: `sp_conto`.
+*capitolo2/06-libro.txt, riga 130.* Si arriva da: `sp_segreto`. Porta a: `sp_conto`.
 
 ```text
 == sp_boccone | luogo: tavolo | titolo: Una cosa vera
@@ -2481,7 +2506,7 @@ Murena: «Mi perdoni se ci metto un po’. È proprio dalla parte del dente rott
 
 #### `sp_credito` — Nessuna scadenza
 
-*capitolo2/06-libro.txt, riga 146.* Si arriva da: `sp_prezzo`, `sp_segreto`. Porta a: `sp_conto`.
+*capitolo2/06-libro.txt, riga 149.* Si arriva da: `sp_prezzo`, `sp_segreto`. Porta a: `sp_conto`.
 
 ```text
 == sp_credito | luogo: tavolo | titolo: Nessuna scadenza
@@ -2509,6 +2534,7 @@ La Murena lo spacca per il lungo e rimette sul gancio la metà più grande.
 == sp_conto | luogo: tavolo | titolo: La porta del pane | perla
 [se sp_favore=libro & sp_debito=1 & visto.sp_ruota] Murena: «Lasci asciugare quei fogli qui sul tavolo. Il falegname mi ha già mandato il conto della ruota. Quando avrò bisogno di una mano la vengo a cercare.»
 [se sp_favore=libro & sp_debito=1 & !visto.sp_ruota] Murena: «Ivo è tornato sul ponte fradicio e per poco non ci rimetto il contabile. Mi deve ancora un favore. Quando avrò bisogno di una mano la vengo a cercare.»
+[se sp_favore=libro & sp_debito=0 & sp_ivo=1] Il registro dei turni passa finalmente dalle mani di Ivo a quelle della Murena.
 [se sp_favore=libro & sp_debito=0] La Murena ripone il registro sotto la sedia e ci appoggia sopra i piedi. A ogni passaggio del cameriere controlla con l’alluce che sia ancora al suo posto.
 [se sp_favore=carte & sp_grazia=0] Murena: «Mi è costata parecchio, quella partita. Prima o poi cercherò il modo di rifarmi. Con lei.»
 [se sp_grazia=1 & sp_ghigo=fiducia] Murena: «Le avevo chiesto che lui non lo capisse.»
@@ -2525,14 +2551,14 @@ Io: «Ha aperto la cassa davanti a voi?»
 Murena: «Sì. Ha preso la pietra in mano e l’acqua è uscita da tutti i barili. Da allora in dispensa tengono la farina appesa alle travi.»
 
 Dal grembiule la Murena estrae una chiave di bronzo lunga un palmo. Ha due tacche sul dente e una sola sulla canna. La donna la posa di traverso sul piatto, bloccandola col coltello appena comincia a muoversi.
-Murena: «L’hanno trovata addosso a un annegato finito nelle reti. Appena hanno messo la cassa vuota sul molo ha provato a entrarci.»
-Io: «L’annegato?»
-Murena: «La chiave. La prenda dal lato tondo.»
-// ↓ aggiunta (agganci.txt, riga 984)
+Murena: «L’hanno trovata addosso a un annegato finito nelle reti. Appena hanno messo la cassa vuota sul molo, questa chiave ha cominciato a muoversi.»
+Io: «Verso la cassa?»
+Murena: «Sì, cercava di entrarci. La prenda dal lato tondo.»
+// ↓ aggiunta (agganci.txt, riga 994)
 [se divinita=ao | divinita=ao_classico] Murena: «Di solito a questo punto mi chiedono su che dio giuro che la chiave è quella buona.»
 [se divinita=ao | divinita=ao_classico] Io: «A me basta che tolga il coltello un momento. Voglio vedere da che parte tira.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 869)
+// ↓ aggiunta (agganci.txt, riga 879)
 [se credente & pantheon=terre] Murena: «Conosco quel gesto. Anche qui sotto si prega prima di girare una chiave. Ha già trovato la serratura?»
 [se credente & pantheon=terre] Io: «No. Di solito comincio dal buco e guardo se c’è luce dall’altra parte.»
 [se credente & pantheon=classico] Murena: «Quella formula la usavano i soldati davanti ai forzieri della paga. Le serve un testimone?»
@@ -2562,7 +2588,7 @@ Murena: «La chiave. La prenda dal lato tondo.»
 
 #### `sp_voto` — Chi tiene il libro
 
-*capitolo2/07-vicolo.txt, riga 34.* Si arriva da: `sp_conto`. Porta a: `sp_pioggia`.
+*capitolo2/07-vicolo.txt, riga 35.* Si arriva da: `sp_conto`. Porta a: `sp_pioggia`.
 
 ```text
 == sp_voto | luogo: banchi | titolo: Chi tiene il libro
@@ -2583,16 +2609,17 @@ La Murena guarda la fila in attesa. Una alla volta le mani si chiudono sui chiod
 [se protagonista=fede_neutra] Io (tra sé): «Basta che il primo apra bocca e gli altri gli vanno dietro. Dei testimoni che hanno visto gli annegati, solo due mi hanno dato lo stesso nome. Voglio sapere se hanno parlato fra loro prima di venire da me.»
 // ↑ fine aggiunta
 [se sp_patto=1] Uno scaricatore chiede un controllo dei secchi prima del voto e fa posto a un testimone accanto alla bilancia.
-// ↓ aggiunta (agganci.txt, riga 690)
+// ↓ aggiunta (agganci.txt, riga 700)
 [se fe_parte] Bice chiama a testimoniare un facchino del turno precedente. Prima di dargli posto gli chiede se deve pagare anche lui.
 // ↑ fine aggiunta
-[se sp_copia=1] Io (tra sé): «Con la copia della ricevuta posso dimostrare alle guardie che qualcuno ha falsificato i conti.»
+[se sp_copia=1 & (ha.sp_quietanza | ha.sp_matrice)] Io (tra sé): «Con la copia della ricevuta posso dimostrare alle guardie che qualcuno ha falsificato i conti.»
+[se sp_impronta=1 & !ha.sp_quietanza & !ha.sp_matrice] Io (tra sé): «Ho il marchio della spedizione. Può aiutare le guardie a identificare la cassa, ma non dimostra chi ha falsificato i conti.»
 [se sp_pane=vendita] La donna delle ricevute si è messa in fila con il bambino in braccio. Tiene il suo chiodo lontano dalle dita del piccolo.
 ? [colore] «Da quando si vota per chi comanda qui sotto?» -> resta
   Bice: «Per chi comanda mai. Per chi ci segna le ore, ogni autunno. Solo che da quando passano tutti dalla porta di terra chi tiene il libro decide anche chi entra.»
 ? [svolta] [animo legge] [se sp_ghigo=fiducia | sp_patto=1] «Le porto la sedia fuori, signora. Fra un momento le dico com’è andata.» Chiedo a Bice di contare i voti davanti a tutti. -> sp_pioggia {sp_capo=ghigo}
   Il secchio del sale scende di due dita. Ghigo chiede di ricontare. La seconda volta vince per un chiodo in più, rimasto attaccato al fondo.
-? [svolta] [animo legge 2] [se sp_copia=1 | ha.sp_matrice | ha.sp_quietanza] Tiro la fune rossa e consegno gli estremi del trasporto alle guardie. Chiuderanno la piazza, anche per chi ci lavora. -> sp_pioggia {sp_capo=guardie}
+? [svolta] [animo legge 2] [se ha.sp_matrice | ha.sp_quietanza] Tiro la fune rossa e consegno gli estremi del trasporto alle guardie. Chiuderanno la piazza, anche per chi ci lavora. -> sp_pioggia {sp_capo=guardie}
   Bice raccoglie i chiodi nel grembiule. Mentre scendono le saracinesche si volta indietro verso il banco dei turni, poi corre alla scala.
 ? [eco] Lascio che la Murena assista allo spoglio. Voglio che risponda lei delle paghe, finché la cassa è sua. -> sp_pioggia {sp_capo=murena}
   I primi quattro mettono il chiodo nel secchio della farina. Il quinto guarda la Murena e lascia cadere il suo nello stesso secchio senza aprire la mano fino all’ultimo.
@@ -2600,7 +2627,7 @@ La Murena guarda la fila in attesa. Una alla volta le mani si chiudono sui chiod
 
 #### `sp_pioggia` — Il vicolo dei bottai
 
-*capitolo2/07-vicolo.txt, riga 57.* Si arriva da: `sp_voto`. Porta a: `sp_baffo`, `sp_cerchio`.
+*capitolo2/07-vicolo.txt, riga 59.* Si arriva da: `sp_voto`. Porta a: `sp_baffo`, `sp_cerchio`.
 
 ```text
 == sp_pioggia | luogo: pioggia | titolo: Il vicolo dei bottai
@@ -2608,7 +2635,7 @@ La Murena guarda la fila in attesa. Una alla volta le mani si chiudono sui chiod
 [se sp_capo=ghigo] Dalla scala sale la voce di Ghigo che legge il primo turno di domani. Ogni tanto Bice lo interrompe per dirgli come si pronuncia un cognome.
 [se sp_capo=murena] Sul primo pianerottolo il fattorino della Murena avverte gli ultimi facchini che la paga si ritira di sopra, al banco delle spugne.
 La scala sbuca nel vicolo dei bottai. Piove così forte che l’acqua scavalca le grondaie e cade nel mezzo della strada. A metà della salita due uomini coi fazzoletti sul naso stanno sotto lo scroscio senza fare un passo per mettersi al riparo. Un terzo, sotto la tettoia, tiene la mano sull’elsa della spada.
-// ↓ aggiunta (agganci.txt, riga 932)
+// ↓ aggiunta (agganci.txt, riga 942)
 [se credente & divinita=n_thor] Io (tra sé): «Thor, un bel tuono adesso. Con tutto il ferro che ho addosso mi sentono anche sotto la pioggia.»
 // ↑ fine aggiunta
 [se ha.sp_chiave] Io (tra sé): «La chiave si è girata di colpo nella tasca. Ho sentito la punta attraverso la stoffa.»
@@ -2630,13 +2657,13 @@ La scala sbuca nel vicolo dei bottai. Piove così forte che l’acqua scavalca l
 
 #### `sp_baffo` — Mezzo travestimento
 
-*capitolo2/07-vicolo.txt, riga 75.* Si arriva da: `sp_pioggia`. Porta a: `sp_resa`, `sp_cerchio`, `sp_scontro`.
+*capitolo2/07-vicolo.txt, riga 77.* Si arriva da: `sp_pioggia`. Porta a: `sp_resa`, `sp_cerchio`, `sp_scontro`.
 
 ```text
 == sp_baffo | luogo: pioggia | titolo: Mezzo travestimento
 L’uomo sotto la tettoia tiene il fazzoletto premuto sulla bocca e la spada sguainata lungo la gamba. Una goccia gli scivola dalla punta del naso. Nel tentativo di asciugarla si tira via anche metà dei baffi.
 Il baffo finto gli resta attaccato al pollice.
-// ↓ aggiunta (agganci.txt, riga 935)
+// ↓ aggiunta (agganci.txt, riga 945)
 [se credente & divinita=n_loki] Io (tra sé): «Loki si cambia la faccia intera. A questo qui per un paio di baffi bastava un po’ più di colla.»
 // ↑ fine aggiunta
 [se visto.sp_pedaggio] Io (tra sé): «Il fazzoletto è ancora pieno di briciole. Era lui al tavolo di Bastiano.»
@@ -2656,7 +2683,7 @@ Io (tra sé): «Se riesco a farla spostare di un passo, fra lei e me ci sarà tu
 
 #### `sp_cerchio` — Il cerchio si stringe
 
-*capitolo2/07-vicolo.txt, riga 92.* Si arriva da: `sp_pioggia`, `sp_baffo`. Porta a: `sp_resa`, `sp_scontro`, `sp_fuga`.
+*capitolo2/07-vicolo.txt, riga 94.* Si arriva da: `sp_pioggia`, `sp_baffo`. Porta a: `sp_resa`, `sp_scontro`, `sp_fuga`.
 
 ```text
 == sp_cerchio | luogo: pioggia | titolo: Il cerchio si stringe
@@ -2672,15 +2699,16 @@ Sul lato della strada le botti vuote sono trattenute da una zeppa. Sotto il peso
 ? [bivio] [animo male] [prova intimidire 14] «Guarda dove hai messo i piedi. Se tiro via quel legno arrivi al porto prima di me.» -> sp_resa / sp_scontro
 ? [bivio] [animo caos] [se presente.pizzik & protagonista!=pizzik] [prova inganno 14 di pizzik con vantaggio] «Pizzik, perché non gli spieghi cosa fa la Murena a chi deruba i suoi?» -> sp_resa / sp_scontro
 ? [colore] Sfilo la zeppa e mi lancio contro l’uomo con la spada. -> sp_scontro
-? [eco] [animo bene] Lascio la borsa da viaggio in mezzo alla strada per dare a tutti il tempo di uscire. -> sp_fuga {sp_banda=fuga}
+? [eco] [animo bene] Lascio la borsa da viaggio in mezzo alla strada per dare a tutti il tempo di uscire. -> sp_fuga {sp_banda=fuga, sp_lancio=1}
 ```
 
 #### `sp_scontro` — Tutto in discesa
 
-*capitolo2/07-vicolo.txt, riga 107.* Si arriva da: `sp_cerchio`, `sp_baffo`. Porta a: `sp_resa`, `sp_fuga`, `sp_lotta`.
+*capitolo2/07-vicolo.txt, riga 109.* Si arriva da: `sp_cerchio`, `sp_baffo`. Porta a: `sp_resa`, `sp_fuga`, `sp_lotta`.
 
 ```text
 == sp_scontro | luogo: pioggia | titolo: Tutto in discesa
+[se visto.sp_baffo & !visto.sp_cerchio] I due uomini sotto la pioggia tendono una corda fra i muri per chiudere il passaggio.
 [se visto.sp_baffo & !visto.sp_cerchio] La pila di botti oscilla sotto il colpo e la zeppa salta via.
 [se visto.sp_cerchio] L’acqua trascina via la zeppa e le botti cominciano a rotolare.
 La prima botte sfonda il parapetto. Le altre le rimbalzano contro, cambiano direzione e piombano su quelli della corda. Uno molla la presa per saltarci sopra. L’altro si tuffa sotto un carro. Il viottolo è libero per pochi istanti.
@@ -2695,7 +2723,7 @@ Il capo avanza al riparo del coperchio di un barile. Al primo affondo la punta d
 ? [bivio] [se presente.fenwald & protagonista!=fenwald] [prova arcano 12 di fenwald] «Ora!» Gli libero la visuale perché geli l’acqua sotto i piedi del capo. -> sp_resa / sp_fuga
 ? [bivio] [se classe=mago | classe=stregone | classe=warlock] [prova arcano 12] Punto alla catena che regge il telo inzuppato sopra il capo. Lo voglio sotto quel peso. -> sp_resa / sp_fuga
 ? [eco] [se sp_rete=1] Passo i piombi dietro al coperchio. «Bice, adesso tira!» -> sp_resa {sp_manovra=1}
-? [colore] [animo bene] Mi ritrovo contro il muro. Lancio la borsa oltre la corda e porto via gli altri finché quelli si voltano. -> sp_fuga
+? [colore] [animo bene] Mi ritrovo contro il muro. Lancio la borsa oltre la corda e porto via gli altri finché quelli si voltano. -> sp_fuga {sp_lancio=1}
 // ↓ aggiunta (agganci.txt, riga 83)
 ~ togli prove -> sp_resa
 ? [bivio] Affrontiamo la banda nel vicolo. -> sp_lotta
@@ -2704,7 +2732,7 @@ Il capo avanza al riparo del coperchio di un barile. Al primo affondo la punta d
 
 #### `sp_resa` — Il soldo di Valdoro
 
-*capitolo2/07-vicolo.txt, riga 124.* Si arriva da: `sp_cerchio`, `sp_scontro`, `sp_lotta`, `sp_baffo`. Porta a: `sp_premio`.
+*capitolo2/07-vicolo.txt, riga 127.* Si arriva da: `sp_cerchio`, `sp_scontro`, `sp_lotta`, `sp_baffo`. Porta a: `sp_premio`.
 
 ```text
 == sp_resa | luogo: pioggia | titolo: Il soldo di Valdoro
@@ -2725,7 +2753,7 @@ Baffo: «Questi sono per vitto e alloggio da Alda Cinta, a Valdoro. Il resto lo 
   La ragazza si mette la balestra a tracolla e gli toglie anche l’altro baffo, con un gesto quasi affettuoso.
 ? [bivio] [animo legge] Li faccio sedere sotto il portico fino all’arrivo della ronda. Voglio che facciano quel nome anche al capitano. -> sp_premio {sp_banda=presa}
   Il capo chiede un pezzo di carta per scrivere a sua madre. La ragazza gli offre il retro del mandato.
-// ↓ aggiunta (agganci.txt, riga 701)
+// ↓ aggiunta (agganci.txt, riga 711)
 ? [eco] [se !fe_cintura] [animo male] [colpa guerra lieve] «Tornate da Corvo. La cintura del capo però me la tengo come pedaggio.» -> sp_premio {fe_cintura=1, sp_banda=libera, ira_fatto=cintura}
   Baffo si tiene i calzoni con una mano. La ragazza si rimette in spalla la balestra. «Al passo provate a chiedere se vi fanno entrare. Io non ci metto una parola.»
 ? [svolta] [se !fe_resa & allineamento=caotico_malvagio] [animo male 2] [animo caos] [colpa guerra grave] Ora che ha posato la spada gli do un pugno per il gusto di farlo. -> sp_premio {fe_resa=1, sp_banda=presa, fiducia_sera-1, ira_fatto=pugno}
@@ -2736,7 +2764,7 @@ Baffo: «Questi sono per vitto e alloggio da Alda Cinta, a Valdoro. Il resto lo 
 
 #### `sp_fuga` — Al riparo del carro
 
-*capitolo2/07-vicolo.txt, riga 143.* Si arriva da: `sp_cerchio`, `sp_scontro`, `sp_lotta`. Porta a: `sp_premio`.
+*capitolo2/07-vicolo.txt, riga 146.* Si arriva da: `sp_cerchio`, `sp_scontro`, `sp_lotta`. Porta a: `sp_premio`.
 
 ```text
 == sp_fuga | luogo: pioggia | titolo: Al riparo del carro
@@ -2842,6 +2870,8 @@ Baffo: «Questi sono per vitto e alloggio da Alda Cinta, a Valdoro. Il resto lo 
 [se monete>=198 & monete<=199] ! monete-99, sp_furto=1
 [se monete>=200 & monete<=201] ! monete-100, sp_furto=1
 [se monete>=202] ! monete-100, sp_furto=1
+[se sp_lancio=0] Nella confusione uno degli uomini afferra la borsa di {nome} e la strappa via.
+
 La borsa va a sbattere contro una ruota e si apre. Quelli della corda le saltano addosso. Una manciata di fibbie rotola giù per la discesa fino a una grata che le inghiotte una dopo l’altra.
 Baffo: «Tornatevene a casa! E dite a quello che vi manda che da domani per un viaggio così ne voglio il doppio!»
 Sotto il carro c’è appena lo spazio per ripararsi. La pioggia batte sul pianale tanto forte da coprire le grida della banda.
@@ -2867,7 +2897,7 @@ Bice: «Questo è di Valdoro. Lo fa segnare così Alda Cinta per chi arriva dall
 
 #### `sp_premio` — La paga della scorta
 
-*capitolo2/07-vicolo.txt, riga 264.* Si arriva da: `sp_fuga`, `sp_resa`. Porta a: `sp_partenza`, `vg_notte`.
+*capitolo2/07-vicolo.txt, riga 269.* Si arriva da: `sp_fuga`, `sp_resa`. Porta a: `sp_partenza`, `vg_notte`.
 
 ```text
 == sp_premio | luogo: molo | titolo: La paga della scorta
@@ -2877,8 +2907,8 @@ Buttafuori: «Da parte di Bice. Finché quelli tenevano gli occhi su di voi, ha 
 [se sp_banda=presa] Buttafuori: «Ho visto passare la ronda con cinque persone legate insieme. Per fare il giro dell’angolo hanno dovuto mettersi d’accordo a voce alta.»
 [se sp_banda=fuga] Buttafuori: «La prossima volta tieni il denaro di qua dalla cintura. Così, se ti cade la borsa, ci rimetti solo il pranzo.»
 Buttafuori: «Sessanta monete per la scorta. In più potete scegliere fra il mantello elfico e il rotolo degli arnesi da scasso.»
-// ↓ aggiunta (agganci.txt, riga 718)
-[se fe_guscio] Buttafuori: «Per la custodia degli aghi ti trattengono quindici monete. Da quello delle ostriche non ci torno nemmeno per conto tuo.»
+// ↓ aggiunta (agganci.txt, riga 728)
+[se fe_guscio] Buttafuori: «Per il portaghi e gli aghi che hai rotto ti trattengono quindici monete. Da quello delle ostriche non ci torno nemmeno per conto tuo.»
 [se fe_resa] Buttafuori: «Venti delle sessanta vanno alla ronda per la cauzione. La prossima volta che uno si arrende, fermati.»
 // ↑ fine aggiunta
 [se sp_debito=1] Buttafuori: «Per le fiale, quando vi servono, c’è da restituire un favore a testa. La signora ha lasciato detto che potete pagare al ritorno.»
@@ -2909,12 +2939,12 @@ Buttafuori: «Sessanta monete per la scorta. In più potete scegliere fra il man
 
 #### `sp_partenza` — Gli ultimi passi a Brel
 
-*capitolo2/07-vicolo.txt, riga 289.* Si arriva da: `ira_appello`, `sp_premio`. Porta a: `vg_sera`, `ira_appello`.
+*capitolo2/07-vicolo.txt, riga 294.* Si arriva da: `ira_appello`, `sp_premio`. Porta a: `vg_sera`, `ira_appello`.
 
 ```text
 == sp_partenza | luogo: uscita | titolo: Gli ultimi passi a Brel | perla
 Alla porta di terra, dove i carrettieri si fermano a far controllare il carico prima di lasciare Brel, Tea aspetta con una cesta di panni sul fianco. Ogni volta che un carro scoperto le passa accanto si alza in punta di piedi per guardare sotto il sedile.
-// ↓ aggiunta (agganci.txt, riga 1113)
+// ↓ aggiunta (agganci.txt, riga 1123)
 [se morti>=2 & bambini_morti=0] Un carrettiere che era in piazza alla fontana riconosce {nome}. Sta per salutare, poi si volta dall’altra parte. Tea lo vede e continua a cercare il carro.
 // ↑ fine aggiunta
 // ↓ aggiunta (agganci.txt, riga 224)
@@ -2925,10 +2955,10 @@ Tea: «Aspetti. So che per Brigid ne intrecciate una ogni anno. Le do una cinghi
 [se visto.sp_guado] Tea: «Bene, allora smetto di cercare il carro. Questi sono i panni di oggi. Per quelli di ieri mi metterò d’accordo con lei.»
 [se !visto.sp_guado] Io: «Hanno mandato il carro a caricare ghiaccio prima del lavaggio. Bice dice che hanno tagliato un turno.»
 [se !visto.sp_guado] Tea: «Allora faccio venire Leda col battello. Vuole un lenzuolo buono per ogni viaggio, ma almeno arriva.»
-// ↓ aggiunta (agganci.txt, riga 809)
+// ↓ aggiunta (agganci.txt, riga 819)
 Un carrettiere si china a raccogliere un ferro di cavallo spezzato. «Ma va’ in malora!» Sputa subito a terra. Dal carro, sua moglie si sporge per toccare la stanga di legno. «Proprio oggi che nostro figlio si imbarca?»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 697)
+// ↓ aggiunta (agganci.txt, riga 707)
 [se fe_nina] Tea: «È arrivata una protesta da Panperso. Nina Mestolo rivuole il voto. La moneta, dice, può tenersela chi ha fatto l’affare.»
 [se fe_ghiaccio] Tea: «Il pesce di Bice è arrivato prima dei panni. Per un soldo potevo farle fare anche il bucato?»
 // ↑ fine aggiunta
@@ -2941,9 +2971,11 @@ Un carrettiere si china a raccogliere un ferro di cavallo spezzato. «Ma va’ i
 [se sp_pegno=privato & al_molo=figli] Il maggiore dei figli di Tessa passa con la lanterna schermata. Appena vede {nome} si tocca il berretto, nel punto dove ha nascosto il foglio.
 [se sp_pegno=privato & al_molo=tessa] Tessa passa con la lanterna schermata e si tocca la cucitura del grembiule. Il messaggio è ancora lì.
 // ↓ aggiunta (agganci.txt, riga 348)
-[se protagonista=fede_buona] Io (tra sé): «Bice mi ha fatto riservare due posti al coperto sul molo. Ho chiesto a Tea di far partire i miei passeggeri solo quando riescono a scendere fin lì senza fermarsi.»
+[se protagonista=fede_buona & incarico_fede!=brande] Io (tra sé): «Bice mi ha fatto riservare due posti al coperto sul molo. Ho chiesto a Tea di far partire i miei passeggeri solo quando riescono a scendere fin lì senza fermarsi.»
+[se protagonista=fede_buona & incarico_fede=brande] Io (tra sé): «Bice sa che devo riportare le brande al molo. Prima di partire devo assicurarmi che Tea sappia dove farle lasciare.»
 [se protagonista=fede_neutra] Io (tra sé): «Tea mi ha portato le due descrizioni. Uno ricorda un fratello mancino, l’altro un padre che aveva perso la mano sinistra. Su entrambe le tavolette ho disegnato due mani intere.»
-[se protagonista=fede_malvagia] Io (tra sé): «Ho provato al banco delle conchiglie. Il guscio parlava e il bicchiere accanto era muto. Devo avvertire Nuto che un solo mattino di silenzio non basta.»
+[se protagonista=fede_malvagia & visto.sp_conchiglia] Io (tra sé): «Ho provato al banco delle conchiglie. Il guscio parlava e il bicchiere accanto era muto. Devo avvertire Nuto che un solo mattino di silenzio non basta.»
+[se protagonista=fede_malvagia & !visto.sp_conchiglia] Io (tra sé): «Non ho ancora capito come passa la voce da una conchiglia all’altra. Dovrò trovare un’altra occasione per provarci.»
 // ↑ fine aggiunta
 [se protagonista=miniera & !visto.pg_paga] Sul carro delle colline Neri ha steso la camicia di traverso sulla panca, per tenere libero un secondo posto accanto al suo.
 [se protagonista=commilitone] Lupo aspetta accanto alla porta. Prima di tornare di guardia raccomanda la locanda di Alda Cinta, dove mangia tutta la compagnia quando passa da Valdoro.
@@ -2961,10 +2993,11 @@ Un carrettiere si china a raccogliere un ferro di cavallo spezzato. «Ma va’ i
 [se sp_dono=mantello & ha.sp_mantello & tea=amica] Tea: «Quel mantello lì tiralo su solo quando sei fuori. Poco fa ho visto un paio di gambe camminare da sole e ho dovuto sedermi.»
 [se sp_dono=mantello & ha.sp_mantello & tea!=amica] Tea: «Quel mantello lo tiri su solo quando è fuori. Poco fa ho visto un paio di gambe camminare da sole e ho dovuto sedermi.»
 [se sp_dono=arnesi & ha.sp_arnesi] Tea: «Sono arnesi da scasso, quelli? Al ritorno ci sarebbe da aprire il cassetto della biancheria. La chiave ce l’ha il falegname, che è partito per sposarsi.»
-[se ha.sp_corvo] Nel palmo il soldo di Valdoro è già asciutto. La chiave invece continua a stillare acqua di mare.
-// ↓ aggiunta (agganci.txt, riga 953)
+[se ha.sp_corvo] Nel palmo il soldo di Valdoro è già asciutto.
+// ↓ aggiunta (agganci.txt, riga 963)
 [se credente & divinita=c_morrigan & ha.sp_corvo] Io (tra sé): «Prima di una battaglia guardo in alto per vedere se arriva il corvo di Morrigan. Stavolta ce l’ho sul palmo della mano. Per fortuna è solo un disegno.»
 // ↑ fine aggiunta
+[se ha.sp_corvo & ha.sp_chiave] La chiave invece continua a stillare acqua di mare.
 ? [colore] [se sp_pane=avviso] «Se arriva una risposta da Panperso, posso passare a ritirarla qui?» -> resta
   Tea: «Se è un altro pesce lo lascio a Bastiano. Uno mi ha già mangiato tutti i bottoni del polsino.»
 ? [colore] [se sp_pane=vendita] «C’è una donna che ha venduto il pane dell’inverno. Se viene qui col bambino…» -> resta
@@ -2978,14 +3011,14 @@ Un carrettiere si china a raccogliere un ferro di cavallo spezzato. «Ma va’ i
 ~ devia sp_alba -> vg_sera
 ~ devia pg_campo -> vg_sera
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 389)
+// ↓ aggiunta (agganci.txt, riga 391)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=sp_partenza}
 // ↑ fine aggiunta
 ```
 
 #### `sp_alba` — Le luci nel fiume
 
-*capitolo2/07-vicolo.txt, riga 330.* Porta a: `pg_lume`.
+*capitolo2/07-vicolo.txt, riga 336.* Porta a: `pg_lume`.
 
 ```text
 == sp_alba | luogo: uscita | titolo: Le luci nel fiume
@@ -3019,7 +3052,7 @@ Dal bordo della rupe sporge una chiglia nera. Sopra la murata, una accanto all�
 
 Io: «Quanto pesano tutte quelle pecore? Siamo sicuri che basti salire a bordo per farle scendere?»
 [se presente.renzo] Renzo: «Ne conto sette. A occhio, trecento chili.»
-Remo: «Dipende. Le avranno tosate?»
+Remo: «Dovrebbe bastare. Se manca un po’ di peso, aggiungiamo un sacco di crusca.»
 Remo indica col mento le orme dipinte di bianco sulla roccia, dove il cavo sfiora la parete.
 Remo: «Mi farebbe comodo anche qualcuno lassù, a controllare che la fune non si impigli.»
 ? [colore] «Da quanto fa questo mestiere?» -> resta
@@ -3045,7 +3078,7 @@ Remo: «Quello l’hanno rifatto dopo il fulmine. Se guardi bene si vede dove…
 Una pecora si sporge dalla barca in discesa e resta appesa per il collare. La cordicella del collare si avvolge attorno al cavo che sostiene la barca di Remo. A ogni strattone gli scafi si avvicinano.
 Remo: «Non toccare quella grossa! È quella che ci tiene su!»
 Io: «Ho la cima di poppa qui ai piedi. Remo, tenga d’occhio il campanile, che fra poco ci sbattiamo contro!»
-[se presente.pizzik & protagonista!=pizzik] Pizzik: «Per la cronaca, quella pecora ha ancora tutta la lana.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «Remo, se quella cade, noi dove finiamo?»
 ? [bivio] [prova acrobazia 12] Passo sul bordo e salto sull’altra barca per liberare la pecora. -> sp_salto / sp_lana
 ? [bivio] [prova atletica 13] Tiro la cima di poppa per allontanare gli scafi. -> sp_salto / sp_lana
 ? [bivio] [se presente.renzo] [prova atletica 13 di renzo] «Renzo, reggi la poppa. Io prendo la corda della pecora.» -> sp_salto / sp_lana
@@ -3189,7 +3222,7 @@ Leda: «Che numero porti?»
 Io: «Perché?»
 Leda: «Perché se peschiamo due scarpe diverse ti lascio scegliere.»
 Per liberare il carro e stendere sui sassi il contenuto delle sacche ci vogliono tre ore. Alla fine Leda è ancora sul pianale, intenta a scrutare la corrente in cerca della scarpa.
-! sp_perso=1
+! sp_perso=1, sp_ruota_persa=1
 ? [colore] Offro a Leda il braccio per scendere. -> sp_guado
 ? [colore] «Ci passano spesso i carri di qui?» -> sp_guado
   Leda: «Di sopra sì. Di sotto questo è il primo.»
@@ -3203,8 +3236,8 @@ Per liberare il carro e stendere sui sassi il contenuto delle sacche ci vogliono
 == sp_guado | luogo: brocche | titolo: La biancheria di corte
 Le lavandaie stendono il lenzuolo sui sassi della riva. La parte rimasta fuori dall’acqua è bianca. Il resto è di un grigio così scuro che si distingue perfino la sagoma chiara del pesce rimasto impigliato nelle pieghe.
 Leda: «Lo pieghiamo con la parte sporca dentro o poi dicono che lo abbiamo trascinato nella polvere. Se vedete il Duca, glielo aprite davanti.»
-[se sp_perso=1] Mentre lo piega, dalla tasca le cade un pesciolino d’argento. Lo rimette in acqua.
-[se sp_perso=0] Il carrettiere smonta la ruota prima che la corrente se la porti via. Sotto il sedile trova un mazzo di pezze asciutte.
+[se sp_ruota_persa=1] Mentre lo piega, dalla tasca le cade un pesciolino d’argento. Lo rimette in acqua.
+[se sp_ruota_persa=0] Il carrettiere smonta la ruota prima che la corrente se la porti via. Sotto il sedile trova un mazzo di pezze asciutte.
 
 Sul fianco del carro, sotto il fango, ricompare il marchio dell’ospizio del porto. Al sedile è inchiodato un ordine della gilda. Il ghiaccio va consegnato al molo delle reti prima di ogni altro carico.
 Io: «Ecco perché il carro è partito prima dell’alba. Per arrivare fin qui e tornare a Brel ci vuole una giornata intera anche senza la consegna del ghiaccio.»
@@ -3278,7 +3311,7 @@ Il corriere sospira. «A Fharlanghn ho promesso un paio di sandali a ogni viaggi
 
 #### `ira_appello` — Chi risponde di me
 
-*agganci.txt, riga 404.* Si arriva da: `sp_mercato`, `sp_partenza`, `sp_colazione`, `ira_esito`, `ira_prova`, `ira_errore`, `ira_rito`, `ira_cambio`, `ira_garanti`, `ira_turno`, `ira_riparo`. Porta a: `ira_riparo`, `ira_rito`, `ira_garanti`, `ira_cambio`, `ira_prova`, `ira_esito`, `letti`, `ultima_sera`, `sp_colazione`, `sp_mercato`, `sp_partenza`, `pg_paese`, `pg_voto`, `pg_ritorno`, `pg_campo`.
+*agganci.txt, riga 406.* Si arriva da: `sp_mercato`, `sp_partenza`, `sp_colazione`, `ira_esito`, `ira_prova`, `ira_errore`, `ira_rito`, `ira_cambio`, `ira_garanti`, `ira_turno`, `ira_riparo`. Porta a: `ira_riparo`, `ira_rito`, `ira_garanti`, `ira_cambio`, `ira_prova`, `ira_esito`, `letti`, `ultima_sera`, `sp_colazione`, `sp_mercato`, `sp_partenza`, `pg_paese`, `pg_voto`, `pg_ritorno`, `pg_campo`.
 
 ```text
 == ira_appello | luogo: fe_carro | titolo: Chi risponde di me
@@ -3360,7 +3393,7 @@ Il corriere sospira. «A Fharlanghn ho promesso un paio di sandali a ogni viaggi
 
 #### `ira_riparo` — La ricevuta
 
-*agganci.txt, riga 480.* Si arriva da: `ira_appello`, `ira_riparo`. Porta a: `ira_riparo`, `ira_esito`, `ira_rito`, `ira_appello`.
+*agganci.txt, riga 482.* Si arriva da: `ira_appello`, `ira_riparo`. Porta a: `ira_riparo`, `ira_esito`, `ira_rito`, `ira_appello`.
 
 ```text
 == ira_riparo | luogo: fe_carro | titolo: La ricevuta
@@ -3377,20 +3410,24 @@ Il corriere sospira. «A Fharlanghn ho promesso un paio di sandali a ogni viaggi
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete<30] ! monete=0
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete>=30] ! monete-30
 [se ira_passo=0 & ira_fatto=bronzi & (moneta_chi=vendute | moneta_chi=io)] ! moneta_chi=morti
-[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
-[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta & ira_caso!=senza] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta & ira_caso!=senza] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta & ira_caso=senza] Io: «Appena avrò guadagnato la moneta dell’orlo, la porterò a Tessa e andrò con lei dal cliente.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio!=morta] Io: «Il cordaio si occupa del conto. Io vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio=morta] Io: «Vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa=morta] Io: «Vado con i figli di Tessa a scegliere un ago della misura giusta e tengo loro la rete finché recuperano il lavoro che ho fatto perdere alla madre.»
 [se ira_passo=0 & ira_fatto=vetro] Io: «A Bastiano serve qualcuno che vada dal vetraio. Ritiro io i bicchieri del suo ordine e gli pulisco il banco, fin dentro le fessure dove sono finite le schegge.»
 [se ira_passo=0 & ira_fatto=tea] Io: «Ritiro la richiesta davanti a Tea e a Giusto. Poi faccio con lei il giro dei dodici malati e porto su dalla cisterna tutta l’acqua che serve.»
-[se ira_passo=0 & ira_fatto=nina] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=nina & ira_caso!=senza] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=nina & ira_caso=senza] Io: «Appena avrò guadagnato la moneta, la renderò al banco e farò scrivere sulla ricevuta che il voto appartiene a Nina Mestolo.»
 [se ira_passo=0 & ira_fatto=cintura] Io: «Rimando a Baffo la cintura col primo carro per il passo. Alla ragazza della balestra consegno una ricevuta in cui ammetto di avergli imposto il pedaggio.»
 [se ira_passo=0 & ira_fatto=pugno] Io: «Vado alla ronda e faccio mettere a verbale che Baffo si era già arreso. Gli porto le bende e mi offro di fare il suo lavoro fino a quando si rimette.»
-[se ira_passo=0 & ira_fatto=guscio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=guscio & !visto.sp_premio] Io: «Chiedo alla guardia di destinare al risarcimento le quindici monete che devo. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=guscio & visto.sp_premio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
 [se ira_passo=0 & ira_fatto=tazza] Io: «Lavo la tazza di Livia e ripeto la prova alla pesa davanti ai suoi due testimoni. Mostro dove avevo nascosto la fuliggine e come l’ho fatta cadere nell’acqua.»
 [se ira_passo=0 & ira_fatto=mulo] Io: «Porto io il carico del carrettiere. Poi aiuto il garzone a imbottire la cinghia e sposto la mangiatoia dove il mulo si ferma a riposare.»
-[se ira_passo=0 & ira_fatto=anticipo] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=anticipo & ira_caso!=senza] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=anticipo & ira_caso=senza] Io: «Appena avrò guadagnato la moneta, la rimetterò nella busta per Ghurla Tanesh.»
 [se ira_passo=0 & ira_fatto=baule] Io: «Mi presento ad Ada perché aggiunga la mia deposizione a quella di Ugo. In officina preparo un fermo nuovo e resto a provarlo con la squadra finché si apre una sola custodia alla volta.»
 [se ira_passo=0 & ira_fatto=quietanza] Io: «Chiedo al vettore e al garzone di rileggere con me la quietanza. Dichiaro al mercante quale parola ho cercato di sostituire e preparo una copia fedele per ciascuno.»
 [se ira_passo=0 & ira_fatto=stima] Io: «Ritiro l’offerta al banco delle ostriche. Consegno al becchino il disegno dei due bronzi e gli indico dove cercarli, così le famiglie potranno riconoscerli.»
@@ -3423,11 +3460,12 @@ Il corriere sospira. «A Fharlanghn ho promesso un paio di sandali a ogni viaggi
 
 #### `ira_rito` — A mani vuote
 
-*agganci.txt, riga 537.* Si arriva da: `ira_appello`, `ira_errore`, `ira_riparo`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
+*agganci.txt, riga 543.* Si arriva da: `ira_appello`, `ira_errore`, `ira_riparo`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
 
 ```text
 == ira_rito | luogo: fe_carro | titolo: A mani vuote
-{nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
+[se ira_fatto!=no & ira_fatto!=compleanno & ira_fatto!=colonna & ira_fatto!=porta & ira_fatto!=catena & ira_fatto!=banditi] {nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
+[se (ira_fatto=no | ira_fatto=compleanno | ira_fatto=colonna | ira_fatto=porta | ira_fatto=catena | ira_fatto=banditi)] {nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e descrive il torto a cui ha rimediato.
 ? [svolta] [se ira_errori=0] [prova religione 13] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=1] [prova religione 12] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=2] [prova religione 11] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
@@ -3437,15 +3475,18 @@ Il corriere sospira. «A Fharlanghn ho promesso un paio di sandali a ogni viaggi
 
 #### `ira_garanti` — Chi offre il cambio
 
-*agganci.txt, riga 545.* Si arriva da: `ira_appello`. Porta a: `ira_turno`, `ira_appello`.
+*agganci.txt, riga 552.* Si arriva da: `ira_appello`. Porta a: `ira_turno`, `ira_appello`.
 
 ```text
 == ira_garanti | luogo: fe_carro | titolo: Chi offre il cambio
 Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo voto. Sul palmo porterò per sempre il segno {dio:di}. Prima di scegliere voglio ascoltare le condizioni.»
-[se divinita!=pelor] L’ortolano di Pelor mi offre il posto sul carro se assisto un malato fino al cambio.
+
+[se divinita!=pelor] L’ortolano di Pelor offre a {nome} un posto sul carro in cambio dell’assistenza a un malato fino al cambio del turno.
 [se divinita!=nerull] Il becchino di Nerull ha un feretro da accompagnare. Vuole che il morto arrivi alla fossa con tutto quello che gli appartiene.
-[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mi affida il suo bastone da viaggio.
-[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Mi mostra dove devo aspettare il cambio.
+
+[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mostra a {nome} il bastone da viaggio che intende affidare a chi accetterà.
+
+[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Indica a {nome} dove si aspetta il cambio.
 ? [svolta] [se divinita!=pelor] Rinuncio alla vecchia fede. Chiedo a chi serve Pelor di garantire per me. -> ira_turno {ira_guida=pelor, ira_passo=0, ira_errori=0}
 ? [svolta] [se divinita!=nerull] Rinuncio alla vecchia fede. Chiedo a chi serve Nerull di garantire per me. -> ira_turno {ira_guida=nerull, ira_passo=0, ira_errori=0}
 ? [svolta] [se divinita!=fharlanghn & visto.sp_colazione] Rinuncio alla vecchia fede. Chiedo a chi serve Fharlanghn di garantire per me. -> ira_turno {ira_guida=fharlanghn, ira_passo=0, ira_errori=0}
@@ -3455,7 +3496,7 @@ Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo
 
 #### `ira_turno` — Il primo tratto
 
-*agganci.txt, riga 557.* Si arriva da: `ira_garanti`. Porta a: `ira_appello`, `ira_cambio`.
+*agganci.txt, riga 567.* Si arriva da: `ira_garanti`. Porta a: `ira_appello`, `ira_cambio`.
 
 ```text
 == ira_turno | luogo: fe_carro | titolo: Il primo tratto
@@ -3471,7 +3512,7 @@ Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo
 
 #### `ira_cambio` — Alla sosta
 
-*agganci.txt, riga 567.* Si arriva da: `ira_appello`, `ira_turno`. Porta a: `ira_prova`, `ira_appello`.
+*agganci.txt, riga 577.* Si arriva da: `ira_appello`, `ira_turno`. Porta a: `ira_prova`, `ira_appello`.
 
 ```text
 == ira_cambio | luogo: fe_carro | titolo: Alla sosta
@@ -3486,7 +3527,7 @@ Io (tra sé): «Se mi siedo adesso mi addormento. Vorrei sapere almeno se posso 
 
 #### `ira_prova` — Il lavoro più difficile
 
-*agganci.txt, riga 576.* Si arriva da: `ira_appello`, `ira_errore`, `ira_cambio`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
+*agganci.txt, riga 586.* Si arriva da: `ira_appello`, `ira_errore`, `ira_cambio`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
 
 ```text
 == ira_prova | luogo: fe_carro | titolo: Il lavoro più difficile
@@ -3524,7 +3565,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
 
 #### `ira_errore` — Un altro giro
 
-*agganci.txt, riga 608.* Si arriva da: `ira_prova`, `ira_rito`. Porta a: `ira_rito`, `ira_prova`, `ira_appello`.
+*agganci.txt, riga 618.* Si arriva da: `ira_prova`, `ira_rito`. Porta a: `ira_rito`, `ira_prova`, `ira_appello`.
 
 ```text
 == ira_errore | luogo: fe_carro | titolo: Un altro giro
@@ -3539,7 +3580,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
 
 #### `ira_esito` — Il nome sul foglio
 
-*agganci.txt, riga 617.* Si arriva da: `ira_appello`, `ira_prova`, `ira_rito`, `ira_riparo`. Porta a: `ira_appello`.
+*agganci.txt, riga 627.* Si arriva da: `ira_appello`, `ira_prova`, `ira_rito`, `ira_riparo`. Porta a: `ira_appello`.
 
 ```text
 == ira_esito | luogo: fe_carro | titolo: Il nome sul foglio
@@ -3560,7 +3601,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
 
 #### `fe_tela` — Dodici braccia di tela
 
-*agganci.txt, riga 778.* Si arriva da: `sp_mercato`. Porta a: `sp_mercato`.
+*agganci.txt, riga 788.* Si arriva da: `sp_mercato`. Porta a: `sp_mercato`.
 
 ```text
 == fe_tela | luogo: banchi | titolo: Dodici braccia di tela

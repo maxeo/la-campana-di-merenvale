@@ -42,8 +42,8 @@ function dato(testi, nome, E) {
   try { return JSON.parse((f ? f.testo : readFileSync(qui, 'utf8')).replace(/^\uFEFF/, '')); } catch (e) { E(nome, 'JSON illeggibile: ' + e.message); return {}; }
 }
 
-/** testi: [{nome, testo}], fra cui bibbia.txt. Restituisce {storia, errori, avvisi, conti}; storia è null se ci sono errori. */
-export function compila(testi) {
+/** testi: [{nome, testo}], fra cui bibbia.txt. Restituisce {storia, errori, avvisi, conti}; storia è null se ci sono errori. `svelta` salta i controlli sul grafo, lunghi: serve alle prove della pagina, la storia è la stessa. */
+export function compila(testi, { svelta = false } = {}) {
   const errori = [], avvisi = [], E = (q, t) => errori.push({ q, t }), A = (q, t) => avvisi.push({ q, t });
   const S = { v: 1, versione: '', inizio: {}, variabili: {}, oggetti: {}, parlanti: {}, luoghi: {}, diario: {}, tessere: [], visioni: {}, frasi: {}, confronti: {}, nodi: {} };
   const MAPPE = dato(testi, 'mappe.json', E), CREATURE = dato(testi, 'creature.json', E), CIVILI = Object.values(MAPPE).flatMap((m) => (m.civili || []).map((c) => c.id)), SEGNI = ['rete', ...Object.values(MAPPE).flatMap((m) => (m.cose || []).map((c) => c.id))];
@@ -305,7 +305,7 @@ export function compila(testi) {
     if (['battaglia', 'confronto'].includes(s?.t) && !s.se && (n.opzioni.length || n.passaggi.length)) E(s.q, `dopo @${s.t} si va dove dicono i suoi esiti: opzioni e passaggi non si vedrebbero mai`);
   }
   accessori();
-  if (!errori.length) grafo();
+  if (!errori.length && !svelta) grafo();
   const conti = conta(); if (errori.length) return { storia: null, errori, avvisi, conti };
   // i segni [animo …] e [colpa …] non cambiano la storia: le partite cominciate non devono ricominciare la scena
   S.versione = createHash('sha256').update(JSON.stringify(S, function (k, v) { return k === 'animo' || k === 'colpe' || (this === S && FUORI.includes(k)) ? undefined : v; })).digest('hex').slice(0, 12); return { storia: S, errori, avvisi, conti };

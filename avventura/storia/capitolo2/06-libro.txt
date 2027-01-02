@@ -7,7 +7,7 @@ A un chiodo che sporge sotto la passerella è rimasta appesa per il laccio una b
 [se presente.renzo & borsa=vuota] Renzo si prende la borsa dalla cintura e se la infila sotto la camicia prima di chinarsi.
 [se presente.pizzik & protagonista!=pizzik] Pizzik: «Se vuoi il libro, ora. Prima che ritiri le braccia.»
 ? [colore] «Quanto c’è dentro?» -> resta
-  Ivo: «Quarantatré chiodini d’ottone, un metro di nastro e la cosa per cui mi sto rovinando una camicia nuova. Mi regge per le caviglie o devo spiegarglielo tutto qui?»
+  Ivo: «Chiodini, un nastro e un granchio che mi serve per il lavoro. Mi regge per le caviglie? Il laccio sta per cedere.»
 ? [bivio] [animo caos] [prova rapidita 13] Sfilo il libro da sotto la giacca finché è occupato. -> sp_libro / sp_beccato
 ? [bivio] [animo caos] [se presente.pizzik & protagonista!=pizzik] [prova rapidita 13 di pizzik] Faccio un cenno a Pizzik. Io distraggo Ivo, lui prende il registro. -> sp_libro / sp_beccato
 ? [eco] [animo bene] Lo afferro per la cintura. «Si sporga pure. Se cado anch’io, almeno siamo in due a cercarla.» -> sp_borsa
@@ -18,7 +18,7 @@ A un chiodo che sporge sotto la passerella è rimasta appesa per il laccio una b
 Al colpo del pistone la borsa si solleva abbastanza da arrivare a portata di mano. Ivo la strappa dal chiodo con una tirata che gli fa sbattere la nuca contro il ferro.
 Ivo si siede sul bordo del ponte a riprendere fiato. Dalla borsa tira fuori un lungo nastro bagnato. Legata in fondo al nastro c’è una gabbietta d’ottone con un granchio piccolissimo, riconoscibile per una pinza tutta bianca.
 Io: «È per lui che ha rischiato di finire sotto il pistone?»
-Ivo: «È il fattorino della cassa diciassette. Una volta imparata la strada, questi qui continuano a fare la spola anche se li tiri fuori dal pesce di rame.»
+Ivo: «È il fattorino della cassa diciassette. Conosce così bene la strada per il palazzo che cerca di tornarci anche quando lo tolgo dal pesce di rame.»
 
 Poggia la gabbietta sul parapetto. Il granchio si volta verso l’uscita del canale che dà a nord. Comincia a camminare con ostinazione contro le sbarre.
 Ivo: «Lo vede dove vuole andare? Dritto a palazzo. L’ultima volta è tornato con questo.»
@@ -43,6 +43,8 @@ Con due dita Ivo riesce ad afferrare il passante della borsa. Per arrivarci ha d
 ? [colpa luce lieve] [bivio] [animo male] Approfitto del braccio incastrato per tenermi il libro. Faccio chiamare aiuto dal banco più vicino e porto il registro alla Murena prima che Ivo possa fermarmi. -> sp_sola {+sp_matrice, ira_fatto=ivo}
   Uno scaricatore lascia la zuppa sul banco e corre con una leva. Prima ancora che arrivi, Ivo ha già cominciato a dargli istruzioni.
 
+  Prima di consegnare il registro, {nome} sfila il tallone di trasporto e lo ripone nella sacca.
+
 == sp_beccato | luogo: ponte | titolo: Una manica cucita
 La fodera della giacca viene via insieme al libro. Un filo teso fra due bottoni fa suonare un campanellino così acuto che il cuoco alla finestra lascia cadere il mestolo.
 Ivo si volta di scatto. La borsa sparisce nel canale.
@@ -54,13 +56,14 @@ Per un lungo momento nell’acqua passano solo bucce di cipolla. Poi spunta una 
 [se presente.hilde] Hilde: «Tieni! Legalo attorno alla vita!»
 [se !presente.hilde] Dal banco accanto il cuoco lancia una corda. A un’estremità c’è già un cappio abbastanza largo per passarci le spalle.
 ! sp_debito=1
-? [bivio] [animo bene] [prova atletica 11] Mi calo dalla parte da cui è sparito. Lo voglio vedere prima che scenda il pistone. -> sp_tallone / sp_ruota
+? [bivio] [animo bene] [prova atletica 11] Mi calo dalla parte da cui è sparito. Lo voglio vedere prima che scenda il pistone. -> sp_tallone / sp_ruota {sp_tuffo=1}
 ? [colore] [animo bene] Blocco l’ingranaggio infilando il libro fra i denti. Le pagine andranno perse. -> sp_ruota
 ? [colore] [animo bene] [se classe=mago | classe=warlock] Allungo la giacca nel canale e uso la luce che passa dalle grate per seguire la sua ombra. -> sp_tallone
   Ivo si aggrappa alla manica della giacca. Il cuoco corre a dare una mano e insieme riescono a tirarlo fuori un istante prima che riparta la pompa.
 
 == sp_ruota | luogo: ponte | titolo: Sotto il pistone
-[se visto.sp_beccato] Il registro scivola fra i denti della ruota. La copertina si piega in due e per un istante sembra che l’ingranaggio riesca a inghiottire anche quella.
+[se visto.sp_beccato & sp_tuffo=1] Il cuoco afferra il registro rimasto sul parapetto e lo spinge fra i denti della ruota per fermare il pistone.
+[se visto.sp_beccato & sp_tuffo=0] Il registro scivola fra i denti della ruota. La copertina si piega in due e per un istante sembra che l’ingranaggio riesca a inghiottire anche quella.
 Poi la ruota si blocca. L’acqua intrappolata sotto il ponte risale attraverso i fori del ferro e la passerella si trasforma in una fontana lunga venti passi.
 Ivo ricompare dall’altro lato del parapetto. Ha in bocca la copertina del registro. Il resto del libro si sta disfacendo contro la ruota.
 Io: «Si tenga al parapetto! La prendo sotto le braccia. Adesso, dia una spinta coi piedi!»
@@ -75,7 +78,7 @@ Dal banco della cucina il cuoco spinge sul ponte una cassa vuota. Ivo ci si appo
 ? [eco] Raccolgo i pezzi che si leggono ancora. «Il turno di Bice lo rifacciamo per primo.» -> sp_tallone {sp_copia=1}
 
 == sp_tallone | luogo: ponte | titolo: Chi prende la paga
-[se visto.sp_beccato & !visto.sp_ruota] Ivo torna sul ponte sputando acqua. Si lascia cadere sul ferro accanto alla borsa e resta lì finché la pompa non ha finito il giro. La carta che gli spunta di tasca ha perso quasi tutto l’inchiostro.
+[se visto.sp_beccato & !visto.sp_ruota] Ivo resta seduto sul ponte accanto alla borsa. L’acqua ha cancellato la firma sul tallone, ma le righe della destinazione e del pagamento si leggono ancora.
 [se visto.sp_libro] Ivo si massaggia il braccio, riprende il registro e lo riapre alla pagina col sigillo di cera azzurra.
 [se visto.sp_borsa] Ivo accosta il granchio alla bocca e gli sussurra qualcosa. La pinza bianca si apre e lascia cadere la striscia di carta.
 [se visto.sp_borsa] Ivo: «Gli ho promesso due fette di prosciutto. Questa è la copia per il vettore. La lasciamo al fattorino perché con la sua pinza ci si mette anche un’ora a levargliela. Se uno ci vuole fregare, deve avere tempo.»
@@ -87,7 +90,7 @@ Ivo: «Cinque. Uno mi ha perfino chiesto se avevo visto passare me.»
 ! +sp_matrice
 [se ha.sp_quietanza] ! sp_prova=entrambi
 [se !ha.sp_quietanza] ! sp_prova=tallone
-? [eco] [animo bene] «Glielo spieghiamo insieme. Se viene con me non le possono far dire una cosa diversa.» -> sp_conto {sp_patto=1}
+? [eco] [animo bene] «Glielo spieghiamo insieme. Se viene con me non le possono far dire una cosa diversa.» -> sp_conto {sp_patto=1, sp_ivo=1}
   Ivo allaccia la borsa dalla parte interna della cintura. «Mi lascia andare dalla parte del muro?»
 ? [colore] «Stia qui finché non siamo usciti. Il libro, o quel che resta, lo porto io.» -> sp_conto
 

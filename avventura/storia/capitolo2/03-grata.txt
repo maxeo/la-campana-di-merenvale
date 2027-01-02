@@ -8,7 +8,8 @@ Il buttafuori finisce di incartare la spugna e passa un dito sulla carta per tir
 [se protagonista!=pizzik & presente.pizzik] Buttafuori: «Per i soldi invece sei già qui. Guarda che bella cosa.»
 [se protagonista!=pizzik & !presente.pizzik & protagonista!=commilitone] Buttafuori: «Il banco del ghiaccio chiude tra poco. Avete il contrassegno?»
 [se protagonista=commilitone] Buttafuori: «Tu sei della compagnia di Lupo. Alla porta del magazzino stanotte c’era lui.»
-[se protagonista=kaelos & accanto=pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e preferirei farlo prima che si metta a contare i debiti di Pizzik.»
+[se protagonista=kaelos & accanto=pizzik & !presente.pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e adesso ne ho l’occasione.»
+[se protagonista=kaelos & accanto=pizzik & presente.pizzik] Io (tra sé): «Il soldo è ancora nel farsetto. Ho promesso di restituirglielo e preferirei farlo prima che si metta a contare i debiti di Pizzik.»
 ? [eco] [animo legge] [se protagonista=kaelos & accanto=pizzik] «Prima le devo rendere questo. Era in deposito da me.» -> sp_soldo {sp_restituito=1}
 ? [bivio] [se sp_turno=1] «Tocchi qui. Se aspettiamo ancora, il ghiaccio lo consegno in un bicchiere.» -> sp_scala {sp_via=amico}
 ? [bivio] [se protagonista=pizzik | presente.pizzik] «Per pagare dobbiamo scendere a parlare con chi può darci lavoro.» -> sp_scala {sp_via=amico}
@@ -18,7 +19,7 @@ Il buttafuori finisce di incartare la spugna e passa un dito sulla carta per tir
 == sp_soldo | luogo: molo | titolo: L’interesse
 Il buttafuori si mette il soldo nel palmo. Lo gira dall’altra parte, poi apre un cassettino del banco e prende un secondo soldo. Li fa combaciare lungo il bordo.
 Buttafuori: «Sì, è il mio. Vede il taglietto? Li segno tutti da quella volta che ho dato due volte il resto alla stessa persona.»
-[se presente.pizzik & protagonista!=pizzik] Pizzik: «Mi pare che la seconda volta tu abbia insistito.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «La seconda volta il resto gliel’hai dato tu, senza che te lo chiedesse.»
 [se presente.pizzik & protagonista!=pizzik] Buttafuori: «Mi pare che la seconda volta avessi i baffi.»
 [se !presente.pizzik] Il buttafuori aspetta un momento, come se a quel punto della storia di solito intervenisse qualcun altro. Poi ripone il soldo nel cassetto.
 Buttafuori: «Quanto le devo per avermelo riportato?»
@@ -38,7 +39,7 @@ Io: «È per la scala dietro al magazzino.»
 La forchetta scivola. Il tappo cade nella damigiana.
 Bastiano: «Si può sapere perché quella scala vi interessa tanto?»
 [se guanti=scala] Io: «La bottonaia ha visto una donna con i guanti scendere dietro la cassa. Voglio sapere da che parte è uscita.»
-[se guanti!=scala] Io: «Cerchiamo chi ha portato la cassa a Sottoporto. Per scendere serve una parola d’ordine e mi hanno detto che qui da lei la conoscono tutti.»
+[se guanti!=scala] Io: «Cerchiamo chi ha portato la cassa a Sottoporto. Per scendere serve una parola d’ordine. Pensavo che qualcuno dei suoi clienti potesse conoscerla.»
 Bastiano: «Io la so. Ma se la dico a chiunque me la chieda, gli scaricatori vanno a bere da un altro.»
 Al tavolo vicino due scaricatori hanno posato i bicchieri. Uno porta al bavero un fazzoletto pieno di briciole.
 ? [colore] «Perché gli scaricatori dovrebbero bere da un altro?» -> resta
@@ -104,6 +105,7 @@ Io (tra sé): «Non sento più le dita. Per chiudere la sacca mi tocca tirare la
 [se sp_via=scala & sp_allarme=0] Buttafuori: «Magari.»
 [se sp_via=scala & sp_allarme=0] Io: «Allora una pioggia lunga.»
 [se sp_via=scala & sp_allarme=0] Il buttafuori alza il braccio quel tanto che basta per lasciar passare una persona alla volta a testa bassa.
+[se sp_via=scala & sp_allarme=1] Il buttafuori riconosce il gruppo e solleva il braccio. «Passate pure.»
 [se sp_via=amico & sp_restituito=0] Buttafuori: «Va bene. Se non vi vedo risalire prima del cambio, vengo giù e vi cerco io.»
 [se sp_restituito=1] In cima alla scala il buttafuori fa tintinnare il soldo contro il coperchio del cassetto prima di rimettersi al suo posto.
 La prima rampa scende in una cantina che sa di mele. Oltre le botti comincia la seconda, scavata in uno strato di conchiglie che si frantumano sotto le suole. Alla terza, dove dovrebbe esserci il muro di fondo, si apre il mare.
@@ -161,7 +163,7 @@ In cima alla rampa l’uomo con la mela tiene il giornale aperto sulle ginocchia
 [se !visto.sp_fondo] «Non vi hanno insegnato a bussare?»
 Io: «Alla grata?»
 L’uomo indica la catena che pende sopra le melme.
-«No, a quella. Pianino, però.»
+«No, basta dare un colpetto alla catena. Piano, però.»
 Quando richiude il giornale, sul retro compare una pianta della piazza al piano di sotto. Accanto a una macchia di sugo c’è un banco cerchiato a matita.
 Io: «È lì che gli scaricatori vanno a riscuotere la paga?»
 «Sì, quando ce la danno.»

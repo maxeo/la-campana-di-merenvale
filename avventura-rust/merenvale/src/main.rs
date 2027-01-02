@@ -2,6 +2,7 @@
 //!   merenvale [cartella dell'avventura]
 //! MERENVALE_PORTA cambia la porta (8192), MERENVALE_SALVATAGGI la cartella dei salvataggi, MERENVALE_STUDIO la porta dello studio (8190).
 //! MERENVALE_VOCI cambia l'attrezzo che fa le voci in partita, «no» lo toglie.
+//! MERENVALE_FRETTA è solo per le prove: i salvataggi non aspettano la conferma del disco e non si rileggono.
 //! Il protocollo è in PROTOCOLLO.md.
 mod adatta;
 mod inizi;
@@ -228,7 +229,10 @@ async fn avvia() -> Result<(), String> {
     // la rete di casa vale solo per il gioco vero: le prove, su altre porte, restano su questo computer
     let rete = std::env::current_exe().ok().filter(|_| porta == PORTA).and_then(|e| std::fs::read_to_string(e.with_file_name("rete.txt")).ok()).and_then(|t| rete::Rete::leggi(&t));
     let l = tokio::net::TcpListener::bind((if rete.is_some() { "0.0.0.0" } else { "127.0.0.1" }, porta)).await.map_err(|e| format!("La porta {porta} non è libera: {e}"))?;
-    let archivio = Archivio::apri(salvataggi.clone())?;
+    let mut archivio = Archivio::apri(salvataggi.clone())?;
+    if std::env::var_os("MERENVALE_FRETTA").is_some() {
+        archivio = archivio.di_fretta();
+    }
     let mut vietate = file::vietate(&radice);
     vietate.push(salvataggi.canonicalize().map_err(|e| e.to_string())?);
     let ammessi = [format!("127.0.0.1:{porta}"), format!("localhost:{porta}")].into();

@@ -6,9 +6,11 @@
 //! Chi chiama tiene il blocco della partita: qui non ce ne sono.
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
+use std::collections::HashMap;
 use std::fs;
-use std::io::{ErrorKind, Write};
+use std::io::{ErrorKind, Seek, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const COPIE: [&str; 2] = ["a", "b"];
@@ -82,6 +84,11 @@ fn scrivi(f: &Path, corpo: &[u8]) -> std::io::Result<()> {
     x.write_all(corpo)?;
     x.sync_all()
 }
+/// Quando è stato scritto un file e quanto è lungo.
+type Quando = (Option<SystemTime>, u64);
+fn quando(m: std::io::Result<fs::Metadata>) -> Option<Quando> {
+    m.ok().map(|m| (m.modified().ok(), m.len()))
+}
 fn numero(s: &Value) -> u64 {
     s["n"].as_u64().unwrap_or(0)
 }
@@ -95,9 +102,17 @@ pub fn suo(padrone: &str, chi: &str) -> bool {
     padrone.is_empty() || padrone == chi
 }
 
+/// Un salvataggio già letto o scritto, buono finché il file resta quello, e il file lasciato aperto per la prossima scrittura.
+struct Ricordo {
+    quando: Quando,
+    busta: Value,
+    file: Option<fs::File>,
+}
 pub struct Archivio {
     radice: PathBuf,
     _blocco: fs::File,
+    /// Solo per le prove, con `di_fretta`.
+    ricordi: Option<Mutex<HashMap<PathBuf, Ricordo>>>,
 }
 /// Dove sta una partita: quelle delle storie di prova hanno cartelle loro, lontane da quelle vere.
 #[derive(Clone, Copy)]
@@ -112,13 +127,48 @@ impl Archivio {
         fs::create_dir_all(radice.join("partite")).map_err(|e| format!("Cartella dei salvataggi: {e}"))?;
         let blocco = fs::File::create(radice.join("server.blocco")).map_err(|e| format!("Cartella dei salvataggi: {e}"))?;
         blocco.try_lock().map_err(|_| format!("Un altro server di gioco sta già usando {}.", radice.display()))?;
-        let a = Archivio { radice, _blocco: blocco };
+        let a = Archivio { radice, _blocco: blocco, ricordi: None };
         for c in fs::read_dir(a.campagna("")).into_iter().flatten().flatten() {
             if c.file_name().to_string_lossy().starts_with(VIA) {
                 let _ = fs::remove_dir_all(c.path()); // un'eliminazione rimasta a metà
             }
         }
         Ok(a)
+    }
+    /// Solo per le prove: non si aspetta che il disco confermi, non si rilegge ciò che si è appena scritto e i file restano aperti,
+    /// perché a ogni chiusura l'antivirus li controlla da capo.
+    pub fn di_fretta(self) -> Archivio {
+        Archivio { ricordi: Some(Mutex::default()), ..self }
+    }
+    fn leggi(&self, f: &Path) -> Result<Option<Value>, Errore> {
+        let Some(r) = &self.ricordi else { return leggi(f) };
+        let mut r = r.lock().unwrap();
+        let q = quando(match r.get(f).and_then(|x| x.file.as_ref()) { Some(x) => x.metadata(), None => fs::metadata(f) });
+        if let Some(x) = r.get(f).filter(|x| Some(x.quando) == q) {
+            return Ok(Some(x.busta.clone()));
+        }
+        let s = leggi(f)?;
+        if let (Some(quando), Some(s)) = (q, &s) {
+            r.insert(f.to_path_buf(), Ricordo { quando, busta: s.clone(), file: None });
+        }
+        Ok(s)
+    }
+    fn scrivi(&self, f: &Path, corpo: &[u8], busta: &Value) -> std::io::Result<()> {
+        let Some(r) = &self.ricordi else { return scrivi(f, corpo) };
+        let mut r = r.lock().unwrap();
+        let mut x = match r.remove(f).and_then(|x| x.file).filter(|x| x.metadata().is_ok_and(|m| !m.permissions().readonly())) {
+            Some(x) => x,
+            None => fs::File::create(f)?,
+        };
+        let tutto = [firma(corpo).as_bytes(), b"\n", corpo].concat();
+        x.rewind()?;
+        x.write_all(&tutto)?;
+        x.set_len(tutto.len() as u64)?;
+        x.set_modified(SystemTime::now())?;
+        if let Some(quando) = quando(x.metadata()) {
+            r.insert(f.to_path_buf(), Ricordo { quando, busta: busta.clone(), file: Some(x) });
+        }
+        Ok(())
     }
     fn campagna(&self, nome: &str) -> PathBuf {
         if nome.is_empty() { self.radice.join("partite") } else { self.radice.join("prove").join(nome) }
@@ -148,7 +198,7 @@ impl Archivio {
         let mut l = vec![];
         for x in COPIE {
             // una partita della campagna sbagliata, spostata a mano, non si apre
-            if let Some(s) = leggi(&c.join(format!("{posto}.{x}")))?.filter(|s| s["campagna"].as_str().unwrap_or("") == d.campagna) {
+            if let Some(s) = self.leggi(&c.join(format!("{posto}.{x}")))?.filter(|s| s["campagna"].as_str().unwrap_or("") == d.campagna) {
                 l.push((x, s));
             }
         }
@@ -193,7 +243,7 @@ impl Archivio {
         let c = self.cartella(d);
         fs::create_dir_all(&c).map_err(disco)?;
         for x in COPIE.into_iter().filter(|x| *x != ultima).chain([ultima]) {
-            scrivi(&c.join(format!("{posto}.{x}")), &corpo).map_err(disco)?;
+            self.scrivi(&c.join(format!("{posto}.{x}")), &corpo, &busta).map_err(disco)?;
         }
         Ok(())
     }
@@ -215,6 +265,9 @@ impl Archivio {
     /// Toglie un posto o tutta la partita. Vero se non ne resta niente.
     pub fn elimina(&self, d: Dove, posto: Option<&str>) -> Result<bool, Errore> {
         let c = self.cartella(d);
+        if let Some(r) = &self.ricordi {
+            r.lock().unwrap().retain(|f, _| !f.starts_with(&c)); // una cartella con file aperti non si può spostare
+        }
         if let Some(p) = posto {
             // prima la copia più vecchia: se ci si ferma a metà il posto c'è ancora, com'era
             let mut l = self.copie(d, p)?.into_iter().map(|(x, _)| x).collect::<Vec<_>>();

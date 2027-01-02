@@ -9,6 +9,7 @@
 | `MERENVALE_STUDIO` | la porta dello studio in Python (8190) |
 | `MERENVALE_ATTESA_MS` | ogni quanto si avvisa che una richiesta è ancora in corso (3000) |
 | `MERENVALE_VOCI` | l'attrezzo che fa le voci in partita (di solito `progetto/attrezzi/voci-partita.mjs`); `no` per farne a meno, come nelle prove |
+| `MERENVALE_FRETTA` | solo per le prove: i salvataggi non aspettano la conferma del disco e non si rileggono |
 | `MERENVALE_INIZIO` | solo per le prove: `normale` o `segreto` forza il tiro dell'inizio di chi si scrive il passato |
 
 Se la porta o la cartella dei salvataggi è già di un altro server, esce con codice 1 e lo scrive su stderr.

@@ -1,6 +1,7 @@
 == sp_conto | luogo: tavolo | titolo: La porta del pane | perla
 [se sp_favore=libro & sp_debito=1 & visto.sp_ruota] Murena: «Lasci asciugare quei fogli qui sul tavolo. Il falegname mi ha già mandato il conto della ruota. Quando avrò bisogno di una mano la vengo a cercare.»
 [se sp_favore=libro & sp_debito=1 & !visto.sp_ruota] Murena: «Ivo è tornato sul ponte fradicio e per poco non ci rimetto il contabile. Mi deve ancora un favore. Quando avrò bisogno di una mano la vengo a cercare.»
+[se sp_favore=libro & sp_debito=0 & sp_ivo=1] Il registro dei turni passa finalmente dalle mani di Ivo a quelle della Murena.
 [se sp_favore=libro & sp_debito=0] La Murena ripone il registro sotto la sedia e ci appoggia sopra i piedi. A ogni passaggio del cameriere controlla con l’alluce che sia ancora al suo posto.
 [se sp_favore=carte & sp_grazia=0] Murena: «Mi è costata parecchio, quella partita. Prima o poi cercherò il modo di rifarmi. Con lei.»
 [se sp_grazia=1 & sp_ghigo=fiducia] Murena: «Le avevo chiesto che lui non lo capisse.»
@@ -17,9 +18,9 @@ Io: «Ha aperto la cassa davanti a voi?»
 Murena: «Sì. Ha preso la pietra in mano e l’acqua è uscita da tutti i barili. Da allora in dispensa tengono la farina appesa alle travi.»
 
 Dal grembiule la Murena estrae una chiave di bronzo lunga un palmo. Ha due tacche sul dente e una sola sulla canna. La donna la posa di traverso sul piatto, bloccandola col coltello appena comincia a muoversi.
-Murena: «L’hanno trovata addosso a un annegato finito nelle reti. Appena hanno messo la cassa vuota sul molo ha provato a entrarci.»
-Io: «L’annegato?»
-Murena: «La chiave. La prenda dal lato tondo.»
+Murena: «L’hanno trovata addosso a un annegato finito nelle reti. Appena hanno messo la cassa vuota sul molo, questa chiave ha cominciato a muoversi.»
+Io: «Verso la cassa?»
+Murena: «Sì, cercava di entrarci. La prenda dal lato tondo.»
 ! +sp_chiave
 ? [colore] L’appoggio sul tavolo e le lascio spazio. -> resta
   La chiave avanza a piccoli scatti, col dente proteso. Arrivata al bordo punta in basso, verso l’acqua nera fra le assi del pavimento.
@@ -43,13 +44,14 @@ Bice: «Ti porto fuori la saliera.»
 
 La Murena guarda la fila in attesa. Una alla volta le mani si chiudono sui chiodi. Alle sue spalle, sul muro, una scritta avverte che tirando la fune rossa si chiudono tutti gli accessi alla piazza e si chiamano le guardie di sopra.
 [se sp_patto=1] Uno scaricatore chiede un controllo dei secchi prima del voto e fa posto a un testimone accanto alla bilancia.
-[se sp_copia=1] Io (tra sé): «Con la copia della ricevuta posso dimostrare alle guardie che qualcuno ha falsificato i conti.»
+[se sp_copia=1 & (ha.sp_quietanza | ha.sp_matrice)] Io (tra sé): «Con la copia della ricevuta posso dimostrare alle guardie che qualcuno ha falsificato i conti.»
+[se sp_impronta=1 & !ha.sp_quietanza & !ha.sp_matrice] Io (tra sé): «Ho il marchio della spedizione. Può aiutare le guardie a identificare la cassa, ma non dimostra chi ha falsificato i conti.»
 [se sp_pane=vendita] La donna delle ricevute si è messa in fila con il bambino in braccio. Tiene il suo chiodo lontano dalle dita del piccolo.
 ? [colore] «Da quando si vota per chi comanda qui sotto?» -> resta
   Bice: «Per chi comanda mai. Per chi ci segna le ore, ogni autunno. Solo che da quando passano tutti dalla porta di terra chi tiene il libro decide anche chi entra.»
 ? [svolta] [animo legge] [se sp_ghigo=fiducia | sp_patto=1] «Le porto la sedia fuori, signora. Fra un momento le dico com’è andata.» Chiedo a Bice di contare i voti davanti a tutti. -> sp_pioggia {sp_capo=ghigo}
   Il secchio del sale scende di due dita. Ghigo chiede di ricontare. La seconda volta vince per un chiodo in più, rimasto attaccato al fondo.
-? [svolta] [animo legge 2] [se sp_copia=1 | ha.sp_matrice | ha.sp_quietanza] Tiro la fune rossa e consegno gli estremi del trasporto alle guardie. Chiuderanno la piazza, anche per chi ci lavora. -> sp_pioggia {sp_capo=guardie}
+? [svolta] [animo legge 2] [se ha.sp_matrice | ha.sp_quietanza] Tiro la fune rossa e consegno gli estremi del trasporto alle guardie. Chiuderanno la piazza, anche per chi ci lavora. -> sp_pioggia {sp_capo=guardie}
   Bice raccoglie i chiodi nel grembiule. Mentre scendono le saracinesche si volta indietro verso il banco dei turni, poi corre alla scala.
 ? [eco] Lascio che la Murena assista allo spoglio. Voglio che risponda lei delle paghe, finché la cassa è sua. -> sp_pioggia {sp_capo=murena}
   I primi quattro mettono il chiodo nel secchio della farina. Il quinto guarda la Murena e lascia cadere il suo nello stesso secchio senza aprire la mano fino all’ultimo.
@@ -102,9 +104,10 @@ Sul lato della strada le botti vuote sono trattenute da una zeppa. Sotto il peso
 ? [bivio] [animo male] [prova intimidire 14] «Guarda dove hai messo i piedi. Se tiro via quel legno arrivi al porto prima di me.» -> sp_resa / sp_scontro
 ? [bivio] [animo caos] [se presente.pizzik & protagonista!=pizzik] [prova inganno 14 di pizzik con vantaggio] «Pizzik, perché non gli spieghi cosa fa la Murena a chi deruba i suoi?» -> sp_resa / sp_scontro
 ? [colore] Sfilo la zeppa e mi lancio contro l’uomo con la spada. -> sp_scontro
-? [eco] [animo bene] Lascio la borsa da viaggio in mezzo alla strada per dare a tutti il tempo di uscire. -> sp_fuga {sp_banda=fuga}
+? [eco] [animo bene] Lascio la borsa da viaggio in mezzo alla strada per dare a tutti il tempo di uscire. -> sp_fuga {sp_banda=fuga, sp_lancio=1}
 
 == sp_scontro | luogo: pioggia | titolo: Tutto in discesa
+[se visto.sp_baffo & !visto.sp_cerchio] I due uomini sotto la pioggia tendono una corda fra i muri per chiudere il passaggio.
 [se visto.sp_baffo & !visto.sp_cerchio] La pila di botti oscilla sotto il colpo e la zeppa salta via.
 [se visto.sp_cerchio] L’acqua trascina via la zeppa e le botti cominciano a rotolare.
 La prima botte sfonda il parapetto. Le altre le rimbalzano contro, cambiano direzione e piombano su quelli della corda. Uno molla la presa per saltarci sopra. L’altro si tuffa sotto un carro. Il viottolo è libero per pochi istanti.
@@ -119,7 +122,7 @@ Il capo avanza al riparo del coperchio di un barile. Al primo affondo la punta d
 ? [bivio] [se presente.fenwald & protagonista!=fenwald] [prova arcano 12 di fenwald] «Ora!» Gli libero la visuale perché geli l’acqua sotto i piedi del capo. -> sp_resa / sp_fuga
 ? [bivio] [se classe=mago | classe=stregone | classe=warlock] [prova arcano 12] Punto alla catena che regge il telo inzuppato sopra il capo. Lo voglio sotto quel peso. -> sp_resa / sp_fuga
 ? [eco] [se sp_rete=1] Passo i piombi dietro al coperchio. «Bice, adesso tira!» -> sp_resa {sp_manovra=1}
-? [colore] [animo bene] Mi ritrovo contro il muro. Lancio la borsa oltre la corda e porto via gli altri finché quelli si voltano. -> sp_fuga
+? [colore] [animo bene] Mi ritrovo contro il muro. Lancio la borsa oltre la corda e porto via gli altri finché quelli si voltano. -> sp_fuga {sp_lancio=1}
 
 == sp_resa | luogo: pioggia | titolo: Il soldo di Valdoro
 [se visto.sp_scontro] Il coperchio finisce nel canale. L’uomo mette un ginocchio a terra, lascia la spada e alza le mani. Il primo a gettare le armi dopo di lui è quello sul tetto. La sua mazza atterra a un dito dal piede del capo.
@@ -243,6 +246,8 @@ Baffo: «Questi sono per vitto e alloggio da Alda Cinta, a Valdoro. Il resto lo 
 [se monete>=198 & monete<=199] ! monete-99, sp_furto=1
 [se monete>=200 & monete<=201] ! monete-100, sp_furto=1
 [se monete>=202] ! monete-100, sp_furto=1
+[se sp_lancio=0] Nella confusione uno degli uomini afferra la borsa di {nome} e la strappa via.
+
 La borsa va a sbattere contro una ruota e si apre. Quelli della corda le saltano addosso. Una manciata di fibbie rotola giù per la discesa fino a una grata che le inghiotte una dopo l’altra.
 Baffo: «Tornatevene a casa! E dite a quello che vi manda che da domani per un viaggio così ne voglio il doppio!»
 Sotto il carro c’è appena lo spazio per ripararsi. La pioggia batte sul pianale tanto forte da coprire le grida della banda.
@@ -316,7 +321,8 @@ Alla porta di terra, dove i carrettieri si fermano a far controllare il carico p
 [se sp_dono=mantello & ha.sp_mantello & tea=amica] Tea: «Quel mantello lì tiralo su solo quando sei fuori. Poco fa ho visto un paio di gambe camminare da sole e ho dovuto sedermi.»
 [se sp_dono=mantello & ha.sp_mantello & tea!=amica] Tea: «Quel mantello lo tiri su solo quando è fuori. Poco fa ho visto un paio di gambe camminare da sole e ho dovuto sedermi.»
 [se sp_dono=arnesi & ha.sp_arnesi] Tea: «Sono arnesi da scasso, quelli? Al ritorno ci sarebbe da aprire il cassetto della biancheria. La chiave ce l’ha il falegname, che è partito per sposarsi.»
-[se ha.sp_corvo] Nel palmo il soldo di Valdoro è già asciutto. La chiave invece continua a stillare acqua di mare.
+[se ha.sp_corvo] Nel palmo il soldo di Valdoro è già asciutto.
+[se ha.sp_corvo & ha.sp_chiave] La chiave invece continua a stillare acqua di mare.
 ? [colore] [se sp_pane=avviso] «Se arriva una risposta da Panperso, posso passare a ritirarla qui?» -> resta
   Tea: «Se è un altro pesce lo lascio a Bastiano. Uno mi ha già mangiato tutti i bottoni del polsino.»
 ? [colore] [se sp_pane=vendita] «C’è una donna che ha venduto il pane dell’inverno. Se viene qui col bambino…» -> resta

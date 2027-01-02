@@ -17,7 +17,7 @@ use std::hash::{BuildHasher, RandomState};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, LazyLock, Mutex, MutexGuard};
 use std::time::{Instant, SystemTime};
 use storia::adatta::{Battuta, ADATTATE};
 use storia::allineamento::PUNTO;
@@ -331,7 +331,8 @@ impl Gioco {
             }
             "creazione" => {
                 let pronti: Vec<Value> = PROTAGONISTI.iter().filter_map(|i| personaggio(i)).map(|p| json!({"id": p["id"], "nome": p["nome"], "intero": p["intero"], "classe": p["classe"], "razza": p["razza"]})).collect();
-                Ok(json!({"tabelle": creazione::tabelle(), "pronti": pronti}))
+                static TABELLE: LazyLock<Value> = LazyLock::new(creazione::tabelle); // sempre uguali: la pagina le chiede a ogni caricamento
+                Ok(json!({"tabelle": *TABELLE, "pronti": pronti}))
             }
             "proposta" => Ok(json!({"scelte": creazione::proposta(testo(d, "classe"))?})),
             "esamina" => Ok(json!({"esame": creazione::esamina(&d["scelte"])})),

@@ -10,8 +10,8 @@ Mentre la rete la solleva fin sopra i tetti delle baracche, la donna si stringe 
 [se sp_segno=1] Io: «Bice! Dov’è la lama?»
 [se sp_segno=1] Bice sputa la treccia.
 [se sp_segno=1] Bice: «Nello stivale! Quello che ho ancora addosso!»
-[se al_molo=tessa & sp_segno=0] Tessa: «Bice! Molla la treccia, ti tengo io!»
-[se sp_segno=0 & al_molo=figli] Il maggiore dei figli di Tessa corre sotto la rete. «Bice, lascia la treccia! Ti prendo io!»
+[se al_molo=tessa & sp_segno=0] Tessa: «Bice! Tieniti forte alla rete, ti veniamo a prendere!»
+[se sp_segno=0 & al_molo=figli] Il maggiore dei figli di Tessa corre sotto la rete. «Bice, tieniti forte! Ti veniamo a prendere!»
 
 Sotto di lei emerge dalla schiuma un’ala larga quanto la piazza del mercato. Fra le macchie luminose a forma di stella si apre un occhio scuro grande come una ruota. Segue Bice a ogni oscillazione della rete.
 [se visto.sp_salto] Io: «È la razza che ho visto dalla barca di Remo! Ha un gancio della rete conficcato nell’ala.»
@@ -46,13 +46,14 @@ Io: «Se devo saltare, passami il coltello. Provo a liberarla.»
 ? [colore] [se al_molo=figli] «Tirate, ragazzi!» Aiuto Bice a scendere per prima verso il molo. -> sp_presa
 
 == sp_presa | luogo: molo | titolo: Una maglia alla volta
-[se (da_tessa!=nessuno | rammendo!=no) & al_molo=tessa] Tessa: «Si ricorda quanto stringono queste maglie? Se le passi sul gomito, così la mano le resta libera.»
+[se (da_tessa!=nessuno | rammendo!=no) & al_molo=tessa] Tessa: «Si ricorda quanto stringono queste maglie? Se le passi attorno al gomito, così le resta una mano libera.»
 [se da_tessa=nessuno & rammendo=no & al_molo=tessa] Tessa: «Metta il gomito qui. La mano la lasci libera. La vuole usare anche domani, sì?»
-[se al_molo=tessa] Tessa tende una seconda rete fra la banchina e la prua di una chiatta. Appena Tessa dà il segnale, Bice piomba nella rete di schiena, col coltello ancora in pugno. La rete si abbassa fin quasi a toccare l’acqua e il fasciame della chiatta scricchiola sotto lo strappo.
-[se al_molo=figli] I figli di Tessa tendono una seconda rete fra la banchina e la prua di una chiatta. Il maggiore aspetta che Bice sia proprio sopra di loro e grida «Ora!» Bice cade di schiena nella rete, col coltello in pugno. Le maglie sfiorano l’acqua e il fasciame della chiatta scricchiola.
-Per un attimo nessuno si muove. Poi dalla rete spunta una mano che stringe un coltello.
-Bice: «Qualcuno lo prende? Non riesco a girarmi.»
-Io: «Tienilo per il manico e dammi l’altra mano. Appoggia un piede sul bordo. Così, adesso tira.»
+[se visto.sp_volo] Bice scende lungo la fune finché riesce ad appoggiare i piedi sulla rete tesa sopra la chiatta.
+[se al_molo=tessa & !visto.sp_volo] Tessa tende una seconda rete fra la banchina e la prua di una chiatta. Appena Tessa dà il segnale, Bice piomba nella rete di schiena, col coltello ancora in pugno. La rete si abbassa fin quasi a toccare l’acqua e il fasciame della chiatta scricchiola sotto lo strappo.
+[se al_molo=figli & !visto.sp_volo] I figli di Tessa tendono una seconda rete fra la banchina e la prua di una chiatta. Il maggiore aspetta che Bice sia proprio sopra di loro e grida «Ora!» Bice cade di schiena nella rete, col coltello in pugno. Le maglie sfiorano l’acqua e il fasciame della chiatta scricchiola.
+[se !visto.sp_volo] Per un attimo nessuno si muove. Poi dalla rete spunta una mano che stringe un coltello.
+[se !visto.sp_volo] Bice: «Qualcuno lo prende? Non riesco a girarmi.»
+[se !visto.sp_volo] Io: «Tienilo per il manico e dammi l’altra mano. Appoggia un piede sul bordo. Così, adesso tira.»
 Bice riesce a reggersi in piedi. Sulla caviglia si distinguono già i segni delle maglie.
 [se presente.hilde] Hilde: «Siediti. Se dici che non hai niente, giuro che ti ci metto io.»
 Bice: «Va bene. Ma staccatela da quel ferro o ci porta via il molo.»
@@ -192,7 +193,8 @@ Bice: «Ce n’erano sei. Uno è partito da solo a cercare aiuto. Gli altri, se 
 [se sp_viaggio=guado] Io: «Per il vostro ghiaccio il carro dell’ospizio è finito nel Verno.»
 [se sp_viaggio!=guado] Io: «Tea mi ha chiesto di informarmi sul carro dell’ospizio. Sai se ieri è arrivato al lavatoio?»
 [se sp_viaggio!=guado] Bice: «Sì, l’ho portato io. Quando sono arrivata avevano già chiuso. Ci hanno tolto un turno e adesso devo anche consegnare il ghiaccio prima dei panni. E devono ancora pagarmi per quella cassa che cantava.»
-[se sp_viaggio=guado] Bice: «Lo so. Finito il giro qui sotto procuro una ruota al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
+[se sp_viaggio=guado & sp_ruota_persa=0] Bice: «Lo so. Finito il giro qui sotto vado a vedere che cosa serve al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
+[se sp_viaggio=guado & sp_ruota_persa=1] Bice: «Lo so. Finito il giro qui sotto procuro una ruota al carrettiere. Ci hanno tolto un turno e pretendono che consegniamo tutto lo stesso. Devono ancora pagarmi per quella cassa che cantava.»
 [se ha.sp_targa] Bice prende il cartellino del santuario, asciuga con la manica il numero sotto il prezzo e se lo avvicina agli occhi.
 [se !ha.sp_targa] Io: «La cassa che hanno portato giù a Sottoporto? Ti ricordi il numero della spedizione?»
 Bice: «Il diciassette. Quel numero l’ho scritto tante di quelle volte per chiedere la paga che me lo ricordo anche di notte.»
@@ -223,7 +225,7 @@ Io (tra sé): «Per arrivare al banco dei facchini mi serve la parola d’ordine
 == sp_firma | luogo: molo | titolo: Una persona che lo sappia
 [se al_molo=tessa] Tessa trova una matita e un pezzo di carta da pacchi. Sul lato buono c’è ancora l’indirizzo di una fabbrica di galleggianti.
 [se al_molo=figli] Il maggiore dei figli di Tessa rimedia una matita e spiana un pezzo di carta da pacchi. Su un lato si legge ancora l’indirizzo di una fabbrica di galleggianti.
-[se al_molo=tessa] Tessa: «Come la devo segnare?»
+[se al_molo=tessa] Tessa: «Che nome devo scrivere?»
 [se al_molo=figli] Il ragazzo appoggia la punta sul foglio. «Che nome scrivo?»
 Io: «{nome}.»
 Lo ripete mentre scrive. Quando arriva al bordo gira il foglio e continua sul retro.
@@ -232,7 +234,7 @@ Lo ripete mentre scrive. Quando arriva al bordo gira il foglio e continua sul re
 [se background=personalizzato] [adatta] Io (tra sé): «Di quelli che potrebbero venire a cercarmi qui, a uno vorrei proprio far sapere cosa ho visto.»
 [se privilegio=campanaro] Io: «L’anello di bronzo sul palo della scala ha dato la stessa nota che ho sentito in piazza. Mi presti la matita, la segno sopra il mio nome.»
 [se privilegio=mani_corsia] Io: «Accanto all’indirizzo disegno la croce che Tea ricama sulle lenzuola di chi deve restare a letto. Se il foglio arriva all’ospizio capirà da dove vengo.»
-? [eco] «Se non torno lasci una copia del foglio all’ospizio. Ci scrivo anche quello che so della cassa.» -> sp_accessi {sp_pegno=copia}
+? [eco] «Lasci una copia del foglio all’ospizio. Ci scrivo anche quello che so della cassa.» -> sp_accessi {sp_pegno=copia}
 ? [eco] «Lo dica a chi viene a chiedere. Se non viene nessuno, lo racconti lei a cena.» -> sp_accessi {sp_pegno=voce}
 ? [eco] «Solo a me, quando torno. Non so ancora di chi posso fidarmi.» -> sp_accessi {sp_pegno=privato}
   [se al_molo=tessa] Tessa piega la carta e la cuce con due punti nella fodera del grembiule.

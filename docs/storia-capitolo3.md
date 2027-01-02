@@ -768,11 +768,11 @@ Io: «Come si chiama tuo padre?»
 Nella: «Berto. Se lo chiami forte ti risponde anche se stai giù alla pesa. Vuoi provare?»
 Il dito di Nella si ferma sulla prima di una lunga fila di tacche incise nel davanzale.
 Nella: «Magari oggi non ci sente. È dentro da tutte queste sere. Il primo segno l’ho fatto nove sere prima che riaprissero il guado.»
-// ↓ aggiunta (agganci.txt, riga 990)
+// ↓ aggiunta (agganci.txt, riga 1000)
 [se divinita=ao | divinita=ao_classico] Nella: «Tu quando aspetti qualcuno dici una preghiera?»
 [se divinita=ao | divinita=ao_classico] Io: «Sì, ad Ao. Ma lui non risponde, e allora a chi aspetto vado incontro. Una volta io e mio fratello abbiamo fatto il giro del paese tre volte prima di accorgerci che ci stavamo cercando tutti e due.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 887)
+// ↓ aggiunta (agganci.txt, riga 897)
 [se credente & pantheon=terre] Nella: «Hai contato i segni a settimane come fanno al tempio qui da noi. Lo vedi che ne manca uno?»
 [se credente & pantheon=terre] Io: «Sì. È finito sotto il gomito della tua camicia.»
 [se credente & pantheon=classico] Nella: «Conosco quella preghiera. Ai soldati degli scudi rossi che l’hanno insegnata a papà bastava una riga di sette buchi e un piolo per tenere il conto dei giorni.»
@@ -859,12 +859,12 @@ Nella ci pensa un po’, poi le salta al collo.
 [se !visto.pg_paese] Livia: «Da questa strada sono saliti in sette per il turno di notte. Fra loro c’è mio fratello. Se torni col nome di chi l’ha preso ti do tutto il pane che ho. Se torni con lui, per il pane ci mettiamo d’accordo dopo.»
 [se !visto.pg_paese] Io: «Come si chiama?»
 [se !visto.pg_paese] Livia: «Dino. È capace di farsi licenziare due volte in un giorno. Ma se l’hanno cacciato, voglio saperlo da lui.»
-// ↓ aggiunta (agganci.txt, riga 813)
+// ↓ aggiunta (agganci.txt, riga 823)
 [se !visto.pg_paese & devoto & divinita=drusco] Livia: «Conosco quel segno. Se vai alla pesa ti accompagno, così se qualcuno ti promette qualcosa per conto di mio fratello lo sento anch’io.»
 [se !visto.pg_paese & devoto & divinita=malora] Io: «Anche quassù riconoscete la lanterna di Malora?»
 [se !visto.pg_paese & devoto & divinita=malora] Livia tocca il manico della pala. «Mio padre era di Brel. Per la pesa passa di là, dietro il forno. Ti apro io.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 353)
+// ↓ aggiunta (agganci.txt, riga 355)
 [se protagonista=fede_buona & !visto.pg_paese] Io (tra sé): «Se a Brel devo aspettare ancora, posso chiedere a Livia come tiene al fresco l’acqua per il viaggio.»
 [se protagonista=fede_neutra & !visto.pg_paese] Io (tra sé): «Quando torneranno quelli del turno, voglio vedere se li riconosco dalle descrizioni delle famiglie.»
 [se protagonista=fede_malvagia & !visto.pg_paese] Io (tra sé): «Vorrei sapere se da quelle case si sente parlare chi lavora sotto terra.»
@@ -886,7 +886,7 @@ Nella ci pensa un po’, poi le salta al collo.
 // ↓ aggiunta (agganci.txt, riga 239)
 ? [colore] [se !visto.fe_letto] Entro nell’officina dove Livia sta cercando di sollevare una coperta con tutte e due le mani. -> fe_letto
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 392)
+// ↓ aggiunta (agganci.txt, riga 394)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=pg_paese}
 // ↑ fine aggiunta
 ```
@@ -916,7 +916,7 @@ Io: «C’è qualcuno che tira da sotto!»
 ? [eco] [se ha.sp_matrice | ha.sp_quietanza] «Quanto pesava il carico numero diciassette? Se serve, controlliamo insieme la spesa per il trasporto.» -> pg_sette
 ? [colore] «Pago la differenza quando torno. Mi apri il cancello?» -> pg_tassa
 ? [colore] [se privilegio=minatore_pietragrigia] Sollevo il fermo della tara come fa chi sale al turno di notte. -> pg_sette
-// ↓ aggiunta (agganci.txt, riga 735)
+// ↓ aggiunta (agganci.txt, riga 745)
 ? [eco] [se !fe_tara] [animo caos] Invito Ada a salire sulla bilancia con me e registro come merce anche chi riscuote la tassa. -> resta {fe_tara=1}
   Ada scende e rimette a zero i pesi. «Adesso sali senza di me, che alla riunione voglio mostrare le due cifre.»
 // ↑ fine aggiunta
@@ -982,7 +982,7 @@ Io: «Aspetta, fallo passare ancora una volta. Ha un solco sulla spalla dove gli
 ? [bivio] [prova sag 12] Prendo le fave e mi metto al suo passo. -> pg_zoccolo / pg_fieno
 ? [eco] [se classe=ranger | classe=druido | privilegio=gente_rete] Tolgo il battaglio dalla campana. Provo a fargli sentire il mio passo al posto del suo. -> pg_zoccolo
 ? [colore] Scosto la paglia con un forcone restando fuori dal suo giro. -> pg_fieno
-// ↓ aggiunta (agganci.txt, riga 727)
+// ↓ aggiunta (agganci.txt, riga 737)
 ? [svolta] [se !fe_mulo] [animo male 2] [colpa natura grave] Anche col solco sulla spalla affitto il mulo al carrettiere e gli rimetto il basto per riscuotere l’anticipo. -> pg_fieno {fe_mulo=1, ira_fatto=mulo}
   Il garzone sfila il basto. Il carrettiere si riprende l’anticipo dalla mano di {nome}. «Il carico fino alla strada me lo porti tu.»
 // ↑ fine aggiunta
@@ -1033,7 +1033,7 @@ In fondo al corridoio si vede il cartello della miniera. Sul retro hanno appeso 
 == pg_forno | luogo: paese | titolo: L’acqua per il pane
 Livia prende l’acqua da una botte che tiene contro il muro più freddo della casa. Sotto la gronda, dove dovrebbe finire il tubo che raccoglie la pioggia, ha sistemato un imbuto di latta. È abbastanza grande per farci il bagno a un bambino.
 Livia: «Con quella del Verno mi viene il pane grigio. Adesso faccio come mia nonna. Aspetto la pioggia. Se non piove vendo biscotti.»
-// ↓ aggiunta (agganci.txt, riga 994)
+// ↓ aggiunta (agganci.txt, riga 1004)
 [se divinita=ao | divinita=ao_classico] Livia: «Mia nonna pregava per la pioggia. Mio nonno diceva che lassù non c’era nessuno e metteva fuori i secchi. Tu con chi stai?»
 [se divinita=ao | divinita=ao_classico] Io: «Con tua nonna su una cosa. Lassù qualcuno c’è. Per i secchi faccio come tuo nonno. Ne hai uno da mettere sotto l’altro spiovente?»
 // ↑ fine aggiunta
@@ -1045,7 +1045,7 @@ Livia spezza una pagnotta piccola e dura che aveva messo da parte. Sotto la cros
 ? [eco] Riempio una fiala al rubinetto vecchio. Al pozzo voglio poter confrontare i due depositi. -> pg_paese {+pg_saggio}
 ? [colore] «Mi insegni a trovare la cisterna se qui salta la luce?» -> pg_paese
   Livia mostra una corda annodata sotto la grondaia. Seguendola con la mano si arriva fino al rubinetto della botte.
-// ↓ aggiunta (agganci.txt, riga 723)
+// ↓ aggiunta (agganci.txt, riga 733)
 ? [eco] [se !fe_tazza] [animo male] [colpa natura lieve] Sporco di fuliggine l’acqua pulita nella tazza. «Livia, quanto mi dai per un filtro che ti leva tutto quel nero?» -> pg_paese {fe_tazza=1, ira_fatto=tazza}
   Livia strofina il bordo e vuota la tazza. «Il filtro lo tengo qui. Alla pesa ti faccio vedere come funziona con due testimoni.»
 // ↑ fine aggiunta
@@ -1062,7 +1062,7 @@ Ada: «Se cerchi qualcuno non guardare in alto. Lì tengo quelli che sono arriva
 Io: «E gli altri?»
 Ada indica una scatola chiusa con un laccio di cuoio.
 Ada: «Quelli avrei bisogno anch’io che qualcuno li cercasse. Sai scrivere il tuo nome?»
-// ↓ aggiunta (agganci.txt, riga 1116)
+// ↓ aggiunta (agganci.txt, riga 1126)
 [se perdita!=no] Io (tra sé): «Se anche a Brel ci fossero queste tavolette, saprei un nome da togliere dopo quello che è successo alla fontana.»
 // ↑ fine aggiunta
 Io: «{nome}. Vuoi anche l’indirizzo dove mi fermo a Brel?»
@@ -1407,7 +1407,7 @@ La vena di sale corre da un capo all’altro della sala, alta quanto una persona
 [se protagonista=kaelos & !proprio] Io (tra sé): «Sento perfino la sabbia scricchiolare sotto quei passi. Li ho sentiti l’ultima volta prima di attraversare le dune. Al ritorno c’erano soltanto i miei.»
 [se proprio] [adatta] Io (tra sé): «Avevo quasi dimenticato il rumore dei suoi passi davanti a casa.»
 Dietro il sale si ferma una figura. Solleva una mano e appoggia il palmo alla parete. In quel punto il sale è sottile quanto la lama di un coltello.
-// ↓ aggiunta (agganci.txt, riga 941)
+// ↓ aggiunta (agganci.txt, riga 951)
 [se credente & divinita=g_ade] Io (tra sé): «Ade, il sale sotto la collina è tuo. Se anche chi ci sta dietro è fra i tuoi morti, vorrei saperlo prima di toccare la parete.»
 // ↑ fine aggiunta
 ? [colore] Mi allontano senza darle le spalle. Voglio vedere se segue me o il lume. -> pg_distante
@@ -1761,7 +1761,7 @@ Sul fianco del cassetto ci sono le istruzioni per trasmettere il peso dei carich
 ```text
 == pg_tavolo | luogo: ufficio | titolo: Le cose del sorvegliante
 [se !visto.pg_tavolo] Nell’ufficio del sorvegliante i sette minatori hanno fatto posto ai pagliericci sopra le cataste di documenti. Hanno lasciato libero il tavolo della paga, dove qualcuno ha inciso col coltello un campo da gioco. Accanto alla cassaforte, sopra una pila di circolari, rimane mezzo secchio d’acqua pulita.
-// ↓ aggiunta (agganci.txt, riga 358)
+// ↓ aggiunta (agganci.txt, riga 360)
 [se protagonista=fede_buona & !visto.pg_tavolo] Io (tra sé): «Berto mi ricorda Lino quando dice che ce la fa a camminare. Prima di credergli voglio vederlo arrivare alla porta.»
 [se protagonista=fede_neutra & !visto.pg_tavolo] Io (tra sé): «Qui basta scambiarsi il casco per portare il numero di un altro. A Calcoporto ne ho tre incisi sul retro della cera.»
 [se protagonista=fede_malvagia & !visto.pg_tavolo] Io (tra sé): «Quassù metto il bicchiere contro la parete e sento solo chi sta nella stanza. Nella vena avrei risposto a una persona che non c’era.»
@@ -1780,7 +1780,7 @@ Sul fianco del cassetto ci sono le istruzioni per trasmettere il peso dei carich
 ? [colore] [se !visto.pg_fogli] Sollevo il materasso delle carte e cerco i nomi del turno. -> pg_fogli
 ? [bivio] [se !visto.pg_scrigno] Provo ad aprire la cassaforte mentre si preparano a uscire. -> pg_scrigno
 ? [colore] Chiedo a Ugo di avvolgere tutti i documenti nel telo e portarmeli all’uscita. -> pg_firme
-// ↓ aggiunta (agganci.txt, riga 739)
+// ↓ aggiunta (agganci.txt, riga 749)
 ? [eco] [se !fe_cappello] [animo caos] Passo il cappello per eleggere chi parla a nome dei sette senza badare all’anzianità. -> resta {fe_cappello=1}
   Ugo: «Il cappello era mio. Posso sapere almeno chi ha vinto?»
   Dino: «Sette voti, sette nomi. Credo che ci tocchi parlare tutti.»
@@ -1890,7 +1890,7 @@ Non ride. Gira il polso, libera il dito dalla cordicella e riprende a fare la sa
 ? [colore] «Lo consegno chiuso a Livia. Lo puoi controllare anche alla pesa.» -> pg_tavolo {pg_cassa=casa, -pg_anticipo}
 ? [eco] [animo legge] «Lo porto con me quando vado a denunciare la paga sparita. Ghurla deve poter scegliere se essere presente.» -> pg_tavolo {pg_cassa=prova, pg_fiducia+1}
   Dino si siede dall’altra parte del tavolo e detta una frase a Ugo. Quando la rilegge gli fa togliere la parte dove cercava di spiegarsi.
-// ↓ aggiunta (agganci.txt, riga 731)
+// ↓ aggiunta (agganci.txt, riga 741)
 ? [svolta] [se !fe_anticipo] [animo male 2] [colpa morte grave] Apro il pacchetto di Darun e trattengo una moneta per la consegna a sua sorella. -> pg_tavolo {fe_anticipo=1, monete+1, pg_cassa=casa, -pg_anticipo, pg_fiducia-1, ira_fatto=anticipo}
   Dino riconta le monete e si riprende l’involto. «Lo porto io a Livia. Dammi l’ago che devo rifare la cucitura.»
 // ↑ fine aggiunta
@@ -2113,11 +2113,11 @@ Dietro la pala sospesa a mezz’aria ricompare il chiodo. Dalla testa del chiodo
 Una donna di spalle toglie la teiera dal fuoco e socchiude la porta.
 I minatori entrano. Darun, quello col fazzoletto a quadri, si ferma per ultimo sulla soglia e fruga in tasca. Ne tira fuori una rondella di legno intagliata, la fa rotolare verso Dino e richiude la porta.
 La luce si ritira lungo le crepe. I ferri restano appesi al muro.
-// ↓ aggiunta (agganci.txt, riga 1119)
+// ↓ aggiunta (agganci.txt, riga 1129)
 [se ((morti=1 & bambini_morti=0) | (morti=0 & bambini_morti=1))] Io (tra sé): «Per ognuno di quei minatori qualcuno ha annodato un filo bianco. Chissà chi l’ha fatto a Brel per la persona che è morta alla fontana.»
 [se perdita!=no & !((morti=1 & bambini_morti=0) | (morti=0 & bambini_morti=1))] Io (tra sé): «Per ognuno di quei minatori qualcuno ha annodato un filo bianco. Chissà chi l’ha fatto a Brel per quelli che sono morti alla fontana.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 944)
+// ↓ aggiunta (agganci.txt, riga 954)
 [se credente & divinita=e_anubi] Io (tra sé): «Anubi, ti affido tutti e quattro. Darun è quello col fazzoletto a quadri. Ha fatto tardi per salutare un amico.»
 // ↑ fine aggiunta
 Dino porta la rondella accanto alla lampada.
@@ -2336,7 +2336,7 @@ Il cristallo si spacca. La città cade nel Verno in una pioggia luminosa. I due 
 ```text
 == pg_esche | luogo: paratoia | titolo: Il limite della guardia
 Sul primo tratto della passerella, appeso a un gancio, c’è il grembiule da lavoro del sorvegliante con le maniche legate dietro. Dal risvolto spunta un ago. Accanto al gancio è fermo un carrello per i sacchi di scarto, grande abbastanza per reggere il peso di una persona.
-// ↓ aggiunta (agganci.txt, riga 938)
+// ↓ aggiunta (agganci.txt, riga 948)
 [se credente & divinita=g_atena] Io (tra sé): «Atena, vediamo se ho imparato qualcosa. Prima di rischiare la pelle voglio sapere se la guardia distingue un uomo dal suo grembiule.»
 // ↑ fine aggiunta
 [se pg_guardia=ponte] Io (tra sé): «Se muovo il carrello, l’elmo si gira. La spada però rimane davanti alla ruota. Devo attirarla oltre la riga.»
@@ -2708,7 +2708,7 @@ Ada: «Prima dei soldi sistemiamo questa faccenda. A chi le do? Il sorvegliante 
 [se pg_scarico=travi] Io: «Dalla pesa si vede fin dove ha ceduto la collina. Prima dell’autunno prossimo di scavare non se ne parla. A chi affidiamo il lavoro di chiudere le gallerie rimaste aperte?»
 [se pg_scarico=leva] Berto si alza per parlare, ma dopo due parole gli prende la tosse. Nella gli spinge uno sgabello dietro le ginocchia.
 [se pg_scarico=leva] Berto: «Le chiavi le teniamo noi che ci lavoriamo, se siete d’accordo. Possiamo cominciare a sistemare le rotaie all’aperto. Quello riesco a farlo anch’io. A scavare si torna quando sappiamo dove mettere lo scarto.»
-// ↓ aggiunta (agganci.txt, riga 744)
+// ↓ aggiunta (agganci.txt, riga 754)
 [se fe_tara] Ada mostra le due pesate. «Quella che fa pagare la tassa pesa meno di chi non la vuole pagare.»
 [se fe_cappello] I sette si mettono in fila per parlare. Ugo controlla che dal cappello siano usciti tutti i biglietti.
 [se fe_anticipo] Dino: «Ada, alla sorella di Darun manca una moneta. Scrivi che l’ho visto io quando è stata presa.»
@@ -2742,7 +2742,7 @@ Ada: «Prima dei soldi sistemiamo questa faccenda. A chi le do? Il sorvegliante 
   Livia: «Nel barattolo vuoto della farina. Mia madre ci teneva i soldi per le feste e per fortuna mio fratello non ha mai imparato a fare la pasta.»
 ? [colore] «Ada, ci leggi cosa ha scritto il sorvegliante a proposito delle paghe?» -> pg_paga
 ? [colore] Chiedo che sia Dino ad aprire le buste davanti alle famiglie. -> pg_paga
-// ↓ aggiunta (agganci.txt, riga 395)
+// ↓ aggiunta (agganci.txt, riga 397)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=pg_voto}
 // ↑ fine aggiunta
 ```
@@ -2761,7 +2761,7 @@ Ada: «Appunto. Se le riscuoti tu, devo cancellare dal registro i pagamenti di o
 Dino: «Anche il mio?»
 Ada: «Anche il tuo, Dino. Per pagarti mi devono mandare altri soldi.»
 Dino apre la bocca e la richiude. Cerca con gli occhi la sorella. Livia sta facendo il conto di quanti pani può mettere in forno con la farina rimasta. Li segna col gesso sul grembiule, uno per famiglia.
-// ↓ aggiunta (agganci.txt, riga 818)
+// ↓ aggiunta (agganci.txt, riga 828)
 Uno dei sette indica ad Ada la guardia accanto alle buste. «È quello che ha portato via il letto a mia madre. Adesso fa la guardia alle nostre paghe?»
 Ada abbassa la voce. «Ha giurato sull’altare del Padrone di eseguire gli ordini del capitano. Stamattina il capitano gli ha detto di tenere d’occhio i soldi.»
 La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’era scritto di prendere anche il materasso. Il guanciale l’ho preso di mia iniziativa e il capitano mi ha tolto un mese di paga.»
@@ -2828,11 +2828,11 @@ Io: «Prova a sollevare il feltro. Qui sotto c’è una maniglia.»
 Sotto il rivestimento ce ne sono altre due. Ciascuna è al centro di un incavo nel legno, sagomato in modo da contenere un’arma.
 Ada tira appena la prima maniglia e dal fondo spunta un palmo di lama. Intanto il legno si richiude sopra gli altri due incavi, che ricompaiono soltanto quando Ada lascia la presa.
 Ugo: «Il baule del soccorso! Mio padre c’era, il giorno che l’hanno chiuso. Chi tira fuori qualcuno dalla miniera ha diritto di scegliere un’arma dell’officina.»
-// ↓ aggiunta (agganci.txt, riga 998)
+// ↓ aggiunta (agganci.txt, riga 1008)
 [se divinita=ao | divinita=ao_classico] Ugo: «Aspetti un segno degli dèi per scegliere? Guarda che Ada non può stare piegata così fino a domani.»
 [se divinita=ao | divinita=ao_classico] Io: «Aspetto che Ada tolga le dita. Ho visto quanto in fretta si richiude il legno.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 903)
+// ↓ aggiunta (agganci.txt, riga 913)
 [se credente & pantheon=terre] Ugo: «Hai salutato l’officina come si fa qui in collina. Allora lo sai che quando prendi un ferro devi lasciare il posto pulito. Tieni lo straccio.»
 [se credente & pantheon=classico] Ugo: «Quel saluto lo portò qui un vecchio soldato. In caserma, diceva, prima di scegliere un’arma si ringrazia chi l’ha tenuta in ordine. Per stavolta ringrazia Ada.»
 [se credente & pantheon=reami] Ugo: «Ho visto che hai fatto il segno dei mercanti dei Reami. Puoi controllare il marchio anche senza tirare le maniglie. Ti presto lo specchietto.»
@@ -2853,7 +2853,7 @@ Ugo: «Il baule del soccorso! Mio padre c’era, il giorno che l’hanno chiuso.
 ? [colore] [se credente & culto=guerra] Provo il peso di ogni arma senza sfilarla dal baule. -> resta
   Ugo: «Col martello attento al polso. Il manico è corto e la testa pesa quanto quella del mio.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 753)
+// ↓ aggiunta (agganci.txt, riga 763)
 ? [svolta] [se !fe_baule & (allineamento=legale_malvagio | allineamento=neutrale_malvagio | allineamento=caotico_malvagio)] [animo male 2] [colpa mestieri grave] Spingo Ugo contro il coperchio e spezzo il fermo. «Adesso mi tiri fuori anche la seconda arma.» -> pg_destinazione {fe_baule=1, ira_fatto=baule}
   Ada abbassa tutte e tre le maniglie. Ugo fa portare via il baule dalla squadra. «Il soccorso l’ho già scritto. Adesso aggiungo quello che hai fatto qui.»
 // ↑ fine aggiunta
@@ -2879,7 +2879,7 @@ Dino: «Io la manderei a Urga Tanesh, a Krathor. L’anticipo di Darun spetta a 
 ? [eco] «Mandiamola a Urga Tanesh col mercante. La risposta me la faccia lasciare alla locanda di Valdoro.» -> pg_ritorno {pg_copia=clan}
 ? [eco] [animo legge] «Mandiamola a palazzo. Chiedete al postiglione di depositarla alla porta delle suppliche e di farsi dare il numero.» -> pg_ritorno {pg_copia=corte}
 ? [eco] [animo caos] «Ada, appendila qui alla pesa. Voglio che in paese tutti possano leggere chi ha firmato.» -> pg_ritorno {pg_copia=paese}
-// ↓ aggiunta (agganci.txt, riga 749)
+// ↓ aggiunta (agganci.txt, riga 759)
 ? [eco] [se !fe_forni] [animo caos] «Livia, invece di chiamare il messo faccio passare la copia da un forno all’altro. Mi presti la prima cesta?» -> pg_ritorno {fe_forni=1, pg_copia=paese}
   Ada numera le fermate. Livia lega la copia all’esterno della cesta, lontana dal pane caldo.
 // ↑ fine aggiunta
@@ -2897,7 +2897,7 @@ Dino: «Io la manderei a Urga Tanesh, a Krathor. L’anticipo di Darun spetta a 
 [se pietra=crollata] La collina si assesta con un brontolio profondo. In un campo le galline si alzano in volo tutte insieme e per un po’ nessuno riprende a parlare.
 [se pietra=minatori] La squadra del turno di giorno è già in cortile con un secchio di vernice. Per prima cosa coprono la scritta che vietava di sedersi.
 [se pietra=chiusa] Livia si avvia al forno coi denti della chiave in tasca. Ada porta l’altra metà alla pesa.
-// ↓ aggiunta (agganci.txt, riga 363)
+// ↓ aggiunta (agganci.txt, riga 365)
 [se protagonista=fede_buona] Io (tra sé): «Mando a Tea la notizia che abbiamo fermato lo scarico. Per il viaggio di Lino le raccomando ancora l’acqua della cisterna.»
 [se protagonista=fede_neutra] Io (tra sé): «Sulla copia per Calcoporto ho lasciato i numeri dei caschi e cancellato i nomi che ne avevo ricavato. Chiederò alle famiglie un secondo segno.»
 [se protagonista=fede_malvagia] Io (tra sé): «Sul foglio per la maestra scrivo dove ho sentito parlare il sale. Se mi chiede di chi fosse la voce, quella parte la tengo per me.»
@@ -2918,7 +2918,7 @@ Seduto sul timone di un carro, un uomo tenta di piegare una carta di Orèvia. Il
 ~ devia sp_banchina -> vg_ritorno
 ~ devia pg_campo -> vg_ritorno
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 398)
+// ↓ aggiunta (agganci.txt, riga 400)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Mi fermo al carro dei cambi. Voglio parlare del mio servizio. -> ira_appello {ira_dove=pg_ritorno}
 // ↑ fine aggiunta
 ```
@@ -2931,14 +2931,14 @@ Seduto sul timone di un carro, un uomo tenta di piegare una carta di Orèvia. Il
 == pg_campo | luogo: collina | titolo: Il posto accanto al fuoco | perla
 Dopo la notte passata lungo la strada, a Velhaven resta ancora qualche ora di luce per trovare la capanna e fare legna. Al tramonto il fuoco è acceso sotto la tettoia di vimini. Nell’unico letto della capanna, al riparo dall’umidità, ci sono le sacche.
 Io: «Per stanotte mi tengo la coperta e il posto più vicino al fuoco.»
-// ↓ aggiunta (agganci.txt, riga 1123)
+// ↓ aggiunta (agganci.txt, riga 1133)
 [se morti>=1 & bambini_morti=0] Io: «Penso ancora a chi è morto alla fontana. Mi chiedo se potevo arrivarci in tempo.»
 [se morti>=1 & bambini_morti=0] Nessuno risponde. A {nome} va bene così.
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 929)
+// ↓ aggiunta (agganci.txt, riga 939)
 [se credente & divinita=selune] Io (tra sé): «Dalla tettoia vedo il punto in cui la luna sparisce dietro il colle. Selûne, se stanotte devo ritrovare la strada, fammi vedere almeno la curva del sentiero.»
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 368)
+// ↓ aggiunta (agganci.txt, riga 370)
 [se protagonista=fede_buona & incarico_fede=barca] Io (tra sé): «Rina mi ha fatto arrivare un involto a Velhaven. Lino e sua moglie sono tornati a Vela Bassa. Stavolta hanno fatto frittelle per tutta la barca. Le mie sono ancora buone.»
 [se protagonista=fede_buona & incarico_fede=brande] Io (tra sé): «Rina scrive che Lino e sua moglie sono tornati a Vela Bassa. Le brande le hanno lasciate al molo per chi aspetta. Mi hanno mandato le frittelle nella padella, con preghiera di renderla.»
 [se protagonista=fede_neutra & incarico_fede=coperto] Io (tra sé): «Chiudo il rapporto per Calcoporto. Il viso che somiglia a Elio resta coperto e senza nome. Allego le misure e i disegni dei bottoni. D’ora in poi prenderò anche le impronte delle mani.»
@@ -2996,7 +2996,7 @@ Io: «Per stanotte mi tengo la coperta e il posto più vicino al fuoco.»
 // ↓ aggiunta (agganci.txt, riga 16)
 ~ devia pg_erbe -> livello3
 // ↑ fine aggiunta
-// ↓ aggiunta (agganci.txt, riga 401)
+// ↓ aggiunta (agganci.txt, riga 403)
 ? [svolta] [se devoto & (fede=ammonito | fede=disgrazia | fede=rinuncia)] Prima di congedare i carri chiedo di finire qui il mio servizio. Ho ancora tutta la notte. -> ira_appello {ira_dove=pg_campo}
 // ↑ fine aggiunta
 ```
@@ -3120,7 +3120,7 @@ Il fabbro scopre il cuscino. Sul manico di ogni ferro è legato un cartellino co
 
 #### `ira_appello` — Chi risponde di me
 
-*agganci.txt, riga 404.* Si arriva da: `pg_voto`, `pg_campo`, `pg_ritorno`, `pg_paese`, `ira_esito`, `ira_prova`, `ira_errore`, `ira_rito`, `ira_cambio`, `ira_garanti`, `ira_turno`, `ira_riparo`. Porta a: `ira_riparo`, `ira_rito`, `ira_garanti`, `ira_cambio`, `ira_prova`, `ira_esito`, `letti`, `ultima_sera`, `sp_colazione`, `sp_mercato`, `sp_partenza`, `pg_paese`, `pg_voto`, `pg_ritorno`, `pg_campo`.
+*agganci.txt, riga 406.* Si arriva da: `pg_voto`, `pg_campo`, `pg_ritorno`, `pg_paese`, `ira_esito`, `ira_prova`, `ira_errore`, `ira_rito`, `ira_cambio`, `ira_garanti`, `ira_turno`, `ira_riparo`. Porta a: `ira_riparo`, `ira_rito`, `ira_garanti`, `ira_cambio`, `ira_prova`, `ira_esito`, `letti`, `ultima_sera`, `sp_colazione`, `sp_mercato`, `sp_partenza`, `pg_paese`, `pg_voto`, `pg_ritorno`, `pg_campo`.
 
 ```text
 == ira_appello | luogo: fe_carro | titolo: Chi risponde di me
@@ -3202,7 +3202,7 @@ Il fabbro scopre il cuscino. Sul manico di ogni ferro è legato un cartellino co
 
 #### `ira_riparo` — La ricevuta
 
-*agganci.txt, riga 480.* Si arriva da: `ira_appello`, `ira_riparo`. Porta a: `ira_riparo`, `ira_esito`, `ira_rito`, `ira_appello`.
+*agganci.txt, riga 482.* Si arriva da: `ira_appello`, `ira_riparo`. Porta a: `ira_riparo`, `ira_esito`, `ira_rito`, `ira_appello`.
 
 ```text
 == ira_riparo | luogo: fe_carro | titolo: La ricevuta
@@ -3219,20 +3219,24 @@ Il fabbro scopre il cuscino. Sul manico di ogni ferro è legato un cartellino co
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete<30] ! monete=0
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete>=30] ! monete-30
 [se ira_passo=0 & ira_fatto=bronzi & (moneta_chi=vendute | moneta_chi=io)] ! moneta_chi=morti
-[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
-[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta & ira_caso!=senza] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta & ira_caso!=senza] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta & ira_caso=senza] Io: «Appena avrò guadagnato la moneta dell’orlo, la porterò a Tessa e andrò con lei dal cliente.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio!=morta] Io: «Il cordaio si occupa del conto. Io vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio=morta] Io: «Vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa=morta] Io: «Vado con i figli di Tessa a scegliere un ago della misura giusta e tengo loro la rete finché recuperano il lavoro che ho fatto perdere alla madre.»
 [se ira_passo=0 & ira_fatto=vetro] Io: «A Bastiano serve qualcuno che vada dal vetraio. Ritiro io i bicchieri del suo ordine e gli pulisco il banco, fin dentro le fessure dove sono finite le schegge.»
 [se ira_passo=0 & ira_fatto=tea] Io: «Ritiro la richiesta davanti a Tea e a Giusto. Poi faccio con lei il giro dei dodici malati e porto su dalla cisterna tutta l’acqua che serve.»
-[se ira_passo=0 & ira_fatto=nina] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=nina & ira_caso!=senza] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=nina & ira_caso=senza] Io: «Appena avrò guadagnato la moneta, la renderò al banco e farò scrivere sulla ricevuta che il voto appartiene a Nina Mestolo.»
 [se ira_passo=0 & ira_fatto=cintura] Io: «Rimando a Baffo la cintura col primo carro per il passo. Alla ragazza della balestra consegno una ricevuta in cui ammetto di avergli imposto il pedaggio.»
 [se ira_passo=0 & ira_fatto=pugno] Io: «Vado alla ronda e faccio mettere a verbale che Baffo si era già arreso. Gli porto le bende e mi offro di fare il suo lavoro fino a quando si rimette.»
-[se ira_passo=0 & ira_fatto=guscio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=guscio & !visto.sp_premio] Io: «Chiedo alla guardia di destinare al risarcimento le quindici monete che devo. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=guscio & visto.sp_premio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
 [se ira_passo=0 & ira_fatto=tazza] Io: «Lavo la tazza di Livia e ripeto la prova alla pesa davanti ai suoi due testimoni. Mostro dove avevo nascosto la fuliggine e come l’ho fatta cadere nell’acqua.»
 [se ira_passo=0 & ira_fatto=mulo] Io: «Porto io il carico del carrettiere. Poi aiuto il garzone a imbottire la cinghia e sposto la mangiatoia dove il mulo si ferma a riposare.»
-[se ira_passo=0 & ira_fatto=anticipo] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=anticipo & ira_caso!=senza] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=anticipo & ira_caso=senza] Io: «Appena avrò guadagnato la moneta, la rimetterò nella busta per Ghurla Tanesh.»
 [se ira_passo=0 & ira_fatto=baule] Io: «Mi presento ad Ada perché aggiunga la mia deposizione a quella di Ugo. In officina preparo un fermo nuovo e resto a provarlo con la squadra finché si apre una sola custodia alla volta.»
 [se ira_passo=0 & ira_fatto=quietanza] Io: «Chiedo al vettore e al garzone di rileggere con me la quietanza. Dichiaro al mercante quale parola ho cercato di sostituire e preparo una copia fedele per ciascuno.»
 [se ira_passo=0 & ira_fatto=stima] Io: «Ritiro l’offerta al banco delle ostriche. Consegno al becchino il disegno dei due bronzi e gli indico dove cercarli, così le famiglie potranno riconoscerli.»
@@ -3265,11 +3269,12 @@ Il fabbro scopre il cuscino. Sul manico di ogni ferro è legato un cartellino co
 
 #### `ira_rito` — A mani vuote
 
-*agganci.txt, riga 537.* Si arriva da: `ira_appello`, `ira_errore`, `ira_riparo`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
+*agganci.txt, riga 543.* Si arriva da: `ira_appello`, `ira_errore`, `ira_riparo`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
 
 ```text
 == ira_rito | luogo: fe_carro | titolo: A mani vuote
-{nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
+[se ira_fatto!=no & ira_fatto!=compleanno & ira_fatto!=colonna & ira_fatto!=porta & ira_fatto!=catena & ira_fatto!=banditi] {nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
+[se (ira_fatto=no | ira_fatto=compleanno | ira_fatto=colonna | ira_fatto=porta | ira_fatto=catena | ira_fatto=banditi)] {nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e descrive il torto a cui ha rimediato.
 ? [svolta] [se ira_errori=0] [prova religione 13] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=1] [prova religione 12] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=2] [prova religione 11] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
@@ -3279,15 +3284,18 @@ Il fabbro scopre il cuscino. Sul manico di ogni ferro è legato un cartellino co
 
 #### `ira_garanti` — Chi offre il cambio
 
-*agganci.txt, riga 545.* Si arriva da: `ira_appello`. Porta a: `ira_turno`, `ira_appello`.
+*agganci.txt, riga 552.* Si arriva da: `ira_appello`. Porta a: `ira_turno`, `ira_appello`.
 
 ```text
 == ira_garanti | luogo: fe_carro | titolo: Chi offre il cambio
 Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo voto. Sul palmo porterò per sempre il segno {dio:di}. Prima di scegliere voglio ascoltare le condizioni.»
-[se divinita!=pelor] L’ortolano di Pelor mi offre il posto sul carro se assisto un malato fino al cambio.
+
+[se divinita!=pelor] L’ortolano di Pelor offre a {nome} un posto sul carro in cambio dell’assistenza a un malato fino al cambio del turno.
 [se divinita!=nerull] Il becchino di Nerull ha un feretro da accompagnare. Vuole che il morto arrivi alla fossa con tutto quello che gli appartiene.
-[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mi affida il suo bastone da viaggio.
-[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Mi mostra dove devo aspettare il cambio.
+
+[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mostra a {nome} il bastone da viaggio che intende affidare a chi accetterà.
+
+[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Indica a {nome} dove si aspetta il cambio.
 ? [svolta] [se divinita!=pelor] Rinuncio alla vecchia fede. Chiedo a chi serve Pelor di garantire per me. -> ira_turno {ira_guida=pelor, ira_passo=0, ira_errori=0}
 ? [svolta] [se divinita!=nerull] Rinuncio alla vecchia fede. Chiedo a chi serve Nerull di garantire per me. -> ira_turno {ira_guida=nerull, ira_passo=0, ira_errori=0}
 ? [svolta] [se divinita!=fharlanghn & visto.sp_colazione] Rinuncio alla vecchia fede. Chiedo a chi serve Fharlanghn di garantire per me. -> ira_turno {ira_guida=fharlanghn, ira_passo=0, ira_errori=0}
@@ -3297,7 +3305,7 @@ Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo
 
 #### `ira_turno` — Il primo tratto
 
-*agganci.txt, riga 557.* Si arriva da: `ira_garanti`. Porta a: `ira_appello`, `ira_cambio`.
+*agganci.txt, riga 567.* Si arriva da: `ira_garanti`. Porta a: `ira_appello`, `ira_cambio`.
 
 ```text
 == ira_turno | luogo: fe_carro | titolo: Il primo tratto
@@ -3313,7 +3321,7 @@ Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo
 
 #### `ira_cambio` — Alla sosta
 
-*agganci.txt, riga 567.* Si arriva da: `ira_appello`, `ira_turno`. Porta a: `ira_prova`, `ira_appello`.
+*agganci.txt, riga 577.* Si arriva da: `ira_appello`, `ira_turno`. Porta a: `ira_prova`, `ira_appello`.
 
 ```text
 == ira_cambio | luogo: fe_carro | titolo: Alla sosta
@@ -3328,7 +3336,7 @@ Io (tra sé): «Se mi siedo adesso mi addormento. Vorrei sapere almeno se posso 
 
 #### `ira_prova` — Il lavoro più difficile
 
-*agganci.txt, riga 576.* Si arriva da: `ira_appello`, `ira_errore`, `ira_cambio`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
+*agganci.txt, riga 586.* Si arriva da: `ira_appello`, `ira_errore`, `ira_cambio`. Porta a: `ira_esito`, `ira_errore`, `ira_appello`.
 
 ```text
 == ira_prova | luogo: fe_carro | titolo: Il lavoro più difficile
@@ -3366,7 +3374,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
 
 #### `ira_errore` — Un altro giro
 
-*agganci.txt, riga 608.* Si arriva da: `ira_prova`, `ira_rito`. Porta a: `ira_rito`, `ira_prova`, `ira_appello`.
+*agganci.txt, riga 618.* Si arriva da: `ira_prova`, `ira_rito`. Porta a: `ira_rito`, `ira_prova`, `ira_appello`.
 
 ```text
 == ira_errore | luogo: fe_carro | titolo: Un altro giro
@@ -3381,7 +3389,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
 
 #### `ira_esito` — Il nome sul foglio
 
-*agganci.txt, riga 617.* Si arriva da: `ira_appello`, `ira_prova`, `ira_rito`, `ira_riparo`. Porta a: `ira_appello`.
+*agganci.txt, riga 627.* Si arriva da: `ira_appello`, `ira_prova`, `ira_rito`, `ira_riparo`. Porta a: `ira_appello`.
 
 ```text
 == ira_esito | luogo: fe_carro | titolo: Il nome sul foglio

@@ -66,7 +66,7 @@
 ? [bivio] [se privilegio=imbiancatetti | privilegio=custode_soglia] Controllo da quale abbaino si arriva sul tetto senza lasciare impronte per strada. -> sp_baffo
 
 =+ sp_mano
-? [colpa fortuna lieve] [svolta] [animo caos] [se privilegio=teatrante] [prova inganno 14 con vantaggio] Fingo una delusione prima ancora di scoprire la carta. Lascio che sia lui a notare la secca. -> sp_grazia / sp_scoperto {ira_fatto=smorfia}
+? [colpa fortuna lieve] [svolta] [animo caos] [se privilegio=teatrante] [prova inganno 14 con vantaggio] Fingo una delusione prima ancora di scoprire la carta. Lascio che sia lui a notare la secca. -> sp_grazia / sp_scoperto {ira_fatto=smorfia, sp_mossa=smorfia}
 
 // --- tiri salvezza, voce del sale, denaro
 =+ pg_vena
@@ -346,9 +346,11 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 [se protagonista=fede_neutra] Io (tra sé): «Basta che il primo apra bocca e gli altri gli vanno dietro. Dei testimoni che hanno visto gli annegati, solo due mi hanno dato lo stesso nome. Voglio sapere se hanno parlato fra loro prima di venire da me.»
 
 =+ sp_partenza | dopo «Tessa passa con la lanterna»
-[se protagonista=fede_buona] Io (tra sé): «Bice mi ha fatto riservare due posti al coperto sul molo. Ho chiesto a Tea di far partire i miei passeggeri solo quando riescono a scendere fin lì senza fermarsi.»
+[se protagonista=fede_buona & incarico_fede!=brande] Io (tra sé): «Bice mi ha fatto riservare due posti al coperto sul molo. Ho chiesto a Tea di far partire i miei passeggeri solo quando riescono a scendere fin lì senza fermarsi.»
+[se protagonista=fede_buona & incarico_fede=brande] Io (tra sé): «Bice sa che devo riportare le brande al molo. Prima di partire devo assicurarmi che Tea sappia dove farle lasciare.»
 [se protagonista=fede_neutra] Io (tra sé): «Tea mi ha portato le due descrizioni. Uno ricorda un fratello mancino, l’altro un padre che aveva perso la mano sinistra. Su entrambe le tavolette ho disegnato due mani intere.»
-[se protagonista=fede_malvagia] Io (tra sé): «Ho provato al banco delle conchiglie. Il guscio parlava e il bicchiere accanto era muto. Devo avvertire Nuto che un solo mattino di silenzio non basta.»
+[se protagonista=fede_malvagia & visto.sp_conchiglia] Io (tra sé): «Ho provato al banco delle conchiglie. Il guscio parlava e il bicchiere accanto era muto. Devo avvertire Nuto che un solo mattino di silenzio non basta.»
+[se protagonista=fede_malvagia & !visto.sp_conchiglia] Io (tra sé): «Non ho ancora capito come passa la voce da una conchiglia all’altra. Dovrò trovare un’altra occasione per provarci.»
 
 =+ pg_paese | dopo «Dino. È capace»
 [se protagonista=fede_buona & !visto.pg_paese] Io (tra sé): «Se a Brel devo aspettare ancora, posso chiedere a Livia come tiene al fresco l’acqua per il viaggio.»
@@ -491,20 +493,24 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete<30] ! monete=0
 [se ira_passo=0 & ira_fatto=bronzi & moneta_chi=vendute & monete>=30] ! monete-30
 [se ira_passo=0 & ira_fatto=bronzi & (moneta_chi=vendute | moneta_chi=io)] ! moneta_chi=morti
-[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
-[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta & ira_caso!=senza] Io: «Porto a Tessa la moneta dell’orlo e vado con lei dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa=morta & ira_caso!=senza] Io: «Porto ai figli di Tessa la moneta dell’orlo e vado con loro dal cliente. Gli dico chi ha fatto il lavoro e gli mostro il punto sull’orlo.»
+[se ira_passo=0 & ira_fatto=rammendo & sorte.tessa!=morta & ira_caso=senza] Io: «Appena avrò guadagnato la moneta dell’orlo, la porterò a Tessa e andrò con lei dal cliente.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio!=morta] Io: «Il cordaio si occupa del conto. Io vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa!=morta & sorte.cordaio=morta] Io: «Vado con Tessa a scegliere un ago della misura giusta e le tengo la rete finché recupera il lavoro che le ho fatto perdere.»
 [se ira_passo=0 & ira_fatto=ago & sorte.tessa=morta] Io: «Vado con i figli di Tessa a scegliere un ago della misura giusta e tengo loro la rete finché recuperano il lavoro che ho fatto perdere alla madre.»
 [se ira_passo=0 & ira_fatto=vetro] Io: «A Bastiano serve qualcuno che vada dal vetraio. Ritiro io i bicchieri del suo ordine e gli pulisco il banco, fin dentro le fessure dove sono finite le schegge.»
 [se ira_passo=0 & ira_fatto=tea] Io: «Ritiro la richiesta davanti a Tea e a Giusto. Poi faccio con lei il giro dei dodici malati e porto su dalla cisterna tutta l’acqua che serve.»
-[se ira_passo=0 & ira_fatto=nina] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=nina & ira_caso!=senza] Io: «Rendo la moneta al banco e faccio scrivere sulla ricevuta che il voto appartiene a Nina Mestolo. Le mando la copia a Panperso con la mia firma.»
+[se ira_passo=0 & ira_fatto=nina & ira_caso=senza] Io: «Appena avrò guadagnato la moneta, la renderò al banco e farò scrivere sulla ricevuta che il voto appartiene a Nina Mestolo.»
 [se ira_passo=0 & ira_fatto=cintura] Io: «Rimando a Baffo la cintura col primo carro per il passo. Alla ragazza della balestra consegno una ricevuta in cui ammetto di avergli imposto il pedaggio.»
 [se ira_passo=0 & ira_fatto=pugno] Io: «Vado alla ronda e faccio mettere a verbale che Baffo si era già arreso. Gli porto le bende e mi offro di fare il suo lavoro fino a quando si rimette.»
-[se ira_passo=0 & ira_fatto=guscio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=guscio & !visto.sp_premio] Io: «Chiedo alla guardia di destinare al risarcimento le quindici monete che devo. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
+[se ira_passo=0 & ira_fatto=guscio & visto.sp_premio] Io: «Chiedo alla guardia di comprare gli aghi col denaro trattenuto dalla scorta. Ritaglio due valve di stoffa e ricucio il portaghi per la moglie del ricettatore.»
 [se ira_passo=0 & ira_fatto=tazza] Io: «Lavo la tazza di Livia e ripeto la prova alla pesa davanti ai suoi due testimoni. Mostro dove avevo nascosto la fuliggine e come l’ho fatta cadere nell’acqua.»
 [se ira_passo=0 & ira_fatto=mulo] Io: «Porto io il carico del carrettiere. Poi aiuto il garzone a imbottire la cinghia e sposto la mangiatoia dove il mulo si ferma a riposare.»
-[se ira_passo=0 & ira_fatto=anticipo] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=anticipo & ira_caso!=senza] Io: «Rimetto una moneta nella busta per Ghurla Tanesh. Chiedo a Dino di rifare il conto davanti a Livia e ricucio io la manica che ha scucito per custodirla.»
+[se ira_passo=0 & ira_fatto=anticipo & ira_caso=senza] Io: «Appena avrò guadagnato la moneta, la rimetterò nella busta per Ghurla Tanesh.»
 [se ira_passo=0 & ira_fatto=baule] Io: «Mi presento ad Ada perché aggiunga la mia deposizione a quella di Ugo. In officina preparo un fermo nuovo e resto a provarlo con la squadra finché si apre una sola custodia alla volta.»
 [se ira_passo=0 & ira_fatto=quietanza] Io: «Chiedo al vettore e al garzone di rileggere con me la quietanza. Dichiaro al mercante quale parola ho cercato di sostituire e preparo una copia fedele per ciascuno.»
 [se ira_passo=0 & ira_fatto=stima] Io: «Ritiro l’offerta al banco delle ostriche. Consegno al becchino il disegno dei due bronzi e gli indico dove cercarli, così le famiglie potranno riconoscerli.»
@@ -535,7 +541,8 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 ? [colore] [se ira_passo>=2 | (ira_passo=1 & fede!=ammonito)] Ripongo il foglio e torno al carro. -> ira_appello
 
 == ira_rito | luogo: fe_carro | titolo: A mani vuote
-{nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
+[se ira_fatto!=no & ira_fatto!=compleanno & ira_fatto!=colonna & ira_fatto!=porta & ira_fatto!=catena & ira_fatto!=banditi] {nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e pronuncia il nome della persona a cui ha fatto torto.
+[se (ira_fatto=no | ira_fatto=compleanno | ira_fatto=colonna | ira_fatto=porta | ira_fatto=catena | ira_fatto=banditi)] {nome} posa la ricevuta accanto al simbolo, ripete l’impegno preso {dio:davanti a} e descrive il torto a cui ha rimediato.
 ? [svolta] [se ira_errori=0] [prova religione 13] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=1] [prova religione 12] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
 ? [svolta] [se ira_errori=2] [prova religione 11] Ripercorro davanti al testimone le parole e i gesti del rito. -> ira_esito / ira_errore
@@ -544,10 +551,13 @@ Dino: «Quella che ha cucito i vestiti per il funerale prega Wee Jas. Ha fatto u
 
 == ira_garanti | luogo: fe_carro | titolo: Chi offre il cambio
 Io (tra sé): «Se rinuncio adesso mi resteranno solo i trucchetti fino al nuovo voto. Sul palmo porterò per sempre il segno {dio:di}. Prima di scegliere voglio ascoltare le condizioni.»
-[se divinita!=pelor] L’ortolano di Pelor mi offre il posto sul carro se assisto un malato fino al cambio.
+
+[se divinita!=pelor] L’ortolano di Pelor offre a {nome} un posto sul carro in cambio dell’assistenza a un malato fino al cambio del turno.
 [se divinita!=nerull] Il becchino di Nerull ha un feretro da accompagnare. Vuole che il morto arrivi alla fossa con tutto quello che gli appartiene.
-[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mi affida il suo bastone da viaggio.
-[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Mi mostra dove devo aspettare il cambio.
+
+[se divinita!=fharlanghn & visto.sp_colazione] Il corriere di Fharlanghn cerca una guida per gli ultimi due carri. Mostra a {nome} il bastone da viaggio che intende affidare a chi accetterà.
+
+[se divinita!=hextor & visto.pg_paese] La caposquadra di Hextor ha bisogno di qualcuno che faccia rispettare gli ordini alla retroguardia. Indica a {nome} dove si aspetta il cambio.
 ? [svolta] [se divinita!=pelor] Rinuncio alla vecchia fede. Chiedo a chi serve Pelor di garantire per me. -> ira_turno {ira_guida=pelor, ira_passo=0, ira_errori=0}
 ? [svolta] [se divinita!=nerull] Rinuncio alla vecchia fede. Chiedo a chi serve Nerull di garantire per me. -> ira_turno {ira_guida=nerull, ira_passo=0, ira_errori=0}
 ? [svolta] [se divinita!=fharlanghn & visto.sp_colazione] Rinuncio alla vecchia fede. Chiedo a chi serve Fharlanghn di garantire per me. -> ira_turno {ira_guida=fharlanghn, ira_passo=0, ira_errori=0}
@@ -716,7 +726,7 @@ Il garante restituisce il foglio con le due ore del cambio segnate sul bordo. «
   La serranda si abbassa. Una guardia della gilda scrive quindici monete di danni sul foglio dei pagamenti.
 
 =+ sp_premio | dopo «Sessanta monete»
-[se fe_guscio] Buttafuori: «Per la custodia degli aghi ti trattengono quindici monete. Da quello delle ostriche non ci torno nemmeno per conto tuo.»
+[se fe_guscio] Buttafuori: «Per il portaghi e gli aghi che hai rotto ti trattengono quindici monete. Da quello delle ostriche non ci torno nemmeno per conto tuo.»
 [se fe_resa] Buttafuori: «Venti delle sessanta vanno alla ronda per la cauzione. La prossima volta che uno si arrende, fermati.»
 
 // Pietragrigia
@@ -866,7 +876,7 @@ La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’e
 [se credente & pantheon=egizie] Il ragazzo con la scala riconosce il saluto dei barcaioli del grande fiume. Per rispondere deve incrociare le braccia sul petto e per un momento la scala resta in piedi da sola.
 [se credente & pantheon=celtiche] Al saluto dei pellegrini delle isole verdi il ragazzo con la scala scosta i fili di lana che pendono dall’arco perché {nome} possa annodarne un altro. Quelli lasciati dai tessitori arrivano ormai fino a terra.
 
-=+ sp_conto | dopo «La chiave. La prenda dal lato tondo.»
+=+ sp_conto | dopo «Sì, cercava di entrarci. La prenda dal lato tondo.»
 [se credente & pantheon=terre] Murena: «Conosco quel gesto. Anche qui sotto si prega prima di girare una chiave. Ha già trovato la serratura?»
 [se credente & pantheon=terre] Io: «No. Di solito comincio dal buco e guardo se c’è luce dall’altra parte.»
 [se credente & pantheon=classico] Murena: «Quella formula la usavano i soldati davanti ai forzieri della paga. Le serve un testimone?»
@@ -981,7 +991,7 @@ La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’e
 [se divinita=ao | divinita=ao_classico] Sotto l’arco, {nome} alza gli occhi verso la superficie del mare. Il ragazzo con la scala si toglie il berretto e aspetta in silenzio.
 [se divinita=ao | divinita=ao_classico] Io: «Passa pure, non sto pregando. Sto contando i pesci. Mi manca sempre quello che hai dietro la schiena.»
 
-=+ sp_conto | dopo «La chiave. La prenda dal lato tondo.»
+=+ sp_conto | dopo «Sì, cercava di entrarci. La prenda dal lato tondo.»
 [se divinita=ao | divinita=ao_classico] Murena: «Di solito a questo punto mi chiedono su che dio giuro che la chiave è quella buona.»
 [se divinita=ao | divinita=ao_classico] Io: «A me basta che tolga il coltello un momento. Voglio vedere da che parte tira.»
 
@@ -1096,7 +1106,7 @@ La guardia si volta. «Sua madre ha fatto bene a protestare. Nell’ordine c’e
   Il maggiore fa posto sulla panca. «È in secca al molo delle reti. Prendetela pure in prestito, ma tenete d’occhio la prua. Tira a sinistra.»
 
 =+ sp_colazione | dopo «I letti per adesso»
-[se morti>=1 & bambini_morti=0] Tea: «Il funerale per chi è morto alla fontana è domani alle sei, sulla scogliera. Non serve che ci siate anche voi.»
+[se morti>=1 & bambini_morti=0] Tea: «Il funerale per chi è morto alla fontana è domani alle sei, sulla scogliera. Se a quell’ora sarete già in viaggio, nessuno ve ne farà una colpa.»
 [se sorte.pescatore=ferita & bambini_morti=0] Tea: «Il pescatore ha già venduto la stessa storia a tre malati. Al terzo ho dovuto spiegare che la pera non la passa l’ospizio.»
 
 =+ sp_banchina | dopo «Al molo delle reti»

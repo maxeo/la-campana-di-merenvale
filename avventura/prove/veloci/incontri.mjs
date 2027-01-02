@@ -1,0 +1,14 @@
+import { PERSONAGGI, assert, attendi, avanti, brocche, clicca, conMossa, dado, errori, finoA, fresca, js, parte, passi, pausa, prova, riprendi, st, tasto } from './aiuti.mjs';
+export default {
+  async 'incontri|dado, anche per un compagno'() {
+    const s = fresca('incontri1', { nodo: 'dopo', percorso: ['dopo'], oggetti: ['moneta'] }); s.gruppo.push(PERSONAGGI.hilde()); await riprendi('incontri1', 'Dopo il rintocco', s);
+    await finoA('.scelte'); const c = (await js(`document.querySelector('.scelte').innerText`)).includes('Chiedo a Hilde'); await clicca('.scelta', c ? 'Chiedo a Hilde' : 'Guardo la moneta'); const r = await dado('18-dado'), e = st(); assert.match(r.e, /Riuscita|Fallita/); assert(!errori.length, errori[0]); assert(e.nodo.startsWith('moneta')); assert.equal(r.e === 'Riuscita', e.nodo === 'moneta_ok'); await finoA('.scelte'); return r.conto + ' ' + r.e;
+  },
+  async 'incontri|server spento e ritorno'() {
+    const t = Date.now(); await attendi(`[...document.querySelectorAll('#sfondo .su')].some(e=>e.style.backgroundImage.includes('ospizio'))`, 'sfondo dell’ospizio'); const attesa = Date.now() - t; const passi = st().passi; await prova.spegni(); await clicca('.scelta', 'Prendo una delle brocche'); await attendi(`!document.querySelector('#collegamento').hidden`, 'avviso discreto'); await pausa(300); assert.equal(st().passi, passi); await prova.accendi(); await attendi(`document.querySelector('#collegamento').hidden`, 'server tornato', 9000); for (let i = 0; i < 100 && st().passi === passi; i++) await pausa(50); assert.equal(st().passi, passi + 1, 'la mossa parte una volta sola'); return `sfondo dopo ${attesa} ms`;
+  },
+  async 'incontri|confronto'() {
+    await clicca('.scelta', 'Parlo con Tea'); await finoA('.comandi-confronto'); await conMossa(() => tasto('i')); await finoA('.comandi-confronto'); await tasto('ArrowRight'); await attendi(`document.querySelector('.testa-confronto')?.textContent.includes('Dichiarazione 2')`, 'seconda'); await tasto('o'); await attendi(`document.querySelectorAll('.prove .oggetto').length>1`, 'prove'); await conMossa(() => clicca('.prove .oggetto', 'Monetina')); await finoA('.comandi-confronto'); await attendi(`document.querySelector('.pazienza b')?.textContent.includes('○')`, 'pazienza persa');
+    await conMossa(() => tasto('i')); await finoA('.comandi-confronto'); await clicca('.comandi-confronto button', 'Opponi'); await conMossa(() => clicca('.prove .oggetto', 'Brocca')); await finoA('.comandi-confronto'); await attendi(`document.querySelector('.testa-confronto').textContent.includes('Dichiarazione 3')`, 'terza'); await clicca('.comandi-confronto button', 'Opponi'); await conMossa(() => clicca('.prove .oggetto', 'Monetina')); for (let i = 0; i < 9 && st().nodo !== 'giu'; i++) await avanti(); assert.equal(st().nodo, 'giu');
+  },
+};

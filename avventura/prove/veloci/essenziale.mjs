@@ -1,0 +1,30 @@
+import { BAT, PERSONAGGI, assert, chiavi, clicca, conMossa, fontana, js, misura, opzione, passa, pausa, preferite, pronta, punto, riga, riprendi, scontro, sezioni, st, sul, tasto, testo } from './aiuti.mjs';
+export default {
+  async 'essenziale|un nemico nella rete è vivo, e si vede'() {
+    await fontana('rete1', PERSONAGGI.fenwald(), { x: 10, y: 8 }); await js(`(()=>{const b=${BAT},u=b.b.unita.find(q=>q.x===11&&q.y===8);u.pf=1;u.cond.trattenuto=true;const f=b.griglia.fig.get(u.id);f.pf=1;b.griglia.ridisegna()})()`); await js(`${BAT}.griglia.segui(11,8,.12)`); await pausa(500); const p = await punto(12, 8); await passa(p.x, p.y); await pausa(400);
+ assert.match(await js(`document.querySelector('.battaglia').innerText`), /Giri intorno ad Annegato 2: è ancora in piedi/);
+  },
+  async 'essenziale|i civili: uno per uno, feriti, in salvo e morti'() {
+    await js(`localStorage['merenvale:preferenze']='{"vista":"completa","guida":"vista"}'`); await fontana('civili1', PERSONAGGI.sera()); const s = st(), b = s.battaglia, io = b.unita.find((u) => u.id === 'sera'), civ = (id) => b.unita.find((u) => u.id === id), vicino = (c, dx) => { io.x = c.x + dx; io.y = c.y; };
+    for (const n of b.unita.filter((u) => u.lato === 'n')) Object.assign(n, { x: 21, y: 12 - +(n.id.at(-1) === '1') }); Object.assign(civ('tessa'), { ferita: true }); Object.assign(civ('tessa'), { nome: 'Tessa' }); for (const [id, nome, x, y] of [['elio', 'Nico', 7, 10], ['lina', 'Lina', 8, 3], ['tito', 'Tito', 8, 12]]) b.unita.push({ ...structuredClone(civ('pescatore')), id, nome, x, y, img: undefined, ...(id === 'lina' && { ferita: true }) }); vicino(civ('tessa'), 1); for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) b.visti[x + ',' + y] = 1;
+    await riprendi('civili1', 'Fontana', s); await pronta(); const elenco = () => js(`[...document.querySelectorAll('.riga-unita.civile')].map(e=>e.innerText.replace(/\\s+/g,' '))`), l = await elenco();
+    assert.equal(l.length, 7, l.join()); assert(l.some((x) => /^Tessa.*Ha preso un colpo/.test(x)), l.join()); assert(l.some((x) => /^Lina.*Ha preso un colpo/.test(x)), l.join()); assert(l.slice(0, 2).every((x) => /colpo/.test(x)), 'i feriti davanti'); 
+    // in salvo con l’azione bonus: l’azione resta, e la seconda volta tocca all’azione
+    assert.equal(await js(`${BAT}.ant.salva`), 'bonus'); await conMossa(() => clicca('[data-chiave="usa:tessa"]')); await pronta(); let u = st().battaglia.unita.find((q) => q.id === 'sera'); assert(u.az.azione && !u.az.bonus, JSON.stringify(u.az)); assert(!(await elenco()).some((x) => /^Tessa/.test(x)) && (await elenco()).some((x) => /^Nico/.test(x)), 'Tessa è fuori, Nico no'); assert.equal(await js(`${BAT}.ant.salva`), 'azione');
+    await js(`(()=>{const b=${BAT};b.b.esito='vinta';b.b.piazza_chiusa=true;b.b.segni={...b.b.segni,salve:2,ferite:1,morti:1};b.finita()})()`); await pausa(150); assert.match(await testo('.fine-scontro'), /Vicini salvi: 2[\s\S]*Vicini feriti: 1[\s\S]*Vicini morti: 1/);
+  },
+  async 'essenziale|sul telefono la visuale non esce dalla mappa'() {
+    await misura(390, 750); await fontana('bordo1', PERSONAGGI.pizzik(), { x: 1, y: 12 }); const angoli = () => js(`(()=>{const g=${BAT}.griglia,b=g.b,[x0,y0]=g.mondo(0,0),[x1,y1]=g.mondo(g.w,g.h);return{x0,y0,fx:b.w-x1,fy:b.h-y1,larga:b.w*g.cam.s>g.w,alta:b.h*g.cam.s>g.h}})()`);
+    for (const [x, y] of [[1, 12], [0, 0], [23, 0], [0, 15]]) { await js(`${BAT}.griglia.segui(${x},${y},.45)`); await pausa(420); const a = await angoli(); if (a.larga) assert(a.x0 >= -1.01 && a.fx >= -1.01, `${x},${y}: ${JSON.stringify(a)}`); if (a.alta) assert(a.y0 >= -1.01 && a.fy >= -1.01, `${x},${y}: ${JSON.stringify(a)}`); }
+ await misura(1440, 900);
+  },
+  async 'essenziale|vista essenziale e completa'() {
+    await js(`localStorage['merenvale:preferenze']='{"guida":"vista"}'`); await fontana('ess1', PERSONAGGI.sera()); let l = await chiavi(); assert.deepEqual([...l].sort(), ['arma:giavellotto', 'arma:spada_lunga', 'mani'], l.join()); assert.match(await riga(), /^Tocca a te: muoviti/);
+    const spente = await js(`[...document.querySelectorAll('.azioni .azione')].map(e=>+e.classList.contains('chiusa')).join('')`); assert(/^0*1*$/.test(spente), 'spente in fondo: ' + spente); assert(!(await js(`!!document.querySelector('.azione .no')`))); await misura(1440, 900);
+    await clicca('.altre'); assert.deepEqual(await sezioni(), ['Azioni comuni', 'Capacità', 'Oggetti']); assert.equal((await preferite()).vista, undefined, 'solo aperta'); await clicca('.intorno button', 'essenziale'); assert(await js(`!!document.querySelector('.pochi')`)); await clicca('.altre'); await clicca('.intorno button', 'Tienile'); assert.equal((await preferite()).vista, 'completa'); await fontana('ess2', PERSONAGGI.fenwald()); assert(!(await js(`!!document.querySelector('.pochi')`)), 'la scelta si ricorda'); await clicca('.intorno button', 'essenziale'); l = await chiavi(); assert(l.includes('magia:raggio_gelo') && l.includes('magia:dardo_incantato'), l.join()); 
+    const quanti = await js(`${BAT}.azioni().find(a=>a.chiave==='schiva').tasto`); await conMossa(() => tasto(quanti)); await pronta(); assert.match(await riga(), /già usato l’azione|Hai fatto tutto/); // il tasto funziona anche se il comando non si vede
+    await js(`localStorage['merenvale:preferenze']='{"guida":"vista"}'`); await fontana('ess3', PERSONAGGI.sera(), { pf: 5 }); assert((await chiavi()).includes('pozione'), 'ferita: la pozione'); assert.match(await testo('.serve'), /Utile adesso/); await js(`(()=>{const b=${BAT},u=b.u,c=b.b.unita.find(q=>q.lato==='c');c.x=u.x+1;c.y=u.y;b.ant.chiuse['usa:'+c.id]=null;b.l=null;b.comandi()})()`); assert((await chiavi()).some((k) => k.startsWith('usa:')), 'vicino da salvare'); 
+    // opzioni: solo icone, e il testo più grande a 1024×700
+    await opzione('Battaglia', 'Solo icone'); await pausa(80); assert(await js(`[...document.querySelectorAll('.azione .nome')].every(e=>!e.checkVisibility())`)); await opzione('Battaglia', 'Icona e nome', 'Sempre tutti'); await opzione('Testo e vista', 'Molto grande'); await misura(1024, 700); await pausa(200);
+  },
+};

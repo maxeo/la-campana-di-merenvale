@@ -3,6 +3,7 @@
 [se pista!=sonno] Alle prime luci dell’alba, nella locanda di Bastiano, qualcuno bussa alle imposte di una camera al piano di sopra.
 Io: «Un momento, che il chiavistello… Ahi!»
 Appena si apre la finestra, un tonno sferza l’aria con la coda e si ferma a mezz’aria sopra la piazza. Per un istante resta lì, col sole che gli tinge di rosa le branchie. Poi con un guizzo scavalca il tetto della locanda.
+Bastiano, in strada in camicia e con una padella in mano, alza gli occhi verso la finestra.
 Bastiano: «È passato anche da lei?»
 Io: «Mi ha preso in piena faccia! Che ci fa in strada in camicia, con una padella in mano?»
 
@@ -23,7 +24,7 @@ Bastiano: «Quanto ci vorrà a cuocere un pesce così grosso?»
 Io: «Lo tenga così. Qui sotto c’è un fermo, se ci passo il dito…»
 Il fermo scatta. Una grossa vite rotola sulle mattonelle insieme a un tappo di sughero e il pesce si sgonfia. La pelle, sottile come la carta di una lanterna, si tende qua e là sotto i colpi di qualcosa che gratta per uscire.
 Bastiano: «Mi pareva che pesasse poco.»
-[se presente.pizzik & protagonista!=pizzik] Pizzik: «Adesso lo dici. Prima chiedevi quanto ci mette a cuocere.»
+[se presente.pizzik & protagonista!=pizzik] Pizzik: «E tu volevi metterlo in padella! Qui non c’è nemmeno un boccone.»
 ? [colore] «Tenga lei la vite. Se scappa qualcosa, mi avverte.» -> sp_scritta
   Bastiano: «Se scappa verso di me sì.»
 ? [colore] Guardo dal foro tenendomi a distanza. -> resta
@@ -239,9 +240,12 @@ Io: «Queste impronte sono così piccole che ne copro una con l’unghia del pol
 
   Per un poco dalla scogliera si sente soltanto il mare. Alba blocca il cancello con una pietra.
   Alba: «Mi lasci la chiave, per favore?»
-  Sul palmo che si apre davanti ad Alba non c’è niente.
-  Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
-  Alba: «Lo vedo. Vieni qui.»
+  [se chiave!=sacca] Sul palmo che si apre davanti ad Alba non c’è niente.
+  [se chiave!=sacca] Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
+  [se chiave!=sacca] Alba: «Lo vedo. Vieni qui.»
+
+  [se chiave=sacca] {nome} cerca la chiave nella sacca e la porge ad Alba.
+
   Alba stringe fra le sue la mano chiusa sulla chiave e aspetta che le dita si distendano.
 ? [svolta] [animo legge 2] [se protagonista=sera & alba=attesa & visto.sp_conto] Mi fermo al cancello. «Senta, la notte del furto devo raccontargliela dall’inizio.» -> sp_partenza {alba=detto}
   La molla del cancello è così forte che per tenerlo aperto Alba deve puntare il piede sano contro lo stipite.
@@ -254,9 +258,12 @@ Io: «Queste impronte sono così piccole che ne copro una con l’unghia del pol
 
   Per un poco dalla scogliera si sente soltanto il mare. Alba blocca il cancello con una pietra.
   Alba: «Mi lasci la chiave, per favore?»
-  Sul palmo che si apre davanti ad Alba non c’è niente.
-  Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
-  Alba: «Lo vedo. Vieni qui.»
+  [se chiave!=sacca] Sul palmo che si apre davanti ad Alba non c’è niente.
+  [se chiave!=sacca] Io: «Mi scusi, è nell’altra mano. Mi tremano tutte e due.»
+  [se chiave!=sacca] Alba: «Lo vedo. Vieni qui.»
+
+  [se chiave=sacca] {nome} cerca la chiave nella sacca e la porge ad Alba.
+
   Alba stringe fra le sue la mano chiusa sulla chiave e aspetta che le dita si distendano.
 ? [colore] [se !visto.sp_conto] Scendo al molo delle reti. -> sp_banchina
 ? [bivio] [se visto.sp_conto] Riprendo la strada per la porta di terra. -> sp_partenza
